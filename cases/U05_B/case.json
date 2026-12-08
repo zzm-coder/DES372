@@ -1,0 +1,173 @@
+{
+  "id": "U05_B",
+  "title": "单车往返逐件搬运",
+  "parent_id": "U05",
+  "variant_id": "B",
+  "variant_type": "自然语言改写",
+  "source_suite": "unit24",
+  "original_level": "unit",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG004",
+  "level": "basic",
+  "level_reason": "卸货和空车返回都服务于同一种循环搬运作业。",
+  "primary_domain": "H",
+  "domains": [
+    "H"
+  ],
+  "domain_reason": "该题给一个主要业务域，见题面及逐项金标。",
+  "workflow_id": "H1",
+  "workflow": "定路线运输",
+  "source_workflow": null,
+  "journey_or_checkpoints": "8s P1/transport_unloaded → 22s P2/transport_unloaded",
+  "primary_mechanism_id": "C02",
+  "primary_mechanism": "单车直线逐件搬运",
+  "mechanisms": [
+    "单车直线逐件搬运",
+    "移动载运"
+  ],
+  "unit_ids": [
+    "U05"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 1,
+    "constraints": [],
+    "required_event_types": [
+      "transport_unloaded"
+    ],
+    "fact_keys": [
+      "delivery_order",
+      "empty_trips",
+      "final_vehicle_site",
+      "loaded_trips"
+    ],
+    "required_event_count": 2,
+    "required_fact_count": 4
+  },
+  "prompt": "叉车F和料框P1、P2起初都在A。F从0秒开始，先送P1再送P2，从A到B走12米长的双向直路，空车和重车都以2米/秒行驶。每趟载一个料框，装卸分别耗1秒。P1卸下后原路空车返回，卸完P2即结束。",
+  "inputs": {
+    "resource": "F",
+    "items": [
+      "P1",
+      "P2"
+    ],
+    "capacity": 1,
+    "origin": "A",
+    "destination": "B",
+    "home": "A",
+    "bidirectional": true,
+    "length_m": 12,
+    "speed_mps": 2,
+    "load_s": 1,
+    "unload_s": 1,
+    "start_s": 0,
+    "return_after_last": false
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 8,
+        "event": "transport_unloaded",
+        "item": "P1"
+      },
+      {
+        "time_s": 22,
+        "event": "transport_unloaded",
+        "item": "P2"
+      }
+    ],
+    "facts": {
+      "delivery_order": [
+        "P1",
+        "P2"
+      ],
+      "final_vehicle_site": "B",
+      "loaded_trips": 2,
+      "empty_trips": 1
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "U05_B",
+    "reference_case_id": "U05_B",
+    "demo_alp": "cases/U05_B/U05_B.alp",
+    "demo_sha256": "6ce565a31fb7f99690c830b12f8d0bbdb4edd13c27e9e04fb2f06c6aa47752b5",
+    "windows_tested_sha256": "6ce565a31fb7f99690c830b12f8d0bbdb4edd13c27e9e04fb2f06c6aa47752b5",
+    "windows_run_id": "unit-348101f6938d432dab899aeb05b7984a",
+    "mandatory_assertions": 6,
+    "passed_assertions": 6,
+    "proof_binding": "same_hash_alp"
+  },
+  "variant_of": "U05",
+  "checks": [
+    {
+      "id": "U05_B-CHECK-001",
+      "kind": "final_fact",
+      "subject": "delivery_order",
+      "expected": [
+        "P1",
+        "P2"
+      ],
+      "required": true
+    },
+    {
+      "id": "U05_B-CHECK-002",
+      "kind": "final_fact",
+      "subject": "final_vehicle_site",
+      "expected": "B",
+      "required": true
+    },
+    {
+      "id": "U05_B-CHECK-003",
+      "kind": "final_fact",
+      "subject": "loaded_trips",
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "U05_B-CHECK-004",
+      "kind": "final_fact",
+      "subject": "empty_trips",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "U05_B-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "P1",
+      "expected": {
+        "time_s": 8,
+        "event": "transport_unloaded",
+        "item": "P1"
+      },
+      "required": true
+    },
+    {
+      "id": "U05_B-CHECK-006",
+      "kind": "event_checkpoint",
+      "subject": "P2",
+      "expected": {
+        "time_s": 22,
+        "event": "transport_unloaded",
+        "item": "P2"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "per_case_372",
+    "reference_case_id": "U05_B",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/U05_B/U05_B.alp",
+    "reference_demo_sha256": "6ce565a31fb7f99690c830b12f8d0bbdb4edd13c27e9e04fb2f06c6aa47752b5",
+    "reference_windows_run_id": "unit-348101f6938d432dab899aeb05b7984a",
+    "status": "strict_pass"
+  },
+  "composition_basis": "single_unit"
+}

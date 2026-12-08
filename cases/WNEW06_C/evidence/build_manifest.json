@@ -1,0 +1,52 @@
+{
+  "id": "WNEW06_C",
+  "project": "WNEW06_C/WNEW06_C.alp",
+  "mesh_count": 4,
+  "moving_shapes": 4,
+  "window_count": 1,
+  "case_sha256": "a0642af38bd19b7340848f95956c6a742ecff1feb78de5973a1c83c01772f5cd",
+  "mode": "AnyLogic 事件中执行业务规则",
+  "paths": [
+    {
+      "kind": "road",
+      "points": [
+        [
+          18.0,
+          30.0
+        ],
+        [
+          18.0,
+          14.0
+        ]
+      ]
+    },
+    {
+      "kind": "road",
+      "points": [
+        [
+          32.0,
+          30.0
+        ],
+        [
+          18.0,
+          30.0
+        ]
+      ]
+    },
+    {
+      "kind": "road",
+      "points": [
+        [
+          18.0,
+          40.0
+        ],
+        [
+          18.0,
+          30.0
+        ]
+      ]
+    }
+  ],
+  "level": "integrated",
+  "primary_domain": "W"
+}

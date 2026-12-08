@@ -1,0 +1,178 @@
+{
+  "id": "X04_C",
+  "title": "带谱系的成品检验",
+  "parent_id": "X04",
+  "variant_id": "C",
+  "variant_type": "需求清单转写",
+  "source_suite": "unit24",
+  "original_level": "combination",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG118",
+  "level": "composed",
+  "level_reason": "制造域内装配和独立检验由成品标识连接。",
+  "primary_domain": "M",
+  "domains": [
+    "M"
+  ],
+  "domain_reason": "该题给一个主要业务域，见题面及逐项金标。",
+  "workflow_id": "M3",
+  "workflow": "质量检验与返修",
+  "source_workflow": null,
+  "journey_or_checkpoints": "4s HP/assembled → 5s HP/inspection_pass",
+  "primary_mechanism_id": "X04",
+  "primary_mechanism": "带谱系的成品检验",
+  "mechanisms": [
+    "带谱系的成品检验",
+    "装配",
+    "阈值检验"
+  ],
+  "unit_ids": [
+    "U02",
+    "U04"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 2,
+    "constraints": [],
+    "required_event_types": [
+      "assembled",
+      "inspection_pass"
+    ],
+    "fact_keys": [
+      "consumed",
+      "parents",
+      "passed"
+    ],
+    "required_event_count": 2,
+    "required_fact_count": 3
+  },
+  "prompt": "请按下面的现场记录搭建仿真并输出对应结果。\n\n- 壳体H和防护片P均在装验工位，0秒开始将两件装成成品HP，历时4秒。\n- 只对新成品进行一次就地检验，历时1秒。\n- 成品实测偏差8微米，不高于9微米为合格。\n- 记录成品的组成与检验对象。",
+  "inputs": {
+    "station": "J",
+    "components": [
+      "H",
+      "P"
+    ],
+    "product": "HP",
+    "start_s": 0,
+    "assembly_s": 4,
+    "inspection_s": 1,
+    "measured": 8,
+    "unit": "um",
+    "pass_if": "le",
+    "threshold": 9
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 4,
+        "event": "assembled",
+        "item": "HP"
+      },
+      {
+        "time_s": 5,
+        "event": "inspection_pass",
+        "item": "HP"
+      }
+    ],
+    "facts": {
+      "parents": {
+        "HP": [
+          "H",
+          "P"
+        ]
+      },
+      "passed": [
+        "HP"
+      ],
+      "consumed": [
+        "H",
+        "P"
+      ]
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "X04_C",
+    "reference_case_id": "X04_C",
+    "demo_alp": "cases/X04_C/X04_C.alp",
+    "demo_sha256": "bd3aa4db7c565b8f97c8a67959045df46c04a3879386fdc3a5350b4aaba63d41",
+    "windows_tested_sha256": "bd3aa4db7c565b8f97c8a67959045df46c04a3879386fdc3a5350b4aaba63d41",
+    "windows_run_id": "unit-ea1798bbdb654f6c9b030e4229214665",
+    "mandatory_assertions": 5,
+    "passed_assertions": 5,
+    "proof_binding": "same_hash_alp"
+  },
+  "variant_of": "X04",
+  "checks": [
+    {
+      "id": "X04_C-CHECK-001",
+      "kind": "final_fact",
+      "subject": "parents",
+      "expected": {
+        "HP": [
+          "H",
+          "P"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "X04_C-CHECK-002",
+      "kind": "final_fact",
+      "subject": "passed",
+      "expected": [
+        "HP"
+      ],
+      "required": true
+    },
+    {
+      "id": "X04_C-CHECK-003",
+      "kind": "final_fact",
+      "subject": "consumed",
+      "expected": [
+        "H",
+        "P"
+      ],
+      "required": true
+    },
+    {
+      "id": "X04_C-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "HP",
+      "expected": {
+        "time_s": 4,
+        "event": "assembled",
+        "item": "HP"
+      },
+      "required": true
+    },
+    {
+      "id": "X04_C-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "HP",
+      "expected": {
+        "time_s": 5,
+        "event": "inspection_pass",
+        "item": "HP"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "per_case_372",
+    "reference_case_id": "X04_C",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/X04_C/X04_C.alp",
+    "reference_demo_sha256": "bd3aa4db7c565b8f97c8a67959045df46c04a3879386fdc3a5350b4aaba63d41",
+    "reference_windows_run_id": "unit-ea1798bbdb654f6c9b030e4229214665",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

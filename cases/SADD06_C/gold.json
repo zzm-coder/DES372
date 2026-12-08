@@ -1,0 +1,869 @@
+{
+  "id": "SADD06_C",
+  "gold": {
+    "assertions": [
+      {
+        "id": "fact_stop_time_s",
+        "kind": "fact",
+        "path": "stop_time_s",
+        "expected": 22,
+        "mandatory": true
+      },
+      {
+        "id": "fact_orders",
+        "kind": "fact",
+        "path": "orders",
+        "expected": {
+          "D": "delivered",
+          "C": "return_credited"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_ending_inventory",
+        "kind": "fact",
+        "path": "ending_inventory",
+        "expected": {
+          "周转包装站": {
+            "装有密封件的网格料筐": 0,
+            "空网格料筐": 5
+          },
+          "装配用户点": {
+            "空网格料筐": 0,
+            "装有密封件的网格料筐": 5
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_loaded_trips",
+        "kind": "fact",
+        "path": "loaded_trips",
+        "expected": 2,
+        "mandatory": true
+      },
+      {
+        "id": "fact_empty_trips",
+        "kind": "fact",
+        "path": "empty_trips",
+        "expected": 0,
+        "mandatory": true
+      },
+      {
+        "id": "fact_total_packaging_units",
+        "kind": "fact",
+        "path": "total_packaging_units",
+        "expected": 10,
+        "mandatory": true
+      },
+      {
+        "id": "fact_return_packaging_qty",
+        "kind": "fact",
+        "path": "return_packaging_qty",
+        "expected": 2,
+        "mandatory": true
+      },
+      {
+        "id": "fact_product_units_delivered",
+        "kind": "fact",
+        "path": "product_units_delivered",
+        "expected": 5,
+        "mandatory": true
+      },
+      {
+        "id": "event_01",
+        "kind": "event",
+        "expected": {
+          "time_s": 3,
+          "event": "departed",
+          "entity": "outbound_full",
+          "carrier": "T",
+          "location": "周转包装站",
+          "cargo": {
+            "装有密封件的网格料筐": 5
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_02",
+        "kind": "event",
+        "expected": {
+          "time_s": 10,
+          "event": "arrived",
+          "entity": "outbound_full",
+          "carrier": "T",
+          "location": "装配用户点",
+          "cargo": {
+            "装有密封件的网格料筐": 5
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_03",
+        "kind": "event",
+        "expected": {
+          "time_s": 15,
+          "event": "full_containers_accepted",
+          "entity": "D",
+          "quantity": 5
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_04",
+        "kind": "event",
+        "expected": {
+          "time_s": 15,
+          "event": "departed",
+          "entity": "return_empties",
+          "carrier": "T",
+          "location": "装配用户点",
+          "cargo": {
+            "空网格料筐": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_05",
+        "kind": "event",
+        "expected": {
+          "time_s": 22,
+          "event": "arrived",
+          "entity": "return_empties",
+          "carrier": "T",
+          "location": "周转包装站",
+          "cargo": {
+            "空网格料筐": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_06",
+        "kind": "event",
+        "expected": {
+          "time_s": 22,
+          "event": "empty_pool_credit_posted",
+          "entity": "C",
+          "quantity": 2
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_loop",
+        "kind": "route",
+        "path": "loop",
+        "expected": {
+          "origin": "周转包装站",
+          "destination": "装配用户点",
+          "distance_m": 35,
+          "speed_mps": 5,
+          "geometry": "straight",
+          "duration_s": 7
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_outbound_full",
+        "kind": "trip",
+        "expected": {
+          "id": "outbound_full",
+          "route": "loop",
+          "carrier": "T",
+          "origin": "周转包装站",
+          "destination": "装配用户点",
+          "depart_s": 3,
+          "arrive_s": 10,
+          "cargo": {
+            "装有密封件的网格料筐": 5
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_return_empties",
+        "kind": "trip",
+        "expected": {
+          "id": "return_empties",
+          "route": "loop",
+          "carrier": "T",
+          "origin": "装配用户点",
+          "destination": "周转包装站",
+          "depart_s": 15,
+          "arrive_s": 22,
+          "cargo": {
+            "空网格料筐": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "stock_transactions",
+        "kind": "ordered_inventory_ledger",
+        "expected": [
+          {
+            "time_s": 3,
+            "location": "周转包装站",
+            "sku": "装有密封件的网格料筐",
+            "change": -5,
+            "cause": "outbound"
+          },
+          {
+            "time_s": 15,
+            "location": "装配用户点",
+            "sku": "装有密封件的网格料筐",
+            "change": 5,
+            "cause": "deliver_full"
+          },
+          {
+            "time_s": 15,
+            "location": "装配用户点",
+            "sku": "空网格料筐",
+            "change": -2,
+            "cause": "take empties"
+          },
+          {
+            "time_s": 22,
+            "location": "周转包装站",
+            "sku": "空网格料筐",
+            "change": 2,
+            "cause": "empty packaging return"
+          }
+        ],
+        "mandatory": true
+      }
+    ],
+    "facts": {
+      "stop_time_s": 22,
+      "orders": {
+        "D": "delivered",
+        "C": "return_credited"
+      },
+      "ending_inventory": {
+        "周转包装站": {
+          "装有密封件的网格料筐": 0,
+          "空网格料筐": 5
+        },
+        "装配用户点": {
+          "空网格料筐": 0,
+          "装有密封件的网格料筐": 5
+        }
+      },
+      "loaded_trips": 2,
+      "empty_trips": 0,
+      "total_packaging_units": 10,
+      "return_packaging_qty": 2,
+      "product_units_delivered": 5
+    },
+    "events": [
+      {
+        "time_s": 3,
+        "event": "departed",
+        "entity": "outbound_full",
+        "carrier": "T",
+        "location": "周转包装站",
+        "cargo": {
+          "装有密封件的网格料筐": 5
+        }
+      },
+      {
+        "time_s": 10,
+        "event": "arrived",
+        "entity": "outbound_full",
+        "carrier": "T",
+        "location": "装配用户点",
+        "cargo": {
+          "装有密封件的网格料筐": 5
+        }
+      },
+      {
+        "time_s": 15,
+        "event": "full_containers_accepted",
+        "entity": "D",
+        "quantity": 5
+      },
+      {
+        "time_s": 15,
+        "event": "departed",
+        "entity": "return_empties",
+        "carrier": "T",
+        "location": "装配用户点",
+        "cargo": {
+          "空网格料筐": 2
+        }
+      },
+      {
+        "time_s": 22,
+        "event": "arrived",
+        "entity": "return_empties",
+        "carrier": "T",
+        "location": "周转包装站",
+        "cargo": {
+          "空网格料筐": 2
+        }
+      },
+      {
+        "time_s": 22,
+        "event": "empty_pool_credit_posted",
+        "entity": "C",
+        "quantity": 2
+      }
+    ],
+    "trips": [
+      {
+        "id": "outbound_full",
+        "route": "loop",
+        "carrier": "T",
+        "origin": "周转包装站",
+        "destination": "装配用户点",
+        "depart_s": 3,
+        "arrive_s": 10,
+        "cargo": {
+          "装有密封件的网格料筐": 5
+        }
+      },
+      {
+        "id": "return_empties",
+        "route": "loop",
+        "carrier": "T",
+        "origin": "装配用户点",
+        "destination": "周转包装站",
+        "depart_s": 15,
+        "arrive_s": 22,
+        "cargo": {
+          "空网格料筐": 2
+        }
+      }
+    ],
+    "inventory_ledger": [
+      {
+        "time_s": 3,
+        "location": "周转包装站",
+        "sku": "装有密封件的网格料筐",
+        "change": -5,
+        "cause": "outbound"
+      },
+      {
+        "time_s": 15,
+        "location": "装配用户点",
+        "sku": "装有密封件的网格料筐",
+        "change": 5,
+        "cause": "deliver_full"
+      },
+      {
+        "time_s": 15,
+        "location": "装配用户点",
+        "sku": "空网格料筐",
+        "change": -2,
+        "cause": "take empties"
+      },
+      {
+        "time_s": 22,
+        "location": "周转包装站",
+        "sku": "空网格料筐",
+        "change": 2,
+        "cause": "empty packaging return"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "SADD06_C-CHECK-001",
+      "source_id": "fact_stop_time_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 22,
+      "required": true
+    },
+    {
+      "id": "SADD06_C-CHECK-002",
+      "source_id": "fact_orders",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "D": "delivered",
+        "C": "return_credited"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_C-CHECK-003",
+      "source_id": "fact_ending_inventory",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "周转包装站": {
+          "装有密封件的网格料筐": 0,
+          "空网格料筐": 5
+        },
+        "装配用户点": {
+          "空网格料筐": 0,
+          "装有密封件的网格料筐": 5
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_C-CHECK-004",
+      "source_id": "fact_loaded_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "SADD06_C-CHECK-005",
+      "source_id": "fact_empty_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "SADD06_C-CHECK-006",
+      "source_id": "fact_total_packaging_units",
+      "kind": "fact",
+      "subject": null,
+      "expected": 10,
+      "required": true
+    },
+    {
+      "id": "SADD06_C-CHECK-007",
+      "source_id": "fact_return_packaging_qty",
+      "kind": "fact",
+      "subject": null,
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "SADD06_C-CHECK-008",
+      "source_id": "fact_product_units_delivered",
+      "kind": "fact",
+      "subject": null,
+      "expected": 5,
+      "required": true
+    },
+    {
+      "id": "SADD06_C-CHECK-009",
+      "source_id": "event_01",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 3,
+        "event": "departed",
+        "entity": "outbound_full",
+        "carrier": "T",
+        "location": "周转包装站",
+        "cargo": {
+          "装有密封件的网格料筐": 5
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_C-CHECK-010",
+      "source_id": "event_02",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 10,
+        "event": "arrived",
+        "entity": "outbound_full",
+        "carrier": "T",
+        "location": "装配用户点",
+        "cargo": {
+          "装有密封件的网格料筐": 5
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_C-CHECK-011",
+      "source_id": "event_03",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 15,
+        "event": "full_containers_accepted",
+        "entity": "D",
+        "quantity": 5
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_C-CHECK-012",
+      "source_id": "event_04",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 15,
+        "event": "departed",
+        "entity": "return_empties",
+        "carrier": "T",
+        "location": "装配用户点",
+        "cargo": {
+          "空网格料筐": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_C-CHECK-013",
+      "source_id": "event_05",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 22,
+        "event": "arrived",
+        "entity": "return_empties",
+        "carrier": "T",
+        "location": "周转包装站",
+        "cargo": {
+          "空网格料筐": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_C-CHECK-014",
+      "source_id": "event_06",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 22,
+        "event": "empty_pool_credit_posted",
+        "entity": "C",
+        "quantity": 2
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_C-CHECK-015",
+      "source_id": "route_loop",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "周转包装站",
+        "destination": "装配用户点",
+        "distance_m": 35,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 7
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_C-CHECK-016",
+      "source_id": "trip_outbound_full",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "outbound_full",
+        "route": "loop",
+        "carrier": "T",
+        "origin": "周转包装站",
+        "destination": "装配用户点",
+        "depart_s": 3,
+        "arrive_s": 10,
+        "cargo": {
+          "装有密封件的网格料筐": 5
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_C-CHECK-017",
+      "source_id": "trip_return_empties",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "return_empties",
+        "route": "loop",
+        "carrier": "T",
+        "origin": "装配用户点",
+        "destination": "周转包装站",
+        "depart_s": 15,
+        "arrive_s": 22,
+        "cargo": {
+          "空网格料筐": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_C-CHECK-018",
+      "source_id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "subject": null,
+      "expected": [
+        {
+          "time_s": 3,
+          "location": "周转包装站",
+          "sku": "装有密封件的网格料筐",
+          "change": -5,
+          "cause": "outbound"
+        },
+        {
+          "time_s": 15,
+          "location": "装配用户点",
+          "sku": "装有密封件的网格料筐",
+          "change": 5,
+          "cause": "deliver_full"
+        },
+        {
+          "time_s": 15,
+          "location": "装配用户点",
+          "sku": "空网格料筐",
+          "change": -2,
+          "cause": "take empties"
+        },
+        {
+          "time_s": 22,
+          "location": "周转包装站",
+          "sku": "空网格料筐",
+          "change": 2,
+          "cause": "empty packaging return"
+        }
+      ],
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "path": "stop_time_s",
+      "expected": 22,
+      "mandatory": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "path": "orders",
+      "expected": {
+        "D": "delivered",
+        "C": "return_credited"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "path": "ending_inventory",
+      "expected": {
+        "周转包装站": {
+          "装有密封件的网格料筐": 0,
+          "空网格料筐": 5
+        },
+        "装配用户点": {
+          "空网格料筐": 0,
+          "装有密封件的网格料筐": 5
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "path": "loaded_trips",
+      "expected": 2,
+      "mandatory": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "path": "empty_trips",
+      "expected": 0,
+      "mandatory": true
+    },
+    {
+      "id": "fact_total_packaging_units",
+      "kind": "fact",
+      "path": "total_packaging_units",
+      "expected": 10,
+      "mandatory": true
+    },
+    {
+      "id": "fact_return_packaging_qty",
+      "kind": "fact",
+      "path": "return_packaging_qty",
+      "expected": 2,
+      "mandatory": true
+    },
+    {
+      "id": "fact_product_units_delivered",
+      "kind": "fact",
+      "path": "product_units_delivered",
+      "expected": 5,
+      "mandatory": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 3,
+        "event": "departed",
+        "entity": "outbound_full",
+        "carrier": "T",
+        "location": "周转包装站",
+        "cargo": {
+          "装有密封件的网格料筐": 5
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 10,
+        "event": "arrived",
+        "entity": "outbound_full",
+        "carrier": "T",
+        "location": "装配用户点",
+        "cargo": {
+          "装有密封件的网格料筐": 5
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 15,
+        "event": "full_containers_accepted",
+        "entity": "D",
+        "quantity": 5
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 15,
+        "event": "departed",
+        "entity": "return_empties",
+        "carrier": "T",
+        "location": "装配用户点",
+        "cargo": {
+          "空网格料筐": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 22,
+        "event": "arrived",
+        "entity": "return_empties",
+        "carrier": "T",
+        "location": "周转包装站",
+        "cargo": {
+          "空网格料筐": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 22,
+        "event": "empty_pool_credit_posted",
+        "entity": "C",
+        "quantity": 2
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_loop",
+      "kind": "route",
+      "path": "loop",
+      "expected": {
+        "origin": "周转包装站",
+        "destination": "装配用户点",
+        "distance_m": 35,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 7
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_outbound_full",
+      "kind": "trip",
+      "expected": {
+        "id": "outbound_full",
+        "route": "loop",
+        "carrier": "T",
+        "origin": "周转包装站",
+        "destination": "装配用户点",
+        "depart_s": 3,
+        "arrive_s": 10,
+        "cargo": {
+          "装有密封件的网格料筐": 5
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_return_empties",
+      "kind": "trip",
+      "expected": {
+        "id": "return_empties",
+        "route": "loop",
+        "carrier": "T",
+        "origin": "装配用户点",
+        "destination": "周转包装站",
+        "depart_s": 15,
+        "arrive_s": 22,
+        "cargo": {
+          "空网格料筐": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 3,
+          "location": "周转包装站",
+          "sku": "装有密封件的网格料筐",
+          "change": -5,
+          "cause": "outbound"
+        },
+        {
+          "time_s": 15,
+          "location": "装配用户点",
+          "sku": "装有密封件的网格料筐",
+          "change": 5,
+          "cause": "deliver_full"
+        },
+        {
+          "time_s": 15,
+          "location": "装配用户点",
+          "sku": "空网格料筐",
+          "change": -2,
+          "cause": "take empties"
+        },
+        {
+          "time_s": 22,
+          "location": "周转包装站",
+          "sku": "空网格料筐",
+          "change": 2,
+          "cause": "empty packaging return"
+        }
+      ],
+      "mandatory": true
+    }
+  ]
+}

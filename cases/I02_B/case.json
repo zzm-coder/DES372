@@ -1,0 +1,392 @@
+{
+  "id": "I02_B",
+  "title": "两客户订单拣选与专车交付",
+  "parent_id": "I02",
+  "variant_id": "B",
+  "variant_type": "自然语言改写",
+  "source_suite": "unit24",
+  "original_level": "integrated",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG069",
+  "level": "integrated",
+  "level_reason": "仓储、运输和履约围绕相同订单串联，发运明细及订单终态均可独立验收。",
+  "primary_domain": "W",
+  "domains": [
+    "H",
+    "W",
+    "S"
+  ],
+  "domain_reason": "金标跟踪实际在库箱件的拣选、预留核销或整单配送。",
+  "workflow_id": "W6",
+  "workflow": "分区拣选与生产供料",
+  "source_workflow": null,
+  "journey_or_checkpoints": "0s O1/reserved → 0s O2/reserved → 1s T1/pick_end → 2s T2/pick_end → 2s O1/order_dispatched → 3s T3/pick_end → 6s O1/order_closed → 10s V/vehicle_returned → 10s O2/order_dispatched → 16s O2/order_closed",
+  "primary_mechanism_id": "I02",
+  "primary_mechanism": "两客户订单拣选与专车交付",
+  "mechanisms": [
+    "两客户订单拣选与专车交付",
+    "移动载运",
+    "库存拣选",
+    "订单履约",
+    "库存预留"
+  ],
+  "unit_ids": [
+    "U05",
+    "U08",
+    "U12",
+    "U13"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 4,
+    "constraints": [],
+    "required_event_types": [
+      "order_closed",
+      "order_dispatched",
+      "pick_end",
+      "reserved",
+      "vehicle_returned"
+    ],
+    "fact_keys": [
+      "closed_orders",
+      "empty_trips",
+      "loaded_trips",
+      "on_hand",
+      "remaining_stock",
+      "reserved_qty",
+      "shipments"
+    ],
+    "required_event_count": 10,
+    "required_fact_count": 7
+  },
+  "prompt": "仓库W有共址的货架面与车辆装货位，架上有T1、T2、T3。第0秒两笔订单分别预留甲客户O1的T1和T2与乙客户O2的T3，均要求整单齐备后发货。唯一库工从零时依编号逐个拣，每箱用1秒；离架时实物和对应预留一起扣减。货车V初停在W，有两个载位，恒速3米/秒，装卸即时。它先给甲、再给乙送货，按单装车。W到甲走12米、到乙走18米，各是双向直路。到客户处立即签收。给甲送完的空车回W装乙的货，乙签收后停止。",
+  "inputs": {
+    "warehouse": "W",
+    "vehicle": "V",
+    "home": "W",
+    "initial_stock": [
+      "T1",
+      "T2",
+      "T3"
+    ],
+    "orders": [
+      {
+        "id": "O1",
+        "customer": "A",
+        "items": [
+          "T1",
+          "T2"
+        ],
+        "order_s": 0
+      },
+      {
+        "id": "O2",
+        "customer": "B",
+        "items": [
+          "T3"
+        ],
+        "order_s": 0
+      }
+    ],
+    "pick_order": [
+      "T1",
+      "T2",
+      "T3"
+    ],
+    "pick_s": 1,
+    "pick_capacity": 1,
+    "truck_capacity": 2,
+    "speed_mps": 3,
+    "road_m": {
+      "A": 12,
+      "B": 18
+    },
+    "bidirectional": true,
+    "load_s": 0,
+    "unload_s": 0,
+    "reserve_at_accept": true,
+    "consume_on_pick": true,
+    "dispatch_order": [
+      "O1",
+      "O2"
+    ],
+    "no_order_splitting": true,
+    "no_cross_order_pooling": true,
+    "return_after_last": false
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "reserved",
+        "item": "O1"
+      },
+      {
+        "time_s": 0,
+        "event": "reserved",
+        "item": "O2"
+      },
+      {
+        "time_s": 1,
+        "event": "pick_end",
+        "item": "T1"
+      },
+      {
+        "time_s": 2,
+        "event": "pick_end",
+        "item": "T2"
+      },
+      {
+        "time_s": 2,
+        "event": "order_dispatched",
+        "item": "O1"
+      },
+      {
+        "time_s": 3,
+        "event": "pick_end",
+        "item": "T3"
+      },
+      {
+        "time_s": 6,
+        "event": "order_closed",
+        "item": "O1"
+      },
+      {
+        "time_s": 10,
+        "event": "vehicle_returned",
+        "item": "V"
+      },
+      {
+        "time_s": 10,
+        "event": "order_dispatched",
+        "item": "O2"
+      },
+      {
+        "time_s": 16,
+        "event": "order_closed",
+        "item": "O2"
+      }
+    ],
+    "facts": {
+      "shipments": {
+        "O1": [
+          "T1",
+          "T2"
+        ],
+        "O2": [
+          "T3"
+        ]
+      },
+      "closed_orders": [
+        "O1",
+        "O2"
+      ],
+      "remaining_stock": [],
+      "on_hand": 0,
+      "reserved_qty": 0,
+      "loaded_trips": 2,
+      "empty_trips": 1
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "I02_B",
+    "reference_case_id": "I02_B",
+    "demo_alp": "cases/I02_B/I02_B.alp",
+    "demo_sha256": "81099bc7e8316b7bfa1425cb4b300a31b1f3bd402909e166f330ab8d1fcd2e29",
+    "windows_tested_sha256": "81099bc7e8316b7bfa1425cb4b300a31b1f3bd402909e166f330ab8d1fcd2e29",
+    "windows_run_id": "unit-ecb44bd881c343b5985e30269f78e2d4",
+    "mandatory_assertions": 17,
+    "passed_assertions": 17,
+    "proof_binding": "same_hash_alp"
+  },
+  "variant_of": "I02",
+  "checks": [
+    {
+      "id": "I02_B-CHECK-001",
+      "kind": "final_fact",
+      "subject": "shipments",
+      "expected": {
+        "O1": [
+          "T1",
+          "T2"
+        ],
+        "O2": [
+          "T3"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-002",
+      "kind": "final_fact",
+      "subject": "closed_orders",
+      "expected": [
+        "O1",
+        "O2"
+      ],
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-003",
+      "kind": "final_fact",
+      "subject": "remaining_stock",
+      "expected": [],
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-004",
+      "kind": "final_fact",
+      "subject": "on_hand",
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-005",
+      "kind": "final_fact",
+      "subject": "reserved_qty",
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-006",
+      "kind": "final_fact",
+      "subject": "loaded_trips",
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-007",
+      "kind": "final_fact",
+      "subject": "empty_trips",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-008",
+      "kind": "event_checkpoint",
+      "subject": "O1",
+      "expected": {
+        "time_s": 0,
+        "event": "reserved",
+        "item": "O1"
+      },
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-009",
+      "kind": "event_checkpoint",
+      "subject": "O2",
+      "expected": {
+        "time_s": 0,
+        "event": "reserved",
+        "item": "O2"
+      },
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-010",
+      "kind": "event_checkpoint",
+      "subject": "T1",
+      "expected": {
+        "time_s": 1,
+        "event": "pick_end",
+        "item": "T1"
+      },
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-011",
+      "kind": "event_checkpoint",
+      "subject": "T2",
+      "expected": {
+        "time_s": 2,
+        "event": "pick_end",
+        "item": "T2"
+      },
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-012",
+      "kind": "event_checkpoint",
+      "subject": "O1",
+      "expected": {
+        "time_s": 2,
+        "event": "order_dispatched",
+        "item": "O1"
+      },
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-013",
+      "kind": "event_checkpoint",
+      "subject": "T3",
+      "expected": {
+        "time_s": 3,
+        "event": "pick_end",
+        "item": "T3"
+      },
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-014",
+      "kind": "event_checkpoint",
+      "subject": "O1",
+      "expected": {
+        "time_s": 6,
+        "event": "order_closed",
+        "item": "O1"
+      },
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-015",
+      "kind": "event_checkpoint",
+      "subject": "V",
+      "expected": {
+        "time_s": 10,
+        "event": "vehicle_returned",
+        "item": "V"
+      },
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-016",
+      "kind": "event_checkpoint",
+      "subject": "O2",
+      "expected": {
+        "time_s": 10,
+        "event": "order_dispatched",
+        "item": "O2"
+      },
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-017",
+      "kind": "event_checkpoint",
+      "subject": "O2",
+      "expected": {
+        "time_s": 16,
+        "event": "order_closed",
+        "item": "O2"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "per_case_372",
+    "reference_case_id": "I02_B",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/I02_B/I02_B.alp",
+    "reference_demo_sha256": "81099bc7e8316b7bfa1425cb4b300a31b1f3bd402909e166f330ab8d1fcd2e29",
+    "reference_windows_run_id": "unit-ecb44bd881c343b5985e30269f78e2d4",
+    "status": "strict_pass"
+  },
+  "composition_basis": "business_state"
+}

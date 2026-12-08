@@ -1,0 +1,778 @@
+{
+  "id": "C04S3_C",
+  "title": "两类箱共用加工与两段带",
+  "parent_id": "C04S3",
+  "variant_id": "C",
+  "variant_type": "原参数变体",
+  "source_suite": "legacy200",
+  "original_level": "组合",
+  "original_difficulty": "中等",
+  "original_split": "author_review_pending_not_frozen",
+  "prior_exposure": true,
+  "historical_or_related_exposure": true,
+  "source_lineage": {
+    "source_id": "DV278",
+    "source_family": "C04",
+    "source_group": "latest30_exposed",
+    "historically_exposed": true,
+    "physical_rewrite": true,
+    "score_based_filtering": false
+  },
+  "split_group": "SG012",
+  "level": "composed",
+  "level_reason": "两类物料的入场带、检测机及出场带接续；“验收口”是末端位置，金标验收过站与交付。",
+  "primary_domain": "M",
+  "domains": [
+    "M",
+    "H"
+  ],
+  "domain_reason": "主家族“入带—单机—出带”的生产或工序资源由实际加工金标支撑。",
+  "workflow_id": "M1",
+  "workflow": "驻点与串行加工",
+  "source_workflow": "串行加工与输送",
+  "journey_or_checkpoints": "加工机外壳托盘 · 带运(入场带) → 加工(检测机) → 带运(出场带) / 散热片料箱 · 带运(入场带) → 加工(检测机) → 带运(出场带)",
+  "primary_mechanism_id": "C04",
+  "primary_mechanism": "入带—单机—出带",
+  "mechanisms": [
+    "入带—单机—出带",
+    "驻点服务",
+    "带式输送",
+    "2个已标注的物料旅程组"
+  ],
+  "unit_ids": [
+    "U01",
+    "U06"
+  ],
+  "classification_evidence": {
+    "raw_action_chains": [
+      [
+        "convey",
+        "process",
+        "convey"
+      ],
+      [
+        "convey",
+        "process",
+        "convey"
+      ]
+    ],
+    "unit_chains": [
+      [
+        "U06",
+        "U01",
+        "U06"
+      ],
+      [
+        "U06",
+        "U01",
+        "U06"
+      ]
+    ],
+    "max_chain_units": 2,
+    "max_chain_steps": 3,
+    "journey_groups": 2,
+    "constraints": [
+      "2个已标注的物料旅程组"
+    ],
+    "mandatory_assertions": 13,
+    "predicates": [
+      "completion_once",
+      "functional_inventory",
+      "initial_inventory",
+      "journey_timing_and_transport_distance",
+      "material_transfer_continuity",
+      "ordered_business_journey",
+      "physical_belt_identity_geometry_speed",
+      "resource_identity_capacity_and_site",
+      "resource_numeric_parameters",
+      "resource_occupancy_and_release"
+    ]
+  },
+  "prompt": "请帮车间搭建两类箱共用加工与两段带的离散事件仿真模型。\n\n先说明现场布置：入场带从待料口通到加工交接位，向右运行，长10.5米，速度0.72米/秒；出场带从加工交接位通到验收口，向上运行，长12.5米，速度0.56米/秒。\n\n检测机为1台同型设备组成的资源池，固定服务地点是加工交接位，每个资源单元一次服务1件。\n\n作业开始时，待料口已有5个加工机外壳托盘，待料口已有6个散热片料箱。\n\n加工机外壳托盘共5件依次沿入场带输送，然后在加工交接位由检测机加工9秒，然后沿出场带输送，在验收口完成交付。\n散热片料箱共6件依次沿入场带输送，然后在加工交接位由检测机加工9秒，然后沿出场带输送，在验收口完成交付。\n\n等待区允许排队。服务完成即释放人员或设备。全部物料各完成一次交付后结束。",
+  "inputs": null,
+  "gold": {
+    "ordered_journeys": [
+      {
+        "material": "加工机外壳托盘",
+        "count": 5,
+        "source": "待料口",
+        "sink": "验收口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "入场带"
+          },
+          {
+            "kind": "process",
+            "resource": "检测机",
+            "duration_s": 9,
+            "location": "加工交接位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "出场带"
+          }
+        ]
+      },
+      {
+        "material": "散热片料箱",
+        "count": 6,
+        "source": "待料口",
+        "sink": "验收口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "入场带"
+          },
+          {
+            "kind": "process",
+            "resource": "检测机",
+            "duration_s": 9,
+            "location": "加工交接位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "出场带"
+          }
+        ]
+      }
+    ],
+    "physical": {
+      "roads_undirected": [],
+      "exclusive_road_list": false,
+      "conveyors": [
+        {
+          "id": "入场带",
+          "from": "待料口",
+          "to": "加工交接位",
+          "length_m": 10.5,
+          "speed_mps": 0.72,
+          "direction": "向右"
+        },
+        {
+          "id": "出场带",
+          "from": "加工交接位",
+          "to": "验收口",
+          "length_m": 12.5,
+          "speed_mps": 0.56,
+          "direction": "向上"
+        }
+      ],
+      "relative_constraints": [],
+      "one_valid_layout_m": {
+        "待料口": [
+          0.0,
+          0.0
+        ],
+        "加工交接位": [
+          10.5,
+          0.0
+        ],
+        "验收口": [
+          10.5,
+          -12.5
+        ]
+      },
+      "layout_policy": "坐标仅为可行性见证，允许整体平移；保留原文明示方向、距离和连接，不强制坐标原点或画布像素。相对位置不自动生成道路。"
+    },
+    "resources": {
+      "检测机": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "加工交接位"
+      }
+    },
+    "racks": [],
+    "completion": {
+      "created": 11,
+      "completed": 11,
+      "each_item_completed_once": true,
+      "stop_when": "all_requested_items_delivered"
+    },
+    "initial_batches_at_zero": {
+      "加工机外壳托盘": 5,
+      "散热片料箱": 6
+    },
+    "full_spatial_gold_required": true,
+    "public_conventions": {
+      "home_capacity": "enough_for_all_declared_vehicles",
+      "rack_pick_additional_time_s": 0,
+      "no_required_final_empty_return": true,
+      "stationary_services_release_immediately": true
+    }
+  },
+  "assertions": [
+    {
+      "id": "C04S3_C-A001",
+      "category": "物料",
+      "predicate": "initial_inventory",
+      "target": "system",
+      "expected": {
+        "加工机外壳托盘": 5,
+        "散热片料箱": 6
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S3_C-A002",
+      "category": "物料",
+      "predicate": "completion_once",
+      "target": "system",
+      "expected": {
+        "created": 11,
+        "completed": 11,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_delivery_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S3_C-A003",
+      "category": "流程",
+      "predicate": "functional_inventory",
+      "target": "system",
+      "expected": {
+        "resources": [
+          "检测机"
+        ],
+        "belts": [
+          "入场带",
+          "出场带"
+        ],
+        "racks": []
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_business_component_inventory"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S3_C-A004",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "检测机",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "加工交接位"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S3_C-A005",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "检测机",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S3_C-A006",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "加工机外壳托盘",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "加工机外壳托盘",
+        "count": 5,
+        "source": "待料口",
+        "sink": "验收口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "入场带"
+          },
+          {
+            "kind": "process",
+            "resource": "检测机",
+            "duration_s": 9,
+            "location": "加工交接位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "出场带"
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S3_C-A007",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "散热片料箱",
+        "item_ids": null,
+        "journey_index": 1
+      },
+      "expected": {
+        "material": "散热片料箱",
+        "count": 6,
+        "source": "待料口",
+        "sink": "验收口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "入场带"
+          },
+          {
+            "kind": "process",
+            "resource": "检测机",
+            "duration_s": 9,
+            "location": "加工交接位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "出场带"
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S3_C-A008",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "加工机外壳托盘",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "duration_s": 9
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S3_C-A009",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "散热片料箱",
+        "journey_index": 1
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "duration_s": 9
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S3_C-A010",
+      "category": "物理路径",
+      "predicate": "physical_belt_identity_geometry_speed",
+      "target": "入场带",
+      "expected": {
+        "id": "入场带",
+        "from": "待料口",
+        "to": "加工交接位",
+        "length_m": 10.5,
+        "speed_mps": 0.72,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S3_C-A011",
+      "category": "物理路径",
+      "predicate": "physical_belt_identity_geometry_speed",
+      "target": "出场带",
+      "expected": {
+        "id": "出场带",
+        "from": "加工交接位",
+        "to": "验收口",
+        "length_m": 12.5,
+        "speed_mps": 0.56,
+        "direction": "向上"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S3_C-A012",
+      "category": "资源",
+      "predicate": "resource_occupancy_and_release",
+      "target": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S3_C-A013",
+      "category": "物理路径",
+      "predicate": "material_transfer_continuity",
+      "target": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "movement_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "C04S3_C",
+    "reference_case_id": "C04S3_C",
+    "demo_alp": "cases/C04S3_C/des_11_a54e6e.alp",
+    "demo_sha256": "535aee3525dc4f9f30f4e9722916e04887c74e228ec197f780c682bd7b980445",
+    "windows_tested_sha256": "8c97a549f911af54d9bee5dc6afa08e478126ed19fc053d33cb2f3a3e67d96e7",
+    "windows_run_id": "run-1795239307869-1b21a4dc-1fd4-41e4-8bae-b895b9c49ce0",
+    "mandatory_assertions": 13,
+    "passed_assertions": 13,
+    "proof_binding": "same_lineage_instrumented_alp"
+  },
+  "checks": [
+    {
+      "id": "C04S3_C-CHECK-001",
+      "source_id": "C04S3_C-A001",
+      "kind": "initial_inventory",
+      "subject": "system",
+      "expected": {
+        "加工机外壳托盘": 5,
+        "散热片料箱": 6
+      },
+      "required": true,
+      "evidence": [
+        "initial_state"
+      ]
+    },
+    {
+      "id": "C04S3_C-CHECK-002",
+      "source_id": "C04S3_C-A002",
+      "kind": "completion_once",
+      "subject": "system",
+      "expected": {
+        "created": 11,
+        "completed": 11,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "required": true,
+      "evidence": [
+        "per_item_delivery_trace"
+      ]
+    },
+    {
+      "id": "C04S3_C-CHECK-003",
+      "source_id": "C04S3_C-A003",
+      "kind": "functional_inventory",
+      "subject": "system",
+      "expected": {
+        "resources": [
+          "检测机"
+        ],
+        "belts": [
+          "入场带",
+          "出场带"
+        ],
+        "racks": []
+      },
+      "required": true,
+      "evidence": [
+        "native_business_component_inventory"
+      ]
+    },
+    {
+      "id": "C04S3_C-CHECK-004",
+      "source_id": "C04S3_C-A004",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "检测机",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "加工交接位"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C04S3_C-CHECK-005",
+      "source_id": "C04S3_C-A005",
+      "kind": "resource_numeric_parameters",
+      "subject": "检测机",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C04S3_C-CHECK-006",
+      "source_id": "C04S3_C-A006",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "加工机外壳托盘",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "加工机外壳托盘",
+        "count": 5,
+        "source": "待料口",
+        "sink": "验收口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "入场带"
+          },
+          {
+            "kind": "process",
+            "resource": "检测机",
+            "duration_s": 9,
+            "location": "加工交接位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "出场带"
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C04S3_C-CHECK-007",
+      "source_id": "C04S3_C-A007",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "散热片料箱",
+        "item_ids": null,
+        "journey_index": 1
+      },
+      "expected": {
+        "material": "散热片料箱",
+        "count": 6,
+        "source": "待料口",
+        "sink": "验收口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "入场带"
+          },
+          {
+            "kind": "process",
+            "resource": "检测机",
+            "duration_s": 9,
+            "location": "加工交接位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "出场带"
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C04S3_C-CHECK-008",
+      "source_id": "C04S3_C-A008",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "加工机外壳托盘",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "duration_s": 9
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C04S3_C-CHECK-009",
+      "source_id": "C04S3_C-A009",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "散热片料箱",
+        "journey_index": 1
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "duration_s": 9
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C04S3_C-CHECK-010",
+      "source_id": "C04S3_C-A010",
+      "kind": "physical_belt_identity_geometry_speed",
+      "subject": "入场带",
+      "expected": {
+        "id": "入场带",
+        "from": "待料口",
+        "to": "加工交接位",
+        "length_m": 10.5,
+        "speed_mps": 0.72,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ]
+    },
+    {
+      "id": "C04S3_C-CHECK-011",
+      "source_id": "C04S3_C-A011",
+      "kind": "physical_belt_identity_geometry_speed",
+      "subject": "出场带",
+      "expected": {
+        "id": "出场带",
+        "from": "加工交接位",
+        "to": "验收口",
+        "length_m": 12.5,
+        "speed_mps": 0.56,
+        "direction": "向上"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ]
+    },
+    {
+      "id": "C04S3_C-CHECK-012",
+      "source_id": "C04S3_C-A012",
+      "kind": "resource_occupancy_and_release",
+      "subject": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "required": true,
+      "evidence": [
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C04S3_C-CHECK-013",
+      "source_id": "C04S3_C-A013",
+      "kind": "material_transfer_continuity",
+      "subject": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "required": true,
+      "evidence": [
+        "movement_trace"
+      ]
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_lineage_instrumented_alp",
+    "evidence_generation": "inherited_native_200",
+    "reference_case_id": "C04S3_C",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/C04S3_C/des_11_a54e6e.alp",
+    "reference_demo_sha256": "535aee3525dc4f9f30f4e9722916e04887c74e228ec197f780c682bd7b980445",
+    "reference_windows_run_id": "run-1795239307869-1b21a4dc-1fd4-41e4-8bae-b895b9c49ce0",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

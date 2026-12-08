@@ -1,0 +1,1 @@
+{"case_id":"X04_C","status":"completed","simulation_time":5.0,"facts":{"passed":["HP"],"parents":{"HP":["H","P"]},"consumed":["H","P"]},"event_count":15}

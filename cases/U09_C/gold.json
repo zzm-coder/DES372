@@ -1,0 +1,124 @@
+{
+  "id": "U09_C",
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "queue_dispatch",
+        "item": "B"
+      },
+      {
+        "time_s": 1,
+        "event": "service_end",
+        "item": "B"
+      },
+      {
+        "time_s": 1,
+        "event": "queue_dispatch",
+        "item": "A"
+      },
+      {
+        "time_s": 2,
+        "event": "service_end",
+        "item": "A"
+      },
+      {
+        "time_s": 2,
+        "event": "queue_dispatch",
+        "item": "C"
+      },
+      {
+        "time_s": 3,
+        "event": "service_end",
+        "item": "C"
+      }
+    ],
+    "facts": {
+      "completion_order": [
+        "B",
+        "A",
+        "C"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "U09_C-CHECK-001",
+      "kind": "final_fact",
+      "subject": "completion_order",
+      "expected": [
+        "B",
+        "A",
+        "C"
+      ],
+      "required": true
+    },
+    {
+      "id": "U09_C-CHECK-002",
+      "kind": "event_checkpoint",
+      "subject": "B",
+      "expected": {
+        "time_s": 0,
+        "event": "queue_dispatch",
+        "item": "B"
+      },
+      "required": true
+    },
+    {
+      "id": "U09_C-CHECK-003",
+      "kind": "event_checkpoint",
+      "subject": "B",
+      "expected": {
+        "time_s": 1,
+        "event": "service_end",
+        "item": "B"
+      },
+      "required": true
+    },
+    {
+      "id": "U09_C-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "A",
+      "expected": {
+        "time_s": 1,
+        "event": "queue_dispatch",
+        "item": "A"
+      },
+      "required": true
+    },
+    {
+      "id": "U09_C-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "A",
+      "expected": {
+        "time_s": 2,
+        "event": "service_end",
+        "item": "A"
+      },
+      "required": true
+    },
+    {
+      "id": "U09_C-CHECK-006",
+      "kind": "event_checkpoint",
+      "subject": "C",
+      "expected": {
+        "time_s": 2,
+        "event": "queue_dispatch",
+        "item": "C"
+      },
+      "required": true
+    },
+    {
+      "id": "U09_C-CHECK-007",
+      "kind": "event_checkpoint",
+      "subject": "C",
+      "expected": {
+        "time_s": 3,
+        "event": "service_end",
+        "item": "C"
+      },
+      "required": true
+    }
+  ],
+  "assertions": null
+}

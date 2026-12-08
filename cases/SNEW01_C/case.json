@@ -1,0 +1,660 @@
+{
+  "id": "SNEW01_C",
+  "parent_id": "SNEW01",
+  "variant_id": "C",
+  "variant_relation": "numerical_parameters_and_operational_context",
+  "title": "班次截单与发运承诺",
+  "level": "integrated",
+  "primary_domain": "S",
+  "domains": [
+    "H",
+    "S"
+  ],
+  "workflow": "发运计划与运输资源",
+  "mechanisms": [
+    "定点班次截单"
+  ],
+  "prompt": "画出密封环从直配站出货的有限班次。库内起始6箱，第24秒来的O1需2箱，第25秒来的O2需4箱。只让截至第24秒已到的订单搭第32秒班车。晚单标为下一班次处理，保留现货。1辆容量3箱的货车T停在站内，直配站至客户交付台为48米直线通道，行驶速度6米/秒。装卸时间均为0，首班订单交付、晚单状态确定后结束。",
+  "inputs": {
+    "parameters": {
+      "item": "密封环",
+      "cutoff_s": 24,
+      "dispatch_s": 32,
+      "arrivals": {
+        "O1": 24,
+        "O2": 25
+      },
+      "quantities": {
+        "O1": 2,
+        "O2": 4
+      }
+    },
+    "paths": {
+      "main": {
+        "origin": "直配站",
+        "destination": "客户交付台",
+        "distance_m": 48,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 8
+      }
+    },
+    "carriers": {
+      "T": {
+        "start": "直配站",
+        "capacity": 3,
+        "asset": "truck.dae"
+      }
+    },
+    "initial_inventory": {
+      "直配站": {
+        "密封环": 6
+      }
+    }
+  },
+  "gold": {
+    "assertions": [
+      {
+        "id": "fact_stop_time_s",
+        "kind": "fact",
+        "path": "stop_time_s",
+        "expected": 40,
+        "mandatory": true
+      },
+      {
+        "id": "fact_orders",
+        "kind": "fact",
+        "path": "orders",
+        "expected": {
+          "O1": "delivered",
+          "O2": "deferred"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_ending_inventory",
+        "kind": "fact",
+        "path": "ending_inventory",
+        "expected": {
+          "直配站": {
+            "密封环": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_loaded_trips",
+        "kind": "fact",
+        "path": "loaded_trips",
+        "expected": 1,
+        "mandatory": true
+      },
+      {
+        "id": "fact_empty_trips",
+        "kind": "fact",
+        "path": "empty_trips",
+        "expected": 0,
+        "mandatory": true
+      },
+      {
+        "id": "event_01",
+        "kind": "event",
+        "expected": {
+          "time_s": 24,
+          "event": "accepted_for_dispatch",
+          "entity": "O1",
+          "quantity": 2
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_02",
+        "kind": "event",
+        "expected": {
+          "time_s": 25,
+          "event": "deferred_to_next_dispatch",
+          "entity": "O2",
+          "quantity": 4
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_03",
+        "kind": "event",
+        "expected": {
+          "time_s": 32,
+          "event": "departed",
+          "entity": "dispatch",
+          "carrier": "T",
+          "location": "直配站",
+          "cargo": {
+            "密封环": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_04",
+        "kind": "event",
+        "expected": {
+          "time_s": 40,
+          "event": "arrived",
+          "entity": "dispatch",
+          "carrier": "T",
+          "location": "客户交付台",
+          "cargo": {
+            "密封环": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_05",
+        "kind": "event",
+        "expected": {
+          "time_s": 40,
+          "event": "order_delivered",
+          "entity": "O1",
+          "quantity": 2
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_main",
+        "kind": "route",
+        "path": "main",
+        "expected": {
+          "origin": "直配站",
+          "destination": "客户交付台",
+          "distance_m": 48,
+          "speed_mps": 6,
+          "geometry": "straight",
+          "duration_s": 8
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_dispatch",
+        "kind": "trip",
+        "expected": {
+          "id": "dispatch",
+          "route": "main",
+          "carrier": "T",
+          "origin": "直配站",
+          "destination": "客户交付台",
+          "depart_s": 32,
+          "arrive_s": 40,
+          "cargo": {
+            "密封环": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "stock_transactions",
+        "kind": "ordered_inventory_ledger",
+        "expected": [
+          {
+            "time_s": 32,
+            "location": "直配站",
+            "sku": "密封环",
+            "change": -2,
+            "cause": "dispatch"
+          }
+        ],
+        "mandatory": true
+      }
+    ],
+    "facts": {
+      "stop_time_s": 40,
+      "orders": {
+        "O1": "delivered",
+        "O2": "deferred"
+      },
+      "ending_inventory": {
+        "直配站": {
+          "密封环": 4
+        }
+      },
+      "loaded_trips": 1,
+      "empty_trips": 0
+    },
+    "events": [
+      {
+        "time_s": 24,
+        "event": "accepted_for_dispatch",
+        "entity": "O1",
+        "quantity": 2
+      },
+      {
+        "time_s": 25,
+        "event": "deferred_to_next_dispatch",
+        "entity": "O2",
+        "quantity": 4
+      },
+      {
+        "time_s": 32,
+        "event": "departed",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "直配站",
+        "cargo": {
+          "密封环": 2
+        }
+      },
+      {
+        "time_s": 40,
+        "event": "arrived",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "客户交付台",
+        "cargo": {
+          "密封环": 2
+        }
+      },
+      {
+        "time_s": 40,
+        "event": "order_delivered",
+        "entity": "O1",
+        "quantity": 2
+      }
+    ],
+    "trips": [
+      {
+        "id": "dispatch",
+        "route": "main",
+        "carrier": "T",
+        "origin": "直配站",
+        "destination": "客户交付台",
+        "depart_s": 32,
+        "arrive_s": 40,
+        "cargo": {
+          "密封环": 2
+        }
+      }
+    ],
+    "inventory_ledger": [
+      {
+        "time_s": 32,
+        "location": "直配站",
+        "sku": "密封环",
+        "change": -2,
+        "cause": "dispatch"
+      }
+    ]
+  },
+  "assets": [
+    "box_1_closed.dae",
+    "truck.dae",
+    "warehouse.dae"
+  ],
+  "asset_library": "out/des_unit_benchmark_20261126/assets/3d",
+  "native_status": "executed",
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "SNEW01_C",
+    "reference_case_id": "SNEW01_C",
+    "demo_alp": "cases/SNEW01_C/SNEW01_C.alp",
+    "demo_sha256": "d2e7703d8ad5cbb220b313a0118c70640c30bbc1efc1f160a00f2dd62e82580f",
+    "windows_tested_sha256": "d2e7703d8ad5cbb220b313a0118c70640c30bbc1efc1f160a00f2dd62e82580f",
+    "windows_run_id": "unit-43d13b0abafd4dbba6232c923b47335f",
+    "mandatory_assertions": 13,
+    "passed_assertions": 13,
+    "proof_binding": "same_hash_alp"
+  },
+  "level_reason": "合同订单经截单决策传入发运，金标按订单分别验证本班交付和下班状态。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG082",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "S2",
+  "source_workflow": "订单承诺与库存分配",
+  "primary_mechanism": "定点班次截单",
+  "primary_mechanism_id": "SNEW01",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "event",
+      "fact",
+      "ordered_inventory_ledger",
+      "route",
+      "trip"
+    ],
+    "assertion_count": 13
+  },
+  "domain_reason": "题目主要验收目标属于供应链与履约。",
+  "assertions": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "path": "stop_time_s",
+      "expected": 40,
+      "mandatory": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "path": "orders",
+      "expected": {
+        "O1": "delivered",
+        "O2": "deferred"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "path": "ending_inventory",
+      "expected": {
+        "直配站": {
+          "密封环": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "path": "loaded_trips",
+      "expected": 1,
+      "mandatory": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "path": "empty_trips",
+      "expected": 0,
+      "mandatory": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 24,
+        "event": "accepted_for_dispatch",
+        "entity": "O1",
+        "quantity": 2
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 25,
+        "event": "deferred_to_next_dispatch",
+        "entity": "O2",
+        "quantity": 4
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 32,
+        "event": "departed",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "直配站",
+        "cargo": {
+          "密封环": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 40,
+        "event": "arrived",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "客户交付台",
+        "cargo": {
+          "密封环": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 40,
+        "event": "order_delivered",
+        "entity": "O1",
+        "quantity": 2
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_main",
+      "kind": "route",
+      "path": "main",
+      "expected": {
+        "origin": "直配站",
+        "destination": "客户交付台",
+        "distance_m": 48,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_dispatch",
+      "kind": "trip",
+      "expected": {
+        "id": "dispatch",
+        "route": "main",
+        "carrier": "T",
+        "origin": "直配站",
+        "destination": "客户交付台",
+        "depart_s": 32,
+        "arrive_s": 40,
+        "cargo": {
+          "密封环": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 32,
+          "location": "直配站",
+          "sku": "密封环",
+          "change": -2,
+          "cause": "dispatch"
+        }
+      ],
+      "mandatory": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "SNEW01_C-CHECK-001",
+      "source_id": "fact_stop_time_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 40,
+      "required": true
+    },
+    {
+      "id": "SNEW01_C-CHECK-002",
+      "source_id": "fact_orders",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "O1": "delivered",
+        "O2": "deferred"
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW01_C-CHECK-003",
+      "source_id": "fact_ending_inventory",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "直配站": {
+          "密封环": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW01_C-CHECK-004",
+      "source_id": "fact_loaded_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "SNEW01_C-CHECK-005",
+      "source_id": "fact_empty_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "SNEW01_C-CHECK-006",
+      "source_id": "event_01",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 24,
+        "event": "accepted_for_dispatch",
+        "entity": "O1",
+        "quantity": 2
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW01_C-CHECK-007",
+      "source_id": "event_02",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 25,
+        "event": "deferred_to_next_dispatch",
+        "entity": "O2",
+        "quantity": 4
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW01_C-CHECK-008",
+      "source_id": "event_03",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 32,
+        "event": "departed",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "直配站",
+        "cargo": {
+          "密封环": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW01_C-CHECK-009",
+      "source_id": "event_04",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 40,
+        "event": "arrived",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "客户交付台",
+        "cargo": {
+          "密封环": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW01_C-CHECK-010",
+      "source_id": "event_05",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 40,
+        "event": "order_delivered",
+        "entity": "O1",
+        "quantity": 2
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW01_C-CHECK-011",
+      "source_id": "route_main",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "直配站",
+        "destination": "客户交付台",
+        "distance_m": 48,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW01_C-CHECK-012",
+      "source_id": "trip_dispatch",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "dispatch",
+        "route": "main",
+        "carrier": "T",
+        "origin": "直配站",
+        "destination": "客户交付台",
+        "depart_s": 32,
+        "arrive_s": 40,
+        "cargo": {
+          "密封环": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW01_C-CHECK-013",
+      "source_id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "subject": null,
+      "expected": [
+        {
+          "time_s": 32,
+          "location": "直配站",
+          "sku": "密封环",
+          "change": -2,
+          "cause": "dispatch"
+        }
+      ],
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "SNEW01_C",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/SNEW01_C/SNEW01_C.alp",
+    "reference_demo_sha256": "d2e7703d8ad5cbb220b313a0118c70640c30bbc1efc1f160a00f2dd62e82580f",
+    "reference_windows_run_id": "unit-43d13b0abafd4dbba6232c923b47335f",
+    "status": "strict_pass"
+  },
+  "composition_basis": "business_state"
+}

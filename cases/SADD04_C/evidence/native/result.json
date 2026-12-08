@@ -1,0 +1,1 @@
+{"case_id":"SADD04_C","status":"completed","simulation_time":19.0,"facts":{"stop_time_s":19.0,"ending_inventory":{"配送中心":{"减震垫（A票）":0,"减震垫（B票）":0}},"loaded_trips":2,"empty_trips":0,"orders":{"B":"delivered","A":"delivered"},"visit_order":["B","A"],"distinct_vehicles_used":1,"delivered_qty":{"B":5,"A":3}},"event_count":28}

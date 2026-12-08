@@ -1,0 +1,1 @@
+{"case_id":"SNEW08_B","status":"completed","simulation_time":35.0,"facts":{"stop_time_s":35.0,"ending_inventory":{"中心仓":{"控制阀箱":0},"区域仓合格货架":{"控制阀箱":2},"区域仓待验区":{"控制阀箱":0},"区域仓发货口":{"控制阀箱":0}},"loaded_trips":4,"empty_trips":0,"orders":{"O":"delivered"},"quality_released_qty":5,"customer_delivery_qty":3},"event_count":52}

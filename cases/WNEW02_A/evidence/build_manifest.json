@@ -1,0 +1,26 @@
+{
+  "id": "WNEW02_A",
+  "project": "WNEW02_A/WNEW02_A.alp",
+  "mesh_count": 2,
+  "moving_shapes": 5,
+  "window_count": 1,
+  "case_sha256": "cab3a55cff415959f6ea3ea1bb4f532bc84bfb693f3dbb95bbbb38fdee21ab4e",
+  "mode": "AnyLogic 事件中执行业务规则",
+  "paths": [
+    {
+      "kind": "road",
+      "points": [
+        [
+          18.0,
+          30.0
+        ],
+        [
+          24.0,
+          30.0
+        ]
+      ]
+    }
+  ],
+  "level": "basic",
+  "primary_domain": "W"
+}

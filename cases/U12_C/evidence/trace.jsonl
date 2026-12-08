@@ -1,0 +1,7 @@
+{"time_s":0.0,"event":"order_registered","item":"O","quantity":3}
+{"time_s":2.0,"event":"order_accepted","item":"O"}
+{"time_s":5.0,"event":"created","item":"Parcel1","location_m":[8.0,15.0]}
+{"time_s":5.0,"event":"created","item":"Parcel2","location_m":[8.0,15.0]}
+{"time_s":5.0,"event":"created","item":"Parcel3","location_m":[8.0,15.0]}
+{"time_s":5.0,"event":"order_handover","item":"O","quantity":3}
+{"time_s":7.0,"event":"order_closed","item":"O","quantity":3}

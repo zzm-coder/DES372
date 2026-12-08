@@ -1,0 +1,1238 @@
+{
+  "id": "C21S4_B",
+  "title": "双次加工与复核后带输送交付",
+  "parent_id": "C21S4",
+  "variant_id": "B",
+  "variant_type": "自然语言改写",
+  "source_suite": "legacy200",
+  "original_level": "集成",
+  "original_difficulty": "困难",
+  "original_split": "additional_author_review_development",
+  "prior_exposure": true,
+  "historical_or_related_exposure": true,
+  "source_lineage": {
+    "source_id": "C21S4_A",
+    "source_group": "new_two_20261121",
+    "historically_exposed": false,
+    "exposed_for_benchmark_design": true,
+    "score_based_filtering": false
+  },
+  "split_group": "SG064",
+  "level": "integrated",
+  "level_reason": "有序物料链 U01 → U05 → U01 → U05 → U01 → U05 → U01 → U05 → U01 → U06。金标核验逐件工序、交接及终点。",
+  "primary_domain": "H",
+  "domains": [
+    "M",
+    "H"
+  ],
+  "domain_reason": "主家族“车辆与传送带接口协同”以物料流动或交接为焦点，金标含实际移运。",
+  "workflow_id": "H3",
+  "workflow": "换载与多式交接",
+  "source_workflow": "仓储—加工一体化",
+  "journey_or_checkpoints": "装有泵芯的周转箱 · 驻点人工服务(装箱员) → 车辆载运(回送叉车) → 加工(粗加工机) → 车辆载运(回送叉车) → 驻点人工服务(复核员) → 车辆载运(回送叉车) → 加工(粗加工机) → 车辆载运(回送叉车) → 驻点人工服务(复核员) → 带运(交付带)",
+  "primary_mechanism_id": "C21",
+  "primary_mechanism": "车辆与传送带接口协同",
+  "mechanisms": [
+    "车辆与传送带接口协同",
+    "驻点服务",
+    "移动载运",
+    "带式输送",
+    "规定有序必经点",
+    "有限重访",
+    "车辆与输送带交接"
+  ],
+  "unit_ids": [
+    "U01",
+    "U05",
+    "U06"
+  ],
+  "classification_evidence": {
+    "raw_action_chains": [
+      [
+        "load",
+        "transport",
+        "process",
+        "transport",
+        "load",
+        "transport",
+        "process",
+        "transport",
+        "load",
+        "convey"
+      ]
+    ],
+    "unit_chains": [
+      [
+        "U01",
+        "U05",
+        "U01",
+        "U05",
+        "U01",
+        "U05",
+        "U01",
+        "U05",
+        "U01",
+        "U06"
+      ]
+    ],
+    "max_chain_units": 3,
+    "max_chain_steps": 10,
+    "journey_groups": 1,
+    "constraints": [
+      "规定有序必经点",
+      "有限重访",
+      "车辆与输送带交接"
+    ],
+    "mandatory_assertions": 19,
+    "predicates": [
+      "completion_once",
+      "functional_inventory",
+      "initial_inventory",
+      "journey_timing_and_transport_distance",
+      "material_transfer_continuity",
+      "ordered_business_journey",
+      "physical_belt_identity_geometry_speed",
+      "resource_identity_capacity_and_site",
+      "resource_numeric_parameters",
+      "resource_occupancy_and_release",
+      "road_geometry_connectivity"
+    ]
+  },
+  "prompt": "请模拟一条包含返程再加工的周转箱产线。零时装箱台已有4箱泵芯，全程以整箱为单位。在装箱台、粗加工位和复核位均允许等待。每箱由驻点装箱员在装箱台处理3秒，经叉车送到粗加工位用同一台粗加工机加工4秒。叉车经过拐角将箱送到复核位，由驻点复核员检查2秒。每箱随后都走拐角回原机，加工6秒，再由叉车经过拐角送回同一复核位，同一复核员最终确认1秒。确认后经交付带到交付口，该箱只完成一次交付，其后没有回流。装箱员、复核员、粗加工机各1名或1台，均驻在上述站点，处理结束立刻释放。唯一的回送叉车零时停装箱台，速度1.5米/秒，每次仅运1箱。每一段实际载货都由它完成，装货和卸货各耗1秒，每次卸后释放，可空载接新箱。全部道路只有三段双向直路：装箱台向右10米到粗加工位，粗加工位向下8米到拐角，拐角向左10米到复核位；空、重载都只用这些路。交付带从复核位向下通到交付口，长12米，速度0.8米/秒。归属点停车位充足。全部4箱交付时结束，不要求最后再回车。",
+  "inputs": null,
+  "gold": {
+    "initial_batches_at_zero": {
+      "装有泵芯的周转箱": 4
+    },
+    "resources": {
+      "装箱员": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "装箱台"
+      },
+      "回送叉车": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "装箱台",
+        "speed_mps": 1.5,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "粗加工机": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "粗加工位"
+      },
+      "复核员": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "复核位"
+      }
+    },
+    "racks": [],
+    "ordered_journeys": [
+      {
+        "material": "装有泵芯的周转箱",
+        "count": 4,
+        "source": "装箱台",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "load",
+            "resource": "装箱员",
+            "location": "装箱台",
+            "duration_s": 3
+          },
+          {
+            "kind": "transport",
+            "resource": "回送叉车",
+            "origin": "装箱台",
+            "destination": "粗加工位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 10
+          },
+          {
+            "kind": "process",
+            "resource": "粗加工机",
+            "location": "粗加工位",
+            "duration_s": 4
+          },
+          {
+            "kind": "transport",
+            "resource": "回送叉车",
+            "origin": "粗加工位",
+            "destination": "复核位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 18,
+            "via": [
+              "拐角"
+            ]
+          },
+          {
+            "kind": "load",
+            "resource": "复核员",
+            "location": "复核位",
+            "duration_s": 2
+          },
+          {
+            "kind": "transport",
+            "resource": "回送叉车",
+            "origin": "复核位",
+            "destination": "粗加工位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 18,
+            "via": [
+              "拐角"
+            ]
+          },
+          {
+            "kind": "process",
+            "resource": "粗加工机",
+            "location": "粗加工位",
+            "duration_s": 6
+          },
+          {
+            "kind": "transport",
+            "resource": "回送叉车",
+            "origin": "粗加工位",
+            "destination": "复核位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 18,
+            "via": [
+              "拐角"
+            ]
+          },
+          {
+            "kind": "load",
+            "resource": "复核员",
+            "location": "复核位",
+            "duration_s": 1
+          },
+          {
+            "kind": "convey",
+            "conveyor": "交付带"
+          }
+        ]
+      }
+    ],
+    "physical": {
+      "roads_undirected": [
+        {
+          "from": "装箱台",
+          "to": "粗加工位",
+          "length_m": 10,
+          "direction": "向右"
+        },
+        {
+          "from": "粗加工位",
+          "to": "拐角",
+          "length_m": 8,
+          "direction": "向下"
+        },
+        {
+          "from": "拐角",
+          "to": "复核位",
+          "length_m": 10,
+          "direction": "向左"
+        }
+      ],
+      "exclusive_road_list": true,
+      "conveyors": [
+        {
+          "id": "交付带",
+          "from": "复核位",
+          "to": "交付口",
+          "length_m": 12,
+          "speed_mps": 0.8,
+          "direction": "向下"
+        }
+      ],
+      "relative_constraints": [],
+      "one_valid_layout_m": {
+        "装箱台": [
+          0,
+          0
+        ],
+        "粗加工位": [
+          10,
+          0
+        ],
+        "拐角": [
+          10,
+          8
+        ],
+        "复核位": [
+          0,
+          8
+        ],
+        "交付口": [
+          0,
+          20
+        ]
+      },
+      "layout_policy": "坐标仅为可行性见证，允许整体平移；保留原文明示方向、距离和连接，不强制坐标原点或画布像素。相对位置不自动生成道路。"
+    },
+    "completion": {
+      "created": 4,
+      "completed": 4,
+      "each_item_completed_once": true,
+      "stop_when": "all_requested_items_delivered"
+    },
+    "full_spatial_gold_required": true,
+    "public_conventions": {
+      "home_capacity": "enough_for_all_declared_vehicles",
+      "rack_pick_additional_time_s": 0,
+      "no_required_final_empty_return": true,
+      "stationary_services_release_immediately": true
+    }
+  },
+  "assertions": [
+    {
+      "id": "C21S4_A-A001",
+      "category": "物料",
+      "predicate": "initial_inventory",
+      "target": "system",
+      "expected": {
+        "装有泵芯的周转箱": 4
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C21S4_A-A002",
+      "category": "物料",
+      "predicate": "completion_once",
+      "target": "system",
+      "expected": {
+        "created": 4,
+        "completed": 4,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_delivery_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C21S4_A-A003",
+      "category": "流程",
+      "predicate": "functional_inventory",
+      "target": "system",
+      "expected": {
+        "resources": [
+          "回送叉车",
+          "复核员",
+          "粗加工机",
+          "装箱员"
+        ],
+        "belts": [
+          "交付带"
+        ],
+        "racks": []
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_business_component_inventory"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C21S4_A-A004",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "装箱员",
+      "expected": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "装箱台"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C21S4_A-A005",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "回送叉车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "装箱台",
+        "speed_mps": 1.5,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C21S4_A-A006",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "粗加工机",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "粗加工位"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C21S4_A-A007",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "复核员",
+      "expected": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "复核位"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C21S4_A-A008",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "装箱员",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C21S4_A-A009",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "回送叉车",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 1.5,
+        "cargo_capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C21S4_A-A010",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "粗加工机",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C21S4_A-A011",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "复核员",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C21S4_A-A012",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "装有泵芯的周转箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "装有泵芯的周转箱",
+        "count": 4,
+        "source": "装箱台",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "load",
+            "resource": "装箱员",
+            "location": "装箱台",
+            "duration_s": 3
+          },
+          {
+            "kind": "transport",
+            "resource": "回送叉车",
+            "origin": "装箱台",
+            "destination": "粗加工位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 10
+          },
+          {
+            "kind": "process",
+            "resource": "粗加工机",
+            "location": "粗加工位",
+            "duration_s": 4
+          },
+          {
+            "kind": "transport",
+            "resource": "回送叉车",
+            "origin": "粗加工位",
+            "destination": "复核位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 18,
+            "via": [
+              "拐角"
+            ]
+          },
+          {
+            "kind": "load",
+            "resource": "复核员",
+            "location": "复核位",
+            "duration_s": 2
+          },
+          {
+            "kind": "transport",
+            "resource": "回送叉车",
+            "origin": "复核位",
+            "destination": "粗加工位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 18,
+            "via": [
+              "拐角"
+            ]
+          },
+          {
+            "kind": "process",
+            "resource": "粗加工机",
+            "location": "粗加工位",
+            "duration_s": 6
+          },
+          {
+            "kind": "transport",
+            "resource": "回送叉车",
+            "origin": "粗加工位",
+            "destination": "复核位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 18,
+            "via": [
+              "拐角"
+            ]
+          },
+          {
+            "kind": "load",
+            "resource": "复核员",
+            "location": "复核位",
+            "duration_s": 1
+          },
+          {
+            "kind": "convey",
+            "conveyor": "交付带"
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C21S4_A-A013",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "装有泵芯的周转箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "duration_s": 3
+        },
+        {
+          "step_index": 1,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 10
+        },
+        {
+          "step_index": 2,
+          "duration_s": 4
+        },
+        {
+          "step_index": 3,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 18
+        },
+        {
+          "step_index": 4,
+          "duration_s": 2
+        },
+        {
+          "step_index": 5,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 18
+        },
+        {
+          "step_index": 6,
+          "duration_s": 6
+        },
+        {
+          "step_index": 7,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 18
+        },
+        {
+          "step_index": 8,
+          "duration_s": 1
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C21S4_A-A014",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "装箱台",
+        "粗加工位"
+      ],
+      "expected": {
+        "from": "装箱台",
+        "to": "粗加工位",
+        "length_m": 10,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C21S4_A-A015",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "粗加工位",
+        "拐角"
+      ],
+      "expected": {
+        "from": "粗加工位",
+        "to": "拐角",
+        "length_m": 8,
+        "direction": "向下"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C21S4_A-A016",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "拐角",
+        "复核位"
+      ],
+      "expected": {
+        "from": "拐角",
+        "to": "复核位",
+        "length_m": 10,
+        "direction": "向左"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C21S4_A-A017",
+      "category": "物理路径",
+      "predicate": "physical_belt_identity_geometry_speed",
+      "target": "交付带",
+      "expected": {
+        "id": "交付带",
+        "from": "复核位",
+        "to": "交付口",
+        "length_m": 12,
+        "speed_mps": 0.8,
+        "direction": "向下"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C21S4_A-A018",
+      "category": "资源",
+      "predicate": "resource_occupancy_and_release",
+      "target": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C21S4_A-A019",
+      "category": "物理路径",
+      "predicate": "material_transfer_continuity",
+      "target": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "movement_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "C21S4_B",
+    "reference_case_id": "C21S4_B",
+    "demo_alp": "cases/C21S4_B/des_4_4048bb.alp",
+    "demo_sha256": "79149d37abd548cb081d58bb7317a9e5c884cf72d11b5f4910c0d7ba359ba293",
+    "windows_tested_sha256": "51102aee063f6e547964b5646222b3ed81546fa3d8c1ae3984abfcb99d9b9be2",
+    "windows_run_id": "run-1795794561112-8cd4ee03-5ef2-483f-938a-e735137f8a95",
+    "mandatory_assertions": 19,
+    "passed_assertions": 19,
+    "proof_binding": "same_lineage_instrumented_alp"
+  },
+  "variant_of": "C21S4_A",
+  "checks": [
+    {
+      "id": "C21S4_B-CHECK-001",
+      "source_id": "C21S4_A-A001",
+      "kind": "initial_inventory",
+      "subject": "system",
+      "expected": {
+        "装有泵芯的周转箱": 4
+      },
+      "required": true,
+      "evidence": [
+        "initial_state"
+      ]
+    },
+    {
+      "id": "C21S4_B-CHECK-002",
+      "source_id": "C21S4_A-A002",
+      "kind": "completion_once",
+      "subject": "system",
+      "expected": {
+        "created": 4,
+        "completed": 4,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "required": true,
+      "evidence": [
+        "per_item_delivery_trace"
+      ]
+    },
+    {
+      "id": "C21S4_B-CHECK-003",
+      "source_id": "C21S4_A-A003",
+      "kind": "functional_inventory",
+      "subject": "system",
+      "expected": {
+        "resources": [
+          "回送叉车",
+          "复核员",
+          "粗加工机",
+          "装箱员"
+        ],
+        "belts": [
+          "交付带"
+        ],
+        "racks": []
+      },
+      "required": true,
+      "evidence": [
+        "native_business_component_inventory"
+      ]
+    },
+    {
+      "id": "C21S4_B-CHECK-004",
+      "source_id": "C21S4_A-A004",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "装箱员",
+      "expected": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "装箱台"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C21S4_B-CHECK-005",
+      "source_id": "C21S4_A-A005",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "回送叉车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "装箱台",
+        "speed_mps": 1.5,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C21S4_B-CHECK-006",
+      "source_id": "C21S4_A-A006",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "粗加工机",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "粗加工位"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C21S4_B-CHECK-007",
+      "source_id": "C21S4_A-A007",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "复核员",
+      "expected": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "复核位"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C21S4_B-CHECK-008",
+      "source_id": "C21S4_A-A008",
+      "kind": "resource_numeric_parameters",
+      "subject": "装箱员",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C21S4_B-CHECK-009",
+      "source_id": "C21S4_A-A009",
+      "kind": "resource_numeric_parameters",
+      "subject": "回送叉车",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 1.5,
+        "cargo_capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C21S4_B-CHECK-010",
+      "source_id": "C21S4_A-A010",
+      "kind": "resource_numeric_parameters",
+      "subject": "粗加工机",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C21S4_B-CHECK-011",
+      "source_id": "C21S4_A-A011",
+      "kind": "resource_numeric_parameters",
+      "subject": "复核员",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C21S4_B-CHECK-012",
+      "source_id": "C21S4_A-A012",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "装有泵芯的周转箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "装有泵芯的周转箱",
+        "count": 4,
+        "source": "装箱台",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "load",
+            "resource": "装箱员",
+            "location": "装箱台",
+            "duration_s": 3
+          },
+          {
+            "kind": "transport",
+            "resource": "回送叉车",
+            "origin": "装箱台",
+            "destination": "粗加工位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 10
+          },
+          {
+            "kind": "process",
+            "resource": "粗加工机",
+            "location": "粗加工位",
+            "duration_s": 4
+          },
+          {
+            "kind": "transport",
+            "resource": "回送叉车",
+            "origin": "粗加工位",
+            "destination": "复核位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 18,
+            "via": [
+              "拐角"
+            ]
+          },
+          {
+            "kind": "load",
+            "resource": "复核员",
+            "location": "复核位",
+            "duration_s": 2
+          },
+          {
+            "kind": "transport",
+            "resource": "回送叉车",
+            "origin": "复核位",
+            "destination": "粗加工位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 18,
+            "via": [
+              "拐角"
+            ]
+          },
+          {
+            "kind": "process",
+            "resource": "粗加工机",
+            "location": "粗加工位",
+            "duration_s": 6
+          },
+          {
+            "kind": "transport",
+            "resource": "回送叉车",
+            "origin": "粗加工位",
+            "destination": "复核位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 18,
+            "via": [
+              "拐角"
+            ]
+          },
+          {
+            "kind": "load",
+            "resource": "复核员",
+            "location": "复核位",
+            "duration_s": 1
+          },
+          {
+            "kind": "convey",
+            "conveyor": "交付带"
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C21S4_B-CHECK-013",
+      "source_id": "C21S4_A-A013",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "装有泵芯的周转箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "duration_s": 3
+        },
+        {
+          "step_index": 1,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 10
+        },
+        {
+          "step_index": 2,
+          "duration_s": 4
+        },
+        {
+          "step_index": 3,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 18
+        },
+        {
+          "step_index": 4,
+          "duration_s": 2
+        },
+        {
+          "step_index": 5,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 18
+        },
+        {
+          "step_index": 6,
+          "duration_s": 6
+        },
+        {
+          "step_index": 7,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 18
+        },
+        {
+          "step_index": 8,
+          "duration_s": 1
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C21S4_B-CHECK-014",
+      "source_id": "C21S4_A-A014",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "装箱台",
+        "粗加工位"
+      ],
+      "expected": {
+        "from": "装箱台",
+        "to": "粗加工位",
+        "length_m": 10,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C21S4_B-CHECK-015",
+      "source_id": "C21S4_A-A015",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "粗加工位",
+        "拐角"
+      ],
+      "expected": {
+        "from": "粗加工位",
+        "to": "拐角",
+        "length_m": 8,
+        "direction": "向下"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C21S4_B-CHECK-016",
+      "source_id": "C21S4_A-A016",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "拐角",
+        "复核位"
+      ],
+      "expected": {
+        "from": "拐角",
+        "to": "复核位",
+        "length_m": 10,
+        "direction": "向左"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C21S4_B-CHECK-017",
+      "source_id": "C21S4_A-A017",
+      "kind": "physical_belt_identity_geometry_speed",
+      "subject": "交付带",
+      "expected": {
+        "id": "交付带",
+        "from": "复核位",
+        "to": "交付口",
+        "length_m": 12,
+        "speed_mps": 0.8,
+        "direction": "向下"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ]
+    },
+    {
+      "id": "C21S4_B-CHECK-018",
+      "source_id": "C21S4_A-A018",
+      "kind": "resource_occupancy_and_release",
+      "subject": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "required": true,
+      "evidence": [
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C21S4_B-CHECK-019",
+      "source_id": "C21S4_A-A019",
+      "kind": "material_transfer_continuity",
+      "subject": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "required": true,
+      "evidence": [
+        "movement_trace"
+      ]
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_lineage_instrumented_alp",
+    "evidence_generation": "per_case_372",
+    "reference_case_id": "C21S4_B",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/C21S4_B/des_4_4048bb.alp",
+    "reference_demo_sha256": "79149d37abd548cb081d58bb7317a9e5c884cf72d11b5f4910c0d7ba359ba293",
+    "reference_windows_run_id": "run-1795794561112-8cd4ee03-5ef2-483f-938a-e735137f8a95",
+    "status": "strict_pass"
+  },
+  "composition_basis": "ordered_workflow"
+}

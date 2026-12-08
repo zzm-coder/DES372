@@ -1,0 +1,60 @@
+{
+  "id": "U08_B",
+  "gold": {
+    "events": [
+      {
+        "time_s": 3,
+        "event": "pick_end",
+        "item": "Q2"
+      }
+    ],
+    "facts": {
+      "picked": [
+        "Q2"
+      ],
+      "remaining_stock": [
+        "Q1"
+      ],
+      "on_hand": 1
+    }
+  },
+  "checks": [
+    {
+      "id": "U08_B-CHECK-001",
+      "kind": "final_fact",
+      "subject": "picked",
+      "expected": [
+        "Q2"
+      ],
+      "required": true
+    },
+    {
+      "id": "U08_B-CHECK-002",
+      "kind": "final_fact",
+      "subject": "remaining_stock",
+      "expected": [
+        "Q1"
+      ],
+      "required": true
+    },
+    {
+      "id": "U08_B-CHECK-003",
+      "kind": "final_fact",
+      "subject": "on_hand",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "U08_B-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "Q2",
+      "expected": {
+        "time_s": 3,
+        "event": "pick_end",
+        "item": "Q2"
+      },
+      "required": true
+    }
+  ],
+  "assertions": null
+}

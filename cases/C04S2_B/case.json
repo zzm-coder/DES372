@@ -1,0 +1,764 @@
+{
+  "id": "C04S2_B",
+  "title": "入带加工出带后驻点包装",
+  "parent_id": "C04S2",
+  "variant_id": "B",
+  "variant_type": "原参数变体",
+  "source_suite": "legacy200",
+  "original_level": "组合",
+  "original_difficulty": "简单",
+  "original_split": "author_review_pending_not_frozen",
+  "prior_exposure": false,
+  "historical_or_related_exposure": false,
+  "source_lineage": {
+    "source_id": "AUTH_C04_PACK",
+    "source_family": "C04",
+    "source_group": "author_added_20261119",
+    "historically_exposed": false,
+    "physical_rewrite": true,
+    "score_based_filtering": false
+  },
+  "split_group": "SG011",
+  "level": "composed",
+  "level_reason": "进带、机加工、出带和末端驻点包装形成局部流程，金标用逐件交付结束。",
+  "primary_domain": "M",
+  "domains": [
+    "M",
+    "H"
+  ],
+  "domain_reason": "主家族“入带—单机—出带”的生产或工序资源由实际加工金标支撑。",
+  "workflow_id": "M1",
+  "workflow": "驻点与串行加工",
+  "source_workflow": "串行加工与输送",
+  "journey_or_checkpoints": "轴承周转箱 · 带运(入料带) → 加工(机床) → 带运(出料带) → 驻点人工服务(末端包装员)",
+  "primary_mechanism_id": "C04",
+  "primary_mechanism": "入带—单机—出带",
+  "mechanisms": [
+    "入带—单机—出带",
+    "驻点服务",
+    "带式输送"
+  ],
+  "unit_ids": [
+    "U01",
+    "U06"
+  ],
+  "classification_evidence": {
+    "raw_action_chains": [
+      [
+        "convey",
+        "process",
+        "convey",
+        "load"
+      ]
+    ],
+    "unit_chains": [
+      [
+        "U06",
+        "U01",
+        "U06",
+        "U01"
+      ]
+    ],
+    "max_chain_units": 2,
+    "max_chain_steps": 4,
+    "journey_groups": 1,
+    "constraints": [],
+    "mandatory_assertions": 14,
+    "predicates": [
+      "completion_once",
+      "functional_inventory",
+      "initial_inventory",
+      "journey_timing_and_transport_distance",
+      "material_transfer_continuity",
+      "ordered_business_journey",
+      "physical_belt_identity_geometry_speed",
+      "relative_placement",
+      "resource_identity_capacity_and_site",
+      "resource_numeric_parameters",
+      "resource_occupancy_and_release"
+    ]
+  },
+  "prompt": "我们需要一个入带加工出带后驻点包装的离散事件仿真模型。\n\n先说明现场情况是：入料带从待料区通到机床工位，向右运行，长7.5米，速度0.72米/秒；出料带从机床工位通到成品区，向右运行，长5米，速度1.2米/秒；从左到右依次是待料区、机床工位、成品区。\n\n机床为1台同型设备组成的资源池，固定服务地点是机床工位，每个资源单元一次服务1件；末端包装员为1名驻点人员，固定服务地点是成品区，每个资源单元一次服务1件。\n\n开班时，待料区已有11个轴承周转箱。\n\n轴承周转箱共11件依次沿入料带输送，然后在机床工位由机床加工9秒，然后沿出料带输送，然后在成品区由末端包装员服务5秒，在成品区送达后完成该件任务。\n\n等待区允许排队。服务完成即释放人员或设备。全部物料各完成一次交付后结束。",
+  "inputs": null,
+  "gold": {
+    "ordered_journeys": [
+      {
+        "material": "轴承周转箱",
+        "count": 11,
+        "source": "待料区",
+        "sink": "成品区",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "入料带"
+          },
+          {
+            "kind": "process",
+            "resource": "机床",
+            "duration_s": 9,
+            "location": "机床工位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "出料带"
+          },
+          {
+            "kind": "load",
+            "resource": "末端包装员",
+            "duration_s": 5,
+            "location": "成品区"
+          }
+        ]
+      }
+    ],
+    "physical": {
+      "roads_undirected": [],
+      "exclusive_road_list": false,
+      "conveyors": [
+        {
+          "id": "入料带",
+          "from": "待料区",
+          "to": "机床工位",
+          "length_m": 7.5,
+          "speed_mps": 0.72,
+          "direction": "向右"
+        },
+        {
+          "id": "出料带",
+          "from": "机床工位",
+          "to": "成品区",
+          "length_m": 5.0,
+          "speed_mps": 1.2,
+          "direction": "向右"
+        }
+      ],
+      "relative_constraints": [
+        [
+          "left_to_right",
+          "待料区",
+          "机床工位",
+          "成品区"
+        ]
+      ],
+      "one_valid_layout_m": {
+        "待料区": [
+          0.0,
+          0.0
+        ],
+        "机床工位": [
+          7.5,
+          0.0
+        ],
+        "成品区": [
+          12.5,
+          0.0
+        ]
+      },
+      "layout_policy": "参考布局仅证明长度与连接可满足；不得把用户未指定的坐标原点、平移或画布像素当成必需金标",
+      "physical_transition_policy": "不同位置之间只能通过transport或convey事件转移；服务与其所在交接点重合时不新增跨工位移动"
+    },
+    "resources": {
+      "机床": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "机床工位"
+      },
+      "末端包装员": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "成品区"
+      }
+    },
+    "racks": [],
+    "completion": {
+      "created": 11,
+      "completed": 11,
+      "each_item_completed_once": true,
+      "stop_when": "all_requested_items_delivered"
+    },
+    "initial_batches_at_zero": {
+      "轴承周转箱": 11
+    },
+    "full_spatial_gold_required": true,
+    "public_conventions": {
+      "home_capacity": "enough_for_all_declared_vehicles",
+      "rack_pick_additional_time_s": 0,
+      "no_required_final_empty_return": true,
+      "stationary_services_release_immediately": true
+    }
+  },
+  "assertions": [
+    {
+      "id": "C04S2_B-A001",
+      "category": "物料",
+      "predicate": "initial_inventory",
+      "target": "system",
+      "expected": {
+        "轴承周转箱": 11
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S2_B-A002",
+      "category": "物料",
+      "predicate": "completion_once",
+      "target": "system",
+      "expected": {
+        "created": 11,
+        "completed": 11,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_delivery_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S2_B-A003",
+      "category": "流程",
+      "predicate": "functional_inventory",
+      "target": "system",
+      "expected": {
+        "resources": [
+          "末端包装员",
+          "机床"
+        ],
+        "belts": [
+          "入料带",
+          "出料带"
+        ],
+        "racks": []
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_business_component_inventory"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S2_B-A004",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "机床",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "机床工位"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S2_B-A005",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "末端包装员",
+      "expected": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "成品区"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S2_B-A006",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "机床",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S2_B-A007",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "末端包装员",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S2_B-A008",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "轴承周转箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "轴承周转箱",
+        "count": 11,
+        "source": "待料区",
+        "sink": "成品区",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "入料带"
+          },
+          {
+            "kind": "process",
+            "resource": "机床",
+            "duration_s": 9,
+            "location": "机床工位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "出料带"
+          },
+          {
+            "kind": "load",
+            "resource": "末端包装员",
+            "duration_s": 5,
+            "location": "成品区"
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S2_B-A009",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "轴承周转箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "duration_s": 9
+        },
+        {
+          "step_index": 3,
+          "duration_s": 5
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S2_B-A010",
+      "category": "物理路径",
+      "predicate": "physical_belt_identity_geometry_speed",
+      "target": "入料带",
+      "expected": {
+        "id": "入料带",
+        "from": "待料区",
+        "to": "机床工位",
+        "length_m": 7.5,
+        "speed_mps": 0.72,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S2_B-A011",
+      "category": "物理路径",
+      "predicate": "physical_belt_identity_geometry_speed",
+      "target": "出料带",
+      "expected": {
+        "id": "出料带",
+        "from": "机床工位",
+        "to": "成品区",
+        "length_m": 5.0,
+        "speed_mps": 1.2,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S2_B-A012",
+      "category": "物理路径",
+      "predicate": "relative_placement",
+      "target": "named_sites",
+      "expected": [
+        "left_to_right",
+        "待料区",
+        "机床工位",
+        "成品区"
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S2_B-A013",
+      "category": "资源",
+      "predicate": "resource_occupancy_and_release",
+      "target": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C04S2_B-A014",
+      "category": "物理路径",
+      "predicate": "material_transfer_continuity",
+      "target": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "movement_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "C04S2_B",
+    "reference_case_id": "C04S2_B",
+    "demo_alp": "cases/C04S2_B/des_11_a8e093.alp",
+    "demo_sha256": "511fa1e1b48b1823339bcc38efe55847020ddc13c49e0e1e9e1416dfd6f63526",
+    "windows_tested_sha256": "e625034dd4b67851903f83ec078337e25d0560b7ea0e1ae0dd26abc8f88ecbe6",
+    "windows_run_id": "run-1795239044248-27353896-18b5-4914-95d5-b6c932e04451",
+    "mandatory_assertions": 14,
+    "passed_assertions": 14,
+    "proof_binding": "same_lineage_instrumented_alp"
+  },
+  "checks": [
+    {
+      "id": "C04S2_B-CHECK-001",
+      "source_id": "C04S2_B-A001",
+      "kind": "initial_inventory",
+      "subject": "system",
+      "expected": {
+        "轴承周转箱": 11
+      },
+      "required": true,
+      "evidence": [
+        "initial_state"
+      ]
+    },
+    {
+      "id": "C04S2_B-CHECK-002",
+      "source_id": "C04S2_B-A002",
+      "kind": "completion_once",
+      "subject": "system",
+      "expected": {
+        "created": 11,
+        "completed": 11,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "required": true,
+      "evidence": [
+        "per_item_delivery_trace"
+      ]
+    },
+    {
+      "id": "C04S2_B-CHECK-003",
+      "source_id": "C04S2_B-A003",
+      "kind": "functional_inventory",
+      "subject": "system",
+      "expected": {
+        "resources": [
+          "末端包装员",
+          "机床"
+        ],
+        "belts": [
+          "入料带",
+          "出料带"
+        ],
+        "racks": []
+      },
+      "required": true,
+      "evidence": [
+        "native_business_component_inventory"
+      ]
+    },
+    {
+      "id": "C04S2_B-CHECK-004",
+      "source_id": "C04S2_B-A004",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "机床",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "机床工位"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C04S2_B-CHECK-005",
+      "source_id": "C04S2_B-A005",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "末端包装员",
+      "expected": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "成品区"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C04S2_B-CHECK-006",
+      "source_id": "C04S2_B-A006",
+      "kind": "resource_numeric_parameters",
+      "subject": "机床",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C04S2_B-CHECK-007",
+      "source_id": "C04S2_B-A007",
+      "kind": "resource_numeric_parameters",
+      "subject": "末端包装员",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C04S2_B-CHECK-008",
+      "source_id": "C04S2_B-A008",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "轴承周转箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "轴承周转箱",
+        "count": 11,
+        "source": "待料区",
+        "sink": "成品区",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "入料带"
+          },
+          {
+            "kind": "process",
+            "resource": "机床",
+            "duration_s": 9,
+            "location": "机床工位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "出料带"
+          },
+          {
+            "kind": "load",
+            "resource": "末端包装员",
+            "duration_s": 5,
+            "location": "成品区"
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C04S2_B-CHECK-009",
+      "source_id": "C04S2_B-A009",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "轴承周转箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "duration_s": 9
+        },
+        {
+          "step_index": 3,
+          "duration_s": 5
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C04S2_B-CHECK-010",
+      "source_id": "C04S2_B-A010",
+      "kind": "physical_belt_identity_geometry_speed",
+      "subject": "入料带",
+      "expected": {
+        "id": "入料带",
+        "from": "待料区",
+        "to": "机床工位",
+        "length_m": 7.5,
+        "speed_mps": 0.72,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ]
+    },
+    {
+      "id": "C04S2_B-CHECK-011",
+      "source_id": "C04S2_B-A011",
+      "kind": "physical_belt_identity_geometry_speed",
+      "subject": "出料带",
+      "expected": {
+        "id": "出料带",
+        "from": "机床工位",
+        "to": "成品区",
+        "length_m": 5.0,
+        "speed_mps": 1.2,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ]
+    },
+    {
+      "id": "C04S2_B-CHECK-012",
+      "source_id": "C04S2_B-A012",
+      "kind": "relative_placement",
+      "subject": "named_sites",
+      "expected": [
+        "left_to_right",
+        "待料区",
+        "机床工位",
+        "成品区"
+      ],
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C04S2_B-CHECK-013",
+      "source_id": "C04S2_B-A013",
+      "kind": "resource_occupancy_and_release",
+      "subject": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "required": true,
+      "evidence": [
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C04S2_B-CHECK-014",
+      "source_id": "C04S2_B-A014",
+      "kind": "material_transfer_continuity",
+      "subject": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "required": true,
+      "evidence": [
+        "movement_trace"
+      ]
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_lineage_instrumented_alp",
+    "evidence_generation": "inherited_native_200",
+    "reference_case_id": "C04S2_B",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/C04S2_B/des_11_a8e093.alp",
+    "reference_demo_sha256": "511fa1e1b48b1823339bcc38efe55847020ddc13c49e0e1e9e1416dfd6f63526",
+    "reference_windows_run_id": "run-1795239044248-27353896-18b5-4914-95d5-b6c932e04451",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

@@ -1,0 +1,180 @@
+{
+  "id": "C21S4_C",
+  "checks": [
+    {
+      "assertion_id": "C21S4_A-A001",
+      "predicate": "initial_inventory",
+      "category": "物料",
+      "status": "pass",
+      "reason": "",
+      "checker": "identity",
+      "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121"
+    },
+    {
+      "assertion_id": "C21S4_A-A002",
+      "predicate": "completion_once",
+      "category": "物料",
+      "status": "pass",
+      "reason": "",
+      "checker": "complete",
+      "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121"
+    },
+    {
+      "assertion_id": "C21S4_A-A003",
+      "predicate": "functional_inventory",
+      "category": "流程",
+      "status": "pass",
+      "reason": "",
+      "checker": "inventory",
+      "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121"
+    },
+    {
+      "assertion_id": "C21S4_A-A004",
+      "predicate": "resource_identity_capacity_and_site",
+      "category": "资源",
+      "status": "pass",
+      "reason": "",
+      "checker": "resource",
+      "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121"
+    },
+    {
+      "assertion_id": "C21S4_A-A005",
+      "predicate": "resource_identity_capacity_and_site",
+      "category": "资源",
+      "status": "pass",
+      "reason": "",
+      "checker": "resource",
+      "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121"
+    },
+    {
+      "assertion_id": "C21S4_A-A006",
+      "predicate": "resource_identity_capacity_and_site",
+      "category": "资源",
+      "status": "pass",
+      "reason": "",
+      "checker": "resource",
+      "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121"
+    },
+    {
+      "assertion_id": "C21S4_A-A007",
+      "predicate": "resource_identity_capacity_and_site",
+      "category": "资源",
+      "status": "pass",
+      "reason": "",
+      "checker": "resource",
+      "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121"
+    },
+    {
+      "assertion_id": "C21S4_A-A008",
+      "predicate": "resource_numeric_parameters",
+      "category": "参数",
+      "status": "pass",
+      "reason": "",
+      "checker": "numeric",
+      "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121"
+    },
+    {
+      "assertion_id": "C21S4_A-A009",
+      "predicate": "resource_numeric_parameters",
+      "category": "参数",
+      "status": "pass",
+      "reason": "",
+      "checker": "numeric",
+      "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121"
+    },
+    {
+      "assertion_id": "C21S4_A-A010",
+      "predicate": "resource_numeric_parameters",
+      "category": "参数",
+      "status": "pass",
+      "reason": "",
+      "checker": "numeric",
+      "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121"
+    },
+    {
+      "assertion_id": "C21S4_A-A011",
+      "predicate": "resource_numeric_parameters",
+      "category": "参数",
+      "status": "pass",
+      "reason": "",
+      "checker": "numeric",
+      "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121"
+    },
+    {
+      "assertion_id": "C21S4_A-A012",
+      "predicate": "ordered_business_journey",
+      "category": "流程",
+      "status": "pass",
+      "reason": "",
+      "checker": "journey",
+      "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121"
+    },
+    {
+      "assertion_id": "C21S4_A-A013",
+      "predicate": "journey_timing_and_transport_distance",
+      "category": "参数",
+      "status": "pass",
+      "reason": "",
+      "checker": "timing",
+      "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121"
+    },
+    {
+      "assertion_id": "C21S4_A-A014",
+      "predicate": "road_geometry_connectivity",
+      "category": "物理路径",
+      "status": "pass",
+      "reason": "",
+      "checker": "road",
+      "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121"
+    },
+    {
+      "assertion_id": "C21S4_A-A015",
+      "predicate": "road_geometry_connectivity",
+      "category": "物理路径",
+      "status": "pass",
+      "reason": "",
+      "checker": "road",
+      "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121"
+    },
+    {
+      "assertion_id": "C21S4_A-A016",
+      "predicate": "road_geometry_connectivity",
+      "category": "物理路径",
+      "status": "pass",
+      "reason": "",
+      "checker": "road",
+      "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121"
+    },
+    {
+      "assertion_id": "C21S4_A-A017",
+      "predicate": "physical_belt_identity_geometry_speed",
+      "category": "物理路径",
+      "status": "pass",
+      "reason": "",
+      "checker": "belt",
+      "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121"
+    },
+    {
+      "assertion_id": "C21S4_A-A018",
+      "predicate": "resource_occupancy_and_release",
+      "category": "资源",
+      "status": "pass",
+      "reason": "",
+      "checker": "occupancy",
+      "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121"
+    },
+    {
+      "assertion_id": "C21S4_A-A019",
+      "predicate": "material_transfer_continuity",
+      "category": "物理路径",
+      "status": "pass",
+      "reason": "",
+      "checker": "transfer",
+      "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121"
+    }
+  ],
+  "literal_source_material_aliases": {},
+  "native_completed": true,
+  "strict_joint_success": true,
+  "scope": "Gold vs observed native parameters and finite event/motion evidence; not continuous collision proof"
+}

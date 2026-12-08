@@ -1,0 +1,207 @@
+{
+  "id": "SEX01_C",
+  "parent_id": "SEX01",
+  "variant_id": "C",
+  "title": "按原发票逐件核准退货",
+  "level": "composed",
+  "primary_domain": "S",
+  "domains": [
+    "S"
+  ],
+  "workflow": "退回与闭环处理",
+  "mechanisms": [
+    "退货授权与贷项结算",
+    "原发票匹配",
+    "重复退件防重"
+  ],
+  "prompt": "客户在0秒已把退件放在柜台验收面，退货单INV9按D3、D1、D2、D4的顺序递交标签。原发票逐件实付为D1 11元、D2 16元、D4 10元。其中D3、D2、D4的封签完好，D1的封签已破。一名柜员从0秒起每1秒查完一条；只有标签在原发票上、封签完好且该编号本次尚未受理，才按该件实付金额批准退货。重复扫描同一件仅第一次合规申请有效；未受理的实物仍交给柜台前的客户。最后一条审完时，对该单一次性出具贷项。请记录按审核顺序的受理和拒绝编号、退款金额及记账时间。",
+  "inputs": {
+    "invoice": "INV9",
+    "claims": [
+      "D3",
+      "D1",
+      "D2",
+      "D4"
+    ],
+    "unit_payments_yuan": {
+      "D1": 11,
+      "D2": 16,
+      "D4": 10
+    },
+    "seal_intact": {
+      "D3": true,
+      "D1": false,
+      "D2": true,
+      "D4": true
+    },
+    "check_s": 1,
+    "start_s": 0
+  },
+  "gold": {
+    "assertions": [
+      {
+        "id": "SEX01_C-A01",
+        "kind": "approved_in_order",
+        "expected": [
+          "D2",
+          "D4"
+        ]
+      },
+      {
+        "id": "SEX01_C-A02",
+        "kind": "rejected_in_order",
+        "expected": [
+          "D3",
+          "D1"
+        ]
+      },
+      {
+        "id": "SEX01_C-A03",
+        "kind": "credit_yuan",
+        "expected": 26
+      },
+      {
+        "id": "SEX01_C-A04",
+        "kind": "credit_note_count",
+        "expected": 1
+      },
+      {
+        "id": "SEX01_C-A05",
+        "kind": "posted_s",
+        "expected": 4
+      }
+    ]
+  },
+  "assets": [
+    "客户退货柜台",
+    "验收台",
+    "原发票",
+    "贷项通知单"
+  ],
+  "variant_relation": "多原因拒绝与逐件累加金额",
+  "native_verified": true,
+  "level_reason": "核验与贷项记账有依赖，但整个业务保持在供应链退货受理域。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG079",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "S5",
+  "source_workflow": "柜台收退件 → 查原单和封签 → 逐件受理 → 一次性贷记原发票",
+  "primary_mechanism": "退货授权与贷项结算",
+  "primary_mechanism_id": "SEX01",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "approved_in_order",
+      "credit_note_count",
+      "credit_yuan",
+      "posted_s",
+      "rejected_in_order"
+    ],
+    "assertion_count": 5
+  },
+  "domain_reason": "题目主要验收目标属于供应链与履约。",
+  "assertions": [
+    {
+      "id": "SEX01_C-A01",
+      "kind": "approved_in_order",
+      "expected": [
+        "D2",
+        "D4"
+      ]
+    },
+    {
+      "id": "SEX01_C-A02",
+      "kind": "rejected_in_order",
+      "expected": [
+        "D3",
+        "D1"
+      ]
+    },
+    {
+      "id": "SEX01_C-A03",
+      "kind": "credit_yuan",
+      "expected": 26
+    },
+    {
+      "id": "SEX01_C-A04",
+      "kind": "credit_note_count",
+      "expected": 1
+    },
+    {
+      "id": "SEX01_C-A05",
+      "kind": "posted_s",
+      "expected": 4
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "SEX01_C",
+    "reference_case_id": "SEX01_C",
+    "demo_alp": "cases/SEX01_C/SEX01_C.alp",
+    "demo_sha256": "748806c844b73f6622be60588cdee4c698ec91eeaf233d6c284816fdc39149db",
+    "windows_tested_sha256": "748806c844b73f6622be60588cdee4c698ec91eeaf233d6c284816fdc39149db",
+    "windows_run_id": "unit-7a96f4502bb54d248c84c741f22fc280",
+    "mandatory_assertions": 5,
+    "passed_assertions": 5,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "SEX01_C-CHECK-001",
+      "source_id": "SEX01_C-A01",
+      "kind": "approved_in_order",
+      "subject": null,
+      "expected": [
+        "D2",
+        "D4"
+      ],
+      "required": true
+    },
+    {
+      "id": "SEX01_C-CHECK-002",
+      "source_id": "SEX01_C-A02",
+      "kind": "rejected_in_order",
+      "subject": null,
+      "expected": [
+        "D3",
+        "D1"
+      ],
+      "required": true
+    },
+    {
+      "id": "SEX01_C-CHECK-003",
+      "source_id": "SEX01_C-A03",
+      "kind": "credit_yuan",
+      "subject": null,
+      "expected": 26,
+      "required": true
+    },
+    {
+      "id": "SEX01_C-CHECK-004",
+      "source_id": "SEX01_C-A04",
+      "kind": "credit_note_count",
+      "subject": null,
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "SEX01_C-CHECK-005",
+      "source_id": "SEX01_C-A05",
+      "kind": "posted_s",
+      "subject": null,
+      "expected": 4,
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "SEX01_C",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/SEX01_C/SEX01_C.alp",
+    "reference_demo_sha256": "748806c844b73f6622be60588cdee4c698ec91eeaf233d6c284816fdc39149db",
+    "reference_windows_run_id": "unit-7a96f4502bb54d248c84c741f22fc280",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

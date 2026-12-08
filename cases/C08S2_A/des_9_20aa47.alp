@@ -1,0 +1,3162 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<AnyLogicWorkspace WorkspaceVersion="1.9" AnyLogicVersion="8.9.2.202410172123" AlpVersion="8.9.2">
+<Model>
+	<Id>1795238580559</Id>
+	<Name>des_9_20aa47</Name>
+	<EngineVersion>6</EngineVersion>
+	<JavaPackageName>des_9_20aa47</JavaPackageName>
+	<ModelTimeUnit>Second</ModelTimeUnit>
+	
+	<Folders>
+		
+	</Folders>
+	<ActiveObjectClasses>
+		<!--   =========   Active Object Class   ========  -->
+		<ActiveObjectClass>
+			<Id>1785476509919</Id>
+			<Name>Main</Name>
+			<Generic>false</Generic>
+			<GenericParameter>
+				<Id>1785476509925</Id>
+				<Name>1785476509925</Name>
+				<GenericParameterValue Class="CodeValue">
+					<Code>T extends Agent</Code>
+				</GenericParameterValue>
+				<GenericParameterLabel>泛型参数：</GenericParameterLabel>
+			</GenericParameter>
+			<FlowChartsUsage>ENTITY</FlowChartsUsage>
+			<SamplesToKeep>100</SamplesToKeep>
+			<LimitNumberOfArrayElements>false</LimitNumberOfArrayElements>
+			<ElementsLimitValue>100</ElementsLimitValue>
+			<MakeDefaultViewArea>true</MakeDefaultViewArea>
+			<SceneGridColor/>
+			<SceneBackgroundColor/>
+			<SceneSkybox>null</SceneSkybox>
+			<AgentProperties>
+				<EnvironmentDefinesInitialLocation>true</EnvironmentDefinesInitialLocation>
+				<RotateAnimationTowardsMovement>true</RotateAnimationTowardsMovement>
+				<RotateAnimationVertically>false</RotateAnimationVertically>
+				<VelocityCode Class="CodeUnitValue">
+					<Code>10</Code>
+					<Unit Class="SpeedUnits">MPS</Unit>
+				</VelocityCode>
+				<PhysicalLength Class="CodeUnitValue">
+					<Code>1</Code>
+					<Unit Class="LengthUnits">METER</Unit>
+				</PhysicalLength>
+				<PhysicalWidth Class="CodeUnitValue">
+					<Code>1</Code>
+					<Unit Class="LengthUnits">METER</Unit>
+				</PhysicalWidth>
+				<PhysicalHeight Class="CodeUnitValue">
+					<Code>1</Code>
+					<Unit Class="LengthUnits">METER</Unit>
+				</PhysicalHeight>
+			</AgentProperties>
+			<EnvironmentProperties>
+					<EnableSteps>false</EnableSteps>
+					<StepDurationCode Class="CodeUnitValue">
+						<Code>1.0</Code>
+						<Unit Class="TimeUnits">SECOND</Unit>
+					</StepDurationCode>
+					<SpaceType>CONTINUOUS</SpaceType>
+					<WidthCode>1600</WidthCode>
+					<HeightCode>1000</HeightCode>
+					<ZHeightCode>0</ZHeightCode>
+					<ColumnsCountCode>100</ColumnsCountCode>
+					<RowsCountCode>100</RowsCountCode>
+					<NeigborhoodType>MOORE</NeigborhoodType>
+					<LayoutType>USER_DEF</LayoutType>
+					<NetworkType>USER_DEF</NetworkType>
+					<ConnectionsPerAgentCode>2</ConnectionsPerAgentCode>
+					<ConnectionsRangeCode>50</ConnectionsRangeCode>
+					<NeighborLinkFractionCode>0.95</NeighborLinkFractionCode>
+					<MCode>10</MCode>
+			</EnvironmentProperties>
+			<DatasetsCreationProperties>
+				<AutoCreate>true</AutoCreate>
+					<OccurrenceAtTime>true</OccurrenceAtTime>
+					<OccurrenceDate>1785484800000</OccurrenceDate>
+					<OccurrenceTime Class="CodeUnitValue">
+						<Code>0</Code>
+						<Unit Class="TimeUnits">SECOND</Unit>
+					</OccurrenceTime>
+					<RecurrenceCode Class="CodeUnitValue">
+						<Code>1</Code>
+						<Unit Class="TimeUnits">SECOND</Unit>
+					</RecurrenceCode>
+			</DatasetsCreationProperties>
+			<ScaleRuler>
+				<Id>1785476509922</Id>
+				<Name>scale</Name>
+				<X>0</X><Y>-150</Y>
+				<PublicFlag>false</PublicFlag>
+				<PresentationFlag>false</PresentationFlag>
+				<ShowLabel>false</ShowLabel>
+				<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+				<Length>100</Length>
+				<Rotation>0</Rotation>
+				<ScaleType>BASED_ON_LENGTH</ScaleType>
+				<ModelLength>7.142857142857143</ModelLength>
+				<LengthUnits>METER</LengthUnits>
+				<Scale>14.0</Scale>
+				<InheritedFromParentAgentType>false</InheritedFromParentAgentType>
+			</ScaleRuler>
+			<CurrentLevel>1785476509926</CurrentLevel>
+			<ConnectionsId>1785476509920</ConnectionsId>
+			<Connectors>
+				<Connector><Id>1795238580574</Id><Name>connector_1795238580575</Name><X>360.0</X><Y>460.0</Y><Label><X>10</X><Y>0</Y></Label><PublicFlag>false</PublicFlag><PresentationFlag>true</PresentationFlag><ShowLabel>false</ShowLabel><SourceEmbeddedObjectReference><PackageName>des_9_20aa47</PackageName><ClassName>Main</ClassName><ItemName>op_process_0_seize</ItemName></SourceEmbeddedObjectReference><SourceConnectableItemReference><PackageName>com.anylogic.libraries.processmodeling</PackageName><ClassName>Seize</ClassName><ItemName>out</ItemName></SourceConnectableItemReference><TargetEmbeddedObjectReference><PackageName>des_9_20aa47</PackageName><ClassName>Main</ClassName><ItemName>op_process_0_delay</ItemName></TargetEmbeddedObjectReference><TargetConnectableItemReference><PackageName>com.anylogic.libraries.processmodeling</PackageName><ClassName>Delay</ClassName><ItemName>in</ItemName></TargetConnectableItemReference><Points><Point><X>0</X><Y>0</Y></Point><Point><X>70.0</X><Y>0.0</Y></Point></Points></Connector><Connector><Id>1795238580576</Id><Name>connector_1795238580577</Name><X>470.0</X><Y>460.0</Y><Label><X>10</X><Y>0</Y></Label><PublicFlag>false</PublicFlag><PresentationFlag>true</PresentationFlag><ShowLabel>false</ShowLabel><SourceEmbeddedObjectReference><PackageName>des_9_20aa47</PackageName><ClassName>Main</ClassName><ItemName>op_process_0_delay</ItemName></SourceEmbeddedObjectReference><SourceConnectableItemReference><PackageName>com.anylogic.libraries.processmodeling</PackageName><ClassName>Delay</ClassName><ItemName>out</ItemName></SourceConnectableItemReference><TargetEmbeddedObjectReference><PackageName>des_9_20aa47</PackageName><ClassName>Main</ClassName><ItemName>op_process_0_release</ItemName></TargetEmbeddedObjectReference><TargetConnectableItemReference><PackageName>com.anylogic.libraries.processmodeling</PackageName><ClassName>Release</ClassName><ItemName>in</ItemName></TargetConnectableItemReference><Points><Point><X>0</X><Y>0</Y></Point><Point><X>70.0</X><Y>0.0</Y></Point></Points></Connector><Connector><Id>1795238580578</Id><Name>connector_1795238580579</Name><X>250.0</X><Y>460.0</Y><Label><X>10</X><Y>0</Y></Label><PublicFlag>false</PublicFlag><PresentationFlag>true</PresentationFlag><ShowLabel>false</ShowLabel><SourceEmbeddedObjectReference><PackageName>des_9_20aa47</PackageName><ClassName>Main</ClassName><ItemName>op_source_0</ItemName></SourceEmbeddedObjectReference><SourceConnectableItemReference><PackageName>com.anylogic.libraries.processmodeling</PackageName><ClassName>Source</ClassName><ItemName>out</ItemName></SourceConnectableItemReference><TargetEmbeddedObjectReference><PackageName>des_9_20aa47</PackageName><ClassName>Main</ClassName><ItemName>op_process_0_seize</ItemName></TargetEmbeddedObjectReference><TargetConnectableItemReference><PackageName>com.anylogic.libraries.processmodeling</PackageName><ClassName>Seize</ClassName><ItemName>in</ItemName></TargetConnectableItemReference><Points><Point><X>0</X><Y>0</Y></Point><Point><X>70.0</X><Y>0.0</Y></Point></Points></Connector><Connector><Id>1795238580580</Id><Name>connector_1795238580581</Name><X>700.0</X><Y>460.0</Y><Label><X>10</X><Y>0</Y></Label><PublicFlag>false</PublicFlag><PresentationFlag>true</PresentationFlag><ShowLabel>false</ShowLabel><SourceEmbeddedObjectReference><PackageName>des_9_20aa47</PackageName><ClassName>Main</ClassName><ItemName>op_convey_0_queue</ItemName></SourceEmbeddedObjectReference><SourceConnectableItemReference><PackageName>com.anylogic.libraries.processmodeling</PackageName><ClassName>Queue</ClassName><ItemName>out</ItemName></SourceConnectableItemReference><TargetEmbeddedObjectReference><PackageName>des_9_20aa47</PackageName><ClassName>Main</ClassName><ItemName>op_convey_0</ItemName></TargetEmbeddedObjectReference><TargetConnectableItemReference><PackageName>com.anylogic.libraries.material_handling</PackageName><ClassName>Convey</ClassName><ItemName>in</ItemName></TargetConnectableItemReference><Points><Point><X>0</X><Y>0</Y></Point><Point><X>60.0</X><Y>0.0</Y></Point></Points></Connector><Connector><Id>1795238580582</Id><Name>connector_1795238580583</Name><X>580.0</X><Y>460.0</Y><Label><X>10</X><Y>0</Y></Label><PublicFlag>false</PublicFlag><PresentationFlag>true</PresentationFlag><ShowLabel>false</ShowLabel><SourceEmbeddedObjectReference><PackageName>des_9_20aa47</PackageName><ClassName>Main</ClassName><ItemName>op_process_0_release</ItemName></SourceEmbeddedObjectReference><SourceConnectableItemReference><PackageName>com.anylogic.libraries.processmodeling</PackageName><ClassName>Release</ClassName><ItemName>out</ItemName></SourceConnectableItemReference><TargetEmbeddedObjectReference><PackageName>des_9_20aa47</PackageName><ClassName>Main</ClassName><ItemName>op_convey_0_queue</ItemName></TargetEmbeddedObjectReference><TargetConnectableItemReference><PackageName>com.anylogic.libraries.processmodeling</PackageName><ClassName>Queue</ClassName><ItemName>in</ItemName></TargetConnectableItemReference><Points><Point><X>0</X><Y>0</Y></Point><Point><X>80.0</X><Y>0.0</Y></Point></Points></Connector><Connector><Id>1795238580584</Id><Name>connector_1795238580585</Name><X>900.0</X><Y>460.0</Y><Label><X>10</X><Y>0</Y></Label><PublicFlag>false</PublicFlag><PresentationFlag>true</PresentationFlag><ShowLabel>false</ShowLabel><SourceEmbeddedObjectReference><PackageName>des_9_20aa47</PackageName><ClassName>Main</ClassName><ItemName>op_process_1_seize</ItemName></SourceEmbeddedObjectReference><SourceConnectableItemReference><PackageName>com.anylogic.libraries.processmodeling</PackageName><ClassName>Seize</ClassName><ItemName>out</ItemName></SourceConnectableItemReference><TargetEmbeddedObjectReference><PackageName>des_9_20aa47</PackageName><ClassName>Main</ClassName><ItemName>op_process_1_delay</ItemName></TargetEmbeddedObjectReference><TargetConnectableItemReference><PackageName>com.anylogic.libraries.processmodeling</PackageName><ClassName>Delay</ClassName><ItemName>in</ItemName></TargetConnectableItemReference><Points><Point><X>0</X><Y>0</Y></Point><Point><X>70.0</X><Y>0.0</Y></Point></Points></Connector><Connector><Id>1795238580586</Id><Name>connector_1795238580587</Name><X>1010.0</X><Y>460.0</Y><Label><X>10</X><Y>0</Y></Label><PublicFlag>false</PublicFlag><PresentationFlag>true</PresentationFlag><ShowLabel>false</ShowLabel><SourceEmbeddedObjectReference><PackageName>des_9_20aa47</PackageName><ClassName>Main</ClassName><ItemName>op_process_1_delay</ItemName></SourceEmbeddedObjectReference><SourceConnectableItemReference><PackageName>com.anylogic.libraries.processmodeling</PackageName><ClassName>Delay</ClassName><ItemName>out</ItemName></SourceConnectableItemReference><TargetEmbeddedObjectReference><PackageName>des_9_20aa47</PackageName><ClassName>Main</ClassName><ItemName>op_process_1_release</ItemName></TargetEmbeddedObjectReference><TargetConnectableItemReference><PackageName>com.anylogic.libraries.processmodeling</PackageName><ClassName>Release</ClassName><ItemName>in</ItemName></TargetConnectableItemReference><Points><Point><X>0</X><Y>0</Y></Point><Point><X>70.0</X><Y>0.0</Y></Point></Points></Connector><Connector><Id>1795238580588</Id><Name>connector_1795238580589</Name><X>800.0</X><Y>460.0</Y><Label><X>10</X><Y>0</Y></Label><PublicFlag>false</PublicFlag><PresentationFlag>true</PresentationFlag><ShowLabel>false</ShowLabel><SourceEmbeddedObjectReference><PackageName>des_9_20aa47</PackageName><ClassName>Main</ClassName><ItemName>op_convey_0</ItemName></SourceEmbeddedObjectReference><SourceConnectableItemReference><PackageName>com.anylogic.libraries.material_handling</PackageName><ClassName>Convey</ClassName><ItemName>out</ItemName></SourceConnectableItemReference><TargetEmbeddedObjectReference><PackageName>des_9_20aa47</PackageName><ClassName>Main</ClassName><ItemName>op_process_1_seize</ItemName></TargetEmbeddedObjectReference><TargetConnectableItemReference><PackageName>com.anylogic.libraries.processmodeling</PackageName><ClassName>Seize</ClassName><ItemName>in</ItemName></TargetConnectableItemReference><Points><Point><X>0</X><Y>0</Y></Point><Point><X>60.0</X><Y>0.0</Y></Point></Points></Connector><Connector><Id>1795238580590</Id><Name>connector_1795238580591</Name><X>1240.0</X><Y>460.0</Y><Label><X>10</X><Y>0</Y></Label><PublicFlag>false</PublicFlag><PresentationFlag>true</PresentationFlag><ShowLabel>false</ShowLabel><SourceEmbeddedObjectReference><PackageName>des_9_20aa47</PackageName><ClassName>Main</ClassName><ItemName>op_convey_1_queue</ItemName></SourceEmbeddedObjectReference><SourceConnectableItemReference><PackageName>com.anylogic.libraries.processmodeling</PackageName><ClassName>Queue</ClassName><ItemName>out</ItemName></SourceConnectableItemReference><TargetEmbeddedObjectReference><PackageName>des_9_20aa47</PackageName><ClassName>Main</ClassName><ItemName>op_convey_1</ItemName></TargetEmbeddedObjectReference><TargetConnectableItemReference><PackageName>com.anylogic.libraries.material_handling</PackageName><ClassName>Convey</ClassName><ItemName>in</ItemName></TargetConnectableItemReference><Points><Point><X>0</X><Y>0</Y></Point><Point><X>60.0</X><Y>0.0</Y></Point></Points></Connector><Connector><Id>1795238580592</Id><Name>connector_1795238580593</Name><X>1120.0</X><Y>460.0</Y><Label><X>10</X><Y>0</Y></Label><PublicFlag>false</PublicFlag><PresentationFlag>true</PresentationFlag><ShowLabel>false</ShowLabel><SourceEmbeddedObjectReference><PackageName>des_9_20aa47</PackageName><ClassName>Main</ClassName><ItemName>op_process_1_release</ItemName></SourceEmbeddedObjectReference><SourceConnectableItemReference><PackageName>com.anylogic.libraries.processmodeling</PackageName><ClassName>Release</ClassName><ItemName>out</ItemName></SourceConnectableItemReference><TargetEmbeddedObjectReference><PackageName>des_9_20aa47</PackageName><ClassName>Main</ClassName><ItemName>op_convey_1_queue</ItemName></TargetEmbeddedObjectReference><TargetConnectableItemReference><PackageName>com.anylogic.libraries.processmodeling</PackageName><ClassName>Queue</ClassName><ItemName>in</ItemName></TargetConnectableItemReference><Points><Point><X>0</X><Y>0</Y></Point><Point><X>80.0</X><Y>0.0</Y></Point></Points></Connector><Connector><Id>1795238580594</Id><Name>connector_1795238580595</Name><X>1340.0</X><Y>460.0</Y><Label><X>10</X><Y>0</Y></Label><PublicFlag>false</PublicFlag><PresentationFlag>true</PresentationFlag><ShowLabel>false</ShowLabel><SourceEmbeddedObjectReference><PackageName>des_9_20aa47</PackageName><ClassName>Main</ClassName><ItemName>op_convey_1</ItemName></SourceEmbeddedObjectReference><SourceConnectableItemReference><PackageName>com.anylogic.libraries.material_handling</PackageName><ClassName>Convey</ClassName><ItemName>out</ItemName></SourceConnectableItemReference><TargetEmbeddedObjectReference><PackageName>des_9_20aa47</PackageName><ClassName>Main</ClassName><ItemName>op_sink_0</ItemName></TargetEmbeddedObjectReference><TargetConnectableItemReference><PackageName>com.anylogic.libraries.processmodeling</PackageName><ClassName>Sink</ClassName><ItemName>in</ItemName></TargetConnectableItemReference><Points><Point><X>0</X><Y>0</Y></Point><Point><X>60.0</X><Y>0.0</Y></Point></Points></Connector></Connectors>
+			<AgentLinks>
+				<AgentLink>
+					<Id>1785476509920</Id>
+					<Name>connections</Name>
+					<X>50</X><Y>-50</Y>
+					<Label><X>15</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<HandleReceiveInConnections>false</HandleReceiveInConnections>
+					<AgentLinkType>COLLECTION_OF_LINKS</AgentLinkType>
+					<AgentLinkBidirectional>true</AgentLinkBidirectional>
+					<MessageType>Object</MessageType>
+					<LineStyle>SOLID</LineStyle>
+					<LineWidth>1</LineWidth>
+					<LineColor>-16777216</LineColor>
+					<LineZOrder>UNDER_AGENTS</LineZOrder>
+					<LineArrow>NONE</LineArrow>
+					<LineArrowPosition>END</LineArrowPosition>
+				</AgentLink>
+			</AgentLinks>
+
+			<EmbeddedObjects>
+				<EmbeddedObject>
+					<Id>1795238580560</Id>
+					<Name>r_decl_c0f7e53cd6</Name>
+					<X>30.0</X><Y>460.0</Y>
+					<Label><X>-15.0</X><Y>-25.0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<ActiveObjectClass>
+						<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+						<ClassName>ResourcePool</ClassName>
+					</ActiveObjectClass>
+					<GenericParameterSubstitute>
+						<GenericParameterSubstituteReference>
+							<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+							<ClassName>ResourcePool</ClassName>
+							<ItemName>1412336243135</ItemName>
+						</GenericParameterSubstituteReference>
+					</GenericParameterSubstitute>
+					<Parameters>
+						<Parameter>
+							<Name>capacity</Name>
+							<Value Class="CodeValue"><Code>2</Code></Value></Parameter>
+						<Parameter>
+							<Name>onNewUnit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onSeize</Name>
+							</Parameter>
+						<Parameter>
+							<Name>onRelease</Name>
+						</Parameter>
+						<Parameter>
+							<Name>forceStatisticsCollection</Name>
+						</Parameter>
+						<Parameter>
+							<Name>capacityDefinitionType</Name>
+						</Parameter>
+						<Parameter>
+							<Name>capacitySchedule</Name>
+						</Parameter>
+						<Parameter>
+							<Name>capacityScheduleOnOff</Name>
+						</Parameter>
+						<Parameter>
+							<Name>capacityOnValue</Name>
+						</Parameter>
+						<Parameter>
+							<Name>type</Name>
+							<Value Class="CodeValue"><Code>self.RESOURCE_STATIC</Code></Value></Parameter>
+						<Parameter>
+							<Name>capacityBasedOnAttractors</Name>
+						</Parameter>
+						<Parameter>
+							<Name>shiftGroupSchedules</Name>
+						</Parameter>
+						<Parameter>
+							<Name>shiftGroupSizes</Name>
+						</Parameter>
+						<Parameter>
+							<Name>shiftGroupsPlan</Name>
+						</Parameter>
+						<Parameter>
+							<Name>speed</Name>
+						</Parameter>
+						<Parameter>
+							<Name>homeLocationType</Name>
+						</Parameter>
+						<Parameter>
+							<Name>homeNode</Name>
+						</Parameter>
+						<Parameter>
+							<Name>homeNodes</Name>
+						<Value Class="CodeValue"><Code>{ n_place_0 }</Code></Value></Parameter>
+						<Parameter>
+							<Name>endOfShiftTaskPriority</Name>
+						</Parameter>
+						<Parameter>
+							<Name>endOfShiftTaskPreemptionPolicy</Name>
+						</Parameter>
+						<Parameter>
+							<Name>endOfShiftTaskMayPreemptOtherTasks</Name>
+						</Parameter>
+						<Parameter>
+							<Name>enableBreaks</Name>
+						</Parameter>
+						<Parameter>
+							<Name>breaksSchedule</Name>
+						</Parameter>
+						<Parameter>
+							<Name>breakTaskPriority</Name>
+						</Parameter>
+						<Parameter>
+							<Name>breakTaskMayPreemptOtherTasks</Name>
+						</Parameter>
+						<Parameter>
+							<Name>breakTaskPreemptionPolicy</Name>
+						</Parameter>
+						<Parameter>
+							<Name>breakUsageState</Name>
+						</Parameter>
+						<Parameter>
+							<Name>enableFailuresRepairs</Name>
+						</Parameter>
+						<Parameter>
+							<Name>initialTimeToFailure</Name>
+						</Parameter>
+						<Parameter>
+							<Name>timeBetweenFailures</Name>
+						</Parameter>
+						<Parameter>
+							<Name>repairType</Name>
+						</Parameter>
+						<Parameter>
+							<Name>repairTime</Name>
+						</Parameter>
+						<Parameter>
+							<Name>repairTaskStart</Name>
+						</Parameter>
+						<Parameter>
+							<Name>repairUsageState</Name>
+						</Parameter>
+						<Parameter>
+							<Name>enableMaintenance</Name>
+						</Parameter>
+						<Parameter>
+							<Name>initialTimeToMaintenance</Name>
+						</Parameter>
+						<Parameter>
+							<Name>timeBetweenMaintenances</Name>
+						</Parameter>
+						<Parameter>
+							<Name>maintenanceTaskPriority</Name>
+						</Parameter>
+						<Parameter>
+							<Name>maintenanceTaskMayPreemptOtherTasks</Name>
+						</Parameter>
+						<Parameter>
+							<Name>maintenanceType</Name>
+						</Parameter>
+						<Parameter>
+							<Name>maintenanceTime</Name>
+						</Parameter>
+						<Parameter>
+							<Name>maintenanceTaskStart</Name>
+						</Parameter>
+						<Parameter>
+							<Name>maintenanceUsageState</Name>
+						</Parameter>
+						<Parameter>
+							<Name>enableCustomTasks</Name>
+						</Parameter>
+						<Parameter>
+							<Name>customTasks</Name>
+						</Parameter>
+						<Parameter>
+							<Name>addToCustomPopulation</Name>
+						</Parameter>
+						<Parameter>
+							<Name>population</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onDestroyUnit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onWrapUp</Name>
+						</Parameter>
+						<Parameter>
+							<Name>showDefaultAnimationStatic</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onBreakStart</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onBreakEnd</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onBreakTerminated</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onFailure</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onRepair</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onMaintenanceStart</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onMaintenanceEnd</Name>
+						</Parameter>
+						<Parameter>
+							<Name>destroyExcessUnits</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onUnitStateChange</Name>
+						</Parameter>
+					<Parameter><Name>newUnit</Name><Value Class="EntityCodeValue"><IsAgentEntity>true</IsAgentEntity><EntityEmbeddedObject><ActiveObjectClass><PackageName>des_9_20aa47</PackageName><ClassName>Machine</ClassName></ActiveObjectClass><GenericParameterSubstitute><GenericParameterSubstituteReference><PackageName>des_9_20aa47</PackageName><ClassName>Machine</ClassName><ItemName>1795238580608</ItemName></GenericParameterSubstituteReference></GenericParameterSubstitute><Parameters/><ReplicationFlag>true</ReplicationFlag><Replication Class="CodeValue"><Code>100</Code></Replication><CollectionType>ARRAY_LIST_BASED</CollectionType><InitialSpeedCode Class="CodeUnitValue"><Code>10</Code><Unit Class="SpeedUnits">MPS</Unit></InitialSpeedCode><InitialLocationType>AT_ANIMATION_POSITION</InitialLocationType><XCode Class="CodeValue"><Code>0</Code></XCode><YCode Class="CodeValue"><Code>0</Code></YCode><ZCode Class="CodeValue"><Code>0</Code></ZCode><ColumnCode Class="CodeValue"><Code>0</Code></ColumnCode><RowCode Class="CodeValue"><Code>0</Code></RowCode><LatitudeCode Class="CodeValue"><Code>0</Code></LatitudeCode><LongitudeCode Class="CodeValue"><Code>0</Code></LongitudeCode><LocationNameCode Class="CodeValue"><Code>""</Code></LocationNameCode><InitializationType>LOAD_FROM_DATABASE</InitializationType><InitializationDatabaseTableQuery><TableReference/></InitializationDatabaseTableQuery><InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType><QuantityColumn/></EntityEmbeddedObject></Value></Parameter></Parameters>
+					<ReplicationFlag>false</ReplicationFlag>
+					<Replication Class="CodeValue">
+						<Code>100</Code>
+					</Replication>
+					<CollectionType>ARRAY_LIST_BASED</CollectionType>
+					<InitialSpeedCode Class="CodeUnitValue">
+						<Code>10</Code>
+						<Unit Class="SpeedUnits">MPS</Unit>
+					</InitialSpeedCode>
+					<InitialLocationType>AT_ANIMATION_POSITION</InitialLocationType>
+					<XCode Class="CodeValue">
+						<Code>0</Code>
+					</XCode>
+					<YCode Class="CodeValue">
+						<Code>0</Code>
+					</YCode>
+					<ZCode Class="CodeValue">
+						<Code>0</Code>
+					</ZCode>
+					<ColumnCode Class="CodeValue">
+						<Code>0</Code>
+					</ColumnCode>
+					<RowCode Class="CodeValue">
+						<Code>0</Code>
+					</RowCode>
+					<LatitudeCode Class="CodeValue">
+						<Code>0</Code>
+					</LatitudeCode>
+					<LongitudeCode Class="CodeValue">
+						<Code>0</Code>
+					</LongitudeCode>
+					<LocationNameCode Class="CodeValue">
+						<Code>""</Code>
+					</LocationNameCode>
+					<InitializationType>SPECIFIED_NUMBER</InitializationType>
+					<InitializationDatabaseTableQuery>
+						<TableReference>
+						</TableReference>
+					</InitializationDatabaseTableQuery>
+					<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+					<QuantityColumn>
+					</QuantityColumn>
+				</EmbeddedObject><EmbeddedObject>
+					<Id>1795238580561</Id>
+					<Name>r_decl_0c0eba48dd</Name>
+					<X>30.0</X><Y>520.0</Y>
+					<Label><X>-15.0</X><Y>-25.0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<ActiveObjectClass>
+						<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+						<ClassName>ResourcePool</ClassName>
+					</ActiveObjectClass>
+					<GenericParameterSubstitute>
+						<GenericParameterSubstituteReference>
+							<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+							<ClassName>ResourcePool</ClassName>
+							<ItemName>1412336243135</ItemName>
+						</GenericParameterSubstituteReference>
+					</GenericParameterSubstitute>
+					<Parameters>
+						<Parameter>
+							<Name>capacity</Name>
+							<Value Class="CodeValue"><Code>3</Code></Value></Parameter>
+						<Parameter>
+							<Name>onNewUnit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onSeize</Name>
+							</Parameter>
+						<Parameter>
+							<Name>onRelease</Name>
+						</Parameter>
+						<Parameter>
+							<Name>forceStatisticsCollection</Name>
+						</Parameter>
+						<Parameter>
+							<Name>capacityDefinitionType</Name>
+						</Parameter>
+						<Parameter>
+							<Name>capacitySchedule</Name>
+						</Parameter>
+						<Parameter>
+							<Name>capacityScheduleOnOff</Name>
+						</Parameter>
+						<Parameter>
+							<Name>capacityOnValue</Name>
+						</Parameter>
+						<Parameter>
+							<Name>type</Name>
+							<Value Class="CodeValue"><Code>self.RESOURCE_STATIC</Code></Value></Parameter>
+						<Parameter>
+							<Name>capacityBasedOnAttractors</Name>
+						</Parameter>
+						<Parameter>
+							<Name>shiftGroupSchedules</Name>
+						</Parameter>
+						<Parameter>
+							<Name>shiftGroupSizes</Name>
+						</Parameter>
+						<Parameter>
+							<Name>shiftGroupsPlan</Name>
+						</Parameter>
+						<Parameter>
+							<Name>speed</Name>
+						</Parameter>
+						<Parameter>
+							<Name>homeLocationType</Name>
+						</Parameter>
+						<Parameter>
+							<Name>homeNode</Name>
+						</Parameter>
+						<Parameter>
+							<Name>homeNodes</Name>
+						<Value Class="CodeValue"><Code>{ n_place_1 }</Code></Value></Parameter>
+						<Parameter>
+							<Name>endOfShiftTaskPriority</Name>
+						</Parameter>
+						<Parameter>
+							<Name>endOfShiftTaskPreemptionPolicy</Name>
+						</Parameter>
+						<Parameter>
+							<Name>endOfShiftTaskMayPreemptOtherTasks</Name>
+						</Parameter>
+						<Parameter>
+							<Name>enableBreaks</Name>
+						</Parameter>
+						<Parameter>
+							<Name>breaksSchedule</Name>
+						</Parameter>
+						<Parameter>
+							<Name>breakTaskPriority</Name>
+						</Parameter>
+						<Parameter>
+							<Name>breakTaskMayPreemptOtherTasks</Name>
+						</Parameter>
+						<Parameter>
+							<Name>breakTaskPreemptionPolicy</Name>
+						</Parameter>
+						<Parameter>
+							<Name>breakUsageState</Name>
+						</Parameter>
+						<Parameter>
+							<Name>enableFailuresRepairs</Name>
+						</Parameter>
+						<Parameter>
+							<Name>initialTimeToFailure</Name>
+						</Parameter>
+						<Parameter>
+							<Name>timeBetweenFailures</Name>
+						</Parameter>
+						<Parameter>
+							<Name>repairType</Name>
+						</Parameter>
+						<Parameter>
+							<Name>repairTime</Name>
+						</Parameter>
+						<Parameter>
+							<Name>repairTaskStart</Name>
+						</Parameter>
+						<Parameter>
+							<Name>repairUsageState</Name>
+						</Parameter>
+						<Parameter>
+							<Name>enableMaintenance</Name>
+						</Parameter>
+						<Parameter>
+							<Name>initialTimeToMaintenance</Name>
+						</Parameter>
+						<Parameter>
+							<Name>timeBetweenMaintenances</Name>
+						</Parameter>
+						<Parameter>
+							<Name>maintenanceTaskPriority</Name>
+						</Parameter>
+						<Parameter>
+							<Name>maintenanceTaskMayPreemptOtherTasks</Name>
+						</Parameter>
+						<Parameter>
+							<Name>maintenanceType</Name>
+						</Parameter>
+						<Parameter>
+							<Name>maintenanceTime</Name>
+						</Parameter>
+						<Parameter>
+							<Name>maintenanceTaskStart</Name>
+						</Parameter>
+						<Parameter>
+							<Name>maintenanceUsageState</Name>
+						</Parameter>
+						<Parameter>
+							<Name>enableCustomTasks</Name>
+						</Parameter>
+						<Parameter>
+							<Name>customTasks</Name>
+						</Parameter>
+						<Parameter>
+							<Name>addToCustomPopulation</Name>
+						</Parameter>
+						<Parameter>
+							<Name>population</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onDestroyUnit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onWrapUp</Name>
+						</Parameter>
+						<Parameter>
+							<Name>showDefaultAnimationStatic</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onBreakStart</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onBreakEnd</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onBreakTerminated</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onFailure</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onRepair</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onMaintenanceStart</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onMaintenanceEnd</Name>
+						</Parameter>
+						<Parameter>
+							<Name>destroyExcessUnits</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onUnitStateChange</Name>
+						</Parameter>
+					<Parameter><Name>newUnit</Name><Value Class="EntityCodeValue"><IsAgentEntity>true</IsAgentEntity><EntityEmbeddedObject><ActiveObjectClass><PackageName>des_9_20aa47</PackageName><ClassName>FinishingMachine</ClassName></ActiveObjectClass><GenericParameterSubstitute><GenericParameterSubstituteReference><PackageName>des_9_20aa47</PackageName><ClassName>FinishingMachine</ClassName><ItemName>1795238580613</ItemName></GenericParameterSubstituteReference></GenericParameterSubstitute><Parameters/><ReplicationFlag>true</ReplicationFlag><Replication Class="CodeValue"><Code>100</Code></Replication><CollectionType>ARRAY_LIST_BASED</CollectionType><InitialSpeedCode Class="CodeUnitValue"><Code>10</Code><Unit Class="SpeedUnits">MPS</Unit></InitialSpeedCode><InitialLocationType>AT_ANIMATION_POSITION</InitialLocationType><XCode Class="CodeValue"><Code>0</Code></XCode><YCode Class="CodeValue"><Code>0</Code></YCode><ZCode Class="CodeValue"><Code>0</Code></ZCode><ColumnCode Class="CodeValue"><Code>0</Code></ColumnCode><RowCode Class="CodeValue"><Code>0</Code></RowCode><LatitudeCode Class="CodeValue"><Code>0</Code></LatitudeCode><LongitudeCode Class="CodeValue"><Code>0</Code></LongitudeCode><LocationNameCode Class="CodeValue"><Code>""</Code></LocationNameCode><InitializationType>LOAD_FROM_DATABASE</InitializationType><InitializationDatabaseTableQuery><TableReference/></InitializationDatabaseTableQuery><InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType><QuantityColumn/></EntityEmbeddedObject></Value></Parameter></Parameters>
+					<ReplicationFlag>false</ReplicationFlag>
+					<Replication Class="CodeValue">
+						<Code>100</Code>
+					</Replication>
+					<CollectionType>ARRAY_LIST_BASED</CollectionType>
+					<InitialSpeedCode Class="CodeUnitValue">
+						<Code>10</Code>
+						<Unit Class="SpeedUnits">MPS</Unit>
+					</InitialSpeedCode>
+					<InitialLocationType>AT_ANIMATION_POSITION</InitialLocationType>
+					<XCode Class="CodeValue">
+						<Code>0</Code>
+					</XCode>
+					<YCode Class="CodeValue">
+						<Code>0</Code>
+					</YCode>
+					<ZCode Class="CodeValue">
+						<Code>0</Code>
+					</ZCode>
+					<ColumnCode Class="CodeValue">
+						<Code>0</Code>
+					</ColumnCode>
+					<RowCode Class="CodeValue">
+						<Code>0</Code>
+					</RowCode>
+					<LatitudeCode Class="CodeValue">
+						<Code>0</Code>
+					</LatitudeCode>
+					<LongitudeCode Class="CodeValue">
+						<Code>0</Code>
+					</LongitudeCode>
+					<LocationNameCode Class="CodeValue">
+						<Code>""</Code>
+					</LocationNameCode>
+					<InitializationType>SPECIFIED_NUMBER</InitializationType>
+					<InitializationDatabaseTableQuery>
+						<TableReference>
+						</TableReference>
+					</InitializationDatabaseTableQuery>
+					<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+					<QuantityColumn>
+					</QuantityColumn>
+				</EmbeddedObject><EmbeddedObject>
+					<Id>1795238580562</Id>
+					<Name>op_source_0</Name>
+					<X>220.0</X><Y>450.0</Y>
+					<Label><X>-15.0</X><Y>-15.0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<ActiveObjectClass>
+						<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+						<ClassName>Source</ClassName>
+					</ActiveObjectClass>
+					<GenericParameterSubstitute>
+						<GenericParameterSubstituteReference>
+							<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+							<ClassName>Source</ClassName>
+							<ItemName>1412336242928</ItemName>
+						</GenericParameterSubstituteReference>
+					</GenericParameterSubstitute>
+					<Parameters>
+						<Parameter>
+							<Name>arrivalType</Name>
+						<Value Class="CodeValue"><Code>self.INTERARRIVAL_TIME</Code></Value></Parameter>
+						<Parameter>
+							<Name>rate</Name>
+						<Value Class="CodeUnitValue"><Code>1.0</Code><Unit Class="RateUnits">PER_SECOND</Unit></Value></Parameter>
+						<Parameter>
+							<Name>interarrivalTime</Name>
+						<Value Class="CodeUnitValue"><Code>1</Code><Unit Class="TimeUnits">SECOND</Unit></Value></Parameter>
+						<Parameter>
+							<Name>firstArrivalMode</Name>
+						<Value Class="CodeValue"><Code>self.AT_START</Code></Value></Parameter>
+						<Parameter>
+							<Name>firstArrivalTime</Name>
+						<Value Class="CodeUnitValue"><Code>0</Code><Unit Class="TimeUnits">SECOND</Unit></Value></Parameter>
+						<Parameter>
+							<Name>rateSchedule</Name>
+						</Parameter>
+						<Parameter>
+							<Name>modifyRate</Name>
+						</Parameter>
+						<Parameter>
+							<Name>rateExpression</Name>
+						</Parameter>
+						<Parameter>
+							<Name>arrivalSchedule</Name>
+						</Parameter>
+						<Parameter>
+							<Name>setAgentParametersFromDB</Name>
+						</Parameter>
+						<Parameter>
+							<Name>databaseTable</Name>
+						</Parameter>
+						<Parameter>
+							<Name>arrivalDate</Name>
+						</Parameter>
+						<Parameter>
+							<Name>multipleEntitiesPerArrival</Name>
+						<Value Class="CodeValue"><Code>true</Code></Value></Parameter>
+						<Parameter>
+							<Name>entitiesPerArrival</Name>
+						<Value Class="CodeValue"><Code>9</Code></Value></Parameter>
+						<Parameter>
+							<Name>limitArrivals</Name>
+							<Value Class="CodeValue"><Code>true</Code></Value></Parameter>
+						<Parameter>
+							<Name>maxArrivals</Name>
+							<Value Class="CodeValue"><Code>1</Code></Value></Parameter>
+						<Parameter>
+							<Name>locationType</Name>
+							<Value Class="CodeValue"><Code>self.LOCATION_NODE</Code></Value></Parameter>
+						<Parameter>
+							<Name>locationX</Name>
+						</Parameter>
+						<Parameter>
+							<Name>locationY</Name>
+						</Parameter>
+						<Parameter>
+							<Name>locationZ</Name>
+						</Parameter>
+						<Parameter>
+							<Name>locationLatitude</Name>
+						</Parameter>
+						<Parameter>
+							<Name>locationLongitude</Name>
+						</Parameter>
+						<Parameter>
+							<Name>locationGeoPlaceName</Name>
+						</Parameter>
+						<Parameter>
+							<Name>locationXYZInNetwork</Name>
+						</Parameter>
+						<Parameter>
+							<Name>locationNetwork</Name>
+						</Parameter>
+						<Parameter>
+							<Name>locationLevel</Name>
+						</Parameter>
+						<Parameter>
+							<Name>locationNode</Name>
+							<Value Class="CodeValue"><Code>n_place_0</Code></Value></Parameter>
+						<Parameter>
+							<Name>locationAttractor</Name>
+						</Parameter>
+						<Parameter>
+							<Name>speed</Name>
+						</Parameter>
+						<Parameter>
+							<Name>changeDimensions</Name>
+						</Parameter>
+						<Parameter>
+							<Name>length</Name>
+						</Parameter>
+						<Parameter>
+							<Name>width</Name>
+						</Parameter>
+						<Parameter>
+							<Name>height</Name>
+						</Parameter>
+						<Parameter>
+							<Name>enableCustomStartTime</Name>
+						</Parameter>
+						<Parameter>
+							<Name>startTime</Name>
+						</Parameter>
+						<Parameter>
+							<Name>addToCustomPopulation</Name>
+						</Parameter>
+						<Parameter>
+							<Name>population</Name>
+						</Parameter>
+						<Parameter>
+							<Name>pushProtocol</Name>
+						</Parameter>
+						<Parameter>
+							<Name>discardHangingEntities</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onBeforeArrival</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onAtExit</Name>
+						<Value Class="CodeValue"><Code>if (((Material)agent).itemId == 0) ((Material)agent).itemId = ++itemSequence;</Code></Value></Parameter>
+						<Parameter>
+							<Name>onExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onDiscard</Name>
+						</Parameter>
+					<Parameter><Name>newEntity</Name><Value Class="EntityCodeValue"><IsAgentEntity>true</IsAgentEntity><EntityEmbeddedObject><ActiveObjectClass><PackageName>des_9_20aa47</PackageName><ClassName>Material</ClassName></ActiveObjectClass><GenericParameterSubstitute><GenericParameterSubstituteReference><PackageName>des_9_20aa47</PackageName><ClassName>Material</ClassName><ItemName>1795238580603</ItemName></GenericParameterSubstituteReference></GenericParameterSubstitute><Parameters/><ReplicationFlag>true</ReplicationFlag><Replication Class="CodeValue"><Code>100</Code></Replication><CollectionType>ARRAY_LIST_BASED</CollectionType><InitialSpeedCode Class="CodeUnitValue"><Code>10</Code><Unit Class="SpeedUnits">MPS</Unit></InitialSpeedCode><InitialLocationType>AT_ANIMATION_POSITION</InitialLocationType><XCode Class="CodeValue"><Code>0</Code></XCode><YCode Class="CodeValue"><Code>0</Code></YCode><ZCode Class="CodeValue"><Code>0</Code></ZCode><ColumnCode Class="CodeValue"><Code>0</Code></ColumnCode><RowCode Class="CodeValue"><Code>0</Code></RowCode><LatitudeCode Class="CodeValue"><Code>0</Code></LatitudeCode><LongitudeCode Class="CodeValue"><Code>0</Code></LongitudeCode><LocationNameCode Class="CodeValue"><Code>""</Code></LocationNameCode><InitializationType>LOAD_FROM_DATABASE</InitializationType><InitializationDatabaseTableQuery><TableReference/></InitializationDatabaseTableQuery><InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType><QuantityColumn/></EntityEmbeddedObject></Value></Parameter></Parameters>
+					<ReplicationFlag>false</ReplicationFlag>
+					<Replication Class="CodeValue">
+						<Code>100</Code>
+					</Replication>
+					<CollectionType>ARRAY_LIST_BASED</CollectionType>
+					<InitialLocationType>XYZ</InitialLocationType>
+					<ColumnCode Class="CodeValue">
+						<Code>0</Code>
+					</ColumnCode>
+					<RowCode Class="CodeValue">
+						<Code>0</Code>
+					</RowCode>
+					<LocationNameCode Class="CodeValue">
+						<Code>""</Code>
+					</LocationNameCode>
+					<InitializationType>SPECIFIED_NUMBER</InitializationType>
+					<InitializationDatabaseTableQuery>
+						<TableReference>
+						</TableReference>
+					</InitializationDatabaseTableQuery>
+					<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+					<QuantityColumn>
+					</QuantityColumn>
+				</EmbeddedObject><EmbeddedObject>
+					<Id>1795238580563</Id>
+					<Name>op_process_0_seize</Name>
+					<X>320.0</X><Y>440.0</Y>
+					<Label><X>-15.0</X><Y>-5.0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<ActiveObjectClass>
+						<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+						<ClassName>Seize</ClassName>
+					</ActiveObjectClass>
+					<GenericParameterSubstitute>
+						<GenericParameterSubstituteReference>
+							<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+							<ClassName>Seize</ClassName>
+							<ItemName>1412336243147</ItemName>
+						</GenericParameterSubstituteReference>
+					</GenericParameterSubstitute>
+					<Parameters>
+						<Parameter>
+							<Name>resourceSets</Name>
+							<Value Class="CodeValue"><Code>{ { r_decl_c0f7e53cd6 } }</Code></Value></Parameter>
+						<Parameter>
+							<Name>onEnter</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>capacity</Name>
+						</Parameter>
+						<Parameter>
+							<Name>maximumCapacity</Name>
+						</Parameter>
+						<Parameter>
+							<Name>enableTimeout</Name>
+						</Parameter>
+						<Parameter>
+							<Name>timeout</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onExitTimeout</Name>
+						</Parameter>
+						<Parameter>
+							<Name>enablePreemption</Name>
+						</Parameter>
+						<Parameter>
+							<Name>priority</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onExitPreempted</Name>
+						</Parameter>
+						<Parameter>
+							<Name>sendResources</Name>
+							<Value Class="CodeValue"><Code>false</Code></Value></Parameter>
+						<Parameter>
+							<Name>destinationType</Name>
+							<Value Class="CodeValue">
+								<Code>self.DEST_ENTITY</Code>
+							</Value>
+						</Parameter>
+						<Parameter>
+							<Name>destinationNode</Name>
+						</Parameter>
+						<Parameter>
+							<Name>destinationResource</Name>
+						</Parameter>
+						<Parameter>
+							<Name>attachResources</Name>
+							<Value Class="CodeValue"><Code>false</Code></Value></Parameter>
+						<Parameter>
+							<Name>entityLocationQueue</Name>
+						</Parameter>
+						<Parameter>
+							<Name>forceStatisticsCollection</Name>
+						</Parameter>
+						<Parameter>
+							<Name>seizeFromOnePool</Name>
+						<Value Class="CodeValue"><Code>true</Code></Value></Parameter>
+						<Parameter>
+							<Name>resourcePool</Name>
+						<Value Class="CodeValue"><Code>r_decl_c0f7e53cd6</Code></Value></Parameter>
+						<Parameter>
+							<Name>resourceQuantity</Name>
+						</Parameter>
+						<Parameter>
+							<Name>seizePolicy</Name>
+						</Parameter>
+						<Parameter>
+							<Name>destinationAttractor</Name>
+						</Parameter>
+						<Parameter>
+							<Name>destinationX</Name>
+						</Parameter>
+						<Parameter>
+							<Name>destinationY</Name>
+						</Parameter>
+						<Parameter>
+							<Name>destinationZ</Name>
+						</Parameter>
+						<Parameter>
+							<Name>taskMayPreemptOtherTasks</Name>
+						</Parameter>
+						<Parameter>
+							<Name>taskPreemptionPolicy</Name>
+						</Parameter>
+						<Parameter>
+							<Name>terminatedTaskProcessing</Name>
+						</Parameter>
+						<Parameter>
+							<Name>terminatedTasksEnter</Name>
+						</Parameter>
+						<Parameter>
+							<Name>suspendResumeEntities</Name>
+						</Parameter>
+						<Parameter>
+							<Name>customizeResourceChoice</Name>
+						</Parameter>
+						<Parameter>
+							<Name>resourceChoiceCondition</Name>
+						</Parameter>
+						<Parameter>
+							<Name>taskStartBlocksAreConnected</Name>
+						</Parameter>
+						<Parameter>
+							<Name>taskStartBlocks</Name>
+						</Parameter>
+						<Parameter>
+							<Name>pushProtocol</Name>
+						</Parameter>
+						<Parameter>
+							<Name>restoreEntityLocationOnExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onSeizeUnit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onPrepareUnit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onTaskTerminated</Name>
+						</Parameter>
+						<Parameter>
+							<Name>comparison</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onTaskSuspended</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onTaskResumed</Name>
+						</Parameter>
+						<Parameter>
+							<Name>canceledUnitsBehavior</Name>
+						</Parameter>
+						<Parameter>
+							<Name>canceledUnitsRelease</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onRemove</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onUnitFinishedWrapUp</Name>
+							</Parameter>
+						<Parameter>
+							<Name>resourceSelectionMode</Name>
+						</Parameter>
+						<Parameter>
+							<Name>resourceRating</Name>
+						</Parameter>
+						<Parameter>
+							<Name>resourceComparison</Name>
+						</Parameter>
+					<Parameter><Name>queueCapacity</Name><Value Class="CodeValue"><Code>100000</Code></Value></Parameter></Parameters>
+					<ReplicationFlag>false</ReplicationFlag>
+					<Replication Class="CodeValue">
+						<Code>100</Code>
+					</Replication>
+					<CollectionType>ARRAY_LIST_BASED</CollectionType>
+					<InitialSpeedCode Class="CodeUnitValue">
+						<Code>10</Code>
+						<Unit Class="SpeedUnits">MPS</Unit>
+					</InitialSpeedCode>
+					<InitialLocationType>XYZ</InitialLocationType>
+					<XCode Class="CodeValue">
+						<Code>0</Code>
+					</XCode>
+					<YCode Class="CodeValue">
+						<Code>0</Code>
+					</YCode>
+					<ZCode Class="CodeValue">
+						<Code>0</Code>
+					</ZCode>
+					<ColumnCode Class="CodeValue">
+						<Code>0</Code>
+					</ColumnCode>
+					<RowCode Class="CodeValue">
+						<Code>0</Code>
+					</RowCode>
+					<LocationNameCode Class="CodeValue">
+						<Code>""</Code>
+					</LocationNameCode>
+					<InitializationType>SPECIFIED_NUMBER</InitializationType>
+					<InitializationDatabaseTableQuery>
+						<TableReference>
+						</TableReference>
+					</InitializationDatabaseTableQuery>
+					<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+					<QuantityColumn>
+					</QuantityColumn>
+				</EmbeddedObject><EmbeddedObject>
+					<Id>1795238580564</Id>
+					<Name>op_process_0_delay</Name>
+					<X>430.0</X><Y>440.0</Y>
+					<Label><X>-15.0</X><Y>-5.0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<ActiveObjectClass>
+						<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+						<ClassName>Delay</ClassName>
+					</ActiveObjectClass>
+					<GenericParameterSubstitute>
+						<GenericParameterSubstituteReference>
+							<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+							<ClassName>Delay</ClassName>
+							<ItemName>1412336242930</ItemName>
+						</GenericParameterSubstituteReference>
+					</GenericParameterSubstitute>
+					<Parameters>
+						<Parameter>
+							<Name>type</Name>
+							<Value Class="CodeValue"><Code>self.TIMEOUT</Code></Value></Parameter>
+						<Parameter>
+							<Name>delayTime</Name>
+							<Value Class="CodeUnitValue"><Code>7.0</Code><Unit Class="TimeUnits">SECOND</Unit></Value></Parameter>
+						<Parameter>
+							<Name>capacity</Name>
+						<Value Class="CodeValue"><Code>2</Code></Value></Parameter>
+						<Parameter>
+							<Name>maximumCapacity</Name>
+						</Parameter>
+						<Parameter>
+							<Name>entityLocation</Name>
+						<Value Class="CodeValue"><Code>n_place_0</Code></Value></Parameter>
+						<Parameter>
+							<Name>pushProtocol</Name>
+						</Parameter>
+						<Parameter>
+							<Name>restoreEntityLocationOnExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>forceStatisticsCollection</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onEnter</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onAtExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onRemove</Name>
+						</Parameter>
+					</Parameters>
+					<ReplicationFlag>false</ReplicationFlag>
+					<Replication Class="CodeValue">
+						<Code>100</Code>
+					</Replication>
+					<CollectionType>ARRAY_LIST_BASED</CollectionType>
+					<InitialSpeedCode Class="CodeUnitValue">
+						<Code>10</Code>
+						<Unit Class="SpeedUnits">MPS</Unit>
+					</InitialSpeedCode>
+					<InitialLocationType>XYZ</InitialLocationType>
+					<XCode Class="CodeValue">
+						<Code>0</Code>
+					</XCode>
+					<YCode Class="CodeValue">
+						<Code>0</Code>
+					</YCode>
+					<ZCode Class="CodeValue">
+						<Code>0</Code>
+					</ZCode>
+					<ColumnCode Class="CodeValue">
+						<Code>0</Code>
+					</ColumnCode>
+					<RowCode Class="CodeValue">
+						<Code>0</Code>
+					</RowCode>
+					<LocationNameCode Class="CodeValue">
+						<Code>""</Code>
+					</LocationNameCode>
+					<InitializationType>SPECIFIED_NUMBER</InitializationType>
+					<InitializationDatabaseTableQuery>
+						<TableReference>
+						</TableReference>
+					</InitializationDatabaseTableQuery>
+					<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+					<QuantityColumn>
+					</QuantityColumn>
+				</EmbeddedObject><EmbeddedObject>
+					<Id>1795238580565</Id>
+					<Name>op_process_0_release</Name>
+					<X>540.0</X><Y>440.0</Y>
+					<Label><X>-15.0</X><Y>-5.0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<ActiveObjectClass>
+						<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+						<ClassName>Release</ClassName>
+					</ActiveObjectClass>
+					<GenericParameterSubstitute>
+						<GenericParameterSubstituteReference>
+							<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+							<ClassName>Release</ClassName>
+							<ItemName>1412336243154</ItemName>
+						</GenericParameterSubstituteReference>
+					</GenericParameterSubstitute>
+					<Parameters>
+						<Parameter>
+							<Name>releaseMode</Name>
+							<Value Class="CodeValue">
+								<Code>self.SPECIFIED_RESOURCES</Code>
+							</Value>
+						</Parameter>
+						<Parameter>
+							<Name>resources</Name>
+							<Value Class="CodeValue"><Code>{ r_decl_c0f7e53cd6 }</Code></Value></Parameter>
+						<Parameter>
+							<Name>movingGoHome</Name>
+							<Value Class="CodeValue">
+								<Code>false</Code>
+							</Value>
+						</Parameter>
+						<Parameter>
+							<Name>onEnter</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>resourcePool</Name>
+						</Parameter>
+						<Parameter>
+							<Name>quantity</Name>
+						</Parameter>
+						<Parameter>
+							<Name>seizeBlocks</Name>
+						</Parameter>
+						<Parameter>
+							<Name>wrapUpTaskPriority</Name>
+						</Parameter>
+						<Parameter>
+							<Name>wrapUpTaskPreemptionPolicy</Name>
+							<Value Class="CodeValue">
+								<Code>self.PP_TERMINATE</Code>
+							</Value>
+						</Parameter>
+						<Parameter>
+							<Name>onReleaseUnit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>wrapUpTaskPolicyType</Name>
+							<Value Class="CodeValue">
+								<Code>self.WRAP_UP_IF_NO_TASKS</Code>
+							</Value>
+						</Parameter>
+						<Parameter>
+							<Name>wrapUpUsageState</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onWrapUpTerminated</Name>
+						</Parameter>
+						<Parameter>
+							<Name>wrapUpTaskMayPreemptOtherTasks</Name>
+						</Parameter>
+					</Parameters>
+					<ReplicationFlag>false</ReplicationFlag>
+					<Replication Class="CodeValue">
+						<Code>100</Code>
+					</Replication>
+					<CollectionType>ARRAY_LIST_BASED</CollectionType>
+					<InitialSpeedCode Class="CodeUnitValue">
+						<Code>10</Code>
+						<Unit Class="SpeedUnits">MPS</Unit>
+					</InitialSpeedCode>
+					<InitialLocationType>XYZ</InitialLocationType>
+					<XCode Class="CodeValue">
+						<Code>0</Code>
+					</XCode>
+					<YCode Class="CodeValue">
+						<Code>0</Code>
+					</YCode>
+					<ZCode Class="CodeValue">
+						<Code>0</Code>
+					</ZCode>
+					<ColumnCode Class="CodeValue">
+						<Code>0</Code>
+					</ColumnCode>
+					<RowCode Class="CodeValue">
+						<Code>0</Code>
+					</RowCode>
+					<LocationNameCode Class="CodeValue">
+						<Code>""</Code>
+					</LocationNameCode>
+					<InitializationType>SPECIFIED_NUMBER</InitializationType>
+					<InitializationDatabaseTableQuery>
+						<TableReference>
+						</TableReference>
+					</InitializationDatabaseTableQuery>
+					<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+					<QuantityColumn>
+					</QuantityColumn>
+				</EmbeddedObject><EmbeddedObject>
+					<Id>1795238580566</Id>
+					<Name>op_convey_0_queue</Name>
+					<X>660.0</X><Y>440.0</Y>
+					<Label><X>-15.0</X><Y>-5.0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<ActiveObjectClass>
+						<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+						<ClassName>Queue</ClassName>
+					</ActiveObjectClass>
+					<GenericParameterSubstitute>
+						<GenericParameterSubstituteReference>
+							<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+							<ClassName>Queue</ClassName>
+							<ItemName>1412336242932</ItemName>
+						</GenericParameterSubstituteReference>
+					</GenericParameterSubstitute>
+					<Parameters>
+						<Parameter>
+							<Name>capacity</Name>
+							<Value Class="CodeValue"><Code>100000</Code></Value></Parameter>
+						<Parameter>
+							<Name>maximumCapacity</Name>
+						<Value Class="CodeValue"><Code>true</Code></Value></Parameter>
+						<Parameter>
+							<Name>onEnter</Name>
+							</Parameter>
+						<Parameter>
+							<Name>onAtExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>enableTimeout</Name>
+						</Parameter>
+						<Parameter>
+							<Name>timeout</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onExitTimeout</Name>
+						</Parameter>
+						<Parameter>
+							<Name>enablePreemption</Name>
+						</Parameter>
+						<Parameter>
+							<Name>priority</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onExitPreempted</Name>
+						</Parameter>
+						<Parameter>
+							<Name>entityLocation</Name>
+						<Value Class="CodeValue"><Code>n_place_0</Code></Value></Parameter>
+						<Parameter>
+							<Name>forceStatisticsCollection</Name>
+						</Parameter>
+						<Parameter>
+							<Name>queuing</Name>
+						</Parameter>
+						<Parameter>
+							<Name>comparison</Name>
+						</Parameter>
+						<Parameter>
+							<Name>restoreEntityLocationOnExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onRemove</Name>
+						</Parameter>
+					</Parameters>
+					<ReplicationFlag>false</ReplicationFlag>
+					<Replication Class="CodeValue">
+						<Code>100</Code>
+					</Replication>
+					<CollectionType>ARRAY_LIST_BASED</CollectionType>
+					<InitialSpeedCode Class="CodeUnitValue">
+						<Code>10</Code>
+						<Unit Class="SpeedUnits">MPS</Unit>
+					</InitialSpeedCode>
+					<InitialLocationType>XYZ</InitialLocationType>
+					<XCode Class="CodeValue">
+						<Code>0</Code>
+					</XCode>
+					<YCode Class="CodeValue">
+						<Code>0</Code>
+					</YCode>
+					<ZCode Class="CodeValue">
+						<Code>0</Code>
+					</ZCode>
+					<ColumnCode Class="CodeValue">
+						<Code>0</Code>
+					</ColumnCode>
+					<RowCode Class="CodeValue">
+						<Code>0</Code>
+					</RowCode>
+					<LocationNameCode Class="CodeValue">
+						<Code>""</Code>
+					</LocationNameCode>
+					<InitializationType>SPECIFIED_NUMBER</InitializationType>
+					<InitializationDatabaseTableQuery>
+						<TableReference>
+						</TableReference>
+					</InitializationDatabaseTableQuery>
+					<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+					<QuantityColumn>
+					</QuantityColumn>
+				</EmbeddedObject><EmbeddedObject>
+					<Id>1795238580567</Id>
+					<Name>op_convey_0</Name>
+					<X>760.0</X><Y>450.0</Y>
+					<Label><X>-15.0</X><Y>-15.0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<ActiveObjectClass>
+						<PackageName>com.anylogic.libraries.material_handling</PackageName>
+						<ClassName>Convey</ClassName>
+					</ActiveObjectClass>
+					<GenericParameterSubstitute>
+						<GenericParameterSubstituteReference>
+							<PackageName>com.anylogic.libraries.material_handling</PackageName>
+							<ClassName>Convey</ClassName>
+							<ItemName>1504168429638</ItemName>
+						</GenericParameterSubstituteReference>
+					</GenericParameterSubstitute>
+					<Parameters>
+						<Parameter>
+							<Name>sourceType</Name>
+							<Value Class="CodeValue"><Code>self.SOURCE_CONVEYOR_OFFSET</Code></Value></Parameter>
+						<Parameter>
+							<Name>sourcePositionOnConveyor</Name>
+						</Parameter>
+						<Parameter>
+							<Name>sourceConveyor</Name>
+							<Value Class="CodeValue"><Code>c_conveyor_middle</Code></Value></Parameter>
+						<Parameter>
+							<Name>sourceOffsetFromBeginning</Name>
+						<Value Class="CodeValue"><Code>true</Code></Value></Parameter>
+						<Parameter>
+							<Name>sourceOffset</Name>
+						<Value Class="CodeValue"><Code>0</Code></Value></Parameter>
+						<Parameter>
+							<Name>changeOrientation</Name>
+						</Parameter>
+						<Parameter>
+							<Name>orientation</Name>
+						</Parameter>
+						<Parameter>
+							<Name>targetType</Name>
+						<Value Class="CodeValue"><Code>self.TARGET_CONVEYOR_OFFSET</Code></Value></Parameter>
+						<Parameter>
+							<Name>targetPositionOnConveyor</Name>
+						</Parameter>
+						<Parameter>
+							<Name>targetConveyor</Name>
+							<Value Class="CodeValue"><Code>c_conveyor_middle</Code></Value></Parameter>
+						<Parameter>
+							<Name>targetOffsetFromBeginning</Name>
+						<Value Class="CodeValue"><Code>false</Code></Value></Parameter>
+						<Parameter>
+							<Name>targetOffset</Name>
+						<Value Class="CodeValue"><Code>0</Code></Value></Parameter>
+						<Parameter>
+							<Name>targetStation</Name>
+						</Parameter>
+						<Parameter>
+							<Name>targetCustomStation</Name>
+						</Parameter>
+						<Parameter>
+							<Name>routeIs</Name>
+						</Parameter>
+						<Parameter>
+							<Name>conveyorsToAvoid</Name>
+						</Parameter>
+						<Parameter>
+							<Name>conveyorsToInclude</Name>
+						</Parameter>
+						<Parameter>
+							<Name>conveyorSequence</Name>
+						</Parameter>
+						<Parameter>
+							<Name>removeFromConveyor</Name>
+						<Value Class="CodeValue"><Code>true</Code></Value></Parameter>
+						<Parameter>
+							<Name>removeFromSpace</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onEnter</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onRemove</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onAtExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onCancel</Name>
+						</Parameter>
+					<Parameter><Name>conveyor</Name><Value Class="CodeValue"><Code>c_conveyor_middle</Code></Value></Parameter><Parameter><Name>speed</Name><Value Class="CodeUnitValue"><Code>0.7</Code><Unit Class="SpeedUnits">MPS</Unit></Value></Parameter></Parameters>
+					<ReplicationFlag>false</ReplicationFlag>
+					<Replication Class="CodeValue">
+						<Code>100</Code>
+					</Replication>
+					<CollectionType>ARRAY_LIST_BASED</CollectionType>
+					<InitialSpeedCode Class="CodeUnitValue">
+						<Code>10</Code>
+						<Unit Class="SpeedUnits">MPS</Unit>
+					</InitialSpeedCode>
+					<InitialLocationType>XYZ</InitialLocationType>
+					<XCode Class="CodeValue">
+						<Code>0</Code>
+					</XCode>
+					<YCode Class="CodeValue">
+						<Code>0</Code>
+					</YCode>
+					<ZCode Class="CodeValue">
+						<Code>0</Code>
+					</ZCode>
+					<ColumnCode Class="CodeValue">
+						<Code>0</Code>
+					</ColumnCode>
+					<RowCode Class="CodeValue">
+						<Code>0</Code>
+					</RowCode>
+					<LocationNameCode Class="CodeValue">
+						<Code>""</Code>
+					</LocationNameCode>
+					<InitializationType>SPECIFIED_NUMBER</InitializationType>
+					<InitializationDatabaseTableQuery>
+						<TableReference>
+						</TableReference>
+					</InitializationDatabaseTableQuery>
+					<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+					<QuantityColumn>
+					</QuantityColumn>
+				</EmbeddedObject><EmbeddedObject>
+					<Id>1795238580568</Id>
+					<Name>op_process_1_seize</Name>
+					<X>860.0</X><Y>440.0</Y>
+					<Label><X>-15.0</X><Y>-5.0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<ActiveObjectClass>
+						<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+						<ClassName>Seize</ClassName>
+					</ActiveObjectClass>
+					<GenericParameterSubstitute>
+						<GenericParameterSubstituteReference>
+							<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+							<ClassName>Seize</ClassName>
+							<ItemName>1412336243147</ItemName>
+						</GenericParameterSubstituteReference>
+					</GenericParameterSubstitute>
+					<Parameters>
+						<Parameter>
+							<Name>resourceSets</Name>
+							<Value Class="CodeValue"><Code>{ { r_decl_0c0eba48dd } }</Code></Value></Parameter>
+						<Parameter>
+							<Name>onEnter</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>capacity</Name>
+						</Parameter>
+						<Parameter>
+							<Name>maximumCapacity</Name>
+						</Parameter>
+						<Parameter>
+							<Name>enableTimeout</Name>
+						</Parameter>
+						<Parameter>
+							<Name>timeout</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onExitTimeout</Name>
+						</Parameter>
+						<Parameter>
+							<Name>enablePreemption</Name>
+						</Parameter>
+						<Parameter>
+							<Name>priority</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onExitPreempted</Name>
+						</Parameter>
+						<Parameter>
+							<Name>sendResources</Name>
+							<Value Class="CodeValue"><Code>false</Code></Value></Parameter>
+						<Parameter>
+							<Name>destinationType</Name>
+							<Value Class="CodeValue">
+								<Code>self.DEST_ENTITY</Code>
+							</Value>
+						</Parameter>
+						<Parameter>
+							<Name>destinationNode</Name>
+						</Parameter>
+						<Parameter>
+							<Name>destinationResource</Name>
+						</Parameter>
+						<Parameter>
+							<Name>attachResources</Name>
+							<Value Class="CodeValue"><Code>false</Code></Value></Parameter>
+						<Parameter>
+							<Name>entityLocationQueue</Name>
+						</Parameter>
+						<Parameter>
+							<Name>forceStatisticsCollection</Name>
+						</Parameter>
+						<Parameter>
+							<Name>seizeFromOnePool</Name>
+						<Value Class="CodeValue"><Code>true</Code></Value></Parameter>
+						<Parameter>
+							<Name>resourcePool</Name>
+						<Value Class="CodeValue"><Code>r_decl_0c0eba48dd</Code></Value></Parameter>
+						<Parameter>
+							<Name>resourceQuantity</Name>
+						</Parameter>
+						<Parameter>
+							<Name>seizePolicy</Name>
+						</Parameter>
+						<Parameter>
+							<Name>destinationAttractor</Name>
+						</Parameter>
+						<Parameter>
+							<Name>destinationX</Name>
+						</Parameter>
+						<Parameter>
+							<Name>destinationY</Name>
+						</Parameter>
+						<Parameter>
+							<Name>destinationZ</Name>
+						</Parameter>
+						<Parameter>
+							<Name>taskMayPreemptOtherTasks</Name>
+						</Parameter>
+						<Parameter>
+							<Name>taskPreemptionPolicy</Name>
+						</Parameter>
+						<Parameter>
+							<Name>terminatedTaskProcessing</Name>
+						</Parameter>
+						<Parameter>
+							<Name>terminatedTasksEnter</Name>
+						</Parameter>
+						<Parameter>
+							<Name>suspendResumeEntities</Name>
+						</Parameter>
+						<Parameter>
+							<Name>customizeResourceChoice</Name>
+						</Parameter>
+						<Parameter>
+							<Name>resourceChoiceCondition</Name>
+						</Parameter>
+						<Parameter>
+							<Name>taskStartBlocksAreConnected</Name>
+						</Parameter>
+						<Parameter>
+							<Name>taskStartBlocks</Name>
+						</Parameter>
+						<Parameter>
+							<Name>pushProtocol</Name>
+						</Parameter>
+						<Parameter>
+							<Name>restoreEntityLocationOnExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onSeizeUnit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onPrepareUnit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onTaskTerminated</Name>
+						</Parameter>
+						<Parameter>
+							<Name>comparison</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onTaskSuspended</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onTaskResumed</Name>
+						</Parameter>
+						<Parameter>
+							<Name>canceledUnitsBehavior</Name>
+						</Parameter>
+						<Parameter>
+							<Name>canceledUnitsRelease</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onRemove</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onUnitFinishedWrapUp</Name>
+							</Parameter>
+						<Parameter>
+							<Name>resourceSelectionMode</Name>
+						</Parameter>
+						<Parameter>
+							<Name>resourceRating</Name>
+						</Parameter>
+						<Parameter>
+							<Name>resourceComparison</Name>
+						</Parameter>
+					<Parameter><Name>queueCapacity</Name><Value Class="CodeValue"><Code>100000</Code></Value></Parameter></Parameters>
+					<ReplicationFlag>false</ReplicationFlag>
+					<Replication Class="CodeValue">
+						<Code>100</Code>
+					</Replication>
+					<CollectionType>ARRAY_LIST_BASED</CollectionType>
+					<InitialSpeedCode Class="CodeUnitValue">
+						<Code>10</Code>
+						<Unit Class="SpeedUnits">MPS</Unit>
+					</InitialSpeedCode>
+					<InitialLocationType>XYZ</InitialLocationType>
+					<XCode Class="CodeValue">
+						<Code>0</Code>
+					</XCode>
+					<YCode Class="CodeValue">
+						<Code>0</Code>
+					</YCode>
+					<ZCode Class="CodeValue">
+						<Code>0</Code>
+					</ZCode>
+					<ColumnCode Class="CodeValue">
+						<Code>0</Code>
+					</ColumnCode>
+					<RowCode Class="CodeValue">
+						<Code>0</Code>
+					</RowCode>
+					<LocationNameCode Class="CodeValue">
+						<Code>""</Code>
+					</LocationNameCode>
+					<InitializationType>SPECIFIED_NUMBER</InitializationType>
+					<InitializationDatabaseTableQuery>
+						<TableReference>
+						</TableReference>
+					</InitializationDatabaseTableQuery>
+					<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+					<QuantityColumn>
+					</QuantityColumn>
+				</EmbeddedObject><EmbeddedObject>
+					<Id>1795238580569</Id>
+					<Name>op_process_1_delay</Name>
+					<X>970.0</X><Y>440.0</Y>
+					<Label><X>-15.0</X><Y>-5.0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<ActiveObjectClass>
+						<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+						<ClassName>Delay</ClassName>
+					</ActiveObjectClass>
+					<GenericParameterSubstitute>
+						<GenericParameterSubstituteReference>
+							<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+							<ClassName>Delay</ClassName>
+							<ItemName>1412336242930</ItemName>
+						</GenericParameterSubstituteReference>
+					</GenericParameterSubstitute>
+					<Parameters>
+						<Parameter>
+							<Name>type</Name>
+							<Value Class="CodeValue"><Code>self.TIMEOUT</Code></Value></Parameter>
+						<Parameter>
+							<Name>delayTime</Name>
+							<Value Class="CodeUnitValue"><Code>5.0</Code><Unit Class="TimeUnits">SECOND</Unit></Value></Parameter>
+						<Parameter>
+							<Name>capacity</Name>
+						<Value Class="CodeValue"><Code>3</Code></Value></Parameter>
+						<Parameter>
+							<Name>maximumCapacity</Name>
+						</Parameter>
+						<Parameter>
+							<Name>entityLocation</Name>
+						<Value Class="CodeValue"><Code>n_place_1</Code></Value></Parameter>
+						<Parameter>
+							<Name>pushProtocol</Name>
+						</Parameter>
+						<Parameter>
+							<Name>restoreEntityLocationOnExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>forceStatisticsCollection</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onEnter</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onAtExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onRemove</Name>
+						</Parameter>
+					</Parameters>
+					<ReplicationFlag>false</ReplicationFlag>
+					<Replication Class="CodeValue">
+						<Code>100</Code>
+					</Replication>
+					<CollectionType>ARRAY_LIST_BASED</CollectionType>
+					<InitialSpeedCode Class="CodeUnitValue">
+						<Code>10</Code>
+						<Unit Class="SpeedUnits">MPS</Unit>
+					</InitialSpeedCode>
+					<InitialLocationType>XYZ</InitialLocationType>
+					<XCode Class="CodeValue">
+						<Code>0</Code>
+					</XCode>
+					<YCode Class="CodeValue">
+						<Code>0</Code>
+					</YCode>
+					<ZCode Class="CodeValue">
+						<Code>0</Code>
+					</ZCode>
+					<ColumnCode Class="CodeValue">
+						<Code>0</Code>
+					</ColumnCode>
+					<RowCode Class="CodeValue">
+						<Code>0</Code>
+					</RowCode>
+					<LocationNameCode Class="CodeValue">
+						<Code>""</Code>
+					</LocationNameCode>
+					<InitializationType>SPECIFIED_NUMBER</InitializationType>
+					<InitializationDatabaseTableQuery>
+						<TableReference>
+						</TableReference>
+					</InitializationDatabaseTableQuery>
+					<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+					<QuantityColumn>
+					</QuantityColumn>
+				</EmbeddedObject><EmbeddedObject>
+					<Id>1795238580570</Id>
+					<Name>op_process_1_release</Name>
+					<X>1080.0</X><Y>440.0</Y>
+					<Label><X>-15.0</X><Y>-5.0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<ActiveObjectClass>
+						<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+						<ClassName>Release</ClassName>
+					</ActiveObjectClass>
+					<GenericParameterSubstitute>
+						<GenericParameterSubstituteReference>
+							<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+							<ClassName>Release</ClassName>
+							<ItemName>1412336243154</ItemName>
+						</GenericParameterSubstituteReference>
+					</GenericParameterSubstitute>
+					<Parameters>
+						<Parameter>
+							<Name>releaseMode</Name>
+							<Value Class="CodeValue">
+								<Code>self.SPECIFIED_RESOURCES</Code>
+							</Value>
+						</Parameter>
+						<Parameter>
+							<Name>resources</Name>
+							<Value Class="CodeValue"><Code>{ r_decl_0c0eba48dd }</Code></Value></Parameter>
+						<Parameter>
+							<Name>movingGoHome</Name>
+							<Value Class="CodeValue">
+								<Code>false</Code>
+							</Value>
+						</Parameter>
+						<Parameter>
+							<Name>onEnter</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>resourcePool</Name>
+						</Parameter>
+						<Parameter>
+							<Name>quantity</Name>
+						</Parameter>
+						<Parameter>
+							<Name>seizeBlocks</Name>
+						</Parameter>
+						<Parameter>
+							<Name>wrapUpTaskPriority</Name>
+						</Parameter>
+						<Parameter>
+							<Name>wrapUpTaskPreemptionPolicy</Name>
+							<Value Class="CodeValue">
+								<Code>self.PP_TERMINATE</Code>
+							</Value>
+						</Parameter>
+						<Parameter>
+							<Name>onReleaseUnit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>wrapUpTaskPolicyType</Name>
+							<Value Class="CodeValue">
+								<Code>self.WRAP_UP_IF_NO_TASKS</Code>
+							</Value>
+						</Parameter>
+						<Parameter>
+							<Name>wrapUpUsageState</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onWrapUpTerminated</Name>
+						</Parameter>
+						<Parameter>
+							<Name>wrapUpTaskMayPreemptOtherTasks</Name>
+						</Parameter>
+					</Parameters>
+					<ReplicationFlag>false</ReplicationFlag>
+					<Replication Class="CodeValue">
+						<Code>100</Code>
+					</Replication>
+					<CollectionType>ARRAY_LIST_BASED</CollectionType>
+					<InitialSpeedCode Class="CodeUnitValue">
+						<Code>10</Code>
+						<Unit Class="SpeedUnits">MPS</Unit>
+					</InitialSpeedCode>
+					<InitialLocationType>XYZ</InitialLocationType>
+					<XCode Class="CodeValue">
+						<Code>0</Code>
+					</XCode>
+					<YCode Class="CodeValue">
+						<Code>0</Code>
+					</YCode>
+					<ZCode Class="CodeValue">
+						<Code>0</Code>
+					</ZCode>
+					<ColumnCode Class="CodeValue">
+						<Code>0</Code>
+					</ColumnCode>
+					<RowCode Class="CodeValue">
+						<Code>0</Code>
+					</RowCode>
+					<LocationNameCode Class="CodeValue">
+						<Code>""</Code>
+					</LocationNameCode>
+					<InitializationType>SPECIFIED_NUMBER</InitializationType>
+					<InitializationDatabaseTableQuery>
+						<TableReference>
+						</TableReference>
+					</InitializationDatabaseTableQuery>
+					<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+					<QuantityColumn>
+					</QuantityColumn>
+				</EmbeddedObject><EmbeddedObject>
+					<Id>1795238580571</Id>
+					<Name>op_convey_1_queue</Name>
+					<X>1200.0</X><Y>440.0</Y>
+					<Label><X>-15.0</X><Y>-5.0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<ActiveObjectClass>
+						<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+						<ClassName>Queue</ClassName>
+					</ActiveObjectClass>
+					<GenericParameterSubstitute>
+						<GenericParameterSubstituteReference>
+							<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+							<ClassName>Queue</ClassName>
+							<ItemName>1412336242932</ItemName>
+						</GenericParameterSubstituteReference>
+					</GenericParameterSubstitute>
+					<Parameters>
+						<Parameter>
+							<Name>capacity</Name>
+							<Value Class="CodeValue"><Code>100000</Code></Value></Parameter>
+						<Parameter>
+							<Name>maximumCapacity</Name>
+						<Value Class="CodeValue"><Code>true</Code></Value></Parameter>
+						<Parameter>
+							<Name>onEnter</Name>
+							</Parameter>
+						<Parameter>
+							<Name>onAtExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>enableTimeout</Name>
+						</Parameter>
+						<Parameter>
+							<Name>timeout</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onExitTimeout</Name>
+						</Parameter>
+						<Parameter>
+							<Name>enablePreemption</Name>
+						</Parameter>
+						<Parameter>
+							<Name>priority</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onExitPreempted</Name>
+						</Parameter>
+						<Parameter>
+							<Name>entityLocation</Name>
+						<Value Class="CodeValue"><Code>n_place_1</Code></Value></Parameter>
+						<Parameter>
+							<Name>forceStatisticsCollection</Name>
+						</Parameter>
+						<Parameter>
+							<Name>queuing</Name>
+						</Parameter>
+						<Parameter>
+							<Name>comparison</Name>
+						</Parameter>
+						<Parameter>
+							<Name>restoreEntityLocationOnExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onRemove</Name>
+						</Parameter>
+					</Parameters>
+					<ReplicationFlag>false</ReplicationFlag>
+					<Replication Class="CodeValue">
+						<Code>100</Code>
+					</Replication>
+					<CollectionType>ARRAY_LIST_BASED</CollectionType>
+					<InitialSpeedCode Class="CodeUnitValue">
+						<Code>10</Code>
+						<Unit Class="SpeedUnits">MPS</Unit>
+					</InitialSpeedCode>
+					<InitialLocationType>XYZ</InitialLocationType>
+					<XCode Class="CodeValue">
+						<Code>0</Code>
+					</XCode>
+					<YCode Class="CodeValue">
+						<Code>0</Code>
+					</YCode>
+					<ZCode Class="CodeValue">
+						<Code>0</Code>
+					</ZCode>
+					<ColumnCode Class="CodeValue">
+						<Code>0</Code>
+					</ColumnCode>
+					<RowCode Class="CodeValue">
+						<Code>0</Code>
+					</RowCode>
+					<LocationNameCode Class="CodeValue">
+						<Code>""</Code>
+					</LocationNameCode>
+					<InitializationType>SPECIFIED_NUMBER</InitializationType>
+					<InitializationDatabaseTableQuery>
+						<TableReference>
+						</TableReference>
+					</InitializationDatabaseTableQuery>
+					<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+					<QuantityColumn>
+					</QuantityColumn>
+				</EmbeddedObject><EmbeddedObject>
+					<Id>1795238580572</Id>
+					<Name>op_convey_1</Name>
+					<X>1300.0</X><Y>450.0</Y>
+					<Label><X>-15.0</X><Y>-15.0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<ActiveObjectClass>
+						<PackageName>com.anylogic.libraries.material_handling</PackageName>
+						<ClassName>Convey</ClassName>
+					</ActiveObjectClass>
+					<GenericParameterSubstitute>
+						<GenericParameterSubstituteReference>
+							<PackageName>com.anylogic.libraries.material_handling</PackageName>
+							<ClassName>Convey</ClassName>
+							<ItemName>1504168429638</ItemName>
+						</GenericParameterSubstituteReference>
+					</GenericParameterSubstitute>
+					<Parameters>
+						<Parameter>
+							<Name>sourceType</Name>
+							<Value Class="CodeValue"><Code>self.SOURCE_CONVEYOR_OFFSET</Code></Value></Parameter>
+						<Parameter>
+							<Name>sourcePositionOnConveyor</Name>
+						</Parameter>
+						<Parameter>
+							<Name>sourceConveyor</Name>
+							<Value Class="CodeValue"><Code>c_conveyor_out</Code></Value></Parameter>
+						<Parameter>
+							<Name>sourceOffsetFromBeginning</Name>
+						<Value Class="CodeValue"><Code>true</Code></Value></Parameter>
+						<Parameter>
+							<Name>sourceOffset</Name>
+						<Value Class="CodeValue"><Code>0</Code></Value></Parameter>
+						<Parameter>
+							<Name>changeOrientation</Name>
+						</Parameter>
+						<Parameter>
+							<Name>orientation</Name>
+						</Parameter>
+						<Parameter>
+							<Name>targetType</Name>
+						<Value Class="CodeValue"><Code>self.TARGET_CONVEYOR_OFFSET</Code></Value></Parameter>
+						<Parameter>
+							<Name>targetPositionOnConveyor</Name>
+						</Parameter>
+						<Parameter>
+							<Name>targetConveyor</Name>
+							<Value Class="CodeValue"><Code>c_conveyor_out</Code></Value></Parameter>
+						<Parameter>
+							<Name>targetOffsetFromBeginning</Name>
+						<Value Class="CodeValue"><Code>false</Code></Value></Parameter>
+						<Parameter>
+							<Name>targetOffset</Name>
+						<Value Class="CodeValue"><Code>0</Code></Value></Parameter>
+						<Parameter>
+							<Name>targetStation</Name>
+						</Parameter>
+						<Parameter>
+							<Name>targetCustomStation</Name>
+						</Parameter>
+						<Parameter>
+							<Name>routeIs</Name>
+						</Parameter>
+						<Parameter>
+							<Name>conveyorsToAvoid</Name>
+						</Parameter>
+						<Parameter>
+							<Name>conveyorsToInclude</Name>
+						</Parameter>
+						<Parameter>
+							<Name>conveyorSequence</Name>
+						</Parameter>
+						<Parameter>
+							<Name>removeFromConveyor</Name>
+						<Value Class="CodeValue"><Code>true</Code></Value></Parameter>
+						<Parameter>
+							<Name>removeFromSpace</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onEnter</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onRemove</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onAtExit</Name>
+						</Parameter>
+						<Parameter>
+							<Name>onCancel</Name>
+						</Parameter>
+					<Parameter><Name>conveyor</Name><Value Class="CodeValue"><Code>c_conveyor_out</Code></Value></Parameter><Parameter><Name>speed</Name><Value Class="CodeUnitValue"><Code>0.8</Code><Unit Class="SpeedUnits">MPS</Unit></Value></Parameter></Parameters>
+					<ReplicationFlag>false</ReplicationFlag>
+					<Replication Class="CodeValue">
+						<Code>100</Code>
+					</Replication>
+					<CollectionType>ARRAY_LIST_BASED</CollectionType>
+					<InitialSpeedCode Class="CodeUnitValue">
+						<Code>10</Code>
+						<Unit Class="SpeedUnits">MPS</Unit>
+					</InitialSpeedCode>
+					<InitialLocationType>XYZ</InitialLocationType>
+					<XCode Class="CodeValue">
+						<Code>0</Code>
+					</XCode>
+					<YCode Class="CodeValue">
+						<Code>0</Code>
+					</YCode>
+					<ZCode Class="CodeValue">
+						<Code>0</Code>
+					</ZCode>
+					<ColumnCode Class="CodeValue">
+						<Code>0</Code>
+					</ColumnCode>
+					<RowCode Class="CodeValue">
+						<Code>0</Code>
+					</RowCode>
+					<LocationNameCode Class="CodeValue">
+						<Code>""</Code>
+					</LocationNameCode>
+					<InitializationType>SPECIFIED_NUMBER</InitializationType>
+					<InitializationDatabaseTableQuery>
+						<TableReference>
+						</TableReference>
+					</InitializationDatabaseTableQuery>
+					<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+					<QuantityColumn>
+					</QuantityColumn>
+				</EmbeddedObject><EmbeddedObject>
+					<Id>1795238580573</Id>
+					<Name>op_sink_0</Name>
+					<X>1400.0</X><Y>450.0</Y>
+					<Label><X>-15.0</X><Y>-15.0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<ActiveObjectClass>
+						<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+						<ClassName>Sink</ClassName>
+					</ActiveObjectClass>
+					<GenericParameterSubstitute>
+						<GenericParameterSubstituteReference>
+							<PackageName>com.anylogic.libraries.processmodeling</PackageName>
+							<ClassName>Sink</ClassName>
+							<ItemName>1412336242929</ItemName>
+						</GenericParameterSubstituteReference>
+					</GenericParameterSubstitute>
+					<Parameters>
+						<Parameter>
+							<Name>onEnter</Name>
+						</Parameter>
+						<Parameter>
+							<Name>destroyEntity</Name>
+						</Parameter>
+					</Parameters>
+					<ReplicationFlag>false</ReplicationFlag>
+					<Replication Class="CodeValue">
+						<Code>100</Code>
+					</Replication>
+					<CollectionType>ARRAY_LIST_BASED</CollectionType>
+					<InitialSpeedCode Class="CodeUnitValue">
+						<Code>10</Code>
+						<Unit Class="SpeedUnits">MPS</Unit>
+					</InitialSpeedCode>
+					<InitialLocationType>AT_ANIMATION_POSITION</InitialLocationType>
+					<XCode Class="CodeValue">
+						<Code>0</Code>
+					</XCode>
+					<YCode Class="CodeValue">
+						<Code>0</Code>
+					</YCode>
+					<ZCode Class="CodeValue">
+						<Code>0</Code>
+					</ZCode>
+					<ColumnCode Class="CodeValue">
+						<Code>0</Code>
+					</ColumnCode>
+					<RowCode Class="CodeValue">
+						<Code>0</Code>
+					</RowCode>
+					<LatitudeCode Class="CodeValue">
+						<Code>0</Code>
+					</LatitudeCode>
+					<LongitudeCode Class="CodeValue">
+						<Code>0</Code>
+					</LongitudeCode>
+					<LocationNameCode Class="CodeValue">
+						<Code>""</Code>
+					</LocationNameCode>
+					<InitializationType>SPECIFIED_NUMBER</InitializationType>
+					<InitializationDatabaseTableQuery>
+						<TableReference>
+						</TableReference>
+					</InitializationDatabaseTableQuery>
+					<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+					<QuantityColumn>
+					</QuantityColumn>
+				</EmbeddedObject></EmbeddedObjects>
+
+			<Presentation>
+				<Level>
+					<Id>1785476509926</Id>
+					<Name>level</Name>
+					<X>0</X><Y>0</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<LevelVisibility>DIM_NON_CURRENT</LevelVisibility>
+
+			<Presentation>
+				<Network>
+					<Id>1785476550210</Id>
+					<Name>network</Name>
+					<X>300</X><Y>130</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+
+			<Presentation>
+				<PointNode>
+					<Id>1795238580596</Id>
+					<Name>n_place_0</Name>
+					<X>226.0</X><Y>100.0</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<FakeNode>false</FakeNode>	
+					<Lock>false</Lock>
+					<Color>-14774017</Color>
+					<Radius>10</Radius>
+					<SpeedLimit>false</SpeedLimit>
+					<SpeedLimitValue Class="UnitValue">
+						<Value Class="Double">10</Value>
+						<Unit Class="SpeedUnits">MPS</Unit>
+					</SpeedLimitValue>
+				</PointNode>
+				<PointNode>
+					<Id>1795238580597</Id>
+					<Name>n_place_1</Name>
+					<X>226.0</X><Y>240.0</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<FakeNode>false</FakeNode>	
+					<Lock>false</Lock>
+					<Color>-14774017</Color>
+					<Radius>10</Radius>
+					<SpeedLimit>false</SpeedLimit>
+					<SpeedLimitValue Class="UnitValue">
+						<Value Class="Double">10</Value>
+						<Unit Class="SpeedUnits">MPS</Unit>
+					</SpeedLimitValue>
+				</PointNode>
+				<PointNode>
+					<Id>1795238580598</Id>
+					<Name>n_place_2</Name>
+					<X>100.0</X><Y>240.0</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<FakeNode>false</FakeNode>	
+					<Lock>false</Lock>
+					<Color>-14774017</Color>
+					<Radius>10</Radius>
+					<SpeedLimit>false</SpeedLimit>
+					<SpeedLimitValue Class="UnitValue">
+						<Value Class="Double">10</Value>
+						<Unit Class="SpeedUnits">MPS</Unit>
+					</SpeedLimitValue>
+				</PointNode>
+				</Presentation>
+
+					<Z>0</Z>
+				</Network>
+				<EmbeddedObjectPresentation>
+					<Id>1785485324497</Id>
+					<Name>transporterFleet_presentation</Name>
+					<X>0</X><Y>0</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<ScaleType>AUTOMATICALLY_CALCULATED</ScaleType>
+					<GISScaleForRealEmbeddedObjectPresentationSize>1000</GISScaleForRealEmbeddedObjectPresentationSize>
+					<GISScaleForFixedEmbeddedObjectPresentationSize>1000000000</GISScaleForFixedEmbeddedObjectPresentationSize>
+					<Latitude>0.0</Latitude>
+					<Longitude>0.0</Longitude>
+				</EmbeddedObjectPresentation>
+			<ConveyorNetwork>
+					<Id>1795238580599</Id>
+					<Name>conveyorNetwork</Name>
+					<X>0</X><Y>0</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+
+			<Presentation>
+				<Conveyor>
+					<Id>1795238580600</Id>
+					<Name>c_conveyor_middle</Name>
+					<X>226.0</X><Y>100.0</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>10</Z>
+					<EmbeddedObject>
+						<ActiveObjectClass>
+							<PackageName>com.anylogic.libraries.material_handling</PackageName>
+							<ClassName>ConveyorPathDescriptor</ClassName>
+						</ActiveObjectClass>
+						<GenericParameterSubstitute>
+							<GenericParameterSubstituteReference>
+								<PackageName>com.anylogic.libraries.material_handling</PackageName>
+								<ClassName>ConveyorPathDescriptor</ClassName>
+								<ItemName>1514281812596</ItemName>
+							</GenericParameterSubstituteReference>
+						</GenericParameterSubstitute>
+						<Parameters>
+							<Parameter>
+								<Name>type</Name>
+							</Parameter>
+							<Parameter>
+								<Name>maxSpeed</Name>
+								<Value Class="CodeUnitValue"><Code>0.7</Code><Unit Class="SpeedUnits">MPS</Unit></Value></Parameter>
+							<Parameter>
+								<Name>initialSpeed</Name>
+								<Value Class="CodeUnitValue"><Code>0.7</Code><Unit Class="SpeedUnits">MPS</Unit></Value></Parameter>
+							<Parameter>
+								<Name>acceleration</Name>
+							</Parameter>
+							<Parameter>
+								<Name>deceleration</Name>
+							</Parameter>
+							<Parameter>
+								<Name>cellSize</Name>
+							</Parameter>
+							<Parameter>
+								<Name>gap</Name>
+							</Parameter>
+							<Parameter>
+								<Name>maximumPriority</Name>
+							</Parameter>
+							<Parameter>
+								<Name>priority</Name>
+							</Parameter>
+							<Parameter>
+								<Name>onLeadingEdgeEnter</Name>
+							</Parameter>
+							<Parameter>
+								<Name>onTrailingEdgeEnter</Name>
+							</Parameter>
+							<Parameter>
+								<Name>onLeadingEdgeExit</Name>
+							</Parameter>
+							<Parameter>
+								<Name>onTrailingEdgeExit</Name>
+							</Parameter>
+							<Parameter>
+								<Name>onStarted</Name>
+							</Parameter>
+							<Parameter>
+								<Name>onStopped</Name>
+							</Parameter>
+							<Parameter>
+								<Name>reversible</Name>
+							</Parameter>
+							<Parameter>
+								<Name>onDirectionChanged</Name>
+							</Parameter>
+							<Parameter>
+								<Name>downtimes</Name>
+							</Parameter>
+							<Parameter>
+								<Name>reversible</Name>
+							</Parameter>
+							<Parameter>
+								<Name>onDirectionChanged</Name>
+							</Parameter>
+						</Parameters>
+						<ReplicationFlag>false</ReplicationFlag>
+						<Replication Class="CodeValue">
+							<Code>100</Code>
+						</Replication>
+						<CollectionType>ARRAY_LIST_BASED</CollectionType>
+						<InitialSpeedCode Class="CodeUnitValue">
+							<Code>0.7</Code><Unit Class="SpeedUnits">MPS</Unit></InitialSpeedCode>
+						<InitialLocationType>XYZ</InitialLocationType>
+						<XCode Class="CodeValue">
+							<Code>0</Code>
+						</XCode>
+						<YCode Class="CodeValue">
+							<Code>0</Code>
+						</YCode>
+						<ZCode Class="CodeValue">
+							<Code>0</Code>
+						</ZCode>
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
+						<InitializationType>SPECIFIED_NUMBER</InitializationType>
+						<InitializationDatabaseTableQuery>
+							<TableReference>
+							</TableReference>
+						</InitializationDatabaseTableQuery>
+						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+						<QuantityColumn>
+						</QuantityColumn>
+					</EmbeddedObject>
+					<Width Class="UnitValue">
+						<Value Class="Double">1</Value>
+						<Unit Class="LengthUnits">METER</Unit>
+					</Width>
+					<LineColor>-8355712</LineColor>
+					<LineMaterial>null</LineMaterial>
+					<DrawStands>true</DrawStands>
+					<StandsLevel>0.0</StandsLevel>
+					<IsObstacle>true</IsObstacle>
+					<Points>
+						<Point><X>0</X><Y>0</Y><Z>0</Z></Point><Point><X>0.0</X><Y>25.0</Y><Z>0</Z></Point><Point><X>0.0</X><Y>25.0</Y><Z>0</Z></Point><Point><X>0.0</X><Y>140.0</Y><Z>0</Z></Point><Point><X>0.0</X><Y>115.0</Y><Z>0</Z></Point><Point><X>0.0</X><Y>115.0</Y><Z>0</Z></Point></Points>
+
+
+				</Conveyor>
+			<Conveyor>
+					<Id>1795238580601</Id>
+					<Name>c_conveyor_out</Name>
+					<X>226.0</X><Y>240.0</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>10</Z>
+					<EmbeddedObject>
+						<ActiveObjectClass>
+							<PackageName>com.anylogic.libraries.material_handling</PackageName>
+							<ClassName>ConveyorPathDescriptor</ClassName>
+						</ActiveObjectClass>
+						<GenericParameterSubstitute>
+							<GenericParameterSubstituteReference>
+								<PackageName>com.anylogic.libraries.material_handling</PackageName>
+								<ClassName>ConveyorPathDescriptor</ClassName>
+								<ItemName>1514281812596</ItemName>
+							</GenericParameterSubstituteReference>
+						</GenericParameterSubstitute>
+						<Parameters>
+							<Parameter>
+								<Name>type</Name>
+							</Parameter>
+							<Parameter>
+								<Name>maxSpeed</Name>
+								<Value Class="CodeUnitValue"><Code>0.8</Code><Unit Class="SpeedUnits">MPS</Unit></Value></Parameter>
+							<Parameter>
+								<Name>initialSpeed</Name>
+								<Value Class="CodeUnitValue"><Code>0.8</Code><Unit Class="SpeedUnits">MPS</Unit></Value></Parameter>
+							<Parameter>
+								<Name>acceleration</Name>
+							</Parameter>
+							<Parameter>
+								<Name>deceleration</Name>
+							</Parameter>
+							<Parameter>
+								<Name>cellSize</Name>
+							</Parameter>
+							<Parameter>
+								<Name>gap</Name>
+							</Parameter>
+							<Parameter>
+								<Name>maximumPriority</Name>
+							</Parameter>
+							<Parameter>
+								<Name>priority</Name>
+							</Parameter>
+							<Parameter>
+								<Name>onLeadingEdgeEnter</Name>
+							</Parameter>
+							<Parameter>
+								<Name>onTrailingEdgeEnter</Name>
+							</Parameter>
+							<Parameter>
+								<Name>onLeadingEdgeExit</Name>
+							</Parameter>
+							<Parameter>
+								<Name>onTrailingEdgeExit</Name>
+							</Parameter>
+							<Parameter>
+								<Name>onStarted</Name>
+							</Parameter>
+							<Parameter>
+								<Name>onStopped</Name>
+							</Parameter>
+							<Parameter>
+								<Name>reversible</Name>
+							</Parameter>
+							<Parameter>
+								<Name>onDirectionChanged</Name>
+							</Parameter>
+							<Parameter>
+								<Name>downtimes</Name>
+							</Parameter>
+							<Parameter>
+								<Name>reversible</Name>
+							</Parameter>
+							<Parameter>
+								<Name>onDirectionChanged</Name>
+							</Parameter>
+						</Parameters>
+						<ReplicationFlag>false</ReplicationFlag>
+						<Replication Class="CodeValue">
+							<Code>100</Code>
+						</Replication>
+						<CollectionType>ARRAY_LIST_BASED</CollectionType>
+						<InitialSpeedCode Class="CodeUnitValue">
+							<Code>0.8</Code><Unit Class="SpeedUnits">MPS</Unit></InitialSpeedCode>
+						<InitialLocationType>XYZ</InitialLocationType>
+						<XCode Class="CodeValue">
+							<Code>0</Code>
+						</XCode>
+						<YCode Class="CodeValue">
+							<Code>0</Code>
+						</YCode>
+						<ZCode Class="CodeValue">
+							<Code>0</Code>
+						</ZCode>
+						<ColumnCode Class="CodeValue">
+							<Code>0</Code>
+						</ColumnCode>
+						<RowCode Class="CodeValue">
+							<Code>0</Code>
+						</RowCode>
+						<LocationNameCode Class="CodeValue">
+							<Code>""</Code>
+						</LocationNameCode>
+						<InitializationType>SPECIFIED_NUMBER</InitializationType>
+						<InitializationDatabaseTableQuery>
+							<TableReference>
+							</TableReference>
+						</InitializationDatabaseTableQuery>
+						<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+						<QuantityColumn>
+						</QuantityColumn>
+					</EmbeddedObject>
+					<Width Class="UnitValue">
+						<Value Class="Double">1</Value>
+						<Unit Class="LengthUnits">METER</Unit>
+					</Width>
+					<LineColor>-8355712</LineColor>
+					<LineMaterial>null</LineMaterial>
+					<DrawStands>true</DrawStands>
+					<StandsLevel>0.0</StandsLevel>
+					<IsObstacle>true</IsObstacle>
+					<Points>
+						<Point><X>0</X><Y>0</Y><Z>0</Z></Point><Point><X>-25.0</X><Y>0.0</Y><Z>0</Z></Point><Point><X>-25.0</X><Y>0.0</Y><Z>0</Z></Point><Point><X>-126.0</X><Y>0.0</Y><Z>0</Z></Point><Point><X>-101.0</X><Y>0.0</Y><Z>0</Z></Point><Point><X>-101.0</X><Y>0.0</Y><Z>0</Z></Point></Points>
+
+
+				</Conveyor>
+			</Presentation>
+
+					<Z>0</Z>
+				</ConveyorNetwork>
+			<Camera3D><Id>1795238580617</Id><Name>camera</Name><X>80</X><Y>420</Y><Z>220</Z><Label><X>0</X><Y>-10</Y></Label><ShowLabel>false</ShowLabel><RotationX>35</RotationX><RotationZ>-40</RotationZ></Camera3D></Presentation>
+
+				</Level>
+			</Presentation>
+
+		<Variables><Variable Class="PlainVariable"><Id>1795238580620</Id><Name>selectedViewArea</Name><X>0</X><Y>0</Y><Label><X>10</X><Y>0</Y></Label><PublicFlag>false</PublicFlag><PresentationFlag>false</PresentationFlag><ShowLabel>false</ShowLabel><Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false"><Type>ViewArea</Type><InitialValue Class="CodeValue"><Code>null</Code></InitialValue></Properties></Variable><Variable Class="PlainVariable"><Id>1795238580618</Id><Name>itemSequence</Name><X>0</X><Y>0</Y><Label><X>10</X><Y>0</Y></Label><PublicFlag>false</PublicFlag><PresentationFlag>false</PresentationFlag><ShowLabel>false</ShowLabel><Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false"><Type>int</Type><InitialValue Class="CodeValue"><Code>0</Code></InitialValue></Properties></Variable></Variables><Functions><Function AccessType="default" StaticFunction="false"><ReturnModificator>VOID</ReturnModificator><ReturnType>void</ReturnType><Id>1795238580621</Id><Name>navigate</Name><X>0</X><Y>0</Y><Label><X>10</X><Y>0</Y></Label><PublicFlag>false</PublicFlag><PresentationFlag>false</PresentationFlag><ShowLabel>false</ShowLabel><Parameter><Name>viewArea</Name><Type>ViewArea</Type></Parameter><Body>selectedViewArea = viewArea;
+viewArea.navigateTo();</Body></Function><Function AccessType="default" StaticFunction="false"><ReturnModificator>RETURNS_VALUE</ReturnModificator><ReturnType>double</ReturnType><Id>1795238580622</Id><Name>cameraRotation</Name><X>0</X><Y>0</Y><Label><X>10</X><Y>0</Y></Label><PublicFlag>false</PublicFlag><PresentationFlag>false</PresentationFlag><ShowLabel>false</ShowLabel><Body>return 0.0;</Body></Function></Functions></ActiveObjectClass>
+		<!--   =========   Active Object Class   ========  -->
+		<ActiveObjectClass>
+			<Id>1795238580602</Id>
+			<Name>Material</Name>
+			<Generic>false</Generic>
+			<GenericParameter>
+				<Id>1795238580603</Id>
+				<Name>1795238580603</Name>
+				<GenericParameterValue Class="CodeValue">
+					<Code>T extends Agent</Code>
+				</GenericParameterValue>
+				<GenericParameterLabel>泛型参数：</GenericParameterLabel>
+			</GenericParameter>
+			<FlowChartsUsage>ENTITY</FlowChartsUsage>
+			<SamplesToKeep>100</SamplesToKeep>
+			<LimitNumberOfArrayElements>false</LimitNumberOfArrayElements>
+			<ElementsLimitValue>100</ElementsLimitValue>
+			<MakeDefaultViewArea>true</MakeDefaultViewArea>
+			<SceneGridColor/>
+			<SceneBackgroundColor/>
+			<SceneSkybox>null</SceneSkybox>
+			<AgentProperties>
+				<EnvironmentDefinesInitialLocation>true</EnvironmentDefinesInitialLocation>
+				<RotateAnimationTowardsMovement>true</RotateAnimationTowardsMovement>
+				<RotateAnimationVertically>true</RotateAnimationVertically>
+				<VelocityCode Class="CodeUnitValue">
+					<Code>1</Code>
+					<Unit Class="SpeedUnits">MPS</Unit>
+				</VelocityCode>
+				<PhysicalLength Class="CodeUnitValue">
+					<Code>1</Code>
+					<Unit Class="LengthUnits">METER</Unit>
+				</PhysicalLength>
+				<PhysicalWidth Class="CodeUnitValue">
+					<Code>1</Code>
+					<Unit Class="LengthUnits">METER</Unit>
+				</PhysicalWidth>
+				<PhysicalHeight Class="CodeUnitValue">
+					<Code>1</Code>
+					<Unit Class="LengthUnits">METER</Unit>
+				</PhysicalHeight>
+			</AgentProperties>
+			<EnvironmentProperties>
+					<EnableSteps>false</EnableSteps>
+					<StepDurationCode Class="CodeUnitValue">
+						<Code>1.0</Code>
+						<Unit Class="TimeUnits">SECOND</Unit>
+					</StepDurationCode>
+					<SpaceType>DISCRETE</SpaceType>
+					<WidthCode>500</WidthCode>
+					<HeightCode>500</HeightCode>
+					<ZHeightCode>0</ZHeightCode>
+					<ColumnsCountCode>100</ColumnsCountCode>
+					<RowsCountCode>100</RowsCountCode>
+					<NeigborhoodType>MOORE</NeigborhoodType>
+					<LayoutType>USER_DEF</LayoutType>
+					<NetworkType>USER_DEF</NetworkType>
+					<ConnectionsPerAgentCode>2</ConnectionsPerAgentCode>
+					<ConnectionsRangeCode>50</ConnectionsRangeCode>
+					<NeighborLinkFractionCode>0.95</NeighborLinkFractionCode>
+					<MCode>10</MCode>
+			</EnvironmentProperties>
+			<DatasetsCreationProperties>
+				<AutoCreate>true</AutoCreate>
+					<OccurrenceAtTime>true</OccurrenceAtTime>
+					<OccurrenceDate>1785484800000</OccurrenceDate>
+					<OccurrenceTime Class="CodeUnitValue">
+						<Code>0</Code>
+						<Unit Class="TimeUnits">SECOND</Unit>
+					</OccurrenceTime>
+					<RecurrenceCode Class="CodeUnitValue">
+						<Code>1</Code>
+						<Unit Class="TimeUnits">SECOND</Unit>
+					</RecurrenceCode>
+			</DatasetsCreationProperties>
+			<ScaleRuler>
+				<Id>1795238580606</Id>
+				<Name>scale</Name>
+				<X>0</X><Y>-150</Y>
+				<PublicFlag>false</PublicFlag>
+				<PresentationFlag>false</PresentationFlag>
+				<ShowLabel>false</ShowLabel>
+				<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+				<Length>100</Length>
+				<Rotation>0</Rotation>
+				<ScaleType>BASED_ON_LENGTH</ScaleType>
+				<ModelLength>10</ModelLength>
+				<LengthUnits>METER</LengthUnits>
+				<Scale>10</Scale>
+				<InheritedFromParentAgentType>true</InheritedFromParentAgentType>
+			</ScaleRuler>
+			<CurrentLevel>1795238580605</CurrentLevel>
+			<ConnectionsId>1795238580604</ConnectionsId>
+			<AgentLinks>
+				<AgentLink>
+					<Id>1795238580604</Id>
+					<Name>connections</Name>
+					<X>50</X><Y>-50</Y>
+					<Label><X>15</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<HandleReceiveInConnections>false</HandleReceiveInConnections>
+					<AgentLinkType>COLLECTION_OF_LINKS</AgentLinkType>
+					<AgentLinkBidirectional>true</AgentLinkBidirectional>
+					<MessageType>Object</MessageType>
+					<LineStyle>SOLID</LineStyle>
+					<LineWidth>1</LineWidth>
+					<LineColor>-16777216</LineColor>
+					<LineZOrder>UNDER_AGENTS</LineZOrder>
+					<LineArrow>NONE</LineArrow>
+					<LineArrowPosition>END</LineArrowPosition>
+				</AgentLink>
+			</AgentLinks>
+
+
+			<Presentation>
+				<Level>
+					<Id>1795238580605</Id>
+					<Name>level</Name>
+					<X>0</X><Y>0</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<LevelVisibility>DIM_NON_CURRENT</LevelVisibility>
+
+			<Presentation>
+				<Figure3D>
+					<Id>924823102</Id>
+					<Name>material_mesh</Name>
+					<X>0</X><Y>0</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<ResourceReference>
+						<PackageName>des_9_20aa47</PackageName>
+						<ClassName>3d/box_1_closed.dae</ClassName>
+					</ResourceReference>
+					<AutoScale>true</AutoScale>
+					<Scale>1.0</Scale>
+					<Rotation>0.0</Rotation>
+					<AxisOrder>YZX_AXIS_ORDER</AxisOrder>
+					<ApplyShading>true</ApplyShading>
+					<InternalLighting>OFF</InternalLighting>
+					<IgnoreSceneLights>false</IgnoreSceneLights>
+					</Figure3D>
+				</Presentation>
+
+				</Level>
+			</Presentation>
+
+		<Variables><Variable Class="PlainVariable"><Id>1795238580619</Id><Name>itemId</Name><X>0</X><Y>0</Y><Label><X>10</X><Y>0</Y></Label><PublicFlag>false</PublicFlag><PresentationFlag>false</PresentationFlag><ShowLabel>false</ShowLabel><Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false"><Type>int</Type><InitialValue Class="CodeValue"><Code>0</Code></InitialValue></Properties></Variable></Variables></ActiveObjectClass>
+	<ActiveObjectClass>
+			<Id>1795238580607</Id>
+			<Name>Machine</Name>
+			<Generic>false</Generic>
+			<GenericParameter>
+				<Id>1795238580608</Id>
+				<Name>1795238580608</Name>
+				<GenericParameterValue Class="CodeValue">
+					<Code>T extends Agent</Code>
+				</GenericParameterValue>
+				<GenericParameterLabel>泛型参数：</GenericParameterLabel>
+			</GenericParameter>
+			<FlowChartsUsage>RESOURCE_UNIT</FlowChartsUsage>
+			<SamplesToKeep>100</SamplesToKeep>
+			<LimitNumberOfArrayElements>false</LimitNumberOfArrayElements>
+			<ElementsLimitValue>100</ElementsLimitValue>
+			<MakeDefaultViewArea>true</MakeDefaultViewArea>
+			<SceneGridColor/>
+			<SceneBackgroundColor/>
+			<SceneSkybox>null</SceneSkybox>
+			<AgentProperties>
+				<EnvironmentDefinesInitialLocation>true</EnvironmentDefinesInitialLocation>
+				<RotateAnimationTowardsMovement>true</RotateAnimationTowardsMovement>
+				<RotateAnimationVertically>true</RotateAnimationVertically>
+				<VelocityCode Class="CodeUnitValue">
+					<Code>0</Code>
+					<Unit Class="SpeedUnits">MPS</Unit>
+				</VelocityCode>
+				<PhysicalLength Class="CodeUnitValue">
+					<Code>1</Code>
+					<Unit Class="LengthUnits">METER</Unit>
+				</PhysicalLength>
+				<PhysicalWidth Class="CodeUnitValue">
+					<Code>1</Code>
+					<Unit Class="LengthUnits">METER</Unit>
+				</PhysicalWidth>
+				<PhysicalHeight Class="CodeUnitValue">
+					<Code>1</Code>
+					<Unit Class="LengthUnits">METER</Unit>
+				</PhysicalHeight>
+			</AgentProperties>
+			<EnvironmentProperties>
+					<EnableSteps>false</EnableSteps>
+					<StepDurationCode Class="CodeUnitValue">
+						<Code>1.0</Code>
+						<Unit Class="TimeUnits">SECOND</Unit>
+					</StepDurationCode>
+					<SpaceType>DISCRETE</SpaceType>
+					<WidthCode>500</WidthCode>
+					<HeightCode>500</HeightCode>
+					<ZHeightCode>0</ZHeightCode>
+					<ColumnsCountCode>100</ColumnsCountCode>
+					<RowsCountCode>100</RowsCountCode>
+					<NeigborhoodType>MOORE</NeigborhoodType>
+					<LayoutType>USER_DEF</LayoutType>
+					<NetworkType>USER_DEF</NetworkType>
+					<ConnectionsPerAgentCode>2</ConnectionsPerAgentCode>
+					<ConnectionsRangeCode>50</ConnectionsRangeCode>
+					<NeighborLinkFractionCode>0.95</NeighborLinkFractionCode>
+					<MCode>10</MCode>
+			</EnvironmentProperties>
+			<DatasetsCreationProperties>
+				<AutoCreate>true</AutoCreate>
+					<OccurrenceAtTime>true</OccurrenceAtTime>
+					<OccurrenceDate>1785484800000</OccurrenceDate>
+					<OccurrenceTime Class="CodeUnitValue">
+						<Code>0</Code>
+						<Unit Class="TimeUnits">SECOND</Unit>
+					</OccurrenceTime>
+					<RecurrenceCode Class="CodeUnitValue">
+						<Code>1</Code>
+						<Unit Class="TimeUnits">SECOND</Unit>
+					</RecurrenceCode>
+			</DatasetsCreationProperties>
+			<ScaleRuler>
+				<Id>1795238580611</Id>
+				<Name>scale</Name>
+				<X>0</X><Y>-150</Y>
+				<PublicFlag>false</PublicFlag>
+				<PresentationFlag>false</PresentationFlag>
+				<ShowLabel>false</ShowLabel>
+				<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+				<Length>100</Length>
+				<Rotation>0</Rotation>
+				<ScaleType>BASED_ON_LENGTH</ScaleType>
+				<ModelLength>10</ModelLength>
+				<LengthUnits>METER</LengthUnits>
+				<Scale>10</Scale>
+				<InheritedFromParentAgentType>true</InheritedFromParentAgentType>
+			</ScaleRuler>
+			<CurrentLevel>1795238580610</CurrentLevel>
+			<ConnectionsId>1795238580609</ConnectionsId>
+			<AgentLinks>
+				<AgentLink>
+					<Id>1795238580609</Id>
+					<Name>connections</Name>
+					<X>50</X><Y>-50</Y>
+					<Label><X>15</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<HandleReceiveInConnections>false</HandleReceiveInConnections>
+					<AgentLinkType>COLLECTION_OF_LINKS</AgentLinkType>
+					<AgentLinkBidirectional>true</AgentLinkBidirectional>
+					<MessageType>Object</MessageType>
+					<LineStyle>SOLID</LineStyle>
+					<LineWidth>1</LineWidth>
+					<LineColor>-16777216</LineColor>
+					<LineZOrder>UNDER_AGENTS</LineZOrder>
+					<LineArrow>NONE</LineArrow>
+					<LineArrowPosition>END</LineArrowPosition>
+				</AgentLink>
+			</AgentLinks>
+
+
+			<Presentation>
+				<Level>
+					<Id>1795238580610</Id>
+					<Name>level</Name>
+					<X>0</X><Y>0</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<LevelVisibility>DIM_NON_CURRENT</LevelVisibility>
+
+			<Presentation>
+				<Figure3D>
+					<Id>859838462</Id>
+					<Name>machine_mesh</Name>
+					<X>0</X><Y>0</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<ResourceReference>
+						<PackageName>des_9_20aa47</PackageName>
+						<ClassName>3d/cnc_lathe_machine_1_state_1.dae</ClassName>
+					</ResourceReference>
+					<AutoScale>true</AutoScale>
+					<Scale>0.65</Scale>
+					<Rotation>0.0</Rotation>
+					<AxisOrder>YZX_AXIS_ORDER</AxisOrder>
+					<ApplyShading>true</ApplyShading>
+					<InternalLighting>OFF</InternalLighting>
+					<IgnoreSceneLights>false</IgnoreSceneLights>
+					</Figure3D>
+				</Presentation>
+
+				</Level>
+			</Presentation>
+
+		</ActiveObjectClass>
+	<ActiveObjectClass>
+			<Id>1795238580612</Id>
+			<Name>FinishingMachine</Name>
+			<Generic>false</Generic>
+			<GenericParameter>
+				<Id>1795238580613</Id>
+				<Name>1795238580613</Name>
+				<GenericParameterValue Class="CodeValue">
+					<Code>T extends Agent</Code>
+				</GenericParameterValue>
+				<GenericParameterLabel>泛型参数：</GenericParameterLabel>
+			</GenericParameter>
+			<FlowChartsUsage>RESOURCE_UNIT</FlowChartsUsage>
+			<SamplesToKeep>100</SamplesToKeep>
+			<LimitNumberOfArrayElements>false</LimitNumberOfArrayElements>
+			<ElementsLimitValue>100</ElementsLimitValue>
+			<MakeDefaultViewArea>true</MakeDefaultViewArea>
+			<SceneGridColor/>
+			<SceneBackgroundColor/>
+			<SceneSkybox>null</SceneSkybox>
+			<AgentProperties>
+				<EnvironmentDefinesInitialLocation>true</EnvironmentDefinesInitialLocation>
+				<RotateAnimationTowardsMovement>true</RotateAnimationTowardsMovement>
+				<RotateAnimationVertically>true</RotateAnimationVertically>
+				<VelocityCode Class="CodeUnitValue">
+					<Code>0</Code>
+					<Unit Class="SpeedUnits">MPS</Unit>
+				</VelocityCode>
+				<PhysicalLength Class="CodeUnitValue">
+					<Code>1</Code>
+					<Unit Class="LengthUnits">METER</Unit>
+				</PhysicalLength>
+				<PhysicalWidth Class="CodeUnitValue">
+					<Code>1</Code>
+					<Unit Class="LengthUnits">METER</Unit>
+				</PhysicalWidth>
+				<PhysicalHeight Class="CodeUnitValue">
+					<Code>1</Code>
+					<Unit Class="LengthUnits">METER</Unit>
+				</PhysicalHeight>
+			</AgentProperties>
+			<EnvironmentProperties>
+					<EnableSteps>false</EnableSteps>
+					<StepDurationCode Class="CodeUnitValue">
+						<Code>1.0</Code>
+						<Unit Class="TimeUnits">SECOND</Unit>
+					</StepDurationCode>
+					<SpaceType>DISCRETE</SpaceType>
+					<WidthCode>500</WidthCode>
+					<HeightCode>500</HeightCode>
+					<ZHeightCode>0</ZHeightCode>
+					<ColumnsCountCode>100</ColumnsCountCode>
+					<RowsCountCode>100</RowsCountCode>
+					<NeigborhoodType>MOORE</NeigborhoodType>
+					<LayoutType>USER_DEF</LayoutType>
+					<NetworkType>USER_DEF</NetworkType>
+					<ConnectionsPerAgentCode>2</ConnectionsPerAgentCode>
+					<ConnectionsRangeCode>50</ConnectionsRangeCode>
+					<NeighborLinkFractionCode>0.95</NeighborLinkFractionCode>
+					<MCode>10</MCode>
+			</EnvironmentProperties>
+			<DatasetsCreationProperties>
+				<AutoCreate>true</AutoCreate>
+					<OccurrenceAtTime>true</OccurrenceAtTime>
+					<OccurrenceDate>1785484800000</OccurrenceDate>
+					<OccurrenceTime Class="CodeUnitValue">
+						<Code>0</Code>
+						<Unit Class="TimeUnits">SECOND</Unit>
+					</OccurrenceTime>
+					<RecurrenceCode Class="CodeUnitValue">
+						<Code>1</Code>
+						<Unit Class="TimeUnits">SECOND</Unit>
+					</RecurrenceCode>
+			</DatasetsCreationProperties>
+			<ScaleRuler>
+				<Id>1795238580616</Id>
+				<Name>scale</Name>
+				<X>0</X><Y>-150</Y>
+				<PublicFlag>false</PublicFlag>
+				<PresentationFlag>false</PresentationFlag>
+				<ShowLabel>false</ShowLabel>
+				<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+				<Length>100</Length>
+				<Rotation>0</Rotation>
+				<ScaleType>BASED_ON_LENGTH</ScaleType>
+				<ModelLength>10</ModelLength>
+				<LengthUnits>METER</LengthUnits>
+				<Scale>10</Scale>
+				<InheritedFromParentAgentType>true</InheritedFromParentAgentType>
+			</ScaleRuler>
+			<CurrentLevel>1795238580615</CurrentLevel>
+			<ConnectionsId>1795238580614</ConnectionsId>
+			<AgentLinks>
+				<AgentLink>
+					<Id>1795238580614</Id>
+					<Name>connections</Name>
+					<X>50</X><Y>-50</Y>
+					<Label><X>15</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<HandleReceiveInConnections>false</HandleReceiveInConnections>
+					<AgentLinkType>COLLECTION_OF_LINKS</AgentLinkType>
+					<AgentLinkBidirectional>true</AgentLinkBidirectional>
+					<MessageType>Object</MessageType>
+					<LineStyle>SOLID</LineStyle>
+					<LineWidth>1</LineWidth>
+					<LineColor>-16777216</LineColor>
+					<LineZOrder>UNDER_AGENTS</LineZOrder>
+					<LineArrow>NONE</LineArrow>
+					<LineArrowPosition>END</LineArrowPosition>
+				</AgentLink>
+			</AgentLinks>
+
+
+			<Presentation>
+				<Level>
+					<Id>1795238580615</Id>
+					<Name>level</Name>
+					<X>0</X><Y>0</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<LevelVisibility>DIM_NON_CURRENT</LevelVisibility>
+
+			<Presentation>
+				<Figure3D>
+					<Id>606326979</Id>
+					<Name>finishingmachine_mesh</Name>
+					<X>0</X><Y>0</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<ResourceReference>
+						<PackageName>des_9_20aa47</PackageName>
+						<ClassName>3d/cnc_vertical_machining_center_1_state_1.dae</ClassName>
+					</ResourceReference>
+					<AutoScale>true</AutoScale>
+					<Scale>0.65</Scale>
+					<Rotation>0.0</Rotation>
+					<AxisOrder>YZX_AXIS_ORDER</AxisOrder>
+					<ApplyShading>true</ApplyShading>
+					<InternalLighting>OFF</InternalLighting>
+					<IgnoreSceneLights>false</IgnoreSceneLights>
+					</Figure3D>
+				</Presentation>
+
+				</Level>
+			</Presentation>
+
+		</ActiveObjectClass>
+	</ActiveObjectClasses>
+	<DifferentialEquationsMethod>EULER</DifferentialEquationsMethod>
+	<MixedEquationsMethod>RK45_NEWTON</MixedEquationsMethod>
+	<AlgebraicEquationsMethod>MODIFIED_NEWTON</AlgebraicEquationsMethod>
+	<AbsoluteAccuracy>1.0E-5</AbsoluteAccuracy>
+	<FixedTimeStep>0.001</FixedTimeStep>
+	<RelativeAccuracy>1.0E-5</RelativeAccuracy>
+	<TimeAccuracy>1.0E-5</TimeAccuracy>
+	<Frame>
+		<Width>1600</Width>
+		<Height>1000</Height>
+	</Frame>
+	<Database>
+		<Logging>false</Logging>
+		<AutoExport>false</AutoExport>
+		<ShutdownCompact>false</ShutdownCompact>
+		<ImportSettings>
+		</ImportSettings>
+		<ExportSettings>
+		</ExportSettings>
+	</Database>
+
+	<RunConfiguration ActiveObjectClassId="1785476509919">
+		<Id>1785476509931</Id>
+		<Name>RunConfiguration</Name>
+		<MaximumMemory>512</MaximumMemory>
+		<ModelTimeProperties>
+			<StopOption>Stop at specified time</StopOption>
+			<InitialDate>1785456000000</InitialDate>	
+			<InitialTime>0.0</InitialTime>	
+			<FinalDate>1788134400000</FinalDate>	
+			<FinalTime>5000.0</FinalTime>	
+		</ModelTimeProperties>
+		<AnimationProperties>
+			<StopNever>true</StopNever>
+			<ExecutionMode>realTimeScaled</ExecutionMode>
+			<RealTimeScale>1.0</RealTimeScale>
+			<EnableZoomAndPanning>true</EnableZoomAndPanning>
+			<EnableDeveloperPanel>false</EnableDeveloperPanel>
+			<ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>
+		</AnimationProperties>
+		<Inputs>		
+		</Inputs>
+		<Outputs>
+		</Outputs>
+	</RunConfiguration>
+	<Experiments>	
+		<!--   =========   Simulation Experiment   ========  -->
+		<SimulationExperiment ActiveObjectClassId="1785476509919">
+			<Id>1795238580620</Id>
+			<Name>Simulation</Name>
+			<CommandLineArguments/>
+			<MaximumMemory>512</MaximumMemory>
+			<RandomNumberGenerationType>fixedSeed</RandomNumberGenerationType>
+			<CustomGeneratorCode>new Random()</CustomGeneratorCode>
+			<SeedValue>1</SeedValue>
+			<SelectionModeForSimultaneousEvents>LIFO</SelectionModeForSimultaneousEvents>
+			<VmArgs/>
+			<LoadRootFromSnapshot>false</LoadRootFromSnapshot>
+
+			<Presentation>
+				<Text>
+					<Id>1785476509930</Id>
+					<Name>text</Name>
+					<X>50</X><Y>30</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-12490271</Color>
+					<Text>des_9_20aa47</Text>
+					<Font>
+						<Name>SansSerif</Name>
+						<Size>24</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>LEFT</Alignment>
+				</Text>
+			</Presentation>
+
+			<Parameters>			
+			</Parameters>			
+			<PresentationProperties>
+				<EnableZoomAndPanning>true</EnableZoomAndPanning>
+				<ExecutionMode>realTimeScaled</ExecutionMode>
+				<Title>des_9_20aa47 : Simulation</Title>	
+				<EnableDeveloperPanel>true</EnableDeveloperPanel>
+				<ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>
+				<RealTimeScale>1.0</RealTimeScale>
+			</PresentationProperties>
+			<ModelTimeProperties>
+				<StopOption>Never</StopOption>
+				<InitialDate>1785456000000</InitialDate>	
+				<InitialTime>0.0</InitialTime>	
+				<FinalDate>1788134400000</FinalDate>	
+				<FinalTime>5000.0</FinalTime>	
+			</ModelTimeProperties>
+			<BypassInitialScreen>true</BypassInitialScreen>
+		</SimulationExperiment>	
+	</Experiments>
+	<ModelResources>
+		<Resource><Path>3d/cnc_lathe_machine_1_state_1.dae</Path><ReferencedFromUserCode>false</ReferencedFromUserCode><Location>FILE_SYSTEM</Location></Resource><Resource><Path>3d/cnc_vertical_machining_center_1_state_1.dae</Path><ReferencedFromUserCode>false</ReferencedFromUserCode><Location>FILE_SYSTEM</Location></Resource><Resource><Path>3d/box_1_closed.dae</Path><ReferencedFromUserCode>false</ReferencedFromUserCode><Location>FILE_SYSTEM</Location></Resource><Resource><Path>3d/forklift.dae</Path><ReferencedFromUserCode>false</ReferencedFromUserCode><Location>FILE_SYSTEM</Location></Resource></ModelResources>
+    <RequiredLibraryReference>
+		<LibraryName>com.anylogic.libraries.modules.markup_descriptors</LibraryName>
+		<VersionMajor>1</VersionMajor>
+		<VersionMinor>0</VersionMinor>
+		<VersionBuild>0</VersionBuild>
+    </RequiredLibraryReference>
+    <RequiredLibraryReference>
+		<LibraryName>com.anylogic.libraries.material_handling</LibraryName>
+		<VersionMajor>8</VersionMajor>
+		<VersionMinor>3</VersionMinor>
+		<VersionBuild>0</VersionBuild>
+    </RequiredLibraryReference>
+    <RequiredLibraryReference>
+		<LibraryName>com.anylogic.libraries.processmodeling</LibraryName>
+		<VersionMajor>8</VersionMajor>
+		<VersionMinor>0</VersionMinor>
+		<VersionBuild>5</VersionBuild>
+    </RequiredLibraryReference>
+</Model>
+</AnyLogicWorkspace>

@@ -1,0 +1,239 @@
+{
+  "id": "X06",
+  "title": "订单接受与配货受理",
+  "parent_id": "X06",
+  "variant_id": "A",
+  "variant_type": "原题",
+  "source_suite": "unit24",
+  "original_level": "combination",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG120",
+  "level": "composed",
+  "level_reason": "柜台履约与库存预留是两个相连决策机制，均在履约域内。",
+  "primary_domain": "S",
+  "domains": [
+    "S"
+  ],
+  "domain_reason": "该题给一个主要业务域，见题面及逐项金标。",
+  "workflow_id": "S1",
+  "workflow": "接单与库存承诺",
+  "source_workflow": null,
+  "journey_or_checkpoints": "0s O1/order_accepted → 1s O2/order_accepted → 2s O1/reserved → 3s O2/reservation_refused → 5s O1/order_closed",
+  "primary_mechanism_id": "X06",
+  "primary_mechanism": "订单接受与配货受理",
+  "mechanisms": [
+    "订单接受与配货受理",
+    "订单履约",
+    "库存预留"
+  ],
+  "unit_ids": [
+    "U12",
+    "U13"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 2,
+    "constraints": [],
+    "required_event_types": [
+      "order_accepted",
+      "order_closed",
+      "reservation_refused",
+      "reserved"
+    ],
+    "fact_keys": [
+      "available",
+      "closed_orders",
+      "on_hand",
+      "reserved_qty",
+      "unallocated_orders"
+    ],
+    "required_event_count": 5,
+    "required_fact_count": 5
+  },
+  "prompt": "柜台现货4件，起初没有预留。柜台在0秒接受O1（3件），第1秒接受O2（2件）。分别在第2秒和第3秒尝试配货预留，必须全量可用才成功，失败的单保留为已接受未配货且不自动重试。第5秒O1在柜台提货签收，核销预留、扣库存并关闭订单。记录两张单的最终状态。",
+  "inputs": {
+    "inventory": "K",
+    "initial_on_hand": 4,
+    "orders": [
+      {
+        "id": "O1",
+        "qty": 3,
+        "accept_s": 0,
+        "reserve_s": 2,
+        "sign_s": 5
+      },
+      {
+        "id": "O2",
+        "qty": 2,
+        "accept_s": 1,
+        "reserve_s": 3
+      }
+    ],
+    "policy": "all_or_nothing_no_retry",
+    "fulfillment": "counter_pickup"
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "order_accepted",
+        "item": "O1"
+      },
+      {
+        "time_s": 1,
+        "event": "order_accepted",
+        "item": "O2"
+      },
+      {
+        "time_s": 2,
+        "event": "reserved",
+        "item": "O1"
+      },
+      {
+        "time_s": 3,
+        "event": "reservation_refused",
+        "item": "O2"
+      },
+      {
+        "time_s": 5,
+        "event": "order_closed",
+        "item": "O1"
+      }
+    ],
+    "facts": {
+      "closed_orders": [
+        "O1"
+      ],
+      "unallocated_orders": [
+        "O2"
+      ],
+      "on_hand": 1,
+      "reserved_qty": 0,
+      "available": 1
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "X06",
+    "reference_case_id": "X06",
+    "demo_alp": "cases/X06/X06.alp",
+    "demo_sha256": "965ca63dd700de528396a392475f8eff15df53143e1610dedd35325938a31d14",
+    "windows_tested_sha256": "965ca63dd700de528396a392475f8eff15df53143e1610dedd35325938a31d14",
+    "windows_run_id": "unit-cf64d81642e642568f97c62ea5fe2b8b",
+    "mandatory_assertions": 10,
+    "passed_assertions": 10,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "X06-CHECK-001",
+      "kind": "final_fact",
+      "subject": "closed_orders",
+      "expected": [
+        "O1"
+      ],
+      "required": true
+    },
+    {
+      "id": "X06-CHECK-002",
+      "kind": "final_fact",
+      "subject": "unallocated_orders",
+      "expected": [
+        "O2"
+      ],
+      "required": true
+    },
+    {
+      "id": "X06-CHECK-003",
+      "kind": "final_fact",
+      "subject": "on_hand",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "X06-CHECK-004",
+      "kind": "final_fact",
+      "subject": "reserved_qty",
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "X06-CHECK-005",
+      "kind": "final_fact",
+      "subject": "available",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "X06-CHECK-006",
+      "kind": "event_checkpoint",
+      "subject": "O1",
+      "expected": {
+        "time_s": 0,
+        "event": "order_accepted",
+        "item": "O1"
+      },
+      "required": true
+    },
+    {
+      "id": "X06-CHECK-007",
+      "kind": "event_checkpoint",
+      "subject": "O2",
+      "expected": {
+        "time_s": 1,
+        "event": "order_accepted",
+        "item": "O2"
+      },
+      "required": true
+    },
+    {
+      "id": "X06-CHECK-008",
+      "kind": "event_checkpoint",
+      "subject": "O1",
+      "expected": {
+        "time_s": 2,
+        "event": "reserved",
+        "item": "O1"
+      },
+      "required": true
+    },
+    {
+      "id": "X06-CHECK-009",
+      "kind": "event_checkpoint",
+      "subject": "O2",
+      "expected": {
+        "time_s": 3,
+        "event": "reservation_refused",
+        "item": "O2"
+      },
+      "required": true
+    },
+    {
+      "id": "X06-CHECK-010",
+      "kind": "event_checkpoint",
+      "subject": "O1",
+      "expected": {
+        "time_s": 5,
+        "event": "order_closed",
+        "item": "O1"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "inherited_native_24",
+    "reference_case_id": "X06",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/X06/X06.alp",
+    "reference_demo_sha256": "965ca63dd700de528396a392475f8eff15df53143e1610dedd35325938a31d14",
+    "reference_windows_run_id": "unit-cf64d81642e642568f97c62ea5fe2b8b",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

@@ -1,0 +1,76 @@
+{
+  "case_id": "WEX01_C",
+  "receipt": "unit-277c2da50bb74f2ba5e90c47298ad86b.zip",
+  "task_id": "86b60973473822a4a651",
+  "finished_utc": "2026-11-27T03:47:38.149565+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 6,
+  "assertions_total": 6,
+  "motions": 0,
+  "simulation_time": 10.0,
+  "checks": [
+    {
+      "id": "WEX01_C-A01",
+      "kind": "executed_counts",
+      "expected": 3,
+      "observed": 3,
+      "passed": true
+    },
+    {
+      "id": "WEX01_C-A02",
+      "kind": "final_ledger",
+      "expected": 16,
+      "observed": 16,
+      "passed": true
+    },
+    {
+      "id": "WEX01_C-A03",
+      "kind": "posted_delta",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "id": "WEX01_C-A04",
+      "kind": "released",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "id": "WEX01_C-A05",
+      "kind": "last_decision_s",
+      "expected": 10,
+      "observed": 10.0,
+      "passed": true
+    },
+    {
+      "id": "WEX01_C-A06",
+      "kind": "reopen_s",
+      "expected": null,
+      "observed": null,
+      "passed": true
+    }
+  ],
+  "level": "composed",
+  "domain": "W",
+  "attempts": [
+    {
+      "case_id": "WEX01_C",
+      "receipt": "unit-277c2da50bb74f2ba5e90c47298ad86b.zip",
+      "task_id": "86b60973473822a4a651",
+      "finished_utc": "2026-11-27T03:47:38.149565+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 6,
+      "assertions_total": 6,
+      "motions": 0,
+      "simulation_time": 10.0
+    }
+  ]
+}

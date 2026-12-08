@@ -1,0 +1,4 @@
+{"time_s":1.0,"event":"created","item":"G1","location_m":[8.0,15.0]}
+{"time_s":4.0,"event":"created","item":"G2","location_m":[8.0,15.0]}
+{"time_s":5.0,"event":"gate_release","item":"G1","gate":"Gate"}
+{"time_s":5.0,"event":"gate_release","item":"G2","gate":"Gate"}

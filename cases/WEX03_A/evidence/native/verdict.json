@@ -1,0 +1,129 @@
+{
+  "case_id": "WEX03_A",
+  "receipt": "unit-d3926fcb0ffe40d8b4b1f8b81c71adda.zip",
+  "task_id": "25c80d11b288b17a5d05",
+  "finished_utc": "2026-11-27T03:56:02.689709+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 5,
+  "assertions_total": 5,
+  "motions": 2,
+  "simulation_time": 6.0,
+  "checks": [
+    {
+      "id": "WEX03_A-A01",
+      "kind": "arrival_s",
+      "expected": {
+        "F": 6,
+        "B": 4
+      },
+      "observed": {
+        "B": 4.0,
+        "F": 6.0
+      },
+      "passed": true
+    },
+    {
+      "id": "WEX03_A-A02",
+      "kind": "stacks_bottom_to_top",
+      "expected": {
+        "F": [
+          [
+            "f1",
+            "f2",
+            "f3"
+          ],
+          [
+            "f4",
+            "f5"
+          ]
+        ],
+        "B": [
+          [
+            "b1",
+            "b2"
+          ],
+          [
+            "b3"
+          ]
+        ]
+      },
+      "observed": {
+        "F": [
+          [
+            "f1",
+            "f2",
+            "f3"
+          ],
+          [
+            "f4",
+            "f5"
+          ]
+        ],
+        "B": [
+          [
+            "b1",
+            "b2"
+          ],
+          [
+            "b3"
+          ]
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "WEX03_A-A03",
+      "kind": "stack_count",
+      "expected": {
+        "F": 2,
+        "B": 2
+      },
+      "observed": {
+        "F": 2,
+        "B": 2
+      },
+      "passed": true
+    },
+    {
+      "id": "WEX03_A-A04",
+      "kind": "unused_layers_in_open_stacks",
+      "expected": {
+        "F": 1,
+        "B": 1
+      },
+      "observed": {
+        "F": 1,
+        "B": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "WEX03_A-A05",
+      "kind": "final_total",
+      "expected": 8,
+      "observed": 8,
+      "passed": true
+    }
+  ],
+  "level": "integrated",
+  "domain": "W",
+  "attempts": [
+    {
+      "case_id": "WEX03_A",
+      "receipt": "unit-d3926fcb0ffe40d8b4b1f8b81c71adda.zip",
+      "task_id": "25c80d11b288b17a5d05",
+      "finished_utc": "2026-11-27T03:56:02.689709+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 5,
+      "assertions_total": 5,
+      "motions": 2,
+      "simulation_time": 6.0
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"case_id":"SADD01_C","status":"completed","simulation_time":21.0,"facts":{"stop_time_s":21.0,"ending_inventory":{"供货点A":{"A批铜管":0},"供货点B":{"B批铜管":0},"共享月台门区":{"A批铜管":3,"B批铜管":5}},"loaded_trips":2,"empty_trips":0,"orders":{"A":"received","B":"received"},"dock_service_order":["A","B"],"dock_capacity":1},"event_count":34}

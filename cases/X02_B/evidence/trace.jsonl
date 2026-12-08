@@ -1,0 +1,7 @@
+{"time_s":0.0,"event":"created","item":"F","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"created","item":"Y1","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"transport_loading","item":"Y1","carrier":"F"}
+{"time_s":1.0,"event":"transport_loaded","item":"Y1","carrier":"F"}
+{"time_s":6.0,"event":"transport_unloaded","item":"Y1","carrier":"F","location_m":[16.0,15.0]}
+{"time_s":6.0,"event":"conveyor_enter","item":"Y1","belt":"Belt1"}
+{"time_s":10.0,"event":"conveyor_exit","item":"Y1","belt":"Belt1"}

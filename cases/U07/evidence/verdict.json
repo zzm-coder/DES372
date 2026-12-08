@@ -1,0 +1,12 @@
+{
+  "case_id": "U07",
+  "level": "unit",
+  "native_status": "executed",
+  "gold_status": "pass",
+  "facts_passed": 3,
+  "facts_expected": 3,
+  "events_passed": 1,
+  "events_expected": 1,
+  "run": "unit-cf64d81642e642568f97c62ea5fe2b8b",
+  "issues": []
+}

@@ -1,0 +1,1132 @@
+{
+  "id": "SADD01_B",
+  "parent_id": "SADD01",
+  "variant_id": "B",
+  "variant_relation": "numerical_parameters_and_operational_context",
+  "title": "入站预约月台的优先服务",
+  "level": "integrated",
+  "primary_domain": "S",
+  "domains": [
+    "H",
+    "W",
+    "S"
+  ],
+  "workflow": "发运计划与运输资源",
+  "mechanisms": [
+    "入站月台预约保留",
+    "单月台先后服务"
+  ],
+  "prompt": "模拟单月台的入站预约。A车在第7秒从供货点A载4箱连接套发车，B车第3秒从供货点B载2箱发车，容量分别为4箱和2箱。供货点A至共享月台门区为24米直线通道，行驶速度4米/秒。供货点B至共享月台门区为15米直线通道，行驶速度5米/秒。起始时货分别在两供货点，门区无待收货。A车预订第12秒开始的月台服务，允许迟到2秒，早到也等到预约时刻。B没有预约，虽早到仍须在门区等本次预约完成，再使用同一月台。两车各占用月台4秒卸完整车，车在同一门区等候，卸货后立即记收货。两车均完成后结束。",
+  "inputs": {
+    "parameters": {
+      "reserved_at_s": 12,
+      "grace_s": 2,
+      "unload_each_s": 4,
+      "depart_s": {
+        "A": 7,
+        "B": 3
+      }
+    },
+    "paths": {
+      "a": {
+        "origin": "供货点A",
+        "destination": "共享月台门区",
+        "distance_m": 24,
+        "speed_mps": 4,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "b": {
+        "origin": "供货点B",
+        "destination": "共享月台门区",
+        "distance_m": 15,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 3
+      }
+    },
+    "carriers": {
+      "A": {
+        "start": "供货点A",
+        "capacity": 4,
+        "asset": "truck.dae"
+      },
+      "B": {
+        "start": "供货点B",
+        "capacity": 2,
+        "asset": "truck.dae"
+      }
+    },
+    "initial_inventory": {
+      "供货点A": {
+        "A批连接套": 4
+      },
+      "供货点B": {
+        "B批连接套": 2
+      },
+      "共享月台门区": {
+        "A批连接套": 0,
+        "B批连接套": 0
+      }
+    }
+  },
+  "gold": {
+    "assertions": [
+      {
+        "id": "fact_stop_time_s",
+        "kind": "fact",
+        "path": "stop_time_s",
+        "expected": 21,
+        "mandatory": true
+      },
+      {
+        "id": "fact_orders",
+        "kind": "fact",
+        "path": "orders",
+        "expected": {
+          "A": "received",
+          "B": "received"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_ending_inventory",
+        "kind": "fact",
+        "path": "ending_inventory",
+        "expected": {
+          "供货点A": {
+            "A批连接套": 0
+          },
+          "供货点B": {
+            "B批连接套": 0
+          },
+          "共享月台门区": {
+            "A批连接套": 4,
+            "B批连接套": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_loaded_trips",
+        "kind": "fact",
+        "path": "loaded_trips",
+        "expected": 2,
+        "mandatory": true
+      },
+      {
+        "id": "fact_empty_trips",
+        "kind": "fact",
+        "path": "empty_trips",
+        "expected": 0,
+        "mandatory": true
+      },
+      {
+        "id": "fact_dock_service_order",
+        "kind": "fact",
+        "path": "dock_service_order",
+        "expected": [
+          "A",
+          "B"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "fact_dock_capacity",
+        "kind": "fact",
+        "path": "dock_capacity",
+        "expected": 1,
+        "mandatory": true
+      },
+      {
+        "id": "event_01",
+        "kind": "event",
+        "expected": {
+          "time_s": 3,
+          "event": "departed",
+          "entity": "b_in",
+          "carrier": "B",
+          "location": "供货点B",
+          "cargo": {
+            "B批连接套": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_02",
+        "kind": "event",
+        "expected": {
+          "time_s": 6,
+          "event": "arrived",
+          "entity": "b_in",
+          "carrier": "B",
+          "location": "共享月台门区",
+          "cargo": {
+            "B批连接套": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_03",
+        "kind": "event",
+        "expected": {
+          "time_s": 6,
+          "event": "dock_wait_started",
+          "entity": "B"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_04",
+        "kind": "event",
+        "expected": {
+          "time_s": 7,
+          "event": "departed",
+          "entity": "a_in",
+          "carrier": "A",
+          "location": "供货点A",
+          "cargo": {
+            "A批连接套": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_05",
+        "kind": "event",
+        "expected": {
+          "time_s": 13,
+          "event": "arrived",
+          "entity": "a_in",
+          "carrier": "A",
+          "location": "共享月台门区",
+          "cargo": {
+            "A批连接套": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_06",
+        "kind": "event",
+        "expected": {
+          "time_s": 13,
+          "event": "dock_service_started",
+          "entity": "A"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_07",
+        "kind": "event",
+        "expected": {
+          "time_s": 17,
+          "event": "dock_service_finished",
+          "entity": "A"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_08",
+        "kind": "event",
+        "expected": {
+          "time_s": 17,
+          "event": "dock_service_started",
+          "entity": "B"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_09",
+        "kind": "event",
+        "expected": {
+          "time_s": 21,
+          "event": "dock_service_finished",
+          "entity": "B"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_a",
+        "kind": "route",
+        "path": "a",
+        "expected": {
+          "origin": "供货点A",
+          "destination": "共享月台门区",
+          "distance_m": 24,
+          "speed_mps": 4,
+          "geometry": "straight",
+          "duration_s": 6
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_b",
+        "kind": "route",
+        "path": "b",
+        "expected": {
+          "origin": "供货点B",
+          "destination": "共享月台门区",
+          "distance_m": 15,
+          "speed_mps": 5,
+          "geometry": "straight",
+          "duration_s": 3
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_b_in",
+        "kind": "trip",
+        "expected": {
+          "id": "b_in",
+          "route": "b",
+          "carrier": "B",
+          "origin": "供货点B",
+          "destination": "共享月台门区",
+          "depart_s": 3,
+          "arrive_s": 6,
+          "cargo": {
+            "B批连接套": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_a_in",
+        "kind": "trip",
+        "expected": {
+          "id": "a_in",
+          "route": "a",
+          "carrier": "A",
+          "origin": "供货点A",
+          "destination": "共享月台门区",
+          "depart_s": 7,
+          "arrive_s": 13,
+          "cargo": {
+            "A批连接套": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "stock_transactions",
+        "kind": "ordered_inventory_ledger",
+        "expected": [
+          {
+            "time_s": 3,
+            "location": "供货点B",
+            "sku": "B批连接套",
+            "change": -2,
+            "cause": "b_in"
+          },
+          {
+            "time_s": 7,
+            "location": "供货点A",
+            "sku": "A批连接套",
+            "change": -4,
+            "cause": "a_in"
+          },
+          {
+            "time_s": 17,
+            "location": "共享月台门区",
+            "sku": "A批连接套",
+            "change": 4,
+            "cause": "unload_a"
+          },
+          {
+            "time_s": 21,
+            "location": "共享月台门区",
+            "sku": "B批连接套",
+            "change": 2,
+            "cause": "unload_b"
+          }
+        ],
+        "mandatory": true
+      }
+    ],
+    "facts": {
+      "stop_time_s": 21,
+      "orders": {
+        "A": "received",
+        "B": "received"
+      },
+      "ending_inventory": {
+        "供货点A": {
+          "A批连接套": 0
+        },
+        "供货点B": {
+          "B批连接套": 0
+        },
+        "共享月台门区": {
+          "A批连接套": 4,
+          "B批连接套": 2
+        }
+      },
+      "loaded_trips": 2,
+      "empty_trips": 0,
+      "dock_service_order": [
+        "A",
+        "B"
+      ],
+      "dock_capacity": 1
+    },
+    "events": [
+      {
+        "time_s": 3,
+        "event": "departed",
+        "entity": "b_in",
+        "carrier": "B",
+        "location": "供货点B",
+        "cargo": {
+          "B批连接套": 2
+        }
+      },
+      {
+        "time_s": 6,
+        "event": "arrived",
+        "entity": "b_in",
+        "carrier": "B",
+        "location": "共享月台门区",
+        "cargo": {
+          "B批连接套": 2
+        }
+      },
+      {
+        "time_s": 6,
+        "event": "dock_wait_started",
+        "entity": "B"
+      },
+      {
+        "time_s": 7,
+        "event": "departed",
+        "entity": "a_in",
+        "carrier": "A",
+        "location": "供货点A",
+        "cargo": {
+          "A批连接套": 4
+        }
+      },
+      {
+        "time_s": 13,
+        "event": "arrived",
+        "entity": "a_in",
+        "carrier": "A",
+        "location": "共享月台门区",
+        "cargo": {
+          "A批连接套": 4
+        }
+      },
+      {
+        "time_s": 13,
+        "event": "dock_service_started",
+        "entity": "A"
+      },
+      {
+        "time_s": 17,
+        "event": "dock_service_finished",
+        "entity": "A"
+      },
+      {
+        "time_s": 17,
+        "event": "dock_service_started",
+        "entity": "B"
+      },
+      {
+        "time_s": 21,
+        "event": "dock_service_finished",
+        "entity": "B"
+      }
+    ],
+    "trips": [
+      {
+        "id": "b_in",
+        "route": "b",
+        "carrier": "B",
+        "origin": "供货点B",
+        "destination": "共享月台门区",
+        "depart_s": 3,
+        "arrive_s": 6,
+        "cargo": {
+          "B批连接套": 2
+        }
+      },
+      {
+        "id": "a_in",
+        "route": "a",
+        "carrier": "A",
+        "origin": "供货点A",
+        "destination": "共享月台门区",
+        "depart_s": 7,
+        "arrive_s": 13,
+        "cargo": {
+          "A批连接套": 4
+        }
+      }
+    ],
+    "inventory_ledger": [
+      {
+        "time_s": 3,
+        "location": "供货点B",
+        "sku": "B批连接套",
+        "change": -2,
+        "cause": "b_in"
+      },
+      {
+        "time_s": 7,
+        "location": "供货点A",
+        "sku": "A批连接套",
+        "change": -4,
+        "cause": "a_in"
+      },
+      {
+        "time_s": 17,
+        "location": "共享月台门区",
+        "sku": "A批连接套",
+        "change": 4,
+        "cause": "unload_a"
+      },
+      {
+        "time_s": 21,
+        "location": "共享月台门区",
+        "sku": "B批连接套",
+        "change": 2,
+        "cause": "unload_b"
+      }
+    ]
+  },
+  "assets": [
+    "box_1_closed.dae",
+    "truck.dae",
+    "warehouse.dae"
+  ],
+  "asset_library": "out/des_unit_benchmark_20261126/assets/3d",
+  "native_status": "executed",
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "SADD01_B",
+    "reference_case_id": "SADD01_B",
+    "demo_alp": "cases/SADD01_B/SADD01_B.alp",
+    "demo_sha256": "7e6d72308e63520da9c790ce6bbec72b1e2014ea36dfa58587ef486d985dcaf9",
+    "windows_tested_sha256": "7e6d72308e63520da9c790ce6bbec72b1e2014ea36dfa58587ef486d985dcaf9",
+    "windows_run_id": "unit-277c2da50bb74f2ba5e90c47298ad86b",
+    "mandatory_assertions": 21,
+    "passed_assertions": 21,
+    "proof_binding": "same_hash_alp"
+  },
+  "level_reason": "分别验证到车、按预约卸货及每票收货过账。运输与月台作业服务同一入站任务。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG071",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "S2",
+  "source_workflow": "订单发运与交接",
+  "primary_mechanism": "入站月台预约保留",
+  "primary_mechanism_id": "SADD01",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "event",
+      "fact",
+      "ordered_inventory_ledger",
+      "route",
+      "trip"
+    ],
+    "assertion_count": 21
+  },
+  "domain_reason": "题目主要验收目标属于供应链与履约。",
+  "assertions": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "path": "stop_time_s",
+      "expected": 21,
+      "mandatory": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "path": "orders",
+      "expected": {
+        "A": "received",
+        "B": "received"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "path": "ending_inventory",
+      "expected": {
+        "供货点A": {
+          "A批连接套": 0
+        },
+        "供货点B": {
+          "B批连接套": 0
+        },
+        "共享月台门区": {
+          "A批连接套": 4,
+          "B批连接套": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "path": "loaded_trips",
+      "expected": 2,
+      "mandatory": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "path": "empty_trips",
+      "expected": 0,
+      "mandatory": true
+    },
+    {
+      "id": "fact_dock_service_order",
+      "kind": "fact",
+      "path": "dock_service_order",
+      "expected": [
+        "A",
+        "B"
+      ],
+      "mandatory": true
+    },
+    {
+      "id": "fact_dock_capacity",
+      "kind": "fact",
+      "path": "dock_capacity",
+      "expected": 1,
+      "mandatory": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 3,
+        "event": "departed",
+        "entity": "b_in",
+        "carrier": "B",
+        "location": "供货点B",
+        "cargo": {
+          "B批连接套": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 6,
+        "event": "arrived",
+        "entity": "b_in",
+        "carrier": "B",
+        "location": "共享月台门区",
+        "cargo": {
+          "B批连接套": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 6,
+        "event": "dock_wait_started",
+        "entity": "B"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 7,
+        "event": "departed",
+        "entity": "a_in",
+        "carrier": "A",
+        "location": "供货点A",
+        "cargo": {
+          "A批连接套": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 13,
+        "event": "arrived",
+        "entity": "a_in",
+        "carrier": "A",
+        "location": "共享月台门区",
+        "cargo": {
+          "A批连接套": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 13,
+        "event": "dock_service_started",
+        "entity": "A"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_07",
+      "kind": "event",
+      "expected": {
+        "time_s": 17,
+        "event": "dock_service_finished",
+        "entity": "A"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_08",
+      "kind": "event",
+      "expected": {
+        "time_s": 17,
+        "event": "dock_service_started",
+        "entity": "B"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_09",
+      "kind": "event",
+      "expected": {
+        "time_s": 21,
+        "event": "dock_service_finished",
+        "entity": "B"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_a",
+      "kind": "route",
+      "path": "a",
+      "expected": {
+        "origin": "供货点A",
+        "destination": "共享月台门区",
+        "distance_m": 24,
+        "speed_mps": 4,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_b",
+      "kind": "route",
+      "path": "b",
+      "expected": {
+        "origin": "供货点B",
+        "destination": "共享月台门区",
+        "distance_m": 15,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 3
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_b_in",
+      "kind": "trip",
+      "expected": {
+        "id": "b_in",
+        "route": "b",
+        "carrier": "B",
+        "origin": "供货点B",
+        "destination": "共享月台门区",
+        "depart_s": 3,
+        "arrive_s": 6,
+        "cargo": {
+          "B批连接套": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_a_in",
+      "kind": "trip",
+      "expected": {
+        "id": "a_in",
+        "route": "a",
+        "carrier": "A",
+        "origin": "供货点A",
+        "destination": "共享月台门区",
+        "depart_s": 7,
+        "arrive_s": 13,
+        "cargo": {
+          "A批连接套": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 3,
+          "location": "供货点B",
+          "sku": "B批连接套",
+          "change": -2,
+          "cause": "b_in"
+        },
+        {
+          "time_s": 7,
+          "location": "供货点A",
+          "sku": "A批连接套",
+          "change": -4,
+          "cause": "a_in"
+        },
+        {
+          "time_s": 17,
+          "location": "共享月台门区",
+          "sku": "A批连接套",
+          "change": 4,
+          "cause": "unload_a"
+        },
+        {
+          "time_s": 21,
+          "location": "共享月台门区",
+          "sku": "B批连接套",
+          "change": 2,
+          "cause": "unload_b"
+        }
+      ],
+      "mandatory": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "SADD01_B-CHECK-001",
+      "source_id": "fact_stop_time_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 21,
+      "required": true
+    },
+    {
+      "id": "SADD01_B-CHECK-002",
+      "source_id": "fact_orders",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "A": "received",
+        "B": "received"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD01_B-CHECK-003",
+      "source_id": "fact_ending_inventory",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "供货点A": {
+          "A批连接套": 0
+        },
+        "供货点B": {
+          "B批连接套": 0
+        },
+        "共享月台门区": {
+          "A批连接套": 4,
+          "B批连接套": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD01_B-CHECK-004",
+      "source_id": "fact_loaded_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "SADD01_B-CHECK-005",
+      "source_id": "fact_empty_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "SADD01_B-CHECK-006",
+      "source_id": "fact_dock_service_order",
+      "kind": "fact",
+      "subject": null,
+      "expected": [
+        "A",
+        "B"
+      ],
+      "required": true
+    },
+    {
+      "id": "SADD01_B-CHECK-007",
+      "source_id": "fact_dock_capacity",
+      "kind": "fact",
+      "subject": null,
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "SADD01_B-CHECK-008",
+      "source_id": "event_01",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 3,
+        "event": "departed",
+        "entity": "b_in",
+        "carrier": "B",
+        "location": "供货点B",
+        "cargo": {
+          "B批连接套": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD01_B-CHECK-009",
+      "source_id": "event_02",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 6,
+        "event": "arrived",
+        "entity": "b_in",
+        "carrier": "B",
+        "location": "共享月台门区",
+        "cargo": {
+          "B批连接套": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD01_B-CHECK-010",
+      "source_id": "event_03",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 6,
+        "event": "dock_wait_started",
+        "entity": "B"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD01_B-CHECK-011",
+      "source_id": "event_04",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 7,
+        "event": "departed",
+        "entity": "a_in",
+        "carrier": "A",
+        "location": "供货点A",
+        "cargo": {
+          "A批连接套": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD01_B-CHECK-012",
+      "source_id": "event_05",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 13,
+        "event": "arrived",
+        "entity": "a_in",
+        "carrier": "A",
+        "location": "共享月台门区",
+        "cargo": {
+          "A批连接套": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD01_B-CHECK-013",
+      "source_id": "event_06",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 13,
+        "event": "dock_service_started",
+        "entity": "A"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD01_B-CHECK-014",
+      "source_id": "event_07",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 17,
+        "event": "dock_service_finished",
+        "entity": "A"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD01_B-CHECK-015",
+      "source_id": "event_08",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 17,
+        "event": "dock_service_started",
+        "entity": "B"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD01_B-CHECK-016",
+      "source_id": "event_09",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 21,
+        "event": "dock_service_finished",
+        "entity": "B"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD01_B-CHECK-017",
+      "source_id": "route_a",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "供货点A",
+        "destination": "共享月台门区",
+        "distance_m": 24,
+        "speed_mps": 4,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "required": true
+    },
+    {
+      "id": "SADD01_B-CHECK-018",
+      "source_id": "route_b",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "供货点B",
+        "destination": "共享月台门区",
+        "distance_m": 15,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 3
+      },
+      "required": true
+    },
+    {
+      "id": "SADD01_B-CHECK-019",
+      "source_id": "trip_b_in",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "b_in",
+        "route": "b",
+        "carrier": "B",
+        "origin": "供货点B",
+        "destination": "共享月台门区",
+        "depart_s": 3,
+        "arrive_s": 6,
+        "cargo": {
+          "B批连接套": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD01_B-CHECK-020",
+      "source_id": "trip_a_in",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "a_in",
+        "route": "a",
+        "carrier": "A",
+        "origin": "供货点A",
+        "destination": "共享月台门区",
+        "depart_s": 7,
+        "arrive_s": 13,
+        "cargo": {
+          "A批连接套": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD01_B-CHECK-021",
+      "source_id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "subject": null,
+      "expected": [
+        {
+          "time_s": 3,
+          "location": "供货点B",
+          "sku": "B批连接套",
+          "change": -2,
+          "cause": "b_in"
+        },
+        {
+          "time_s": 7,
+          "location": "供货点A",
+          "sku": "A批连接套",
+          "change": -4,
+          "cause": "a_in"
+        },
+        {
+          "time_s": 17,
+          "location": "共享月台门区",
+          "sku": "A批连接套",
+          "change": 4,
+          "cause": "unload_a"
+        },
+        {
+          "time_s": 21,
+          "location": "共享月台门区",
+          "sku": "B批连接套",
+          "change": 2,
+          "cause": "unload_b"
+        }
+      ],
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "SADD01_B",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/SADD01_B/SADD01_B.alp",
+    "reference_demo_sha256": "7e6d72308e63520da9c790ce6bbec72b1e2014ea36dfa58587ef486d985dcaf9",
+    "reference_windows_run_id": "unit-277c2da50bb74f2ba5e90c47298ad86b",
+    "status": "strict_pass"
+  },
+  "composition_basis": "business_state"
+}

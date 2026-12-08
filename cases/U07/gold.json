@@ -1,0 +1,58 @@
+{
+  "id": "U07",
+  "gold": {
+    "events": [
+      {
+        "time_s": 2,
+        "event": "putaway_end",
+        "item": "Q1"
+      }
+    ],
+    "facts": {
+      "remaining_stock": [
+        "Q0",
+        "Q1"
+      ],
+      "on_hand": 2,
+      "free_slots": 1
+    }
+  },
+  "checks": [
+    {
+      "id": "U07-CHECK-001",
+      "kind": "final_fact",
+      "subject": "remaining_stock",
+      "expected": [
+        "Q0",
+        "Q1"
+      ],
+      "required": true
+    },
+    {
+      "id": "U07-CHECK-002",
+      "kind": "final_fact",
+      "subject": "on_hand",
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "U07-CHECK-003",
+      "kind": "final_fact",
+      "subject": "free_slots",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "U07-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "Q1",
+      "expected": {
+        "time_s": 2,
+        "event": "putaway_end",
+        "item": "Q1"
+      },
+      "required": true
+    }
+  ],
+  "assertions": null
+}

@@ -1,0 +1,1 @@
+{"case_id":"X03_B","status":"completed","simulation_time":4.0,"facts":{"picked":["F2"],"remaining_stock":["F1","F3"],"on_hand":2,"reserved_qty":0,"available":2},"event_count":7}

@@ -1,0 +1,12 @@
+{
+  "case_id": "I03",
+  "level": "integrated",
+  "native_status": "executed",
+  "gold_status": "pass",
+  "facts_passed": 8,
+  "facts_expected": 8,
+  "events_passed": 10,
+  "events_expected": 10,
+  "run": "unit-cf64d81642e642568f97c62ea5fe2b8b",
+  "issues": []
+}

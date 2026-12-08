@@ -1,0 +1,39 @@
+{
+  "id": "SNEW05_C",
+  "project": "SNEW05_C/SNEW05_C.alp",
+  "mesh_count": 4,
+  "moving_shapes": 20,
+  "window_count": 1,
+  "case_sha256": "3feea9f0c0e137976287522074b5a07c71d3087680279c65da3b0641143c0dca",
+  "mode": "固定规格的输入派生参考，AnyLogic执行实体运动与事件队列",
+  "paths": [
+    {
+      "kind": "road",
+      "points": [
+        [
+          20.877893946143757,
+          49.80073839183142
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "kind": "road",
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          22.761730426956603,
+          35.297360070853514
+        ]
+      ]
+    }
+  ],
+  "level": "composed",
+  "primary_domain": "S"
+}

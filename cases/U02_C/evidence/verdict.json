@@ -1,0 +1,34 @@
+{
+  "case_id": "U02_C",
+  "prompt_sha256": "417d19554c2cc7067b970a507cbb82a0b7fb834b99453b2acf5bc30887add6a9",
+  "project_sha256": "da4c937a1fe1990b48e707e7c8c9b558fda699c69e5714f33c21fdbc2e9e2e12",
+  "tested_project_sha256": "da4c937a1fe1990b48e707e7c8c9b558fda699c69e5714f33c21fdbc2e9e2e12",
+  "run_id": "unit-348101f6938d432dab899aeb05b7984a",
+  "receipt": "unit-348101f6938d432dab899aeb05b7984a.zip",
+  "receipt_sha256": "e5b9e9d0b1bc59d479a5f30f1260024d1727ad0bd8919015574ab1656d8443f2",
+  "task_id": "0115b9c4a07b20082ee9",
+  "finished_utc": "2026-11-27T15:37:48.700755+00:00",
+  "checked": 4,
+  "passed": 4,
+  "status": "passed",
+  "proof_binding": "same_hash_alp",
+  "evidence_sha256": {
+    "native_manifest.json": "982c89be6b38a60f121fc1ecec113dd50dce9f5ff462012d0644a7677e15003f",
+    "result.json": "70443a0a776b963c54844db99064fc2356b60a4f05630a2626d5991b46ca9fa3",
+    "trace.jsonl": "c9bf31b1e01bc27e80d5aee3030ee5c163e99ce3149f18780da5ea3f1038d53a",
+    "runtime.log": "2dcb65d1c2c753e30a3abf546bd4108249461fe79996c7d2678c718243e47f33",
+    "export.log": "712acb6b1903a4b524849c3a3ff270d65faa3aa4bd9ae4154d80566566b005dc"
+  },
+  "gold_verdict": {
+    "id": "U02_C",
+    "level": "basic",
+    "title": "带组件谱系的装配",
+    "status": "pass",
+    "facts_passed": 3,
+    "facts_expected": 3,
+    "events_passed": 1,
+    "events_expected": 1,
+    "simulation_time_s": 3.0,
+    "issues": []
+  }
+}

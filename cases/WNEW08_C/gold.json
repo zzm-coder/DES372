@@ -1,0 +1,267 @@
+{
+  "id": "WNEW08_C",
+  "gold": {
+    "events": [
+      {
+        "time_s": 4,
+        "event": "pick_end",
+        "subject": "K1",
+        "at": "东面",
+        "actor": "W1",
+        "slot": 1
+      },
+      {
+        "time_s": 8.0,
+        "event": "station_delivered",
+        "subject": "K1",
+        "at": "P",
+        "actor": "W1"
+      },
+      {
+        "time_s": 12.0,
+        "event": "empty_return_end",
+        "subject": "W1",
+        "at": "东面"
+      },
+      {
+        "time_s": 16.0,
+        "event": "pick_end",
+        "subject": "K3",
+        "at": "东面",
+        "actor": "W1",
+        "slot": 1
+      },
+      {
+        "time_s": 20.0,
+        "event": "station_delivered",
+        "subject": "K3",
+        "at": "P",
+        "actor": "W1"
+      },
+      {
+        "time_s": 24.0,
+        "event": "empty_return_end",
+        "subject": "W1",
+        "at": "东面"
+      },
+      {
+        "time_s": 28.0,
+        "event": "pick_end",
+        "subject": "K5",
+        "at": "东面",
+        "actor": "W1",
+        "slot": 1
+      },
+      {
+        "time_s": 32.0,
+        "event": "station_delivered",
+        "subject": "K5",
+        "at": "P",
+        "actor": "W1"
+      },
+      {
+        "time_s": 36.0,
+        "event": "empty_return_end",
+        "subject": "W1",
+        "at": "东面"
+      },
+      {
+        "time_s": 40.0,
+        "event": "pick_end",
+        "subject": "K4",
+        "at": "东面",
+        "actor": "W1",
+        "slot": 1
+      },
+      {
+        "time_s": 44.0,
+        "event": "station_delivered",
+        "subject": "K4",
+        "at": "P",
+        "actor": "W1"
+      }
+    ],
+    "facts": {
+      "picked": [
+        "K1",
+        "K3",
+        "K5",
+        "K4"
+      ],
+      "remaining_front_to_back": [
+        "K2"
+      ],
+      "finish_s": 44.0
+    },
+    "assertions": [
+      {
+        "id": "WNEW08_C-G01",
+        "kind": "picked_order",
+        "subject": "东面",
+        "expected": [
+          "K1",
+          "K3",
+          "K5",
+          "K4"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW08_C-G02",
+        "kind": "pick_faces",
+        "subject": "all_picked",
+        "expected": [
+          "东面",
+          "东面",
+          "东面",
+          "东面"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW08_C-G03",
+        "kind": "remaining_rack_order",
+        "subject": "货道",
+        "expected": [
+          "K2"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW08_C-G04",
+        "kind": "loaded_route",
+        "subject": "all_picked",
+        "expected": {
+          "origin": "东面",
+          "destination": "P",
+          "distance_m": 8,
+          "actor_type": "worker",
+          "speed_m_s": 2
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW08_C-G05",
+        "kind": "finish_time_s",
+        "subject": "case",
+        "expected": 44.0,
+        "required": true
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "WNEW08_C-CHECK-001",
+      "source_id": "WNEW08_C-G01",
+      "kind": "picked_order",
+      "subject": "东面",
+      "expected": [
+        "K1",
+        "K3",
+        "K5",
+        "K4"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW08_C-CHECK-002",
+      "source_id": "WNEW08_C-G02",
+      "kind": "pick_faces",
+      "subject": "all_picked",
+      "expected": [
+        "东面",
+        "东面",
+        "东面",
+        "东面"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW08_C-CHECK-003",
+      "source_id": "WNEW08_C-G03",
+      "kind": "remaining_rack_order",
+      "subject": "货道",
+      "expected": [
+        "K2"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW08_C-CHECK-004",
+      "source_id": "WNEW08_C-G04",
+      "kind": "loaded_route",
+      "subject": "all_picked",
+      "expected": {
+        "origin": "东面",
+        "destination": "P",
+        "distance_m": 8,
+        "actor_type": "worker",
+        "speed_m_s": 2
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW08_C-CHECK-005",
+      "source_id": "WNEW08_C-G05",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 44.0,
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "WNEW08_C-G01",
+      "kind": "picked_order",
+      "subject": "东面",
+      "expected": [
+        "K1",
+        "K3",
+        "K5",
+        "K4"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW08_C-G02",
+      "kind": "pick_faces",
+      "subject": "all_picked",
+      "expected": [
+        "东面",
+        "东面",
+        "东面",
+        "东面"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW08_C-G03",
+      "kind": "remaining_rack_order",
+      "subject": "货道",
+      "expected": [
+        "K2"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW08_C-G04",
+      "kind": "loaded_route",
+      "subject": "all_picked",
+      "expected": {
+        "origin": "东面",
+        "destination": "P",
+        "distance_m": 8,
+        "actor_type": "worker",
+        "speed_m_s": 2
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW08_C-G05",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 44.0,
+      "required": true
+    }
+  ]
+}

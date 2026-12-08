@@ -1,0 +1,17 @@
+{"time_s":0.0,"event":"created","item":"L1","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"queued","item":"L1","resource":"M1","stage":"work","priority":0}
+{"time_s":0.0,"event":"queue_dispatch","item":"L1","resource":"M1","stage":"work"}
+{"time_s":0.0,"event":"service_start","item":"L1","resource":"M1","stage":"work"}
+{"time_s":1.0,"event":"created","item":"L2","location_m":[8.0,15.0]}
+{"time_s":1.0,"event":"queued","item":"L2","resource":"M1","stage":"work","priority":0}
+{"time_s":2.0,"event":"created","item":"L3","location_m":[8.0,15.0]}
+{"time_s":2.0,"event":"buffer_blocked","item":"L3","resource":"M1"}
+{"time_s":4.0,"event":"service_end","item":"L1","resource":"M1","stage":"work"}
+{"time_s":4.0,"event":"queue_dispatch","item":"L2","resource":"M1","stage":"work"}
+{"time_s":4.0,"event":"service_start","item":"L2","resource":"M1","stage":"work"}
+{"time_s":4.0,"event":"buffer_unblocked","item":"L3","resource":"M1"}
+{"time_s":4.0,"event":"queued","item":"L3","resource":"M1","stage":"work","priority":0}
+{"time_s":8.0,"event":"service_end","item":"L2","resource":"M1","stage":"work"}
+{"time_s":8.0,"event":"queue_dispatch","item":"L3","resource":"M1","stage":"work"}
+{"time_s":8.0,"event":"service_start","item":"L3","resource":"M1","stage":"work"}
+{"time_s":12.0,"event":"service_end","item":"L3","resource":"M1","stage":"work"}

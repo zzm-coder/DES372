@@ -1,0 +1,484 @@
+{
+  "id": "C07S1_C",
+  "title": "两段直角交付带连续输送",
+  "parent_id": "C07S1",
+  "variant_id": "C",
+  "variant_type": "原参数变体",
+  "source_suite": "legacy200",
+  "original_level": "基础",
+  "original_difficulty": "简单",
+  "original_split": "author_review_pending_not_frozen",
+  "prior_exposure": false,
+  "historical_or_related_exposure": true,
+  "source_lineage": {
+    "source_id": "BT022",
+    "source_family": "C07",
+    "source_group": "new60",
+    "historically_exposed": false,
+    "physical_rewrite": true,
+    "score_based_filtering": false
+  },
+  "split_group": "SG019",
+  "level": "composed",
+  "level_reason": "两条独立输送带按各自路段配置，在接驳点衔接同一物料。",
+  "primary_domain": "H",
+  "domains": [
+    "H"
+  ],
+  "domain_reason": "主家族“多带串联与转向”以物料流动或交接为焦点，金标含实际移运。",
+  "workflow_id": "H2",
+  "workflow": "带式输送和带路复用",
+  "source_workflow": "串行加工与输送",
+  "journey_or_checkpoints": "泵壳托盘 · 带运(进场带) → 带运(交付带)",
+  "primary_mechanism_id": "C07",
+  "primary_mechanism": "多带串联与转向",
+  "mechanisms": [
+    "多带串联与转向",
+    "带式输送"
+  ],
+  "unit_ids": [
+    "U06"
+  ],
+  "classification_evidence": {
+    "raw_action_chains": [
+      [
+        "convey",
+        "convey"
+      ]
+    ],
+    "unit_chains": [
+      [
+        "U06",
+        "U06"
+      ]
+    ],
+    "max_chain_units": 1,
+    "max_chain_steps": 2,
+    "journey_groups": 1,
+    "constraints": [],
+    "mandatory_assertions": 8,
+    "predicates": [
+      "completion_once",
+      "functional_inventory",
+      "initial_inventory",
+      "material_transfer_continuity",
+      "ordered_business_journey",
+      "physical_belt_identity_geometry_speed",
+      "resource_occupancy_and_release"
+    ]
+  },
+  "prompt": "我们需要一个两段直角交付带连续输送的离散事件仿真模型。\n\n先说明现场布置：进场带从起点通到转接点，向右运行，长12米，速度0.64米/秒；交付带从转接点通到交付口，向下运行，长11.25米，速度0.48米/秒。\n\n作业开始时，起点已有10个泵壳托盘。\n\n泵壳托盘共10件依次沿进场带输送，然后沿交付带输送，在交付口完成交付。\n\n等待区允许排队。全部物料各完成一次交付后结束。",
+  "inputs": null,
+  "gold": {
+    "ordered_journeys": [
+      {
+        "material": "泵壳托盘",
+        "count": 10,
+        "source": "起点",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "进场带"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "交付带"
+          }
+        ]
+      }
+    ],
+    "physical": {
+      "roads_undirected": [],
+      "exclusive_road_list": false,
+      "conveyors": [
+        {
+          "id": "进场带",
+          "from": "起点",
+          "to": "转接点",
+          "length_m": 12.0,
+          "speed_mps": 0.64,
+          "direction": "向右"
+        },
+        {
+          "id": "交付带",
+          "from": "转接点",
+          "to": "交付口",
+          "length_m": 11.25,
+          "speed_mps": 0.48,
+          "direction": "向下"
+        }
+      ],
+      "relative_constraints": [],
+      "one_valid_layout_m": {
+        "起点": [
+          0.0,
+          0.0
+        ],
+        "转接点": [
+          12.0,
+          0.0
+        ],
+        "交付口": [
+          12.0,
+          11.25
+        ]
+      },
+      "layout_policy": "坐标仅为可行性见证，允许整体平移；保留原文明示方向、距离和连接，不强制坐标原点或画布像素。相对位置不自动生成道路。"
+    },
+    "resources": {},
+    "racks": [],
+    "completion": {
+      "created": 10,
+      "completed": 10,
+      "each_item_completed_once": true,
+      "stop_when": "all_requested_items_delivered"
+    },
+    "initial_batches_at_zero": {
+      "泵壳托盘": 10
+    },
+    "full_spatial_gold_required": true,
+    "public_conventions": {
+      "home_capacity": "enough_for_all_declared_vehicles",
+      "rack_pick_additional_time_s": 0,
+      "no_required_final_empty_return": true,
+      "stationary_services_release_immediately": true
+    }
+  },
+  "assertions": [
+    {
+      "id": "C07S1_C-A001",
+      "category": "物料",
+      "predicate": "initial_inventory",
+      "target": "system",
+      "expected": {
+        "泵壳托盘": 10
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C07S1_C-A002",
+      "category": "物料",
+      "predicate": "completion_once",
+      "target": "system",
+      "expected": {
+        "created": 10,
+        "completed": 10,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_delivery_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C07S1_C-A003",
+      "category": "流程",
+      "predicate": "functional_inventory",
+      "target": "system",
+      "expected": {
+        "resources": [],
+        "belts": [
+          "交付带",
+          "进场带"
+        ],
+        "racks": []
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_business_component_inventory"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C07S1_C-A004",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "泵壳托盘",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "泵壳托盘",
+        "count": 10,
+        "source": "起点",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "进场带"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "交付带"
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C07S1_C-A005",
+      "category": "物理路径",
+      "predicate": "physical_belt_identity_geometry_speed",
+      "target": "进场带",
+      "expected": {
+        "id": "进场带",
+        "from": "起点",
+        "to": "转接点",
+        "length_m": 12.0,
+        "speed_mps": 0.64,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C07S1_C-A006",
+      "category": "物理路径",
+      "predicate": "physical_belt_identity_geometry_speed",
+      "target": "交付带",
+      "expected": {
+        "id": "交付带",
+        "from": "转接点",
+        "to": "交付口",
+        "length_m": 11.25,
+        "speed_mps": 0.48,
+        "direction": "向下"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C07S1_C-A007",
+      "category": "资源",
+      "predicate": "resource_occupancy_and_release",
+      "target": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C07S1_C-A008",
+      "category": "物理路径",
+      "predicate": "material_transfer_continuity",
+      "target": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "movement_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "C07S1_C",
+    "reference_case_id": "C07S1_C",
+    "demo_alp": "cases/C07S1_C/des_10_805cdf.alp",
+    "demo_sha256": "1ff2dbec67ecd1293b50ccc4d4dca5e87addb3d90ce7dc0135cb3f9273e43d78",
+    "windows_tested_sha256": "2724157fd87b528eb685bf0209b20b5fc19478b995f0f3738a84ac4edc680dbc",
+    "windows_run_id": "run-1795240191885-ab3dfe02-7362-42eb-ad68-07087c1ccdbd",
+    "mandatory_assertions": 8,
+    "passed_assertions": 8,
+    "proof_binding": "same_lineage_instrumented_alp"
+  },
+  "checks": [
+    {
+      "id": "C07S1_C-CHECK-001",
+      "source_id": "C07S1_C-A001",
+      "kind": "initial_inventory",
+      "subject": "system",
+      "expected": {
+        "泵壳托盘": 10
+      },
+      "required": true,
+      "evidence": [
+        "initial_state"
+      ]
+    },
+    {
+      "id": "C07S1_C-CHECK-002",
+      "source_id": "C07S1_C-A002",
+      "kind": "completion_once",
+      "subject": "system",
+      "expected": {
+        "created": 10,
+        "completed": 10,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "required": true,
+      "evidence": [
+        "per_item_delivery_trace"
+      ]
+    },
+    {
+      "id": "C07S1_C-CHECK-003",
+      "source_id": "C07S1_C-A003",
+      "kind": "functional_inventory",
+      "subject": "system",
+      "expected": {
+        "resources": [],
+        "belts": [
+          "交付带",
+          "进场带"
+        ],
+        "racks": []
+      },
+      "required": true,
+      "evidence": [
+        "native_business_component_inventory"
+      ]
+    },
+    {
+      "id": "C07S1_C-CHECK-004",
+      "source_id": "C07S1_C-A004",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "泵壳托盘",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "泵壳托盘",
+        "count": 10,
+        "source": "起点",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "进场带"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "交付带"
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C07S1_C-CHECK-005",
+      "source_id": "C07S1_C-A005",
+      "kind": "physical_belt_identity_geometry_speed",
+      "subject": "进场带",
+      "expected": {
+        "id": "进场带",
+        "from": "起点",
+        "to": "转接点",
+        "length_m": 12.0,
+        "speed_mps": 0.64,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ]
+    },
+    {
+      "id": "C07S1_C-CHECK-006",
+      "source_id": "C07S1_C-A006",
+      "kind": "physical_belt_identity_geometry_speed",
+      "subject": "交付带",
+      "expected": {
+        "id": "交付带",
+        "from": "转接点",
+        "to": "交付口",
+        "length_m": 11.25,
+        "speed_mps": 0.48,
+        "direction": "向下"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ]
+    },
+    {
+      "id": "C07S1_C-CHECK-007",
+      "source_id": "C07S1_C-A007",
+      "kind": "resource_occupancy_and_release",
+      "subject": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "required": true,
+      "evidence": [
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C07S1_C-CHECK-008",
+      "source_id": "C07S1_C-A008",
+      "kind": "material_transfer_continuity",
+      "subject": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "required": true,
+      "evidence": [
+        "movement_trace"
+      ]
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_lineage_instrumented_alp",
+    "evidence_generation": "inherited_native_200",
+    "reference_case_id": "C07S1_C",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/C07S1_C/des_10_805cdf.alp",
+    "reference_demo_sha256": "1ff2dbec67ecd1293b50ccc4d4dca5e87addb3d90ce7dc0135cb3f9273e43d78",
+    "reference_windows_run_id": "run-1795240191885-ab3dfe02-7362-42eb-ad68-07087c1ccdbd",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

@@ -1,0 +1,241 @@
+{
+  "id": "WNEW01_B",
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "slot_allocated",
+        "subject": "A1",
+        "slot": "R重-1"
+      },
+      {
+        "time_s": 0,
+        "event": "carry_start",
+        "subject": "A1",
+        "actor": "W1",
+        "at": "P"
+      },
+      {
+        "time_s": 12.0,
+        "event": "carry_end",
+        "subject": "A1",
+        "actor": "W1",
+        "at": "R重"
+      },
+      {
+        "time_s": 16.0,
+        "event": "putaway_end",
+        "subject": "A1",
+        "rack": "R重",
+        "slot": 1
+      }
+    ],
+    "facts": {
+      "stock": {
+        "R轻": [],
+        "R重": [
+          "A1"
+        ]
+      },
+      "finish_s": 16.0
+    },
+    "assertions": [
+      {
+        "id": "WNEW01_B-G01",
+        "kind": "slot_selection",
+        "subject": "A1",
+        "expected": "R重-1",
+        "required": true
+      },
+      {
+        "id": "WNEW01_B-G02",
+        "kind": "event_sequence",
+        "subject": "A1",
+        "expected": [
+          "slot_allocated",
+          "carry_start",
+          "carry_end",
+          "putaway_end"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW01_B-G03",
+        "kind": "loaded_route",
+        "subject": "A1",
+        "expected": {
+          "origin": "P",
+          "destination": "R重",
+          "distance_m": 12,
+          "actor_type": "worker",
+          "speed_m_s": 1
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW01_B-G04",
+        "kind": "slot_capacity",
+        "subject": "A1",
+        "expected": {
+          "maximum_kg": 25,
+          "maximum_items": 1,
+          "actual_load_kg": 17
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW01_B-G05",
+        "kind": "final_stock",
+        "subject": "racks",
+        "expected": {
+          "R轻": [],
+          "R重": [
+            "A1"
+          ]
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW01_B-G06",
+        "kind": "event_time_s",
+        "subject": "A1:putaway_end",
+        "expected": 16.0,
+        "required": true
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "WNEW01_B-CHECK-001",
+      "source_id": "WNEW01_B-G01",
+      "kind": "slot_selection",
+      "subject": "A1",
+      "expected": "R重-1",
+      "required": true
+    },
+    {
+      "id": "WNEW01_B-CHECK-002",
+      "source_id": "WNEW01_B-G02",
+      "kind": "event_sequence",
+      "subject": "A1",
+      "expected": [
+        "slot_allocated",
+        "carry_start",
+        "carry_end",
+        "putaway_end"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW01_B-CHECK-003",
+      "source_id": "WNEW01_B-G03",
+      "kind": "loaded_route",
+      "subject": "A1",
+      "expected": {
+        "origin": "P",
+        "destination": "R重",
+        "distance_m": 12,
+        "actor_type": "worker",
+        "speed_m_s": 1
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW01_B-CHECK-004",
+      "source_id": "WNEW01_B-G04",
+      "kind": "slot_capacity",
+      "subject": "A1",
+      "expected": {
+        "maximum_kg": 25,
+        "maximum_items": 1,
+        "actual_load_kg": 17
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW01_B-CHECK-005",
+      "source_id": "WNEW01_B-G05",
+      "kind": "final_stock",
+      "subject": "racks",
+      "expected": {
+        "R轻": [],
+        "R重": [
+          "A1"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW01_B-CHECK-006",
+      "source_id": "WNEW01_B-G06",
+      "kind": "event_time_s",
+      "subject": "A1:putaway_end",
+      "expected": 16.0,
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "WNEW01_B-G01",
+      "kind": "slot_selection",
+      "subject": "A1",
+      "expected": "R重-1",
+      "required": true
+    },
+    {
+      "id": "WNEW01_B-G02",
+      "kind": "event_sequence",
+      "subject": "A1",
+      "expected": [
+        "slot_allocated",
+        "carry_start",
+        "carry_end",
+        "putaway_end"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW01_B-G03",
+      "kind": "loaded_route",
+      "subject": "A1",
+      "expected": {
+        "origin": "P",
+        "destination": "R重",
+        "distance_m": 12,
+        "actor_type": "worker",
+        "speed_m_s": 1
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW01_B-G04",
+      "kind": "slot_capacity",
+      "subject": "A1",
+      "expected": {
+        "maximum_kg": 25,
+        "maximum_items": 1,
+        "actual_load_kg": 17
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW01_B-G05",
+      "kind": "final_stock",
+      "subject": "racks",
+      "expected": {
+        "R轻": [],
+        "R重": [
+          "A1"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW01_B-G06",
+      "kind": "event_time_s",
+      "subject": "A1:putaway_end",
+      "expected": 16.0,
+      "required": true
+    }
+  ]
+}

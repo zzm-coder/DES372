@@ -1,0 +1,1056 @@
+{
+  "id": "SADD08_A",
+  "gold": {
+    "assertions": [
+      {
+        "id": "fact_stop_time_s",
+        "kind": "fact",
+        "path": "stop_time_s",
+        "expected": 16,
+        "mandatory": true
+      },
+      {
+        "id": "fact_orders",
+        "kind": "fact",
+        "path": "orders",
+        "expected": {
+          "O1": "delivered",
+          "O2": "cancelled"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_ending_inventory",
+        "kind": "fact",
+        "path": "ending_inventory",
+        "expected": {
+          "发车月台": {
+            "泵体箱（O1）": 0,
+            "泵体箱（O2）": 0
+          },
+          "发货仓货架": {
+            "泵体箱（O2）": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_loaded_trips",
+        "kind": "fact",
+        "path": "loaded_trips",
+        "expected": 2,
+        "mandatory": true
+      },
+      {
+        "id": "fact_empty_trips",
+        "kind": "fact",
+        "path": "empty_trips",
+        "expected": 0,
+        "mandatory": true
+      },
+      {
+        "id": "fact_delivered_qty",
+        "kind": "fact",
+        "path": "delivered_qty",
+        "expected": {
+          "O1": 3,
+          "O2": 0
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_restored_sellable_qty",
+        "kind": "fact",
+        "path": "restored_sellable_qty",
+        "expected": 2,
+        "mandatory": true
+      },
+      {
+        "id": "fact_stock_restored_at_s",
+        "kind": "fact",
+        "path": "stock_restored_at_s",
+        "expected": 8,
+        "mandatory": true
+      },
+      {
+        "id": "event_01",
+        "kind": "event",
+        "expected": {
+          "time_s": 1,
+          "event": "loaded_onto_departing_truck",
+          "entity": "O1",
+          "quantity": 3
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_02",
+        "kind": "event",
+        "expected": {
+          "time_s": 1,
+          "event": "loaded_onto_departing_truck",
+          "entity": "O2",
+          "quantity": 2
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_03",
+        "kind": "event",
+        "expected": {
+          "time_s": 4,
+          "event": "order_cancelled",
+          "entity": "O2",
+          "quantity": 2
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_04",
+        "kind": "event",
+        "expected": {
+          "time_s": 4,
+          "event": "removed_from_departing_truck",
+          "entity": "O2",
+          "quantity": 2
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_05",
+        "kind": "event",
+        "expected": {
+          "time_s": 4,
+          "event": "departed",
+          "entity": "cancelled_stock_return",
+          "carrier": "F",
+          "location": "发车月台",
+          "cargo": {
+            "泵体箱（O2）": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_06",
+        "kind": "event",
+        "expected": {
+          "time_s": 8,
+          "event": "arrived",
+          "entity": "cancelled_stock_return",
+          "carrier": "F",
+          "location": "发货仓货架",
+          "cargo": {
+            "泵体箱（O2）": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_07",
+        "kind": "event",
+        "expected": {
+          "time_s": 8,
+          "event": "stock_released_after_putback",
+          "entity": "O2",
+          "quantity": 2
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_08",
+        "kind": "event",
+        "expected": {
+          "time_s": 10,
+          "event": "departed",
+          "entity": "dispatch_o1",
+          "carrier": "T",
+          "location": "发车月台",
+          "cargo": {
+            "泵体箱（O1）": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_09",
+        "kind": "event",
+        "expected": {
+          "time_s": 16,
+          "event": "arrived",
+          "entity": "dispatch_o1",
+          "carrier": "T",
+          "location": "客户收货台",
+          "cargo": {
+            "泵体箱（O1）": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_10",
+        "kind": "event",
+        "expected": {
+          "time_s": 16,
+          "event": "order_delivered",
+          "entity": "O1",
+          "quantity": 3
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_delivery",
+        "kind": "route",
+        "path": "delivery",
+        "expected": {
+          "origin": "发车月台",
+          "destination": "客户收货台",
+          "distance_m": 30,
+          "speed_mps": 5,
+          "geometry": "straight",
+          "duration_s": 6
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_putback",
+        "kind": "route",
+        "path": "putback",
+        "expected": {
+          "origin": "发车月台",
+          "destination": "发货仓货架",
+          "distance_m": 8,
+          "speed_mps": 2,
+          "geometry": "straight",
+          "duration_s": 4
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_cancelled_stock_return",
+        "kind": "trip",
+        "expected": {
+          "id": "cancelled_stock_return",
+          "route": "putback",
+          "carrier": "F",
+          "origin": "发车月台",
+          "destination": "发货仓货架",
+          "depart_s": 4,
+          "arrive_s": 8,
+          "cargo": {
+            "泵体箱（O2）": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_dispatch_o1",
+        "kind": "trip",
+        "expected": {
+          "id": "dispatch_o1",
+          "route": "delivery",
+          "carrier": "T",
+          "origin": "发车月台",
+          "destination": "客户收货台",
+          "depart_s": 10,
+          "arrive_s": 16,
+          "cargo": {
+            "泵体箱（O1）": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "stock_transactions",
+        "kind": "ordered_inventory_ledger",
+        "expected": [
+          {
+            "time_s": 1,
+            "location": "发车月台",
+            "sku": "泵体箱（O1）",
+            "change": -3,
+            "cause": "load_onto_T"
+          },
+          {
+            "time_s": 1,
+            "location": "发车月台",
+            "sku": "泵体箱（O2）",
+            "change": -2,
+            "cause": "load_onto_T"
+          },
+          {
+            "time_s": 8,
+            "location": "发货仓货架",
+            "sku": "泵体箱（O2）",
+            "change": 2,
+            "cause": "physical_putback"
+          }
+        ],
+        "mandatory": true
+      }
+    ],
+    "facts": {
+      "stop_time_s": 16,
+      "orders": {
+        "O1": "delivered",
+        "O2": "cancelled"
+      },
+      "ending_inventory": {
+        "发车月台": {
+          "泵体箱（O1）": 0,
+          "泵体箱（O2）": 0
+        },
+        "发货仓货架": {
+          "泵体箱（O2）": 2
+        }
+      },
+      "loaded_trips": 2,
+      "empty_trips": 0,
+      "delivered_qty": {
+        "O1": 3,
+        "O2": 0
+      },
+      "restored_sellable_qty": 2,
+      "stock_restored_at_s": 8
+    },
+    "events": [
+      {
+        "time_s": 1,
+        "event": "loaded_onto_departing_truck",
+        "entity": "O1",
+        "quantity": 3
+      },
+      {
+        "time_s": 1,
+        "event": "loaded_onto_departing_truck",
+        "entity": "O2",
+        "quantity": 2
+      },
+      {
+        "time_s": 4,
+        "event": "order_cancelled",
+        "entity": "O2",
+        "quantity": 2
+      },
+      {
+        "time_s": 4,
+        "event": "removed_from_departing_truck",
+        "entity": "O2",
+        "quantity": 2
+      },
+      {
+        "time_s": 4,
+        "event": "departed",
+        "entity": "cancelled_stock_return",
+        "carrier": "F",
+        "location": "发车月台",
+        "cargo": {
+          "泵体箱（O2）": 2
+        }
+      },
+      {
+        "time_s": 8,
+        "event": "arrived",
+        "entity": "cancelled_stock_return",
+        "carrier": "F",
+        "location": "发货仓货架",
+        "cargo": {
+          "泵体箱（O2）": 2
+        }
+      },
+      {
+        "time_s": 8,
+        "event": "stock_released_after_putback",
+        "entity": "O2",
+        "quantity": 2
+      },
+      {
+        "time_s": 10,
+        "event": "departed",
+        "entity": "dispatch_o1",
+        "carrier": "T",
+        "location": "发车月台",
+        "cargo": {
+          "泵体箱（O1）": 3
+        }
+      },
+      {
+        "time_s": 16,
+        "event": "arrived",
+        "entity": "dispatch_o1",
+        "carrier": "T",
+        "location": "客户收货台",
+        "cargo": {
+          "泵体箱（O1）": 3
+        }
+      },
+      {
+        "time_s": 16,
+        "event": "order_delivered",
+        "entity": "O1",
+        "quantity": 3
+      }
+    ],
+    "trips": [
+      {
+        "id": "cancelled_stock_return",
+        "route": "putback",
+        "carrier": "F",
+        "origin": "发车月台",
+        "destination": "发货仓货架",
+        "depart_s": 4,
+        "arrive_s": 8,
+        "cargo": {
+          "泵体箱（O2）": 2
+        }
+      },
+      {
+        "id": "dispatch_o1",
+        "route": "delivery",
+        "carrier": "T",
+        "origin": "发车月台",
+        "destination": "客户收货台",
+        "depart_s": 10,
+        "arrive_s": 16,
+        "cargo": {
+          "泵体箱（O1）": 3
+        }
+      }
+    ],
+    "inventory_ledger": [
+      {
+        "time_s": 1,
+        "location": "发车月台",
+        "sku": "泵体箱（O1）",
+        "change": -3,
+        "cause": "load_onto_T"
+      },
+      {
+        "time_s": 1,
+        "location": "发车月台",
+        "sku": "泵体箱（O2）",
+        "change": -2,
+        "cause": "load_onto_T"
+      },
+      {
+        "time_s": 8,
+        "location": "发货仓货架",
+        "sku": "泵体箱（O2）",
+        "change": 2,
+        "cause": "physical_putback"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "SADD08_A-CHECK-001",
+      "source_id": "fact_stop_time_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 16,
+      "required": true
+    },
+    {
+      "id": "SADD08_A-CHECK-002",
+      "source_id": "fact_orders",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "O1": "delivered",
+        "O2": "cancelled"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD08_A-CHECK-003",
+      "source_id": "fact_ending_inventory",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "发车月台": {
+          "泵体箱（O1）": 0,
+          "泵体箱（O2）": 0
+        },
+        "发货仓货架": {
+          "泵体箱（O2）": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD08_A-CHECK-004",
+      "source_id": "fact_loaded_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "SADD08_A-CHECK-005",
+      "source_id": "fact_empty_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "SADD08_A-CHECK-006",
+      "source_id": "fact_delivered_qty",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "O1": 3,
+        "O2": 0
+      },
+      "required": true
+    },
+    {
+      "id": "SADD08_A-CHECK-007",
+      "source_id": "fact_restored_sellable_qty",
+      "kind": "fact",
+      "subject": null,
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "SADD08_A-CHECK-008",
+      "source_id": "fact_stock_restored_at_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 8,
+      "required": true
+    },
+    {
+      "id": "SADD08_A-CHECK-009",
+      "source_id": "event_01",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 1,
+        "event": "loaded_onto_departing_truck",
+        "entity": "O1",
+        "quantity": 3
+      },
+      "required": true
+    },
+    {
+      "id": "SADD08_A-CHECK-010",
+      "source_id": "event_02",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 1,
+        "event": "loaded_onto_departing_truck",
+        "entity": "O2",
+        "quantity": 2
+      },
+      "required": true
+    },
+    {
+      "id": "SADD08_A-CHECK-011",
+      "source_id": "event_03",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 4,
+        "event": "order_cancelled",
+        "entity": "O2",
+        "quantity": 2
+      },
+      "required": true
+    },
+    {
+      "id": "SADD08_A-CHECK-012",
+      "source_id": "event_04",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 4,
+        "event": "removed_from_departing_truck",
+        "entity": "O2",
+        "quantity": 2
+      },
+      "required": true
+    },
+    {
+      "id": "SADD08_A-CHECK-013",
+      "source_id": "event_05",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 4,
+        "event": "departed",
+        "entity": "cancelled_stock_return",
+        "carrier": "F",
+        "location": "发车月台",
+        "cargo": {
+          "泵体箱（O2）": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD08_A-CHECK-014",
+      "source_id": "event_06",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 8,
+        "event": "arrived",
+        "entity": "cancelled_stock_return",
+        "carrier": "F",
+        "location": "发货仓货架",
+        "cargo": {
+          "泵体箱（O2）": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD08_A-CHECK-015",
+      "source_id": "event_07",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 8,
+        "event": "stock_released_after_putback",
+        "entity": "O2",
+        "quantity": 2
+      },
+      "required": true
+    },
+    {
+      "id": "SADD08_A-CHECK-016",
+      "source_id": "event_08",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 10,
+        "event": "departed",
+        "entity": "dispatch_o1",
+        "carrier": "T",
+        "location": "发车月台",
+        "cargo": {
+          "泵体箱（O1）": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD08_A-CHECK-017",
+      "source_id": "event_09",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 16,
+        "event": "arrived",
+        "entity": "dispatch_o1",
+        "carrier": "T",
+        "location": "客户收货台",
+        "cargo": {
+          "泵体箱（O1）": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD08_A-CHECK-018",
+      "source_id": "event_10",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 16,
+        "event": "order_delivered",
+        "entity": "O1",
+        "quantity": 3
+      },
+      "required": true
+    },
+    {
+      "id": "SADD08_A-CHECK-019",
+      "source_id": "route_delivery",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "发车月台",
+        "destination": "客户收货台",
+        "distance_m": 30,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "required": true
+    },
+    {
+      "id": "SADD08_A-CHECK-020",
+      "source_id": "route_putback",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "发车月台",
+        "destination": "发货仓货架",
+        "distance_m": 8,
+        "speed_mps": 2,
+        "geometry": "straight",
+        "duration_s": 4
+      },
+      "required": true
+    },
+    {
+      "id": "SADD08_A-CHECK-021",
+      "source_id": "trip_cancelled_stock_return",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "cancelled_stock_return",
+        "route": "putback",
+        "carrier": "F",
+        "origin": "发车月台",
+        "destination": "发货仓货架",
+        "depart_s": 4,
+        "arrive_s": 8,
+        "cargo": {
+          "泵体箱（O2）": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD08_A-CHECK-022",
+      "source_id": "trip_dispatch_o1",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "dispatch_o1",
+        "route": "delivery",
+        "carrier": "T",
+        "origin": "发车月台",
+        "destination": "客户收货台",
+        "depart_s": 10,
+        "arrive_s": 16,
+        "cargo": {
+          "泵体箱（O1）": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD08_A-CHECK-023",
+      "source_id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "subject": null,
+      "expected": [
+        {
+          "time_s": 1,
+          "location": "发车月台",
+          "sku": "泵体箱（O1）",
+          "change": -3,
+          "cause": "load_onto_T"
+        },
+        {
+          "time_s": 1,
+          "location": "发车月台",
+          "sku": "泵体箱（O2）",
+          "change": -2,
+          "cause": "load_onto_T"
+        },
+        {
+          "time_s": 8,
+          "location": "发货仓货架",
+          "sku": "泵体箱（O2）",
+          "change": 2,
+          "cause": "physical_putback"
+        }
+      ],
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "path": "stop_time_s",
+      "expected": 16,
+      "mandatory": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "path": "orders",
+      "expected": {
+        "O1": "delivered",
+        "O2": "cancelled"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "path": "ending_inventory",
+      "expected": {
+        "发车月台": {
+          "泵体箱（O1）": 0,
+          "泵体箱（O2）": 0
+        },
+        "发货仓货架": {
+          "泵体箱（O2）": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "path": "loaded_trips",
+      "expected": 2,
+      "mandatory": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "path": "empty_trips",
+      "expected": 0,
+      "mandatory": true
+    },
+    {
+      "id": "fact_delivered_qty",
+      "kind": "fact",
+      "path": "delivered_qty",
+      "expected": {
+        "O1": 3,
+        "O2": 0
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_restored_sellable_qty",
+      "kind": "fact",
+      "path": "restored_sellable_qty",
+      "expected": 2,
+      "mandatory": true
+    },
+    {
+      "id": "fact_stock_restored_at_s",
+      "kind": "fact",
+      "path": "stock_restored_at_s",
+      "expected": 8,
+      "mandatory": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 1,
+        "event": "loaded_onto_departing_truck",
+        "entity": "O1",
+        "quantity": 3
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 1,
+        "event": "loaded_onto_departing_truck",
+        "entity": "O2",
+        "quantity": 2
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 4,
+        "event": "order_cancelled",
+        "entity": "O2",
+        "quantity": 2
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 4,
+        "event": "removed_from_departing_truck",
+        "entity": "O2",
+        "quantity": 2
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 4,
+        "event": "departed",
+        "entity": "cancelled_stock_return",
+        "carrier": "F",
+        "location": "发车月台",
+        "cargo": {
+          "泵体箱（O2）": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 8,
+        "event": "arrived",
+        "entity": "cancelled_stock_return",
+        "carrier": "F",
+        "location": "发货仓货架",
+        "cargo": {
+          "泵体箱（O2）": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_07",
+      "kind": "event",
+      "expected": {
+        "time_s": 8,
+        "event": "stock_released_after_putback",
+        "entity": "O2",
+        "quantity": 2
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_08",
+      "kind": "event",
+      "expected": {
+        "time_s": 10,
+        "event": "departed",
+        "entity": "dispatch_o1",
+        "carrier": "T",
+        "location": "发车月台",
+        "cargo": {
+          "泵体箱（O1）": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_09",
+      "kind": "event",
+      "expected": {
+        "time_s": 16,
+        "event": "arrived",
+        "entity": "dispatch_o1",
+        "carrier": "T",
+        "location": "客户收货台",
+        "cargo": {
+          "泵体箱（O1）": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_10",
+      "kind": "event",
+      "expected": {
+        "time_s": 16,
+        "event": "order_delivered",
+        "entity": "O1",
+        "quantity": 3
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_delivery",
+      "kind": "route",
+      "path": "delivery",
+      "expected": {
+        "origin": "发车月台",
+        "destination": "客户收货台",
+        "distance_m": 30,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_putback",
+      "kind": "route",
+      "path": "putback",
+      "expected": {
+        "origin": "发车月台",
+        "destination": "发货仓货架",
+        "distance_m": 8,
+        "speed_mps": 2,
+        "geometry": "straight",
+        "duration_s": 4
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_cancelled_stock_return",
+      "kind": "trip",
+      "expected": {
+        "id": "cancelled_stock_return",
+        "route": "putback",
+        "carrier": "F",
+        "origin": "发车月台",
+        "destination": "发货仓货架",
+        "depart_s": 4,
+        "arrive_s": 8,
+        "cargo": {
+          "泵体箱（O2）": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_dispatch_o1",
+      "kind": "trip",
+      "expected": {
+        "id": "dispatch_o1",
+        "route": "delivery",
+        "carrier": "T",
+        "origin": "发车月台",
+        "destination": "客户收货台",
+        "depart_s": 10,
+        "arrive_s": 16,
+        "cargo": {
+          "泵体箱（O1）": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 1,
+          "location": "发车月台",
+          "sku": "泵体箱（O1）",
+          "change": -3,
+          "cause": "load_onto_T"
+        },
+        {
+          "time_s": 1,
+          "location": "发车月台",
+          "sku": "泵体箱（O2）",
+          "change": -2,
+          "cause": "load_onto_T"
+        },
+        {
+          "time_s": 8,
+          "location": "发货仓货架",
+          "sku": "泵体箱（O2）",
+          "change": 2,
+          "cause": "physical_putback"
+        }
+      ],
+      "mandatory": true
+    }
+  ]
+}

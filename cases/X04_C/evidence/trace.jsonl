@@ -1,0 +1,15 @@
+{"time_s":0.0,"event":"created","item":"H","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"created","item":"P","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"queued","item":"H","resource":"J","stage":"assembly","priority":0}
+{"time_s":0.0,"event":"queue_dispatch","item":"H","resource":"J","stage":"assembly"}
+{"time_s":0.0,"event":"service_start","item":"H","resource":"J","stage":"assembly"}
+{"time_s":4.0,"event":"service_end","item":"H","resource":"J","stage":"assembly"}
+{"time_s":4.0,"event":"component_consumed","item":"H","product":"HP"}
+{"time_s":4.0,"event":"component_consumed","item":"P","product":"HP"}
+{"time_s":4.0,"event":"created","item":"HP","location_m":[8.0,15.0]}
+{"time_s":4.0,"event":"assembled","item":"HP","parents":["H","P"]}
+{"time_s":4.0,"event":"queued","item":"HP","resource":"QC","stage":"inspection","priority":0}
+{"time_s":4.0,"event":"queue_dispatch","item":"HP","resource":"QC","stage":"inspection"}
+{"time_s":4.0,"event":"service_start","item":"HP","resource":"QC","stage":"inspection"}
+{"time_s":5.0,"event":"service_end","item":"HP","resource":"QC","stage":"inspection"}
+{"time_s":5.0,"event":"inspection_pass","item":"HP","value":8.0,"limit":9.0}

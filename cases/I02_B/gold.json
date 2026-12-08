@@ -1,0 +1,250 @@
+{
+  "id": "I02_B",
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "reserved",
+        "item": "O1"
+      },
+      {
+        "time_s": 0,
+        "event": "reserved",
+        "item": "O2"
+      },
+      {
+        "time_s": 1,
+        "event": "pick_end",
+        "item": "T1"
+      },
+      {
+        "time_s": 2,
+        "event": "pick_end",
+        "item": "T2"
+      },
+      {
+        "time_s": 2,
+        "event": "order_dispatched",
+        "item": "O1"
+      },
+      {
+        "time_s": 3,
+        "event": "pick_end",
+        "item": "T3"
+      },
+      {
+        "time_s": 6,
+        "event": "order_closed",
+        "item": "O1"
+      },
+      {
+        "time_s": 10,
+        "event": "vehicle_returned",
+        "item": "V"
+      },
+      {
+        "time_s": 10,
+        "event": "order_dispatched",
+        "item": "O2"
+      },
+      {
+        "time_s": 16,
+        "event": "order_closed",
+        "item": "O2"
+      }
+    ],
+    "facts": {
+      "shipments": {
+        "O1": [
+          "T1",
+          "T2"
+        ],
+        "O2": [
+          "T3"
+        ]
+      },
+      "closed_orders": [
+        "O1",
+        "O2"
+      ],
+      "remaining_stock": [],
+      "on_hand": 0,
+      "reserved_qty": 0,
+      "loaded_trips": 2,
+      "empty_trips": 1
+    }
+  },
+  "checks": [
+    {
+      "id": "I02_B-CHECK-001",
+      "kind": "final_fact",
+      "subject": "shipments",
+      "expected": {
+        "O1": [
+          "T1",
+          "T2"
+        ],
+        "O2": [
+          "T3"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-002",
+      "kind": "final_fact",
+      "subject": "closed_orders",
+      "expected": [
+        "O1",
+        "O2"
+      ],
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-003",
+      "kind": "final_fact",
+      "subject": "remaining_stock",
+      "expected": [],
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-004",
+      "kind": "final_fact",
+      "subject": "on_hand",
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-005",
+      "kind": "final_fact",
+      "subject": "reserved_qty",
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-006",
+      "kind": "final_fact",
+      "subject": "loaded_trips",
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-007",
+      "kind": "final_fact",
+      "subject": "empty_trips",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-008",
+      "kind": "event_checkpoint",
+      "subject": "O1",
+      "expected": {
+        "time_s": 0,
+        "event": "reserved",
+        "item": "O1"
+      },
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-009",
+      "kind": "event_checkpoint",
+      "subject": "O2",
+      "expected": {
+        "time_s": 0,
+        "event": "reserved",
+        "item": "O2"
+      },
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-010",
+      "kind": "event_checkpoint",
+      "subject": "T1",
+      "expected": {
+        "time_s": 1,
+        "event": "pick_end",
+        "item": "T1"
+      },
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-011",
+      "kind": "event_checkpoint",
+      "subject": "T2",
+      "expected": {
+        "time_s": 2,
+        "event": "pick_end",
+        "item": "T2"
+      },
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-012",
+      "kind": "event_checkpoint",
+      "subject": "O1",
+      "expected": {
+        "time_s": 2,
+        "event": "order_dispatched",
+        "item": "O1"
+      },
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-013",
+      "kind": "event_checkpoint",
+      "subject": "T3",
+      "expected": {
+        "time_s": 3,
+        "event": "pick_end",
+        "item": "T3"
+      },
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-014",
+      "kind": "event_checkpoint",
+      "subject": "O1",
+      "expected": {
+        "time_s": 6,
+        "event": "order_closed",
+        "item": "O1"
+      },
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-015",
+      "kind": "event_checkpoint",
+      "subject": "V",
+      "expected": {
+        "time_s": 10,
+        "event": "vehicle_returned",
+        "item": "V"
+      },
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-016",
+      "kind": "event_checkpoint",
+      "subject": "O2",
+      "expected": {
+        "time_s": 10,
+        "event": "order_dispatched",
+        "item": "O2"
+      },
+      "required": true
+    },
+    {
+      "id": "I02_B-CHECK-017",
+      "kind": "event_checkpoint",
+      "subject": "O2",
+      "expected": {
+        "time_s": 16,
+        "event": "order_closed",
+        "item": "O2"
+      },
+      "required": true
+    }
+  ],
+  "assertions": null
+}

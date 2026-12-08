@@ -1,0 +1,12 @@
+{"time_s":0.0,"event":"created","item":"F","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"created","item":"P1","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"created","item":"P2","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"transport_loading","item":"P1","carrier":"F"}
+{"time_s":1.0,"event":"transport_loaded","item":"P1","carrier":"F"}
+{"time_s":8.0,"event":"transport_unloaded","item":"P1","carrier":"F","location_m":[20.0,15.0]}
+{"time_s":8.0,"event":"empty_start","item":"F"}
+{"time_s":14.0,"event":"empty_end","item":"F"}
+{"time_s":14.0,"event":"vehicle_returned","item":"F"}
+{"time_s":14.0,"event":"transport_loading","item":"P2","carrier":"F"}
+{"time_s":15.0,"event":"transport_loaded","item":"P2","carrier":"F"}
+{"time_s":22.0,"event":"transport_unloaded","item":"P2","carrier":"F","location_m":[20.0,15.0]}

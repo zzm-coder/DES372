@@ -1,0 +1,34 @@
+{
+  "case_id": "U07_C",
+  "prompt_sha256": "eedba890bd56d1a4ab15ab60d74a960aa7f5324135de9328f514d830a06d2fae",
+  "project_sha256": "16b7e4a60f29c6f0a79751f0a086b72f65e4f45a4f56c34093450afbf076335b",
+  "tested_project_sha256": "16b7e4a60f29c6f0a79751f0a086b72f65e4f45a4f56c34093450afbf076335b",
+  "run_id": "unit-9f1069f794dd40e1b3c65aa7c901098a",
+  "receipt": "unit-9f1069f794dd40e1b3c65aa7c901098a.zip",
+  "receipt_sha256": "d6e1dd2eeaf3439025aa9b26c94773cf686600ca87f5e5280c968c60a8fc5a9d",
+  "task_id": "9fe95971635d1893734e",
+  "finished_utc": "2026-11-27T15:40:21.313326+00:00",
+  "checked": 4,
+  "passed": 4,
+  "status": "passed",
+  "proof_binding": "same_hash_alp",
+  "evidence_sha256": {
+    "native_manifest.json": "b29ec0d7393c52c651e9a0168e0734b09abe4f3732ee2b111c7a938d60dbfc93",
+    "result.json": "c44d88084543b7f93ea4dc89370b662d47cfcaf8d8a51323e8166d1c368a6066",
+    "trace.jsonl": "e10667b5a12fd8d90bee9457a97e47416241cbe44ddfe019a8ed40bcb8fa6fa5",
+    "runtime.log": "7aaf4a7e3e88aad68779cfd5563b0cb74ebaa29e829b66d24a864d7ad2464675",
+    "export.log": "f24849e20526c317edf4b28b23a53adff0f010f4d902384b3879a83f3395b67a"
+  },
+  "gold_verdict": {
+    "id": "U07_C",
+    "level": "basic",
+    "title": "货架上架记账",
+    "status": "pass",
+    "facts_passed": 3,
+    "facts_expected": 3,
+    "events_passed": 1,
+    "events_expected": 1,
+    "simulation_time_s": 2.0,
+    "issues": []
+  }
+}

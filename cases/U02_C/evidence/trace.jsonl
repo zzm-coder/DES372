@@ -1,0 +1,10 @@
+{"time_s":0.0,"event":"created","item":"A","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"created","item":"B","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"queued","item":"A","resource":"J","stage":"assembly","priority":0}
+{"time_s":0.0,"event":"queue_dispatch","item":"A","resource":"J","stage":"assembly"}
+{"time_s":0.0,"event":"service_start","item":"A","resource":"J","stage":"assembly"}
+{"time_s":3.0,"event":"service_end","item":"A","resource":"J","stage":"assembly"}
+{"time_s":3.0,"event":"component_consumed","item":"A","product":"AB"}
+{"time_s":3.0,"event":"component_consumed","item":"B","product":"AB"}
+{"time_s":3.0,"event":"created","item":"AB","location_m":[8.0,15.0]}
+{"time_s":3.0,"event":"assembled","item":"AB","parents":["A","B"]}

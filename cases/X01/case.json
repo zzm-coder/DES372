@@ -1,0 +1,198 @@
+{
+  "id": "X01",
+  "title": "钻孔后逐件检验",
+  "parent_id": "X01",
+  "variant_id": "A",
+  "variant_type": "原题",
+  "source_suite": "unit24",
+  "original_level": "combination",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG115",
+  "level": "composed",
+  "level_reason": "制造域内两个可独立验收的作业按同一工件交接。",
+  "primary_domain": "M",
+  "domains": [
+    "M"
+  ],
+  "domain_reason": "该题给一个主要业务域，见题面及逐项金标。",
+  "workflow_id": "M3",
+  "workflow": "质量检验与返修",
+  "source_workflow": null,
+  "journey_or_checkpoints": "3s K1/service_end → 4s K1/inspection_pass → 6s K2/service_end → 7s K2/inspection_fail",
+  "primary_mechanism_id": "X01",
+  "primary_mechanism": "钻孔后逐件检验",
+  "mechanisms": [
+    "钻孔后逐件检验",
+    "驻点服务",
+    "阈值检验"
+  ],
+  "unit_ids": [
+    "U01",
+    "U04"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 2,
+    "constraints": [],
+    "required_event_types": [
+      "inspection_fail",
+      "inspection_pass",
+      "service_end"
+    ],
+    "fact_keys": [
+      "passed",
+      "quarantined"
+    ],
+    "required_event_count": 4,
+    "required_fact_count": 2
+  },
+  "prompt": "钻床与检验台设在同一个操作位，0秒两件坯件K1、K2均已备齐。按K1、K2顺序单机钻孔，每件3秒，钻完立即转给同址独立检验台，每件检测1秒。钻孔和检验可以同时为不同工件服务。实测K1偏差9微米、K2偏差12微米，不大于10微米的通过，其余留在工位隔离。",
+  "inputs": {
+    "items": [
+      "K1",
+      "K2"
+    ],
+    "station": "Drill",
+    "qc": "QC",
+    "site": "J",
+    "start_s": 0,
+    "service_s": 3,
+    "inspection_s": 1,
+    "measurement": {
+      "K1": 9,
+      "K2": 12
+    },
+    "unit": "um",
+    "pass_if": "le",
+    "threshold": 10,
+    "resources_independent": true
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 3,
+        "event": "service_end",
+        "item": "K1",
+        "stage": "drill"
+      },
+      {
+        "time_s": 4,
+        "event": "inspection_pass",
+        "item": "K1"
+      },
+      {
+        "time_s": 6,
+        "event": "service_end",
+        "item": "K2",
+        "stage": "drill"
+      },
+      {
+        "time_s": 7,
+        "event": "inspection_fail",
+        "item": "K2"
+      }
+    ],
+    "facts": {
+      "passed": [
+        "K1"
+      ],
+      "quarantined": [
+        "K2"
+      ]
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "X01",
+    "reference_case_id": "X01",
+    "demo_alp": "cases/X01/X01.alp",
+    "demo_sha256": "bcba7f05ee13c03d89c4057d057dbfce1b250361bbac935be79bf786dc479776",
+    "windows_tested_sha256": "bcba7f05ee13c03d89c4057d057dbfce1b250361bbac935be79bf786dc479776",
+    "windows_run_id": "unit-cf64d81642e642568f97c62ea5fe2b8b",
+    "mandatory_assertions": 6,
+    "passed_assertions": 6,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "X01-CHECK-001",
+      "kind": "final_fact",
+      "subject": "passed",
+      "expected": [
+        "K1"
+      ],
+      "required": true
+    },
+    {
+      "id": "X01-CHECK-002",
+      "kind": "final_fact",
+      "subject": "quarantined",
+      "expected": [
+        "K2"
+      ],
+      "required": true
+    },
+    {
+      "id": "X01-CHECK-003",
+      "kind": "event_checkpoint",
+      "subject": "K1",
+      "expected": {
+        "time_s": 3,
+        "event": "service_end",
+        "item": "K1",
+        "stage": "drill"
+      },
+      "required": true
+    },
+    {
+      "id": "X01-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "K1",
+      "expected": {
+        "time_s": 4,
+        "event": "inspection_pass",
+        "item": "K1"
+      },
+      "required": true
+    },
+    {
+      "id": "X01-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "K2",
+      "expected": {
+        "time_s": 6,
+        "event": "service_end",
+        "item": "K2",
+        "stage": "drill"
+      },
+      "required": true
+    },
+    {
+      "id": "X01-CHECK-006",
+      "kind": "event_checkpoint",
+      "subject": "K2",
+      "expected": {
+        "time_s": 7,
+        "event": "inspection_fail",
+        "item": "K2"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "inherited_native_24",
+    "reference_case_id": "X01",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/X01/X01.alp",
+    "reference_demo_sha256": "bcba7f05ee13c03d89c4057d057dbfce1b250361bbac935be79bf786dc479776",
+    "reference_windows_run_id": "unit-cf64d81642e642568f97c62ea5fe2b8b",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

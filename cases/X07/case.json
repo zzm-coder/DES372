@@ -1,0 +1,229 @@
+{
+  "id": "X07",
+  "title": "有限缓冲阻塞与释放",
+  "parent_id": "X07",
+  "variant_id": "A",
+  "variant_type": "原题",
+  "source_suite": "unit24",
+  "original_level": "combination",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG121",
+  "level": "composed",
+  "level_reason": "有独立的上游阻塞和解除事件，服务释放空位后触发缓冲控制。",
+  "primary_domain": "M",
+  "domains": [
+    "M"
+  ],
+  "domain_reason": "该题给一个主要业务域，见题面及逐项金标。",
+  "workflow_id": "M5",
+  "workflow": "资源派工与停复机",
+  "source_workflow": null,
+  "journey_or_checkpoints": "2s L3/buffer_blocked → 4s L3/buffer_unblocked → 4s L1/service_end → 8s L2/service_end → 12s L3/service_end",
+  "primary_mechanism_id": "X07",
+  "primary_mechanism": "有限缓冲阻塞与释放",
+  "mechanisms": [
+    "有限缓冲阻塞与释放",
+    "驻点服务",
+    "队列派工",
+    "有单独事件核验的有限缓冲阻塞与解除"
+  ],
+  "unit_ids": [
+    "U01",
+    "U09"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 2,
+    "constraints": [
+      "有单独事件核验的有限缓冲阻塞与解除"
+    ],
+    "required_event_types": [
+      "buffer_blocked",
+      "buffer_unblocked",
+      "service_end"
+    ],
+    "fact_keys": [
+      "blocked_items",
+      "completion_order",
+      "peak_waiting"
+    ],
+    "required_event_count": 5,
+    "required_fact_count": 3
+  },
+  "prompt": "检验工位M1只允许1件进入处理，另有1个等候位。L1、L2、L3分别在0、1、2秒到达，每件处理4秒，先到先处理。等候位满时，新件留在上游，直到有空位才进入。请记录发生阻塞的工件、解除时间、最高等待数及每件完工时间。",
+  "inputs": {
+    "resource": "M1",
+    "jobs": [
+      {
+        "id": "L1",
+        "arrival_s": 0,
+        "priority": 0
+      },
+      {
+        "id": "L2",
+        "arrival_s": 1,
+        "priority": 0
+      },
+      {
+        "id": "L3",
+        "arrival_s": 2,
+        "priority": 0
+      }
+    ],
+    "service_s": 4,
+    "waiting_capacity": 1,
+    "capacity": 1
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 2,
+        "event": "buffer_blocked",
+        "item": "L3"
+      },
+      {
+        "time_s": 4,
+        "event": "buffer_unblocked",
+        "item": "L3"
+      },
+      {
+        "time_s": 4,
+        "event": "service_end",
+        "item": "L1"
+      },
+      {
+        "time_s": 8,
+        "event": "service_end",
+        "item": "L2"
+      },
+      {
+        "time_s": 12,
+        "event": "service_end",
+        "item": "L3"
+      }
+    ],
+    "facts": {
+      "completion_order": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "peak_waiting": 1,
+      "blocked_items": [
+        "L3"
+      ]
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "X07",
+    "reference_case_id": "X07",
+    "demo_alp": "cases/X07/X07.alp",
+    "demo_sha256": "fb463da1e195119042c00766466ca7e3984d6921731e29f1dddac09a74bd8631",
+    "windows_tested_sha256": "fb463da1e195119042c00766466ca7e3984d6921731e29f1dddac09a74bd8631",
+    "windows_run_id": "unit-cf64d81642e642568f97c62ea5fe2b8b",
+    "mandatory_assertions": 8,
+    "passed_assertions": 8,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "X07-CHECK-001",
+      "kind": "final_fact",
+      "subject": "completion_order",
+      "expected": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "required": true
+    },
+    {
+      "id": "X07-CHECK-002",
+      "kind": "final_fact",
+      "subject": "peak_waiting",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "X07-CHECK-003",
+      "kind": "final_fact",
+      "subject": "blocked_items",
+      "expected": [
+        "L3"
+      ],
+      "required": true
+    },
+    {
+      "id": "X07-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "L3",
+      "expected": {
+        "time_s": 2,
+        "event": "buffer_blocked",
+        "item": "L3"
+      },
+      "required": true
+    },
+    {
+      "id": "X07-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "L3",
+      "expected": {
+        "time_s": 4,
+        "event": "buffer_unblocked",
+        "item": "L3"
+      },
+      "required": true
+    },
+    {
+      "id": "X07-CHECK-006",
+      "kind": "event_checkpoint",
+      "subject": "L1",
+      "expected": {
+        "time_s": 4,
+        "event": "service_end",
+        "item": "L1"
+      },
+      "required": true
+    },
+    {
+      "id": "X07-CHECK-007",
+      "kind": "event_checkpoint",
+      "subject": "L2",
+      "expected": {
+        "time_s": 8,
+        "event": "service_end",
+        "item": "L2"
+      },
+      "required": true
+    },
+    {
+      "id": "X07-CHECK-008",
+      "kind": "event_checkpoint",
+      "subject": "L3",
+      "expected": {
+        "time_s": 12,
+        "event": "service_end",
+        "item": "L3"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "inherited_native_24",
+    "reference_case_id": "X07",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/X07/X07.alp",
+    "reference_demo_sha256": "fb463da1e195119042c00766466ca7e3984d6921731e29f1dddac09a74bd8631",
+    "reference_windows_run_id": "unit-cf64d81642e642568f97c62ea5fe2b8b",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

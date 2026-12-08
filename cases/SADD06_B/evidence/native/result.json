@@ -1,0 +1,1 @@
+{"case_id":"SADD06_B","status":"completed","simulation_time":22.0,"facts":{"stop_time_s":22.0,"ending_inventory":{"周转包装站":{"装有仪表件的折叠料箱":0,"空折叠料箱":6},"装配用户点":{"空折叠料箱":0,"装有仪表件的折叠料箱":4}},"loaded_trips":2,"empty_trips":0,"orders":{"D":"delivered","C":"return_credited"},"total_packaging_units":10,"return_packaging_qty":3,"product_units_delivered":4},"event_count":31}

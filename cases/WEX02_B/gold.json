@@ -1,0 +1,182 @@
+{
+  "id": "WEX02_B",
+  "gold": {
+    "assertions": [
+      {
+        "id": "WEX02_B-A01",
+        "kind": "picked_order",
+        "expected": [
+          "c2",
+          "c3",
+          "c5"
+        ]
+      },
+      {
+        "id": "WEX02_B-A02",
+        "kind": "quarantined_items",
+        "expected": [
+          "c2",
+          "c3",
+          "c5"
+        ]
+      },
+      {
+        "id": "WEX02_B-A03",
+        "kind": "remaining_normal",
+        "expected": [
+          "c1",
+          "c4"
+        ]
+      },
+      {
+        "id": "WEX02_B-A04",
+        "kind": "normal_qty",
+        "expected": 2
+      },
+      {
+        "id": "WEX02_B-A05",
+        "kind": "quarantine_qty",
+        "expected": 3
+      },
+      {
+        "id": "WEX02_B-A06",
+        "kind": "route",
+        "expected": [
+          "P",
+          "Q",
+          "I"
+        ]
+      },
+      {
+        "id": "WEX02_B-A07",
+        "kind": "quarantine_end_s",
+        "expected": 11
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "WEX02_B-CHECK-001",
+      "source_id": "WEX02_B-A01",
+      "kind": "picked_order",
+      "subject": null,
+      "expected": [
+        "c2",
+        "c3",
+        "c5"
+      ],
+      "required": true
+    },
+    {
+      "id": "WEX02_B-CHECK-002",
+      "source_id": "WEX02_B-A02",
+      "kind": "quarantined_items",
+      "subject": null,
+      "expected": [
+        "c2",
+        "c3",
+        "c5"
+      ],
+      "required": true
+    },
+    {
+      "id": "WEX02_B-CHECK-003",
+      "source_id": "WEX02_B-A03",
+      "kind": "remaining_normal",
+      "subject": null,
+      "expected": [
+        "c1",
+        "c4"
+      ],
+      "required": true
+    },
+    {
+      "id": "WEX02_B-CHECK-004",
+      "source_id": "WEX02_B-A04",
+      "kind": "normal_qty",
+      "subject": null,
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "WEX02_B-CHECK-005",
+      "source_id": "WEX02_B-A05",
+      "kind": "quarantine_qty",
+      "subject": null,
+      "expected": 3,
+      "required": true
+    },
+    {
+      "id": "WEX02_B-CHECK-006",
+      "source_id": "WEX02_B-A06",
+      "kind": "route",
+      "subject": null,
+      "expected": [
+        "P",
+        "Q",
+        "I"
+      ],
+      "required": true
+    },
+    {
+      "id": "WEX02_B-CHECK-007",
+      "source_id": "WEX02_B-A07",
+      "kind": "quarantine_end_s",
+      "subject": null,
+      "expected": 11,
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "WEX02_B-A01",
+      "kind": "picked_order",
+      "expected": [
+        "c2",
+        "c3",
+        "c5"
+      ]
+    },
+    {
+      "id": "WEX02_B-A02",
+      "kind": "quarantined_items",
+      "expected": [
+        "c2",
+        "c3",
+        "c5"
+      ]
+    },
+    {
+      "id": "WEX02_B-A03",
+      "kind": "remaining_normal",
+      "expected": [
+        "c1",
+        "c4"
+      ]
+    },
+    {
+      "id": "WEX02_B-A04",
+      "kind": "normal_qty",
+      "expected": 2
+    },
+    {
+      "id": "WEX02_B-A05",
+      "kind": "quarantine_qty",
+      "expected": 3
+    },
+    {
+      "id": "WEX02_B-A06",
+      "kind": "route",
+      "expected": [
+        "P",
+        "Q",
+        "I"
+      ]
+    },
+    {
+      "id": "WEX02_B-A07",
+      "kind": "quarantine_end_s",
+      "expected": 11
+    }
+  ]
+}

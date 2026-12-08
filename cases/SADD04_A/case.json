@@ -1,0 +1,982 @@
+{
+  "id": "SADD04_A",
+  "parent_id": "SADD04",
+  "variant_id": "A",
+  "variant_relation": "numerical_parameters_and_operational_context",
+  "title": "双网点单车巡配",
+  "level": "integrated",
+  "primary_domain": "S",
+  "domains": [
+    "H",
+    "S"
+  ],
+  "workflow": "发运计划与运输资源",
+  "mechanisms": [
+    "按停靠序列的共享车辆巡配",
+    "部分卸载"
+  ],
+  "prompt": "把两个网点的配送合成一条车次。配送中心备齐网点A的2箱和网点B的3箱工业喷嘴，分别贴A、B票标。唯一车辆T容量5箱，第1秒从中心装齐两票出发，先到网点B交付B票，耗时2秒，再开往网点A交付A票，耗时1秒。配送中心至网点B为20米直线通道，行驶速度5米/秒。网点B至网点A为15米直线通道，行驶速度5米/秒。装车时间0，B卸货期间A票仍在车内。A完成交付后结束。",
+  "inputs": {
+    "parameters": {
+      "depart_s": 1,
+      "service_s": {
+        "A": 1,
+        "B": 2
+      }
+    },
+    "paths": {
+      "to_b": {
+        "origin": "配送中心",
+        "destination": "网点B",
+        "distance_m": 20,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 4
+      },
+      "b_to_a": {
+        "origin": "网点B",
+        "destination": "网点A",
+        "distance_m": 15,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 3
+      }
+    },
+    "carriers": {
+      "T": {
+        "start": "配送中心",
+        "capacity": 5,
+        "asset": "truck.dae"
+      }
+    },
+    "initial_inventory": {
+      "配送中心": {
+        "工业喷嘴（A票）": 2,
+        "工业喷嘴（B票）": 3
+      }
+    }
+  },
+  "gold": {
+    "assertions": [
+      {
+        "id": "fact_stop_time_s",
+        "kind": "fact",
+        "path": "stop_time_s",
+        "expected": 11,
+        "mandatory": true
+      },
+      {
+        "id": "fact_orders",
+        "kind": "fact",
+        "path": "orders",
+        "expected": {
+          "A": "delivered",
+          "B": "delivered"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_ending_inventory",
+        "kind": "fact",
+        "path": "ending_inventory",
+        "expected": {
+          "配送中心": {
+            "工业喷嘴（A票）": 0,
+            "工业喷嘴（B票）": 0
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_loaded_trips",
+        "kind": "fact",
+        "path": "loaded_trips",
+        "expected": 2,
+        "mandatory": true
+      },
+      {
+        "id": "fact_empty_trips",
+        "kind": "fact",
+        "path": "empty_trips",
+        "expected": 0,
+        "mandatory": true
+      },
+      {
+        "id": "fact_visit_order",
+        "kind": "fact",
+        "path": "visit_order",
+        "expected": [
+          "B",
+          "A"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "fact_distinct_vehicles_used",
+        "kind": "fact",
+        "path": "distinct_vehicles_used",
+        "expected": 1,
+        "mandatory": true
+      },
+      {
+        "id": "fact_delivered_qty",
+        "kind": "fact",
+        "path": "delivered_qty",
+        "expected": {
+          "A": 2,
+          "B": 3
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_01",
+        "kind": "event",
+        "expected": {
+          "time_s": 1,
+          "event": "departed",
+          "entity": "first_stop",
+          "carrier": "T",
+          "location": "配送中心",
+          "cargo": {
+            "工业喷嘴（A票）": 2,
+            "工业喷嘴（B票）": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_02",
+        "kind": "event",
+        "expected": {
+          "time_s": 5,
+          "event": "arrived",
+          "entity": "first_stop",
+          "carrier": "T",
+          "location": "网点B",
+          "cargo": {
+            "工业喷嘴（A票）": 2,
+            "工业喷嘴（B票）": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_03",
+        "kind": "event",
+        "expected": {
+          "time_s": 7,
+          "event": "order_delivered",
+          "entity": "B",
+          "quantity": 3
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_04",
+        "kind": "event",
+        "expected": {
+          "time_s": 7,
+          "event": "departed",
+          "entity": "second_stop",
+          "carrier": "T",
+          "location": "网点B",
+          "cargo": {
+            "工业喷嘴（A票）": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_05",
+        "kind": "event",
+        "expected": {
+          "time_s": 10,
+          "event": "arrived",
+          "entity": "second_stop",
+          "carrier": "T",
+          "location": "网点A",
+          "cargo": {
+            "工业喷嘴（A票）": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_06",
+        "kind": "event",
+        "expected": {
+          "time_s": 11,
+          "event": "order_delivered",
+          "entity": "A",
+          "quantity": 2
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_to_b",
+        "kind": "route",
+        "path": "to_b",
+        "expected": {
+          "origin": "配送中心",
+          "destination": "网点B",
+          "distance_m": 20,
+          "speed_mps": 5,
+          "geometry": "straight",
+          "duration_s": 4
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_b_to_a",
+        "kind": "route",
+        "path": "b_to_a",
+        "expected": {
+          "origin": "网点B",
+          "destination": "网点A",
+          "distance_m": 15,
+          "speed_mps": 5,
+          "geometry": "straight",
+          "duration_s": 3
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_first_stop",
+        "kind": "trip",
+        "expected": {
+          "id": "first_stop",
+          "route": "to_b",
+          "carrier": "T",
+          "origin": "配送中心",
+          "destination": "网点B",
+          "depart_s": 1,
+          "arrive_s": 5,
+          "cargo": {
+            "工业喷嘴（A票）": 2,
+            "工业喷嘴（B票）": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_second_stop",
+        "kind": "trip",
+        "expected": {
+          "id": "second_stop",
+          "route": "b_to_a",
+          "carrier": "T",
+          "origin": "网点B",
+          "destination": "网点A",
+          "depart_s": 7,
+          "arrive_s": 10,
+          "cargo": {
+            "工业喷嘴（A票）": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "stock_transactions",
+        "kind": "ordered_inventory_ledger",
+        "expected": [
+          {
+            "time_s": 1,
+            "location": "配送中心",
+            "sku": "工业喷嘴（A票）",
+            "change": -2,
+            "cause": "milk_run"
+          },
+          {
+            "time_s": 1,
+            "location": "配送中心",
+            "sku": "工业喷嘴（B票）",
+            "change": -3,
+            "cause": "milk_run"
+          }
+        ],
+        "mandatory": true
+      }
+    ],
+    "facts": {
+      "stop_time_s": 11,
+      "orders": {
+        "A": "delivered",
+        "B": "delivered"
+      },
+      "ending_inventory": {
+        "配送中心": {
+          "工业喷嘴（A票）": 0,
+          "工业喷嘴（B票）": 0
+        }
+      },
+      "loaded_trips": 2,
+      "empty_trips": 0,
+      "visit_order": [
+        "B",
+        "A"
+      ],
+      "distinct_vehicles_used": 1,
+      "delivered_qty": {
+        "A": 2,
+        "B": 3
+      }
+    },
+    "events": [
+      {
+        "time_s": 1,
+        "event": "departed",
+        "entity": "first_stop",
+        "carrier": "T",
+        "location": "配送中心",
+        "cargo": {
+          "工业喷嘴（A票）": 2,
+          "工业喷嘴（B票）": 3
+        }
+      },
+      {
+        "time_s": 5,
+        "event": "arrived",
+        "entity": "first_stop",
+        "carrier": "T",
+        "location": "网点B",
+        "cargo": {
+          "工业喷嘴（A票）": 2,
+          "工业喷嘴（B票）": 3
+        }
+      },
+      {
+        "time_s": 7,
+        "event": "order_delivered",
+        "entity": "B",
+        "quantity": 3
+      },
+      {
+        "time_s": 7,
+        "event": "departed",
+        "entity": "second_stop",
+        "carrier": "T",
+        "location": "网点B",
+        "cargo": {
+          "工业喷嘴（A票）": 2
+        }
+      },
+      {
+        "time_s": 10,
+        "event": "arrived",
+        "entity": "second_stop",
+        "carrier": "T",
+        "location": "网点A",
+        "cargo": {
+          "工业喷嘴（A票）": 2
+        }
+      },
+      {
+        "time_s": 11,
+        "event": "order_delivered",
+        "entity": "A",
+        "quantity": 2
+      }
+    ],
+    "trips": [
+      {
+        "id": "first_stop",
+        "route": "to_b",
+        "carrier": "T",
+        "origin": "配送中心",
+        "destination": "网点B",
+        "depart_s": 1,
+        "arrive_s": 5,
+        "cargo": {
+          "工业喷嘴（A票）": 2,
+          "工业喷嘴（B票）": 3
+        }
+      },
+      {
+        "id": "second_stop",
+        "route": "b_to_a",
+        "carrier": "T",
+        "origin": "网点B",
+        "destination": "网点A",
+        "depart_s": 7,
+        "arrive_s": 10,
+        "cargo": {
+          "工业喷嘴（A票）": 2
+        }
+      }
+    ],
+    "inventory_ledger": [
+      {
+        "time_s": 1,
+        "location": "配送中心",
+        "sku": "工业喷嘴（A票）",
+        "change": -2,
+        "cause": "milk_run"
+      },
+      {
+        "time_s": 1,
+        "location": "配送中心",
+        "sku": "工业喷嘴（B票）",
+        "change": -3,
+        "cause": "milk_run"
+      }
+    ]
+  },
+  "assets": [
+    "box_1_closed.dae",
+    "truck.dae",
+    "warehouse.dae"
+  ],
+  "asset_library": "out/des_unit_benchmark_20261126/assets/3d",
+  "native_status": "executed",
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "SADD04_A",
+    "reference_case_id": "SADD04_A",
+    "demo_alp": "cases/SADD04_A/SADD04_A.alp",
+    "demo_sha256": "4414225b1624c218de6589861bb8cd077250b5dce8ac4f5d34356db1f41e8c99",
+    "windows_tested_sha256": "4414225b1624c218de6589861bb8cd077250b5dce8ac4f5d34356db1f41e8c99",
+    "windows_run_id": "unit-29e3a2b20aa449f68a1200eacd5d8d2e",
+    "mandatory_assertions": 19,
+    "passed_assertions": 19,
+    "proof_binding": "same_hash_alp"
+  },
+  "level_reason": "有独立票标，运输到达后分别验收网点结单和票级数量，跨域交接可追溯。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG074",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "S2",
+  "source_workflow": "订单发运与交接",
+  "primary_mechanism": "按停靠序列的共享车辆巡配",
+  "primary_mechanism_id": "SADD04",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "event",
+      "fact",
+      "ordered_inventory_ledger",
+      "route",
+      "trip"
+    ],
+    "assertion_count": 19
+  },
+  "domain_reason": "题目主要验收目标属于供应链与履约。",
+  "assertions": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "path": "stop_time_s",
+      "expected": 11,
+      "mandatory": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "path": "orders",
+      "expected": {
+        "A": "delivered",
+        "B": "delivered"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "path": "ending_inventory",
+      "expected": {
+        "配送中心": {
+          "工业喷嘴（A票）": 0,
+          "工业喷嘴（B票）": 0
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "path": "loaded_trips",
+      "expected": 2,
+      "mandatory": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "path": "empty_trips",
+      "expected": 0,
+      "mandatory": true
+    },
+    {
+      "id": "fact_visit_order",
+      "kind": "fact",
+      "path": "visit_order",
+      "expected": [
+        "B",
+        "A"
+      ],
+      "mandatory": true
+    },
+    {
+      "id": "fact_distinct_vehicles_used",
+      "kind": "fact",
+      "path": "distinct_vehicles_used",
+      "expected": 1,
+      "mandatory": true
+    },
+    {
+      "id": "fact_delivered_qty",
+      "kind": "fact",
+      "path": "delivered_qty",
+      "expected": {
+        "A": 2,
+        "B": 3
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 1,
+        "event": "departed",
+        "entity": "first_stop",
+        "carrier": "T",
+        "location": "配送中心",
+        "cargo": {
+          "工业喷嘴（A票）": 2,
+          "工业喷嘴（B票）": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 5,
+        "event": "arrived",
+        "entity": "first_stop",
+        "carrier": "T",
+        "location": "网点B",
+        "cargo": {
+          "工业喷嘴（A票）": 2,
+          "工业喷嘴（B票）": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 7,
+        "event": "order_delivered",
+        "entity": "B",
+        "quantity": 3
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 7,
+        "event": "departed",
+        "entity": "second_stop",
+        "carrier": "T",
+        "location": "网点B",
+        "cargo": {
+          "工业喷嘴（A票）": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 10,
+        "event": "arrived",
+        "entity": "second_stop",
+        "carrier": "T",
+        "location": "网点A",
+        "cargo": {
+          "工业喷嘴（A票）": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 11,
+        "event": "order_delivered",
+        "entity": "A",
+        "quantity": 2
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_to_b",
+      "kind": "route",
+      "path": "to_b",
+      "expected": {
+        "origin": "配送中心",
+        "destination": "网点B",
+        "distance_m": 20,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 4
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_b_to_a",
+      "kind": "route",
+      "path": "b_to_a",
+      "expected": {
+        "origin": "网点B",
+        "destination": "网点A",
+        "distance_m": 15,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 3
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_first_stop",
+      "kind": "trip",
+      "expected": {
+        "id": "first_stop",
+        "route": "to_b",
+        "carrier": "T",
+        "origin": "配送中心",
+        "destination": "网点B",
+        "depart_s": 1,
+        "arrive_s": 5,
+        "cargo": {
+          "工业喷嘴（A票）": 2,
+          "工业喷嘴（B票）": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_second_stop",
+      "kind": "trip",
+      "expected": {
+        "id": "second_stop",
+        "route": "b_to_a",
+        "carrier": "T",
+        "origin": "网点B",
+        "destination": "网点A",
+        "depart_s": 7,
+        "arrive_s": 10,
+        "cargo": {
+          "工业喷嘴（A票）": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 1,
+          "location": "配送中心",
+          "sku": "工业喷嘴（A票）",
+          "change": -2,
+          "cause": "milk_run"
+        },
+        {
+          "time_s": 1,
+          "location": "配送中心",
+          "sku": "工业喷嘴（B票）",
+          "change": -3,
+          "cause": "milk_run"
+        }
+      ],
+      "mandatory": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "SADD04_A-CHECK-001",
+      "source_id": "fact_stop_time_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 11,
+      "required": true
+    },
+    {
+      "id": "SADD04_A-CHECK-002",
+      "source_id": "fact_orders",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "A": "delivered",
+        "B": "delivered"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_A-CHECK-003",
+      "source_id": "fact_ending_inventory",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "配送中心": {
+          "工业喷嘴（A票）": 0,
+          "工业喷嘴（B票）": 0
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_A-CHECK-004",
+      "source_id": "fact_loaded_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "SADD04_A-CHECK-005",
+      "source_id": "fact_empty_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "SADD04_A-CHECK-006",
+      "source_id": "fact_visit_order",
+      "kind": "fact",
+      "subject": null,
+      "expected": [
+        "B",
+        "A"
+      ],
+      "required": true
+    },
+    {
+      "id": "SADD04_A-CHECK-007",
+      "source_id": "fact_distinct_vehicles_used",
+      "kind": "fact",
+      "subject": null,
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "SADD04_A-CHECK-008",
+      "source_id": "fact_delivered_qty",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "A": 2,
+        "B": 3
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_A-CHECK-009",
+      "source_id": "event_01",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 1,
+        "event": "departed",
+        "entity": "first_stop",
+        "carrier": "T",
+        "location": "配送中心",
+        "cargo": {
+          "工业喷嘴（A票）": 2,
+          "工业喷嘴（B票）": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_A-CHECK-010",
+      "source_id": "event_02",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 5,
+        "event": "arrived",
+        "entity": "first_stop",
+        "carrier": "T",
+        "location": "网点B",
+        "cargo": {
+          "工业喷嘴（A票）": 2,
+          "工业喷嘴（B票）": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_A-CHECK-011",
+      "source_id": "event_03",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 7,
+        "event": "order_delivered",
+        "entity": "B",
+        "quantity": 3
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_A-CHECK-012",
+      "source_id": "event_04",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 7,
+        "event": "departed",
+        "entity": "second_stop",
+        "carrier": "T",
+        "location": "网点B",
+        "cargo": {
+          "工业喷嘴（A票）": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_A-CHECK-013",
+      "source_id": "event_05",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 10,
+        "event": "arrived",
+        "entity": "second_stop",
+        "carrier": "T",
+        "location": "网点A",
+        "cargo": {
+          "工业喷嘴（A票）": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_A-CHECK-014",
+      "source_id": "event_06",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 11,
+        "event": "order_delivered",
+        "entity": "A",
+        "quantity": 2
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_A-CHECK-015",
+      "source_id": "route_to_b",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "配送中心",
+        "destination": "网点B",
+        "distance_m": 20,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 4
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_A-CHECK-016",
+      "source_id": "route_b_to_a",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "网点B",
+        "destination": "网点A",
+        "distance_m": 15,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 3
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_A-CHECK-017",
+      "source_id": "trip_first_stop",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "first_stop",
+        "route": "to_b",
+        "carrier": "T",
+        "origin": "配送中心",
+        "destination": "网点B",
+        "depart_s": 1,
+        "arrive_s": 5,
+        "cargo": {
+          "工业喷嘴（A票）": 2,
+          "工业喷嘴（B票）": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_A-CHECK-018",
+      "source_id": "trip_second_stop",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "second_stop",
+        "route": "b_to_a",
+        "carrier": "T",
+        "origin": "网点B",
+        "destination": "网点A",
+        "depart_s": 7,
+        "arrive_s": 10,
+        "cargo": {
+          "工业喷嘴（A票）": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_A-CHECK-019",
+      "source_id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "subject": null,
+      "expected": [
+        {
+          "time_s": 1,
+          "location": "配送中心",
+          "sku": "工业喷嘴（A票）",
+          "change": -2,
+          "cause": "milk_run"
+        },
+        {
+          "time_s": 1,
+          "location": "配送中心",
+          "sku": "工业喷嘴（B票）",
+          "change": -3,
+          "cause": "milk_run"
+        }
+      ],
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "SADD04_A",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/SADD04_A/SADD04_A.alp",
+    "reference_demo_sha256": "4414225b1624c218de6589861bb8cd077250b5dce8ac4f5d34356db1f41e8c99",
+    "reference_windows_run_id": "unit-29e3a2b20aa449f68a1200eacd5d8d2e",
+    "status": "strict_pass"
+  },
+  "composition_basis": "business_state"
+}

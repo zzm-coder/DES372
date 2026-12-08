@@ -1,0 +1,1751 @@
+{
+  "id": "C17S3_B",
+  "title": "三条独立配送线分别加工",
+  "parent_id": "C17S3",
+  "variant_id": "B",
+  "variant_type": "原参数变体",
+  "source_suite": "legacy200",
+  "original_level": "组合",
+  "original_difficulty": "中等",
+  "original_split": "author_review_pending_not_frozen",
+  "prior_exposure": false,
+  "historical_or_related_exposure": false,
+  "source_lineage": {
+    "source_id": "BT020",
+    "source_family": "C17",
+    "source_group": "new60",
+    "historically_exposed": false,
+    "physical_rewrite": true,
+    "score_based_filtering": false
+  },
+  "split_group": "SG051",
+  "level": "composed",
+  "level_reason": "题面和金标规定多个可分别验收的工序或移运任务及其衔接。业务验收边界是题设工序与物料逐件到达；按单元组合归类。",
+  "primary_domain": "H",
+  "domains": [
+    "M",
+    "H"
+  ],
+  "domain_reason": "主家族“隔离路线与专属车辆”以物料流动或交接为焦点，金标含实际移运。",
+  "workflow_id": "H4",
+  "workflow": "多车调度与路线隔离",
+  "source_workflow": "厂内车辆配送",
+  "journey_or_checkpoints": "加工机外壳托盘 · 车辆载运(甲专车) → 加工(甲机床) → 车辆载运(甲专车) / 散热片料箱 · 车辆载运(乙专车) → 加工(乙机床) → 车辆载运(乙专车) / 成品包装盒 · 车辆载运(丙专车) → 加工(丙机床) → 车辆载运(丙专车)",
+  "primary_mechanism_id": "C17",
+  "primary_mechanism": "隔离路线与专属车辆",
+  "mechanisms": [
+    "隔离路线与专属车辆",
+    "驻点服务",
+    "移动载运",
+    "3个已标注的物料旅程组"
+  ],
+  "unit_ids": [
+    "U01",
+    "U05"
+  ],
+  "classification_evidence": {
+    "raw_action_chains": [
+      [
+        "transport",
+        "process",
+        "transport"
+      ],
+      [
+        "transport",
+        "process",
+        "transport"
+      ],
+      [
+        "transport",
+        "process",
+        "transport"
+      ]
+    ],
+    "unit_chains": [
+      [
+        "U05",
+        "U01",
+        "U05"
+      ],
+      [
+        "U05",
+        "U01",
+        "U05"
+      ],
+      [
+        "U05",
+        "U01",
+        "U05"
+      ]
+    ],
+    "max_chain_units": 2,
+    "max_chain_steps": 3,
+    "journey_groups": 3,
+    "constraints": [
+      "3个已标注的物料旅程组"
+    ],
+    "mandatory_assertions": 31,
+    "predicates": [
+      "completion_once",
+      "functional_inventory",
+      "initial_inventory",
+      "journey_timing_and_transport_distance",
+      "material_transfer_continuity",
+      "ordered_business_journey",
+      "relative_placement",
+      "resource_identity_capacity_and_site",
+      "resource_numeric_parameters",
+      "resource_occupancy_and_release",
+      "road_geometry_connectivity"
+    ]
+  },
+  "prompt": "我们需要一个三条独立配送线分别加工的离散事件仿真模型。\n\n先说明现场情况是：从甲始点向右延伸10米到甲机位，这一段是双向直路；从甲机位向右延伸10米到甲终点，这一段是双向直路；从乙始点向右延伸10米到乙机位，这一段是双向直路；从乙机位向右延伸10米到乙终点，这一段是双向直路；从丙始点向右延伸10米到丙机位，这一段是双向直路；从丙机位向右延伸10米到丙终点，这一段是双向直路；乙始点在甲始点下侧18米；丙始点在乙始点下侧18米。\n\n甲专车共有1台叉车，开始停在甲终点，行驶速度1.8米/秒，每台每次运1件；甲机床为1台同型设备组成的资源池，固定服务地点是甲机位，每个资源单元一次服务1件；乙专车共有1台叉车，开始停在乙终点，行驶速度1.8米/秒，每台每次运1件；乙机床为1台同型设备组成的资源池，固定服务地点是乙机位，每个资源单元一次服务1件；丙专车共有1台叉车，开始停在丙终点，行驶速度1.8米/秒，每台每次运1件；丙机床为1台同型设备组成的资源池，固定服务地点是丙机位，每个资源单元一次服务1件。\n\n开班时，甲始点已有5个加工机外壳托盘，乙始点已有6个散热片料箱，丙始点已有4个成品包装盒。\n\n加工机外壳托盘共5件依次由甲专车从甲始点送到甲机位，车辆自身装载2秒、卸载2秒，然后在甲机位由甲机床加工7秒，然后由甲专车从甲机位送到甲终点，车辆自身装载2秒、卸载2秒，在甲终点送达后完成该件任务。\n散热片料箱共6件依次由乙专车从乙始点送到乙机位，车辆自身装载2秒、卸载2秒，然后在乙机位由乙机床加工9秒，然后由乙专车从乙机位送到乙终点，车辆自身装载2秒、卸载2秒，在乙终点送达后完成该件任务。\n成品包装盒共4件依次由丙专车从丙始点送到丙机位，车辆自身装载2秒、卸载2秒，然后在丙机位由丙机床加工11秒，然后由丙专车从丙机位送到丙终点，车辆自身装载2秒、卸载2秒，在丙终点送达后完成该件任务。\n\n车辆按上述路网行驶，空载接货也使用同一路网。每个归属点有足够停车位容纳所列车辆。\n\n等待区允许排队。服务完成即释放人员或设备。车辆卸货后释放并可接下一项属于自己的任务。全部物料各完成一次交付后结束。最后交付后无需再空载返回。",
+  "inputs": null,
+  "gold": {
+    "ordered_journeys": [
+      {
+        "material": "加工机外壳托盘",
+        "count": 5,
+        "source": "甲始点",
+        "sink": "甲终点",
+        "steps": [
+          {
+            "kind": "transport",
+            "resource": "甲专车",
+            "origin": "甲始点",
+            "destination": "甲机位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "甲机床",
+            "duration_s": 7,
+            "location": "甲机位"
+          },
+          {
+            "kind": "transport",
+            "resource": "甲专车",
+            "origin": "甲机位",
+            "destination": "甲终点",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          }
+        ]
+      },
+      {
+        "material": "散热片料箱",
+        "count": 6,
+        "source": "乙始点",
+        "sink": "乙终点",
+        "steps": [
+          {
+            "kind": "transport",
+            "resource": "乙专车",
+            "origin": "乙始点",
+            "destination": "乙机位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "乙机床",
+            "duration_s": 9,
+            "location": "乙机位"
+          },
+          {
+            "kind": "transport",
+            "resource": "乙专车",
+            "origin": "乙机位",
+            "destination": "乙终点",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          }
+        ]
+      },
+      {
+        "material": "成品包装盒",
+        "count": 4,
+        "source": "丙始点",
+        "sink": "丙终点",
+        "steps": [
+          {
+            "kind": "transport",
+            "resource": "丙专车",
+            "origin": "丙始点",
+            "destination": "丙机位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "丙机床",
+            "duration_s": 11,
+            "location": "丙机位"
+          },
+          {
+            "kind": "transport",
+            "resource": "丙专车",
+            "origin": "丙机位",
+            "destination": "丙终点",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          }
+        ]
+      }
+    ],
+    "physical": {
+      "roads_undirected": [
+        {
+          "from": "甲始点",
+          "to": "甲机位",
+          "length_m": 10.0,
+          "direction": "向右"
+        },
+        {
+          "from": "甲机位",
+          "to": "甲终点",
+          "length_m": 10.0,
+          "direction": "向右"
+        },
+        {
+          "from": "乙始点",
+          "to": "乙机位",
+          "length_m": 10.0,
+          "direction": "向右"
+        },
+        {
+          "from": "乙机位",
+          "to": "乙终点",
+          "length_m": 10.0,
+          "direction": "向右"
+        },
+        {
+          "from": "丙始点",
+          "to": "丙机位",
+          "length_m": 10.0,
+          "direction": "向右"
+        },
+        {
+          "from": "丙机位",
+          "to": "丙终点",
+          "length_m": 10.0,
+          "direction": "向右"
+        }
+      ],
+      "exclusive_road_list": true,
+      "conveyors": [],
+      "relative_constraints": [
+        {
+          "subject": "乙始点",
+          "reference": "甲始点",
+          "direction": "向下",
+          "distance_m": 18.0
+        },
+        {
+          "subject": "丙始点",
+          "reference": "乙始点",
+          "direction": "向下",
+          "distance_m": 18.0
+        }
+      ],
+      "one_valid_layout_m": {
+        "甲始点": [
+          0.0,
+          0.0
+        ],
+        "甲机位": [
+          10.0,
+          0.0
+        ],
+        "甲终点": [
+          20.0,
+          0.0
+        ],
+        "乙始点": [
+          0.0,
+          18.0
+        ],
+        "乙机位": [
+          10.0,
+          18.0
+        ],
+        "乙终点": [
+          20.0,
+          18.0
+        ],
+        "丙始点": [
+          0.0,
+          36.0
+        ],
+        "丙机位": [
+          10.0,
+          36.0
+        ],
+        "丙终点": [
+          20.0,
+          36.0
+        ]
+      },
+      "layout_policy": "坐标仅为可行性见证，允许整体平移；保留原文明示方向、距离和连接，不强制坐标原点或画布像素。相对位置不自动生成道路。"
+    },
+    "resources": {
+      "甲专车": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "甲终点",
+        "speed_mps": 1.8,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "甲机床": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "甲机位"
+      },
+      "乙专车": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "乙终点",
+        "speed_mps": 1.8,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "乙机床": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "乙机位"
+      },
+      "丙专车": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "丙终点",
+        "speed_mps": 1.8,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "丙机床": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "丙机位"
+      }
+    },
+    "racks": [],
+    "completion": {
+      "created": 15,
+      "completed": 15,
+      "each_item_completed_once": true,
+      "stop_when": "all_requested_items_delivered"
+    },
+    "initial_batches_at_zero": {
+      "加工机外壳托盘": 5,
+      "散热片料箱": 6,
+      "成品包装盒": 4
+    },
+    "full_spatial_gold_required": true,
+    "public_conventions": {
+      "home_capacity": "enough_for_all_declared_vehicles",
+      "rack_pick_additional_time_s": 0,
+      "no_required_final_empty_return": true,
+      "stationary_services_release_immediately": true
+    }
+  },
+  "assertions": [
+    {
+      "id": "C17S3_B-A001",
+      "category": "物料",
+      "predicate": "initial_inventory",
+      "target": "system",
+      "expected": {
+        "加工机外壳托盘": 5,
+        "散热片料箱": 6,
+        "成品包装盒": 4
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A002",
+      "category": "物料",
+      "predicate": "completion_once",
+      "target": "system",
+      "expected": {
+        "created": 15,
+        "completed": 15,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_delivery_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A003",
+      "category": "流程",
+      "predicate": "functional_inventory",
+      "target": "system",
+      "expected": {
+        "resources": [
+          "丙专车",
+          "丙机床",
+          "乙专车",
+          "乙机床",
+          "甲专车",
+          "甲机床"
+        ],
+        "belts": [],
+        "racks": []
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_business_component_inventory"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A004",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "甲专车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "甲终点",
+        "speed_mps": 1.8,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A005",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "甲机床",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "甲机位"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A006",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "乙专车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "乙终点",
+        "speed_mps": 1.8,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A007",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "乙机床",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "乙机位"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A008",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "丙专车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "丙终点",
+        "speed_mps": 1.8,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A009",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "丙机床",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "丙机位"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A010",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "甲专车",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 1.8,
+        "cargo_capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A011",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "甲机床",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A012",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "乙专车",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 1.8,
+        "cargo_capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A013",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "乙机床",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A014",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "丙专车",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 1.8,
+        "cargo_capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A015",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "丙机床",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A016",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "加工机外壳托盘",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "加工机外壳托盘",
+        "count": 5,
+        "source": "甲始点",
+        "sink": "甲终点",
+        "steps": [
+          {
+            "kind": "transport",
+            "resource": "甲专车",
+            "origin": "甲始点",
+            "destination": "甲机位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "甲机床",
+            "duration_s": 7,
+            "location": "甲机位"
+          },
+          {
+            "kind": "transport",
+            "resource": "甲专车",
+            "origin": "甲机位",
+            "destination": "甲终点",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A017",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "散热片料箱",
+        "item_ids": null,
+        "journey_index": 1
+      },
+      "expected": {
+        "material": "散热片料箱",
+        "count": 6,
+        "source": "乙始点",
+        "sink": "乙终点",
+        "steps": [
+          {
+            "kind": "transport",
+            "resource": "乙专车",
+            "origin": "乙始点",
+            "destination": "乙机位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "乙机床",
+            "duration_s": 9,
+            "location": "乙机位"
+          },
+          {
+            "kind": "transport",
+            "resource": "乙专车",
+            "origin": "乙机位",
+            "destination": "乙终点",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A018",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "成品包装盒",
+        "item_ids": null,
+        "journey_index": 2
+      },
+      "expected": {
+        "material": "成品包装盒",
+        "count": 4,
+        "source": "丙始点",
+        "sink": "丙终点",
+        "steps": [
+          {
+            "kind": "transport",
+            "resource": "丙专车",
+            "origin": "丙始点",
+            "destination": "丙机位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "丙机床",
+            "duration_s": 11,
+            "location": "丙机位"
+          },
+          {
+            "kind": "transport",
+            "resource": "丙专车",
+            "origin": "丙机位",
+            "destination": "丙终点",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A019",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "加工机外壳托盘",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        },
+        {
+          "step_index": 1,
+          "duration_s": 7
+        },
+        {
+          "step_index": 2,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A020",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "散热片料箱",
+        "journey_index": 1
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        },
+        {
+          "step_index": 1,
+          "duration_s": 9
+        },
+        {
+          "step_index": 2,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A021",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "成品包装盒",
+        "journey_index": 2
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        },
+        {
+          "step_index": 1,
+          "duration_s": 11
+        },
+        {
+          "step_index": 2,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A022",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "甲始点",
+        "甲机位"
+      ],
+      "expected": {
+        "from": "甲始点",
+        "to": "甲机位",
+        "length_m": 10.0,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A023",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "甲机位",
+        "甲终点"
+      ],
+      "expected": {
+        "from": "甲机位",
+        "to": "甲终点",
+        "length_m": 10.0,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A024",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "乙始点",
+        "乙机位"
+      ],
+      "expected": {
+        "from": "乙始点",
+        "to": "乙机位",
+        "length_m": 10.0,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A025",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "乙机位",
+        "乙终点"
+      ],
+      "expected": {
+        "from": "乙机位",
+        "to": "乙终点",
+        "length_m": 10.0,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A026",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "丙始点",
+        "丙机位"
+      ],
+      "expected": {
+        "from": "丙始点",
+        "to": "丙机位",
+        "length_m": 10.0,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A027",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "丙机位",
+        "丙终点"
+      ],
+      "expected": {
+        "from": "丙机位",
+        "to": "丙终点",
+        "length_m": 10.0,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A028",
+      "category": "物理路径",
+      "predicate": "relative_placement",
+      "target": "named_sites",
+      "expected": {
+        "subject": "乙始点",
+        "reference": "甲始点",
+        "direction": "向下",
+        "distance_m": 18.0
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A029",
+      "category": "物理路径",
+      "predicate": "relative_placement",
+      "target": "named_sites",
+      "expected": {
+        "subject": "丙始点",
+        "reference": "乙始点",
+        "direction": "向下",
+        "distance_m": 18.0
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A030",
+      "category": "资源",
+      "predicate": "resource_occupancy_and_release",
+      "target": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S3_B-A031",
+      "category": "物理路径",
+      "predicate": "material_transfer_continuity",
+      "target": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "movement_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "C17S3_B",
+    "reference_case_id": "C17S3_B",
+    "demo_alp": "cases/C17S3_B/des_15_680d40.alp",
+    "demo_sha256": "131762f8a4bbcf48c1b3901d3d598aff50dc5ba4920147b090fa38ffa1e562e0",
+    "windows_tested_sha256": "d2c4ebad0464c74691a352bdb191f4fdd64d1be46f84f2744911d3132f501b4a",
+    "windows_run_id": "run-1795245716804-70477fd9-ce19-44ce-8825-5c6b30fa001c",
+    "mandatory_assertions": 31,
+    "passed_assertions": 31,
+    "proof_binding": "same_lineage_instrumented_alp"
+  },
+  "checks": [
+    {
+      "id": "C17S3_B-CHECK-001",
+      "source_id": "C17S3_B-A001",
+      "kind": "initial_inventory",
+      "subject": "system",
+      "expected": {
+        "加工机外壳托盘": 5,
+        "散热片料箱": 6,
+        "成品包装盒": 4
+      },
+      "required": true,
+      "evidence": [
+        "initial_state"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-002",
+      "source_id": "C17S3_B-A002",
+      "kind": "completion_once",
+      "subject": "system",
+      "expected": {
+        "created": 15,
+        "completed": 15,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "required": true,
+      "evidence": [
+        "per_item_delivery_trace"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-003",
+      "source_id": "C17S3_B-A003",
+      "kind": "functional_inventory",
+      "subject": "system",
+      "expected": {
+        "resources": [
+          "丙专车",
+          "丙机床",
+          "乙专车",
+          "乙机床",
+          "甲专车",
+          "甲机床"
+        ],
+        "belts": [],
+        "racks": []
+      },
+      "required": true,
+      "evidence": [
+        "native_business_component_inventory"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-004",
+      "source_id": "C17S3_B-A004",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "甲专车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "甲终点",
+        "speed_mps": 1.8,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-005",
+      "source_id": "C17S3_B-A005",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "甲机床",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "甲机位"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-006",
+      "source_id": "C17S3_B-A006",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "乙专车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "乙终点",
+        "speed_mps": 1.8,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-007",
+      "source_id": "C17S3_B-A007",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "乙机床",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "乙机位"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-008",
+      "source_id": "C17S3_B-A008",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "丙专车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "丙终点",
+        "speed_mps": 1.8,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-009",
+      "source_id": "C17S3_B-A009",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "丙机床",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "丙机位"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-010",
+      "source_id": "C17S3_B-A010",
+      "kind": "resource_numeric_parameters",
+      "subject": "甲专车",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 1.8,
+        "cargo_capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-011",
+      "source_id": "C17S3_B-A011",
+      "kind": "resource_numeric_parameters",
+      "subject": "甲机床",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-012",
+      "source_id": "C17S3_B-A012",
+      "kind": "resource_numeric_parameters",
+      "subject": "乙专车",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 1.8,
+        "cargo_capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-013",
+      "source_id": "C17S3_B-A013",
+      "kind": "resource_numeric_parameters",
+      "subject": "乙机床",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-014",
+      "source_id": "C17S3_B-A014",
+      "kind": "resource_numeric_parameters",
+      "subject": "丙专车",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 1.8,
+        "cargo_capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-015",
+      "source_id": "C17S3_B-A015",
+      "kind": "resource_numeric_parameters",
+      "subject": "丙机床",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-016",
+      "source_id": "C17S3_B-A016",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "加工机外壳托盘",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "加工机外壳托盘",
+        "count": 5,
+        "source": "甲始点",
+        "sink": "甲终点",
+        "steps": [
+          {
+            "kind": "transport",
+            "resource": "甲专车",
+            "origin": "甲始点",
+            "destination": "甲机位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "甲机床",
+            "duration_s": 7,
+            "location": "甲机位"
+          },
+          {
+            "kind": "transport",
+            "resource": "甲专车",
+            "origin": "甲机位",
+            "destination": "甲终点",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-017",
+      "source_id": "C17S3_B-A017",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "散热片料箱",
+        "item_ids": null,
+        "journey_index": 1
+      },
+      "expected": {
+        "material": "散热片料箱",
+        "count": 6,
+        "source": "乙始点",
+        "sink": "乙终点",
+        "steps": [
+          {
+            "kind": "transport",
+            "resource": "乙专车",
+            "origin": "乙始点",
+            "destination": "乙机位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "乙机床",
+            "duration_s": 9,
+            "location": "乙机位"
+          },
+          {
+            "kind": "transport",
+            "resource": "乙专车",
+            "origin": "乙机位",
+            "destination": "乙终点",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-018",
+      "source_id": "C17S3_B-A018",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "成品包装盒",
+        "item_ids": null,
+        "journey_index": 2
+      },
+      "expected": {
+        "material": "成品包装盒",
+        "count": 4,
+        "source": "丙始点",
+        "sink": "丙终点",
+        "steps": [
+          {
+            "kind": "transport",
+            "resource": "丙专车",
+            "origin": "丙始点",
+            "destination": "丙机位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "丙机床",
+            "duration_s": 11,
+            "location": "丙机位"
+          },
+          {
+            "kind": "transport",
+            "resource": "丙专车",
+            "origin": "丙机位",
+            "destination": "丙终点",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-019",
+      "source_id": "C17S3_B-A019",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "加工机外壳托盘",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        },
+        {
+          "step_index": 1,
+          "duration_s": 7
+        },
+        {
+          "step_index": 2,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-020",
+      "source_id": "C17S3_B-A020",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "散热片料箱",
+        "journey_index": 1
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        },
+        {
+          "step_index": 1,
+          "duration_s": 9
+        },
+        {
+          "step_index": 2,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-021",
+      "source_id": "C17S3_B-A021",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "成品包装盒",
+        "journey_index": 2
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        },
+        {
+          "step_index": 1,
+          "duration_s": 11
+        },
+        {
+          "step_index": 2,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-022",
+      "source_id": "C17S3_B-A022",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "甲始点",
+        "甲机位"
+      ],
+      "expected": {
+        "from": "甲始点",
+        "to": "甲机位",
+        "length_m": 10.0,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-023",
+      "source_id": "C17S3_B-A023",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "甲机位",
+        "甲终点"
+      ],
+      "expected": {
+        "from": "甲机位",
+        "to": "甲终点",
+        "length_m": 10.0,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-024",
+      "source_id": "C17S3_B-A024",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "乙始点",
+        "乙机位"
+      ],
+      "expected": {
+        "from": "乙始点",
+        "to": "乙机位",
+        "length_m": 10.0,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-025",
+      "source_id": "C17S3_B-A025",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "乙机位",
+        "乙终点"
+      ],
+      "expected": {
+        "from": "乙机位",
+        "to": "乙终点",
+        "length_m": 10.0,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-026",
+      "source_id": "C17S3_B-A026",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "丙始点",
+        "丙机位"
+      ],
+      "expected": {
+        "from": "丙始点",
+        "to": "丙机位",
+        "length_m": 10.0,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-027",
+      "source_id": "C17S3_B-A027",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "丙机位",
+        "丙终点"
+      ],
+      "expected": {
+        "from": "丙机位",
+        "to": "丙终点",
+        "length_m": 10.0,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-028",
+      "source_id": "C17S3_B-A028",
+      "kind": "relative_placement",
+      "subject": "named_sites",
+      "expected": {
+        "subject": "乙始点",
+        "reference": "甲始点",
+        "direction": "向下",
+        "distance_m": 18.0
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-029",
+      "source_id": "C17S3_B-A029",
+      "kind": "relative_placement",
+      "subject": "named_sites",
+      "expected": {
+        "subject": "丙始点",
+        "reference": "乙始点",
+        "direction": "向下",
+        "distance_m": 18.0
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-030",
+      "source_id": "C17S3_B-A030",
+      "kind": "resource_occupancy_and_release",
+      "subject": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "required": true,
+      "evidence": [
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C17S3_B-CHECK-031",
+      "source_id": "C17S3_B-A031",
+      "kind": "material_transfer_continuity",
+      "subject": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "required": true,
+      "evidence": [
+        "movement_trace"
+      ]
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_lineage_instrumented_alp",
+    "evidence_generation": "inherited_native_200",
+    "reference_case_id": "C17S3_B",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/C17S3_B/des_15_680d40.alp",
+    "reference_demo_sha256": "131762f8a4bbcf48c1b3901d3d598aff50dc5ba4920147b090fa38ffa1e562e0",
+    "reference_windows_run_id": "run-1795245716804-70477fd9-ce19-44ce-8825-5c6b30fa001c",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

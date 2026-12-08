@@ -1,0 +1,138 @@
+{
+  "id": "U01",
+  "title": "共址工位定时加工",
+  "parent_id": "U01",
+  "variant_id": "A",
+  "variant_type": "原题",
+  "source_suite": "unit24",
+  "original_level": "unit",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG090",
+  "level": "basic",
+  "level_reason": "两件铜套串行重复同一切削作业。",
+  "primary_domain": "M",
+  "domains": [
+    "M"
+  ],
+  "domain_reason": "该题给一个主要业务域，见题面及逐项金标。",
+  "workflow_id": "M1",
+  "workflow": "驻点与串行加工",
+  "source_workflow": null,
+  "journey_or_checkpoints": "4s P1/service_end → 8s P2/service_end",
+  "primary_mechanism_id": "U01",
+  "primary_mechanism": "共址工位定时加工",
+  "mechanisms": [
+    "共址工位定时加工",
+    "驻点服务"
+  ],
+  "unit_ids": [
+    "U01"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 1,
+    "constraints": [],
+    "required_event_types": [
+      "service_end"
+    ],
+    "fact_keys": [
+      "completion_order"
+    ],
+    "required_event_count": 2,
+    "required_fact_count": 1
+  },
+  "prompt": "两只铜套P1、P2在开班时已放在车床M1的工装台上，按P1、P2的顺序加工。M1一次加工一只，每只实际切削4秒，第一只在0秒开工。请记录两只铜套各自的完工时间。",
+  "inputs": {
+    "site": "J",
+    "resource": "M1",
+    "items": [
+      "P1",
+      "P2"
+    ],
+    "capacity": 1,
+    "start_s": 0,
+    "service_s": 4
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 4,
+        "event": "service_end",
+        "item": "P1"
+      },
+      {
+        "time_s": 8,
+        "event": "service_end",
+        "item": "P2"
+      }
+    ],
+    "facts": {
+      "completion_order": [
+        "P1",
+        "P2"
+      ]
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "U01",
+    "reference_case_id": "U01",
+    "demo_alp": "cases/U01/U01.alp",
+    "demo_sha256": "53e5f2b346a69a868da15859bd29e5719a6c58297812625e9bb63261ef0270a7",
+    "windows_tested_sha256": "53e5f2b346a69a868da15859bd29e5719a6c58297812625e9bb63261ef0270a7",
+    "windows_run_id": "unit-cf64d81642e642568f97c62ea5fe2b8b",
+    "mandatory_assertions": 3,
+    "passed_assertions": 3,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "U01-CHECK-001",
+      "kind": "final_fact",
+      "subject": "completion_order",
+      "expected": [
+        "P1",
+        "P2"
+      ],
+      "required": true
+    },
+    {
+      "id": "U01-CHECK-002",
+      "kind": "event_checkpoint",
+      "subject": "P1",
+      "expected": {
+        "time_s": 4,
+        "event": "service_end",
+        "item": "P1"
+      },
+      "required": true
+    },
+    {
+      "id": "U01-CHECK-003",
+      "kind": "event_checkpoint",
+      "subject": "P2",
+      "expected": {
+        "time_s": 8,
+        "event": "service_end",
+        "item": "P2"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "inherited_native_24",
+    "reference_case_id": "U01",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/U01/U01.alp",
+    "reference_demo_sha256": "53e5f2b346a69a868da15859bd29e5719a6c58297812625e9bb63261ef0270a7",
+    "reference_windows_run_id": "unit-cf64d81642e642568f97c62ea5fe2b8b",
+    "status": "strict_pass"
+  },
+  "composition_basis": "single_unit"
+}

@@ -1,0 +1,294 @@
+{
+  "id": "WNEW03_C",
+  "gold": {
+    "events": [
+      {
+        "time_s": 5,
+        "event": "pick_end",
+        "subject": "F1",
+        "rack": "F"
+      },
+      {
+        "time_s": 5,
+        "event": "replenishment_requested",
+        "subject": "B1",
+        "at": "F"
+      },
+      {
+        "time_s": 5,
+        "event": "reserve_withdrawal_start",
+        "subject": "B1",
+        "rack": "B"
+      },
+      {
+        "time_s": 9,
+        "event": "forklift_loaded",
+        "subject": "B1",
+        "actor": "FL1",
+        "at": "B"
+      },
+      {
+        "time_s": 19.0,
+        "event": "unload_end",
+        "subject": "B1",
+        "actor": "FL1",
+        "at": "F"
+      },
+      {
+        "time_s": 21.0,
+        "event": "putaway_end",
+        "subject": "B1",
+        "rack": "F"
+      },
+      {
+        "time_s": 21.0,
+        "event": "pick_start",
+        "subject": "B1",
+        "rack": "F"
+      },
+      {
+        "time_s": 26.0,
+        "event": "pick_end",
+        "subject": "B1",
+        "rack": "F"
+      }
+    ],
+    "facts": {
+      "stock_after_first_pick": 3,
+      "picked": [
+        "F1",
+        "B1"
+      ],
+      "remaining_stock": {
+        "F": [
+          "F2",
+          "F3",
+          "F4"
+        ],
+        "B": [
+          "B2",
+          "B3",
+          "B4",
+          "B5"
+        ]
+      },
+      "finish_s": 26.0
+    },
+    "assertions": [
+      {
+        "id": "WNEW03_C-G01",
+        "kind": "stock_count",
+        "subject": "F:at_trigger",
+        "expected": 3,
+        "required": true
+      },
+      {
+        "id": "WNEW03_C-G02",
+        "kind": "event_count",
+        "subject": "F:replenishment_requested",
+        "expected": 1,
+        "required": true
+      },
+      {
+        "id": "WNEW03_C-G03",
+        "kind": "event_sequence",
+        "subject": "B1",
+        "expected": [
+          "replenishment_requested",
+          "reserve_withdrawal_start",
+          "forklift_loaded",
+          "unload_end",
+          "putaway_end",
+          "pick_start",
+          "pick_end"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW03_C-G04",
+        "kind": "loaded_route",
+        "subject": "B1",
+        "expected": {
+          "origin": "B",
+          "destination": "F",
+          "distance_m": 20,
+          "actor_type": "forklift",
+          "speed_m_s": 2
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW03_C-G05",
+        "kind": "final_stock",
+        "subject": "racks",
+        "expected": {
+          "F": [
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "B": [
+            "B2",
+            "B3",
+            "B4",
+            "B5"
+          ]
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW03_C-G06",
+        "kind": "finish_time_s",
+        "subject": "case",
+        "expected": 26.0,
+        "required": true
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "WNEW03_C-CHECK-001",
+      "source_id": "WNEW03_C-G01",
+      "kind": "stock_count",
+      "subject": "F:at_trigger",
+      "expected": 3,
+      "required": true
+    },
+    {
+      "id": "WNEW03_C-CHECK-002",
+      "source_id": "WNEW03_C-G02",
+      "kind": "event_count",
+      "subject": "F:replenishment_requested",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "WNEW03_C-CHECK-003",
+      "source_id": "WNEW03_C-G03",
+      "kind": "event_sequence",
+      "subject": "B1",
+      "expected": [
+        "replenishment_requested",
+        "reserve_withdrawal_start",
+        "forklift_loaded",
+        "unload_end",
+        "putaway_end",
+        "pick_start",
+        "pick_end"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW03_C-CHECK-004",
+      "source_id": "WNEW03_C-G04",
+      "kind": "loaded_route",
+      "subject": "B1",
+      "expected": {
+        "origin": "B",
+        "destination": "F",
+        "distance_m": 20,
+        "actor_type": "forklift",
+        "speed_m_s": 2
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW03_C-CHECK-005",
+      "source_id": "WNEW03_C-G05",
+      "kind": "final_stock",
+      "subject": "racks",
+      "expected": {
+        "F": [
+          "F2",
+          "F3",
+          "F4"
+        ],
+        "B": [
+          "B2",
+          "B3",
+          "B4",
+          "B5"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW03_C-CHECK-006",
+      "source_id": "WNEW03_C-G06",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 26.0,
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "WNEW03_C-G01",
+      "kind": "stock_count",
+      "subject": "F:at_trigger",
+      "expected": 3,
+      "required": true
+    },
+    {
+      "id": "WNEW03_C-G02",
+      "kind": "event_count",
+      "subject": "F:replenishment_requested",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "WNEW03_C-G03",
+      "kind": "event_sequence",
+      "subject": "B1",
+      "expected": [
+        "replenishment_requested",
+        "reserve_withdrawal_start",
+        "forklift_loaded",
+        "unload_end",
+        "putaway_end",
+        "pick_start",
+        "pick_end"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW03_C-G04",
+      "kind": "loaded_route",
+      "subject": "B1",
+      "expected": {
+        "origin": "B",
+        "destination": "F",
+        "distance_m": 20,
+        "actor_type": "forklift",
+        "speed_m_s": 2
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW03_C-G05",
+      "kind": "final_stock",
+      "subject": "racks",
+      "expected": {
+        "F": [
+          "F2",
+          "F3",
+          "F4"
+        ],
+        "B": [
+          "B2",
+          "B3",
+          "B4",
+          "B5"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW03_C-G06",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 26.0,
+      "required": true
+    }
+  ]
+}

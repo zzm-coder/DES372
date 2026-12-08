@@ -1,0 +1,1 @@
+{"case_id":"U02_B","status":"completed","simulation_time":3.0,"facts":{"products":["AB"],"parents":{"AB":["A","B"]},"consumed":["A","B"]},"event_count":10}

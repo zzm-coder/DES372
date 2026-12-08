@@ -1,0 +1,720 @@
+{
+  "id": "C03S1_C",
+  "title": "经两转角的车辆配送",
+  "parent_id": "C03S1",
+  "variant_id": "C",
+  "variant_type": "原参数变体",
+  "source_suite": "legacy200",
+  "original_level": "基础",
+  "original_difficulty": "简单",
+  "original_split": "author_review_pending_not_frozen",
+  "prior_exposure": false,
+  "historical_or_related_exposure": true,
+  "source_lineage": {
+    "source_id": "BT013",
+    "source_family": "C03",
+    "source_group": "new60",
+    "historically_exposed": false,
+    "physical_rewrite": true,
+    "score_based_filtering": false
+  },
+  "split_group": "SG007",
+  "level": "basic",
+  "level_reason": "全程由同一叉车完成一次载货运输，东角和南角只是规定的通过点。",
+  "primary_domain": "H",
+  "domains": [
+    "H"
+  ],
+  "domain_reason": "主家族“限定折线路径与停车位”以物料流动或交接为焦点，金标含实际移运。",
+  "workflow_id": "H1",
+  "workflow": "定路线运输",
+  "source_workflow": "厂内车辆配送",
+  "journey_or_checkpoints": "冷却带支架箱 · 车辆载运(配送叉车)",
+  "primary_mechanism_id": "C03",
+  "primary_mechanism": "限定折线路径与停车位",
+  "mechanisms": [
+    "限定折线路径与停车位",
+    "移动载运",
+    "规定有序必经点"
+  ],
+  "unit_ids": [
+    "U05"
+  ],
+  "classification_evidence": {
+    "raw_action_chains": [
+      [
+        "transport"
+      ]
+    ],
+    "unit_chains": [
+      [
+        "U05"
+      ]
+    ],
+    "max_chain_units": 1,
+    "max_chain_steps": 1,
+    "journey_groups": 1,
+    "constraints": [
+      "规定有序必经点"
+    ],
+    "mandatory_assertions": 13,
+    "predicates": [
+      "completion_once",
+      "functional_inventory",
+      "initial_inventory",
+      "journey_timing_and_transport_distance",
+      "material_transfer_continuity",
+      "ordered_business_journey",
+      "resource_identity_capacity_and_site",
+      "resource_numeric_parameters",
+      "resource_occupancy_and_release",
+      "road_geometry_connectivity"
+    ]
+  },
+  "prompt": "我们需要一个经两转角的车辆配送的离散事件仿真模型。\n\n先说明现场布置：从停车区向右延伸4.5米到装货口，这一段是双向直路；从装货口向右延伸15米到东角，这一段是双向直路；从东角向下延伸8.75米到南角，这一段是双向直路；从南角向左延伸9米到交付台，这一段是双向直路。\n\n配送叉车配置了1台叉车，开始停在停车区，运行速度1.28米/秒，每台每次运1件。\n\n作业开始时，装货口已有9个冷却带支架箱。\n\n冷却带支架箱共9件依次由配送叉车从装货口送到交付台，途中依次经过东角、南角，车辆自身装载3秒、卸载3秒，在交付台完成交付。\n\n车辆按上述路网行驶，空载接货也使用同一路网。列明的途经点只通行，只有每趟的装卸端点发生装卸。每个归属点有足够停车位容纳所列车辆。\n\n等待区允许排队。车辆卸货后释放并可接下一项属于自己的任务。全部物料各完成一次交付后结束。最后交付后无需再空载返回。",
+  "inputs": null,
+  "gold": {
+    "ordered_journeys": [
+      {
+        "material": "冷却带支架箱",
+        "count": 9,
+        "source": "装货口",
+        "sink": "交付台",
+        "steps": [
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "装货口",
+            "destination": "交付台",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "via": [
+              "东角",
+              "南角"
+            ],
+            "loaded_shortest_distance_m": 32.75
+          }
+        ]
+      }
+    ],
+    "physical": {
+      "roads_undirected": [
+        {
+          "from": "停车区",
+          "to": "装货口",
+          "length_m": 4.5,
+          "direction": "向右"
+        },
+        {
+          "from": "装货口",
+          "to": "东角",
+          "length_m": 15.0,
+          "direction": "向右"
+        },
+        {
+          "from": "东角",
+          "to": "南角",
+          "length_m": 8.75,
+          "direction": "向下"
+        },
+        {
+          "from": "南角",
+          "to": "交付台",
+          "length_m": 9.0,
+          "direction": "向左"
+        }
+      ],
+      "exclusive_road_list": true,
+      "conveyors": [],
+      "relative_constraints": [],
+      "one_valid_layout_m": {
+        "停车区": [
+          -4.5,
+          0.0
+        ],
+        "装货口": [
+          0.0,
+          0.0
+        ],
+        "东角": [
+          15.0,
+          0.0
+        ],
+        "南角": [
+          15.0,
+          8.75
+        ],
+        "交付台": [
+          6.0,
+          8.75
+        ]
+      },
+      "layout_policy": "坐标仅为可行性见证，允许整体平移；保留原文明示方向、距离和连接，不强制坐标原点或画布像素。相对位置不自动生成道路。"
+    },
+    "resources": {
+      "配送叉车": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "停车区",
+        "speed_mps": 1.28,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      }
+    },
+    "racks": [],
+    "completion": {
+      "created": 9,
+      "completed": 9,
+      "each_item_completed_once": true,
+      "stop_when": "all_requested_items_delivered"
+    },
+    "initial_batches_at_zero": {
+      "冷却带支架箱": 9
+    },
+    "full_spatial_gold_required": true,
+    "public_conventions": {
+      "home_capacity": "enough_for_all_declared_vehicles",
+      "rack_pick_additional_time_s": 0,
+      "no_required_final_empty_return": true,
+      "stationary_services_release_immediately": true
+    }
+  },
+  "assertions": [
+    {
+      "id": "C03S1_C-A001",
+      "category": "物料",
+      "predicate": "initial_inventory",
+      "target": "system",
+      "expected": {
+        "冷却带支架箱": 9
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C03S1_C-A002",
+      "category": "物料",
+      "predicate": "completion_once",
+      "target": "system",
+      "expected": {
+        "created": 9,
+        "completed": 9,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_delivery_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C03S1_C-A003",
+      "category": "流程",
+      "predicate": "functional_inventory",
+      "target": "system",
+      "expected": {
+        "resources": [
+          "配送叉车"
+        ],
+        "belts": [],
+        "racks": []
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_business_component_inventory"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C03S1_C-A004",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "配送叉车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "停车区",
+        "speed_mps": 1.28,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C03S1_C-A005",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "配送叉车",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 1.28,
+        "cargo_capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C03S1_C-A006",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "冷却带支架箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "冷却带支架箱",
+        "count": 9,
+        "source": "装货口",
+        "sink": "交付台",
+        "steps": [
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "装货口",
+            "destination": "交付台",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "via": [
+              "东角",
+              "南角"
+            ],
+            "loaded_shortest_distance_m": 32.75
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C03S1_C-A007",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "冷却带支架箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "loading_s": 3,
+          "unloading_s": 3,
+          "loaded_shortest_distance_m": 32.75
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C03S1_C-A008",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "停车区",
+        "装货口"
+      ],
+      "expected": {
+        "from": "停车区",
+        "to": "装货口",
+        "length_m": 4.5,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C03S1_C-A009",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "装货口",
+        "东角"
+      ],
+      "expected": {
+        "from": "装货口",
+        "to": "东角",
+        "length_m": 15.0,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C03S1_C-A010",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "东角",
+        "南角"
+      ],
+      "expected": {
+        "from": "东角",
+        "to": "南角",
+        "length_m": 8.75,
+        "direction": "向下"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C03S1_C-A011",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "南角",
+        "交付台"
+      ],
+      "expected": {
+        "from": "南角",
+        "to": "交付台",
+        "length_m": 9.0,
+        "direction": "向左"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C03S1_C-A012",
+      "category": "资源",
+      "predicate": "resource_occupancy_and_release",
+      "target": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C03S1_C-A013",
+      "category": "物理路径",
+      "predicate": "material_transfer_continuity",
+      "target": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "movement_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "C03S1_C",
+    "reference_case_id": "C03S1_C",
+    "demo_alp": "cases/C03S1_C/des_9_3c20af.alp",
+    "demo_sha256": "6b2dc1901be21c56e6ccd7dc88f85b2856cf6a18326d50a23eff25a7297f1af7",
+    "windows_tested_sha256": "372c36061aa12b4534d23d0889662d9e81bca3ac1af356de0db992a6f74e6bf6",
+    "windows_run_id": "run-1795238560577-e19adf00-a8ef-4f52-9da0-c557460fabf8",
+    "mandatory_assertions": 13,
+    "passed_assertions": 13,
+    "proof_binding": "same_lineage_instrumented_alp"
+  },
+  "checks": [
+    {
+      "id": "C03S1_C-CHECK-001",
+      "source_id": "C03S1_C-A001",
+      "kind": "initial_inventory",
+      "subject": "system",
+      "expected": {
+        "冷却带支架箱": 9
+      },
+      "required": true,
+      "evidence": [
+        "initial_state"
+      ]
+    },
+    {
+      "id": "C03S1_C-CHECK-002",
+      "source_id": "C03S1_C-A002",
+      "kind": "completion_once",
+      "subject": "system",
+      "expected": {
+        "created": 9,
+        "completed": 9,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "required": true,
+      "evidence": [
+        "per_item_delivery_trace"
+      ]
+    },
+    {
+      "id": "C03S1_C-CHECK-003",
+      "source_id": "C03S1_C-A003",
+      "kind": "functional_inventory",
+      "subject": "system",
+      "expected": {
+        "resources": [
+          "配送叉车"
+        ],
+        "belts": [],
+        "racks": []
+      },
+      "required": true,
+      "evidence": [
+        "native_business_component_inventory"
+      ]
+    },
+    {
+      "id": "C03S1_C-CHECK-004",
+      "source_id": "C03S1_C-A004",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "配送叉车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "停车区",
+        "speed_mps": 1.28,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C03S1_C-CHECK-005",
+      "source_id": "C03S1_C-A005",
+      "kind": "resource_numeric_parameters",
+      "subject": "配送叉车",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 1.28,
+        "cargo_capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C03S1_C-CHECK-006",
+      "source_id": "C03S1_C-A006",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "冷却带支架箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "冷却带支架箱",
+        "count": 9,
+        "source": "装货口",
+        "sink": "交付台",
+        "steps": [
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "装货口",
+            "destination": "交付台",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "via": [
+              "东角",
+              "南角"
+            ],
+            "loaded_shortest_distance_m": 32.75
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C03S1_C-CHECK-007",
+      "source_id": "C03S1_C-A007",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "冷却带支架箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "loading_s": 3,
+          "unloading_s": 3,
+          "loaded_shortest_distance_m": 32.75
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C03S1_C-CHECK-008",
+      "source_id": "C03S1_C-A008",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "停车区",
+        "装货口"
+      ],
+      "expected": {
+        "from": "停车区",
+        "to": "装货口",
+        "length_m": 4.5,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C03S1_C-CHECK-009",
+      "source_id": "C03S1_C-A009",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "装货口",
+        "东角"
+      ],
+      "expected": {
+        "from": "装货口",
+        "to": "东角",
+        "length_m": 15.0,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C03S1_C-CHECK-010",
+      "source_id": "C03S1_C-A010",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "东角",
+        "南角"
+      ],
+      "expected": {
+        "from": "东角",
+        "to": "南角",
+        "length_m": 8.75,
+        "direction": "向下"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C03S1_C-CHECK-011",
+      "source_id": "C03S1_C-A011",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "南角",
+        "交付台"
+      ],
+      "expected": {
+        "from": "南角",
+        "to": "交付台",
+        "length_m": 9.0,
+        "direction": "向左"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C03S1_C-CHECK-012",
+      "source_id": "C03S1_C-A012",
+      "kind": "resource_occupancy_and_release",
+      "subject": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "required": true,
+      "evidence": [
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C03S1_C-CHECK-013",
+      "source_id": "C03S1_C-A013",
+      "kind": "material_transfer_continuity",
+      "subject": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "required": true,
+      "evidence": [
+        "movement_trace"
+      ]
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_lineage_instrumented_alp",
+    "evidence_generation": "inherited_native_200",
+    "reference_case_id": "C03S1_C",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/C03S1_C/des_9_3c20af.alp",
+    "reference_demo_sha256": "6b2dc1901be21c56e6ccd7dc88f85b2856cf6a18326d50a23eff25a7297f1af7",
+    "reference_windows_run_id": "run-1795238560577-e19adf00-a8ef-4f52-9da0-c557460fabf8",
+    "status": "strict_pass"
+  },
+  "composition_basis": "single_unit"
+}

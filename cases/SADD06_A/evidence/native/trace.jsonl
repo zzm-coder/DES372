@@ -1,0 +1,27 @@
+{"time_s":0.0,"event":"route_config","item":"loop","origin":"周转包装站","destination":"装配用户点","geometry":"straight","distance_m":23.999999999979703,"speed_mps":4.0,"duration_s":5.999999999994926}
+{"time_s":0.0,"event":"created","item":"T","location_m":[8.622483265982614,22.397606620504693]}
+{"time_s":0.0,"event":"created","item":"物料001:装有泵配件的塑料周转箱","location_m":[8.622483265982614,22.397606620504693]}
+{"time_s":0.0,"event":"created","item":"物料002:装有泵配件的塑料周转箱","location_m":[8.622483265982614,22.397606620504693]}
+{"time_s":0.0,"event":"created","item":"物料003:装有泵配件的塑料周转箱","location_m":[8.622483265982614,22.397606620504693]}
+{"time_s":0.0,"event":"created","item":"物料004:空塑料周转箱","location_m":[8.622483265982614,22.397606620504693]}
+{"time_s":0.0,"event":"created","item":"物料005:空塑料周转箱","location_m":[0.0,0.0]}
+{"time_s":0.0,"event":"created","item":"物料006:空塑料周转箱","location_m":[0.0,0.0]}
+{"time_s":1.0,"event":"departed","item":"outbound_full","entity":"outbound_full","carrier":"T","location":"周转包装站","cargo":{"装有泵配件的塑料周转箱":3}}
+{"time_s":1.0,"event":"inventory_transition","item":"ledger","location":"周转包装站","sku":"装有泵配件的塑料周转箱","change":-3,"cause":"outbound"}
+{"time_s":1.0,"event":"trip_start","item":"T","origin":"周转包装站","destination":"装配用户点","distance_m":24,"speed_mps":4,"cargo":{"装有泵配件的塑料周转箱":3},"cargo_ids":["物料001:装有泵配件的塑料周转箱","物料002:装有泵配件的塑料周转箱","物料003:装有泵配件的塑料周转箱"],"id":"outbound_full","route":"loop","carrier":"T","depart_s":1,"arrive_s":7}
+{"time_s":1.0,"event":"motion_depart","item":"T","ids":["T","物料001:装有泵配件的塑料周转箱","物料002:装有泵配件的塑料周转箱","物料003:装有泵配件的塑料周转箱"],"route_m":[[8.622483265982614,22.397606620504693],[0.0,0.0]],"distance_m":23.999999999979703,"speed_mps":4.0}
+{"time_s":7.0,"event":"arrived","item":"outbound_full","entity":"outbound_full","carrier":"T","location":"装配用户点","cargo":{"装有泵配件的塑料周转箱":3}}
+{"time_s":7.0,"event":"motion_arrive","item":"T","ids":["T","物料001:装有泵配件的塑料周转箱","物料002:装有泵配件的塑料周转箱","物料003:装有泵配件的塑料周转箱"],"route_m":[[8.622483265982614,22.397606620504693],[0.0,0.0]],"distance_m":23.999999999979703,"speed_mps":4.0}
+{"time_s":7.0,"event":"trip_end","item":"T","origin":"周转包装站","destination":"装配用户点","distance_m":24,"speed_mps":4,"cargo":{"装有泵配件的塑料周转箱":3},"cargo_ids":["物料001:装有泵配件的塑料周转箱","物料002:装有泵配件的塑料周转箱","物料003:装有泵配件的塑料周转箱"],"id":"outbound_full","route":"loop","carrier":"T","depart_s":1,"arrive_s":7}
+{"time_s":10.0,"event":"full_containers_accepted","item":"D","entity":"D","quantity":3}
+{"time_s":10.0,"event":"departed","item":"return_empties","entity":"return_empties","carrier":"T","location":"装配用户点","cargo":{"空塑料周转箱":2}}
+{"time_s":10.0,"event":"inventory_transition","item":"ledger","location":"装配用户点","sku":"装有泵配件的塑料周转箱","change":3,"cause":"deliver_full"}
+{"time_s":10.0,"event":"inventory_transition","item":"ledger","location":"装配用户点","sku":"空塑料周转箱","change":-2,"cause":"take empties"}
+{"time_s":10.0,"event":"trip_start","item":"T","origin":"装配用户点","destination":"周转包装站","distance_m":24,"speed_mps":4,"cargo":{"空塑料周转箱":2},"cargo_ids":["物料005:空塑料周转箱","物料006:空塑料周转箱"],"id":"return_empties","route":"loop","carrier":"T","depart_s":10,"arrive_s":16}
+{"time_s":10.0,"event":"motion_depart","item":"T","ids":["T","物料005:空塑料周转箱","物料006:空塑料周转箱"],"route_m":[[0.0,0.0],[8.622483265982614,22.397606620504693]],"distance_m":23.999999999979703,"speed_mps":4.0}
+{"time_s":16.0,"event":"arrived","item":"return_empties","entity":"return_empties","carrier":"T","location":"周转包装站","cargo":{"空塑料周转箱":2}}
+{"time_s":16.0,"event":"empty_pool_credit_posted","item":"C","entity":"C","quantity":2}
+{"time_s":16.0,"event":"inventory_transition","item":"ledger","location":"周转包装站","sku":"空塑料周转箱","change":2,"cause":"empty packaging return"}
+{"time_s":16.0,"event":"end_of_orders","item":"system"}
+{"time_s":16.0,"event":"motion_arrive","item":"T","ids":["T","物料005:空塑料周转箱","物料006:空塑料周转箱"],"route_m":[[0.0,0.0],[8.622483265982614,22.397606620504693]],"distance_m":23.999999999979703,"speed_mps":4.0}
+{"time_s":16.0,"event":"trip_end","item":"T","origin":"装配用户点","destination":"周转包装站","distance_m":24,"speed_mps":4,"cargo":{"空塑料周转箱":2},"cargo_ids":["物料005:空塑料周转箱","物料006:空塑料周转箱"],"id":"return_empties","route":"loop","carrier":"T","depart_s":10,"arrive_s":16}

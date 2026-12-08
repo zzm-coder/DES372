@@ -1,0 +1,993 @@
+{
+  "id": "SNEW05_B",
+  "parent_id": "SNEW05",
+  "variant_id": "B",
+  "variant_relation": "numerical_parameters_and_operational_context",
+  "title": "保护库存的转仓履约",
+  "level": "integrated",
+  "primary_domain": "S",
+  "domains": [
+    "H",
+    "W",
+    "S"
+  ],
+  "workflow": "跨节点补给与协同",
+  "mechanisms": [
+    "保供线下的调拨定量",
+    "跨仓补货",
+    "部分履约与缺供登记"
+  ],
+  "prompt": "西仓班次只有一个客户订单O，要11箱轴承箱，库里起初2箱。东仓起初有14箱，库存低于7箱会影响本地保供。第5秒核准一次调拨，按西仓缺量与东仓超过保供线的库存孰小决定数量。容量8箱的T车从东仓即时发运，东仓至西仓为45米直线通道，行驶速度5米/秒。西仓要等这趟到货再集中交付，容量10箱的D车开场在西仓，西仓至客户收货区为30米直线通道，行驶速度5米/秒。装卸时间都为0，客户接受部分交付，剩余登记为本轮缺供。记录交付数量、缺供数量及东仓余量后结束。",
+  "inputs": {
+    "parameters": {
+      "transfer_review_s": 5,
+      "donor_floor": 7,
+      "requested_qty": 11
+    },
+    "paths": {
+      "transfer": {
+        "origin": "东仓",
+        "destination": "西仓",
+        "distance_m": 45,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 9
+      },
+      "outbound": {
+        "origin": "西仓",
+        "destination": "客户收货区",
+        "distance_m": 30,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 6
+      }
+    },
+    "carriers": {
+      "T": {
+        "start": "东仓",
+        "capacity": 8,
+        "asset": "truck.dae"
+      },
+      "D": {
+        "start": "西仓",
+        "capacity": 10,
+        "asset": "truck.dae"
+      }
+    },
+    "initial_inventory": {
+      "东仓": {
+        "轴承箱": 14
+      },
+      "西仓": {
+        "轴承箱": 2
+      }
+    }
+  },
+  "gold": {
+    "assertions": [
+      {
+        "id": "fact_stop_time_s",
+        "kind": "fact",
+        "path": "stop_time_s",
+        "expected": 20,
+        "mandatory": true
+      },
+      {
+        "id": "fact_orders",
+        "kind": "fact",
+        "path": "orders",
+        "expected": {
+          "O": "partially_fulfilled"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_ending_inventory",
+        "kind": "fact",
+        "path": "ending_inventory",
+        "expected": {
+          "东仓": {
+            "轴承箱": 7
+          },
+          "西仓": {
+            "轴承箱": 0
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_loaded_trips",
+        "kind": "fact",
+        "path": "loaded_trips",
+        "expected": 2,
+        "mandatory": true
+      },
+      {
+        "id": "fact_empty_trips",
+        "kind": "fact",
+        "path": "empty_trips",
+        "expected": 0,
+        "mandatory": true
+      },
+      {
+        "id": "fact_transfer_qty",
+        "kind": "fact",
+        "path": "transfer_qty",
+        "expected": 7,
+        "mandatory": true
+      },
+      {
+        "id": "fact_fulfilled_qty",
+        "kind": "fact",
+        "path": "fulfilled_qty",
+        "expected": 9,
+        "mandatory": true
+      },
+      {
+        "id": "fact_shortfall_qty",
+        "kind": "fact",
+        "path": "shortfall_qty",
+        "expected": 2,
+        "mandatory": true
+      },
+      {
+        "id": "event_01",
+        "kind": "event",
+        "expected": {
+          "time_s": 5,
+          "event": "transfer_authorized",
+          "entity": "X",
+          "quantity": 7,
+          "donor_floor": 7
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_02",
+        "kind": "event",
+        "expected": {
+          "time_s": 5,
+          "event": "departed",
+          "entity": "lateral",
+          "carrier": "T",
+          "location": "东仓",
+          "cargo": {
+            "轴承箱": 7
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_03",
+        "kind": "event",
+        "expected": {
+          "time_s": 14,
+          "event": "arrived",
+          "entity": "lateral",
+          "carrier": "T",
+          "location": "西仓",
+          "cargo": {
+            "轴承箱": 7
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_04",
+        "kind": "event",
+        "expected": {
+          "time_s": 14,
+          "event": "departed",
+          "entity": "west_dispatch",
+          "carrier": "D",
+          "location": "西仓",
+          "cargo": {
+            "轴承箱": 9
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_05",
+        "kind": "event",
+        "expected": {
+          "time_s": 20,
+          "event": "arrived",
+          "entity": "west_dispatch",
+          "carrier": "D",
+          "location": "客户收货区",
+          "cargo": {
+            "轴承箱": 9
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_06",
+        "kind": "event",
+        "expected": {
+          "time_s": 20,
+          "event": "delivery_and_shortfall_recorded",
+          "entity": "O",
+          "delivered": 9,
+          "unfilled": 2
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_transfer",
+        "kind": "route",
+        "path": "transfer",
+        "expected": {
+          "origin": "东仓",
+          "destination": "西仓",
+          "distance_m": 45,
+          "speed_mps": 5,
+          "geometry": "straight",
+          "duration_s": 9
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_outbound",
+        "kind": "route",
+        "path": "outbound",
+        "expected": {
+          "origin": "西仓",
+          "destination": "客户收货区",
+          "distance_m": 30,
+          "speed_mps": 5,
+          "geometry": "straight",
+          "duration_s": 6
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_lateral",
+        "kind": "trip",
+        "expected": {
+          "id": "lateral",
+          "route": "transfer",
+          "carrier": "T",
+          "origin": "东仓",
+          "destination": "西仓",
+          "depart_s": 5,
+          "arrive_s": 14,
+          "cargo": {
+            "轴承箱": 7
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_west_dispatch",
+        "kind": "trip",
+        "expected": {
+          "id": "west_dispatch",
+          "route": "outbound",
+          "carrier": "D",
+          "origin": "西仓",
+          "destination": "客户收货区",
+          "depart_s": 14,
+          "arrive_s": 20,
+          "cargo": {
+            "轴承箱": 9
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "stock_transactions",
+        "kind": "ordered_inventory_ledger",
+        "expected": [
+          {
+            "time_s": 5,
+            "location": "东仓",
+            "sku": "轴承箱",
+            "change": -7,
+            "cause": "lateral"
+          },
+          {
+            "time_s": 14,
+            "location": "西仓",
+            "sku": "轴承箱",
+            "change": 7,
+            "cause": "lateral"
+          },
+          {
+            "time_s": 14,
+            "location": "西仓",
+            "sku": "轴承箱",
+            "change": -9,
+            "cause": "west_dispatch"
+          }
+        ],
+        "mandatory": true
+      }
+    ],
+    "facts": {
+      "stop_time_s": 20,
+      "orders": {
+        "O": "partially_fulfilled"
+      },
+      "ending_inventory": {
+        "东仓": {
+          "轴承箱": 7
+        },
+        "西仓": {
+          "轴承箱": 0
+        }
+      },
+      "loaded_trips": 2,
+      "empty_trips": 0,
+      "transfer_qty": 7,
+      "fulfilled_qty": 9,
+      "shortfall_qty": 2
+    },
+    "events": [
+      {
+        "time_s": 5,
+        "event": "transfer_authorized",
+        "entity": "X",
+        "quantity": 7,
+        "donor_floor": 7
+      },
+      {
+        "time_s": 5,
+        "event": "departed",
+        "entity": "lateral",
+        "carrier": "T",
+        "location": "东仓",
+        "cargo": {
+          "轴承箱": 7
+        }
+      },
+      {
+        "time_s": 14,
+        "event": "arrived",
+        "entity": "lateral",
+        "carrier": "T",
+        "location": "西仓",
+        "cargo": {
+          "轴承箱": 7
+        }
+      },
+      {
+        "time_s": 14,
+        "event": "departed",
+        "entity": "west_dispatch",
+        "carrier": "D",
+        "location": "西仓",
+        "cargo": {
+          "轴承箱": 9
+        }
+      },
+      {
+        "time_s": 20,
+        "event": "arrived",
+        "entity": "west_dispatch",
+        "carrier": "D",
+        "location": "客户收货区",
+        "cargo": {
+          "轴承箱": 9
+        }
+      },
+      {
+        "time_s": 20,
+        "event": "delivery_and_shortfall_recorded",
+        "entity": "O",
+        "delivered": 9,
+        "unfilled": 2
+      }
+    ],
+    "trips": [
+      {
+        "id": "lateral",
+        "route": "transfer",
+        "carrier": "T",
+        "origin": "东仓",
+        "destination": "西仓",
+        "depart_s": 5,
+        "arrive_s": 14,
+        "cargo": {
+          "轴承箱": 7
+        }
+      },
+      {
+        "id": "west_dispatch",
+        "route": "outbound",
+        "carrier": "D",
+        "origin": "西仓",
+        "destination": "客户收货区",
+        "depart_s": 14,
+        "arrive_s": 20,
+        "cargo": {
+          "轴承箱": 9
+        }
+      }
+    ],
+    "inventory_ledger": [
+      {
+        "time_s": 5,
+        "location": "东仓",
+        "sku": "轴承箱",
+        "change": -7,
+        "cause": "lateral"
+      },
+      {
+        "time_s": 14,
+        "location": "西仓",
+        "sku": "轴承箱",
+        "change": 7,
+        "cause": "lateral"
+      },
+      {
+        "time_s": 14,
+        "location": "西仓",
+        "sku": "轴承箱",
+        "change": -9,
+        "cause": "west_dispatch"
+      }
+    ]
+  },
+  "assets": [
+    "box_1_closed.dae",
+    "truck.dae",
+    "warehouse.dae"
+  ],
+  "asset_library": "out/des_unit_benchmark_20261126/assets/3d",
+  "native_status": "executed",
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "SNEW05_B",
+    "reference_case_id": "SNEW05_B",
+    "demo_alp": "cases/SNEW05_B/SNEW05_B.alp",
+    "demo_sha256": "52da13449ab24334600400f97e9d77fd206da0d56c5e18f7013a3259efc96e93",
+    "windows_tested_sha256": "52da13449ab24334600400f97e9d77fd206da0d56c5e18f7013a3259efc96e93",
+    "windows_run_id": "unit-b14efccd0eb04d5d820331c2ba04d89a",
+    "mandatory_assertions": 19,
+    "passed_assertions": 19,
+    "proof_binding": "same_hash_alp"
+  },
+  "level_reason": "授权量约束后续实体调拨与运输，客户已收数量和本轮缺供有明确结算。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG086",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "S3",
+  "source_workflow": "补货与网络调拨",
+  "primary_mechanism": "保供线下的调拨定量",
+  "primary_mechanism_id": "SNEW05",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "event",
+      "fact",
+      "ordered_inventory_ledger",
+      "route",
+      "trip"
+    ],
+    "assertion_count": 19
+  },
+  "domain_reason": "题目主要验收目标属于供应链与履约。",
+  "assertions": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "path": "stop_time_s",
+      "expected": 20,
+      "mandatory": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "path": "orders",
+      "expected": {
+        "O": "partially_fulfilled"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "path": "ending_inventory",
+      "expected": {
+        "东仓": {
+          "轴承箱": 7
+        },
+        "西仓": {
+          "轴承箱": 0
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "path": "loaded_trips",
+      "expected": 2,
+      "mandatory": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "path": "empty_trips",
+      "expected": 0,
+      "mandatory": true
+    },
+    {
+      "id": "fact_transfer_qty",
+      "kind": "fact",
+      "path": "transfer_qty",
+      "expected": 7,
+      "mandatory": true
+    },
+    {
+      "id": "fact_fulfilled_qty",
+      "kind": "fact",
+      "path": "fulfilled_qty",
+      "expected": 9,
+      "mandatory": true
+    },
+    {
+      "id": "fact_shortfall_qty",
+      "kind": "fact",
+      "path": "shortfall_qty",
+      "expected": 2,
+      "mandatory": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 5,
+        "event": "transfer_authorized",
+        "entity": "X",
+        "quantity": 7,
+        "donor_floor": 7
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 5,
+        "event": "departed",
+        "entity": "lateral",
+        "carrier": "T",
+        "location": "东仓",
+        "cargo": {
+          "轴承箱": 7
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 14,
+        "event": "arrived",
+        "entity": "lateral",
+        "carrier": "T",
+        "location": "西仓",
+        "cargo": {
+          "轴承箱": 7
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 14,
+        "event": "departed",
+        "entity": "west_dispatch",
+        "carrier": "D",
+        "location": "西仓",
+        "cargo": {
+          "轴承箱": 9
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 20,
+        "event": "arrived",
+        "entity": "west_dispatch",
+        "carrier": "D",
+        "location": "客户收货区",
+        "cargo": {
+          "轴承箱": 9
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 20,
+        "event": "delivery_and_shortfall_recorded",
+        "entity": "O",
+        "delivered": 9,
+        "unfilled": 2
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_transfer",
+      "kind": "route",
+      "path": "transfer",
+      "expected": {
+        "origin": "东仓",
+        "destination": "西仓",
+        "distance_m": 45,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 9
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_outbound",
+      "kind": "route",
+      "path": "outbound",
+      "expected": {
+        "origin": "西仓",
+        "destination": "客户收货区",
+        "distance_m": 30,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_lateral",
+      "kind": "trip",
+      "expected": {
+        "id": "lateral",
+        "route": "transfer",
+        "carrier": "T",
+        "origin": "东仓",
+        "destination": "西仓",
+        "depart_s": 5,
+        "arrive_s": 14,
+        "cargo": {
+          "轴承箱": 7
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_west_dispatch",
+      "kind": "trip",
+      "expected": {
+        "id": "west_dispatch",
+        "route": "outbound",
+        "carrier": "D",
+        "origin": "西仓",
+        "destination": "客户收货区",
+        "depart_s": 14,
+        "arrive_s": 20,
+        "cargo": {
+          "轴承箱": 9
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 5,
+          "location": "东仓",
+          "sku": "轴承箱",
+          "change": -7,
+          "cause": "lateral"
+        },
+        {
+          "time_s": 14,
+          "location": "西仓",
+          "sku": "轴承箱",
+          "change": 7,
+          "cause": "lateral"
+        },
+        {
+          "time_s": 14,
+          "location": "西仓",
+          "sku": "轴承箱",
+          "change": -9,
+          "cause": "west_dispatch"
+        }
+      ],
+      "mandatory": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "SNEW05_B-CHECK-001",
+      "source_id": "fact_stop_time_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 20,
+      "required": true
+    },
+    {
+      "id": "SNEW05_B-CHECK-002",
+      "source_id": "fact_orders",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "O": "partially_fulfilled"
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW05_B-CHECK-003",
+      "source_id": "fact_ending_inventory",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "东仓": {
+          "轴承箱": 7
+        },
+        "西仓": {
+          "轴承箱": 0
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW05_B-CHECK-004",
+      "source_id": "fact_loaded_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "SNEW05_B-CHECK-005",
+      "source_id": "fact_empty_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "SNEW05_B-CHECK-006",
+      "source_id": "fact_transfer_qty",
+      "kind": "fact",
+      "subject": null,
+      "expected": 7,
+      "required": true
+    },
+    {
+      "id": "SNEW05_B-CHECK-007",
+      "source_id": "fact_fulfilled_qty",
+      "kind": "fact",
+      "subject": null,
+      "expected": 9,
+      "required": true
+    },
+    {
+      "id": "SNEW05_B-CHECK-008",
+      "source_id": "fact_shortfall_qty",
+      "kind": "fact",
+      "subject": null,
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "SNEW05_B-CHECK-009",
+      "source_id": "event_01",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 5,
+        "event": "transfer_authorized",
+        "entity": "X",
+        "quantity": 7,
+        "donor_floor": 7
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW05_B-CHECK-010",
+      "source_id": "event_02",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 5,
+        "event": "departed",
+        "entity": "lateral",
+        "carrier": "T",
+        "location": "东仓",
+        "cargo": {
+          "轴承箱": 7
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW05_B-CHECK-011",
+      "source_id": "event_03",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 14,
+        "event": "arrived",
+        "entity": "lateral",
+        "carrier": "T",
+        "location": "西仓",
+        "cargo": {
+          "轴承箱": 7
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW05_B-CHECK-012",
+      "source_id": "event_04",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 14,
+        "event": "departed",
+        "entity": "west_dispatch",
+        "carrier": "D",
+        "location": "西仓",
+        "cargo": {
+          "轴承箱": 9
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW05_B-CHECK-013",
+      "source_id": "event_05",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 20,
+        "event": "arrived",
+        "entity": "west_dispatch",
+        "carrier": "D",
+        "location": "客户收货区",
+        "cargo": {
+          "轴承箱": 9
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW05_B-CHECK-014",
+      "source_id": "event_06",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 20,
+        "event": "delivery_and_shortfall_recorded",
+        "entity": "O",
+        "delivered": 9,
+        "unfilled": 2
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW05_B-CHECK-015",
+      "source_id": "route_transfer",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "东仓",
+        "destination": "西仓",
+        "distance_m": 45,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 9
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW05_B-CHECK-016",
+      "source_id": "route_outbound",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "西仓",
+        "destination": "客户收货区",
+        "distance_m": 30,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW05_B-CHECK-017",
+      "source_id": "trip_lateral",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "lateral",
+        "route": "transfer",
+        "carrier": "T",
+        "origin": "东仓",
+        "destination": "西仓",
+        "depart_s": 5,
+        "arrive_s": 14,
+        "cargo": {
+          "轴承箱": 7
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW05_B-CHECK-018",
+      "source_id": "trip_west_dispatch",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "west_dispatch",
+        "route": "outbound",
+        "carrier": "D",
+        "origin": "西仓",
+        "destination": "客户收货区",
+        "depart_s": 14,
+        "arrive_s": 20,
+        "cargo": {
+          "轴承箱": 9
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW05_B-CHECK-019",
+      "source_id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "subject": null,
+      "expected": [
+        {
+          "time_s": 5,
+          "location": "东仓",
+          "sku": "轴承箱",
+          "change": -7,
+          "cause": "lateral"
+        },
+        {
+          "time_s": 14,
+          "location": "西仓",
+          "sku": "轴承箱",
+          "change": 7,
+          "cause": "lateral"
+        },
+        {
+          "time_s": 14,
+          "location": "西仓",
+          "sku": "轴承箱",
+          "change": -9,
+          "cause": "west_dispatch"
+        }
+      ],
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "SNEW05_B",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/SNEW05_B/SNEW05_B.alp",
+    "reference_demo_sha256": "52da13449ab24334600400f97e9d77fd206da0d56c5e18f7013a3259efc96e93",
+    "reference_windows_run_id": "unit-b14efccd0eb04d5d820331c2ba04d89a",
+    "status": "strict_pass"
+  },
+  "composition_basis": "business_state"
+}

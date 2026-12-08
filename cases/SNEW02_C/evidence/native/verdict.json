@@ -1,0 +1,291 @@
+{
+  "case_id": "SNEW02_C",
+  "receipt": "unit-43d13b0abafd4dbba6232c923b47335f.zip",
+  "task_id": "624070dd8e627c2627d0",
+  "finished_utc": "2026-11-27T04:25:34.270868+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 13,
+  "assertions_total": 13,
+  "motions": 1,
+  "simulation_time": 28.0,
+  "checks": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "expected": 28,
+      "observed": 28.0,
+      "passed": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "expected": {
+        "O1": "delivered",
+        "O2": "rejected"
+      },
+      "observed": {
+        "O1": "delivered",
+        "O2": "rejected"
+      },
+      "passed": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "expected": {
+        "配货仓": {
+          "法兰": 4,
+          "销轴": 1
+        }
+      },
+      "observed": {
+        "配货仓": {
+          "法兰": 4,
+          "销轴": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "expected": 1,
+      "observed": 1,
+      "passed": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 3,
+        "event": "all_lines_confirmed",
+        "entity": "O1",
+        "quantity": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      "observed": {
+        "time_s": 3.0,
+        "event": "all_lines_confirmed",
+        "entity": "O1",
+        "quantity": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 7,
+        "event": "order_rejected",
+        "entity": "O2",
+        "insufficient_sku": "销轴"
+      },
+      "observed": {
+        "time_s": 7.0,
+        "event": "order_rejected",
+        "entity": "O2",
+        "insufficient_sku": "销轴"
+      },
+      "passed": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 18,
+        "event": "departed",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "配货仓",
+        "cargo": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      "observed": {
+        "time_s": 18.0,
+        "event": "departed",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "配货仓",
+        "cargo": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 28,
+        "event": "arrived",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "客户交付台",
+        "cargo": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      "observed": {
+        "time_s": 28.0,
+        "event": "arrived",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "客户交付台",
+        "cargo": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 28,
+        "event": "order_delivered",
+        "entity": "O1",
+        "quantity": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      "observed": {
+        "time_s": 28.0,
+        "event": "order_delivered",
+        "entity": "O1",
+        "quantity": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "route_main",
+      "kind": "route",
+      "expected": {
+        "origin": "配货仓",
+        "destination": "客户交付台",
+        "distance_m": 60,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 10
+      },
+      "observed": {
+        "origin": "配货仓",
+        "destination": "客户交付台",
+        "geometry": "straight",
+        "distance_m": 59.999999999949274,
+        "speed_mps": 6.0,
+        "duration_s": 9.999999999991546
+      },
+      "passed": true
+    },
+    {
+      "id": "trip_dispatch",
+      "kind": "trip",
+      "expected": {
+        "id": "dispatch",
+        "route": "main",
+        "carrier": "T",
+        "origin": "配货仓",
+        "destination": "客户交付台",
+        "depart_s": 18,
+        "arrive_s": 28,
+        "cargo": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      "observed": {
+        "id": "dispatch",
+        "route": "main",
+        "carrier": "T",
+        "origin": "配货仓",
+        "destination": "客户交付台",
+        "depart_s": 18,
+        "arrive_s": 28,
+        "cargo": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 18,
+          "location": "配货仓",
+          "sku": "法兰",
+          "change": -3,
+          "cause": "dispatch"
+        },
+        {
+          "time_s": 18,
+          "location": "配货仓",
+          "sku": "销轴",
+          "change": -4,
+          "cause": "dispatch"
+        }
+      ],
+      "observed": [
+        {
+          "time_s": 18.0,
+          "location": "配货仓",
+          "sku": "法兰",
+          "change": -3,
+          "cause": "dispatch"
+        },
+        {
+          "time_s": 18.0,
+          "location": "配货仓",
+          "sku": "销轴",
+          "change": -4,
+          "cause": "dispatch"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "level": "basic",
+  "domain": "S",
+  "attempts": [
+    {
+      "case_id": "SNEW02_C",
+      "receipt": "unit-43d13b0abafd4dbba6232c923b47335f.zip",
+      "task_id": "624070dd8e627c2627d0",
+      "finished_utc": "2026-11-27T04:25:34.270868+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 13,
+      "assertions_total": 13,
+      "motions": 1,
+      "simulation_time": 28.0
+    }
+  ]
+}

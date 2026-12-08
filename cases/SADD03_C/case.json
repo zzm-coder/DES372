@@ -1,0 +1,1126 @@
+{
+  "id": "SADD03_C",
+  "parent_id": "SADD03",
+  "variant_id": "C",
+  "variant_relation": "numerical_parameters_and_operational_context",
+  "title": "原货回运后二次投递",
+  "level": "integrated",
+  "primary_domain": "S",
+  "domains": [
+    "H",
+    "S"
+  ],
+  "workflow": "退回与闭环处理",
+  "mechanisms": [
+    "拒收后的原货复投",
+    "同车货物保留"
+  ],
+  "prompt": "一票4箱除尘阀由承运站的货车T运输，车容量4箱，第5秒带货出发。承运站至客户收货台为48米直线通道，行驶速度6米/秒，双向同速。第一次到达时收货员缺席，按规定在车上保留整票货，等4秒后判本次交付拒收并通知客户，货车带原货沿原路返回承运站。双方约定第25秒由同一车从站内二次出发，货全程不换车。第二次到达时收货员立即接收全部货。两次装卸本身用时为0，等候另计。同一订单只允许一次交付成功，第二次交付完成时结束。",
+  "inputs": {
+    "parameters": {
+      "first_depart_s": 5,
+      "retry_depart_s": 25,
+      "first_wait_s": 4
+    },
+    "paths": {
+      "main": {
+        "origin": "承运站",
+        "destination": "客户收货台",
+        "distance_m": 48,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 8
+      }
+    },
+    "carriers": {
+      "T": {
+        "start": "承运站",
+        "capacity": 4,
+        "asset": "truck.dae"
+      }
+    },
+    "initial_inventory": {
+      "承运站": {
+        "除尘阀": 4
+      }
+    }
+  },
+  "gold": {
+    "assertions": [
+      {
+        "id": "fact_stop_time_s",
+        "kind": "fact",
+        "path": "stop_time_s",
+        "expected": 33,
+        "mandatory": true
+      },
+      {
+        "id": "fact_orders",
+        "kind": "fact",
+        "path": "orders",
+        "expected": {
+          "O": "delivered"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_ending_inventory",
+        "kind": "fact",
+        "path": "ending_inventory",
+        "expected": {
+          "承运站": {
+            "除尘阀": 0
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_loaded_trips",
+        "kind": "fact",
+        "path": "loaded_trips",
+        "expected": 3,
+        "mandatory": true
+      },
+      {
+        "id": "fact_empty_trips",
+        "kind": "fact",
+        "path": "empty_trips",
+        "expected": 0,
+        "mandatory": true
+      },
+      {
+        "id": "fact_attempts",
+        "kind": "fact",
+        "path": "attempts",
+        "expected": 2,
+        "mandatory": true
+      },
+      {
+        "id": "fact_unsuccessful_attempts",
+        "kind": "fact",
+        "path": "unsuccessful_attempts",
+        "expected": 1,
+        "mandatory": true
+      },
+      {
+        "id": "fact_delivery_count",
+        "kind": "fact",
+        "path": "delivery_count",
+        "expected": 1,
+        "mandatory": true
+      },
+      {
+        "id": "fact_final_delivered_qty",
+        "kind": "fact",
+        "path": "final_delivered_qty",
+        "expected": 4,
+        "mandatory": true
+      },
+      {
+        "id": "fact_returned_to_stock_qty",
+        "kind": "fact",
+        "path": "returned_to_stock_qty",
+        "expected": 0,
+        "mandatory": true
+      },
+      {
+        "id": "event_01",
+        "kind": "event",
+        "expected": {
+          "time_s": 5,
+          "event": "departed",
+          "entity": "first_attempt",
+          "carrier": "T",
+          "location": "承运站",
+          "cargo": {
+            "除尘阀": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_02",
+        "kind": "event",
+        "expected": {
+          "time_s": 13,
+          "event": "arrived",
+          "entity": "first_attempt",
+          "carrier": "T",
+          "location": "客户收货台",
+          "cargo": {
+            "除尘阀": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_03",
+        "kind": "event",
+        "expected": {
+          "time_s": 17,
+          "event": "delivery_rejected",
+          "entity": "O",
+          "reason": "receiver_unavailable"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_04",
+        "kind": "event",
+        "expected": {
+          "time_s": 17,
+          "event": "departed",
+          "entity": "return_with_original_cargo",
+          "carrier": "T",
+          "location": "客户收货台",
+          "cargo": {
+            "除尘阀": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_05",
+        "kind": "event",
+        "expected": {
+          "time_s": 25,
+          "event": "arrived",
+          "entity": "return_with_original_cargo",
+          "carrier": "T",
+          "location": "承运站",
+          "cargo": {
+            "除尘阀": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_06",
+        "kind": "event",
+        "expected": {
+          "time_s": 25,
+          "event": "cargo_held_on_same_vehicle",
+          "entity": "O",
+          "quantity": 4
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_07",
+        "kind": "event",
+        "expected": {
+          "time_s": 25,
+          "event": "departed",
+          "entity": "second_attempt",
+          "carrier": "T",
+          "location": "承运站",
+          "cargo": {
+            "除尘阀": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_08",
+        "kind": "event",
+        "expected": {
+          "time_s": 33,
+          "event": "arrived",
+          "entity": "second_attempt",
+          "carrier": "T",
+          "location": "客户收货台",
+          "cargo": {
+            "除尘阀": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_09",
+        "kind": "event",
+        "expected": {
+          "time_s": 33,
+          "event": "delivery_accepted",
+          "entity": "O",
+          "quantity": 4,
+          "attempt": 2
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_main",
+        "kind": "route",
+        "path": "main",
+        "expected": {
+          "origin": "承运站",
+          "destination": "客户收货台",
+          "distance_m": 48,
+          "speed_mps": 6,
+          "geometry": "straight",
+          "duration_s": 8
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_first_attempt",
+        "kind": "trip",
+        "expected": {
+          "id": "first_attempt",
+          "route": "main",
+          "carrier": "T",
+          "origin": "承运站",
+          "destination": "客户收货台",
+          "depart_s": 5,
+          "arrive_s": 13,
+          "cargo": {
+            "除尘阀": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_return_with_original_cargo",
+        "kind": "trip",
+        "expected": {
+          "id": "return_with_original_cargo",
+          "route": "main",
+          "carrier": "T",
+          "origin": "客户收货台",
+          "destination": "承运站",
+          "depart_s": 17,
+          "arrive_s": 25,
+          "cargo": {
+            "除尘阀": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_second_attempt",
+        "kind": "trip",
+        "expected": {
+          "id": "second_attempt",
+          "route": "main",
+          "carrier": "T",
+          "origin": "承运站",
+          "destination": "客户收货台",
+          "depart_s": 25,
+          "arrive_s": 33,
+          "cargo": {
+            "除尘阀": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "stock_transactions",
+        "kind": "ordered_inventory_ledger",
+        "expected": [
+          {
+            "time_s": 5,
+            "location": "承运站",
+            "sku": "除尘阀",
+            "change": -4,
+            "cause": "first_attempt"
+          }
+        ],
+        "mandatory": true
+      }
+    ],
+    "facts": {
+      "stop_time_s": 33,
+      "orders": {
+        "O": "delivered"
+      },
+      "ending_inventory": {
+        "承运站": {
+          "除尘阀": 0
+        }
+      },
+      "loaded_trips": 3,
+      "empty_trips": 0,
+      "attempts": 2,
+      "unsuccessful_attempts": 1,
+      "delivery_count": 1,
+      "final_delivered_qty": 4,
+      "returned_to_stock_qty": 0
+    },
+    "events": [
+      {
+        "time_s": 5,
+        "event": "departed",
+        "entity": "first_attempt",
+        "carrier": "T",
+        "location": "承运站",
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      {
+        "time_s": 13,
+        "event": "arrived",
+        "entity": "first_attempt",
+        "carrier": "T",
+        "location": "客户收货台",
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      {
+        "time_s": 17,
+        "event": "delivery_rejected",
+        "entity": "O",
+        "reason": "receiver_unavailable"
+      },
+      {
+        "time_s": 17,
+        "event": "departed",
+        "entity": "return_with_original_cargo",
+        "carrier": "T",
+        "location": "客户收货台",
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      {
+        "time_s": 25,
+        "event": "arrived",
+        "entity": "return_with_original_cargo",
+        "carrier": "T",
+        "location": "承运站",
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      {
+        "time_s": 25,
+        "event": "cargo_held_on_same_vehicle",
+        "entity": "O",
+        "quantity": 4
+      },
+      {
+        "time_s": 25,
+        "event": "departed",
+        "entity": "second_attempt",
+        "carrier": "T",
+        "location": "承运站",
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      {
+        "time_s": 33,
+        "event": "arrived",
+        "entity": "second_attempt",
+        "carrier": "T",
+        "location": "客户收货台",
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      {
+        "time_s": 33,
+        "event": "delivery_accepted",
+        "entity": "O",
+        "quantity": 4,
+        "attempt": 2
+      }
+    ],
+    "trips": [
+      {
+        "id": "first_attempt",
+        "route": "main",
+        "carrier": "T",
+        "origin": "承运站",
+        "destination": "客户收货台",
+        "depart_s": 5,
+        "arrive_s": 13,
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      {
+        "id": "return_with_original_cargo",
+        "route": "main",
+        "carrier": "T",
+        "origin": "客户收货台",
+        "destination": "承运站",
+        "depart_s": 17,
+        "arrive_s": 25,
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      {
+        "id": "second_attempt",
+        "route": "main",
+        "carrier": "T",
+        "origin": "承运站",
+        "destination": "客户收货台",
+        "depart_s": 25,
+        "arrive_s": 33,
+        "cargo": {
+          "除尘阀": 4
+        }
+      }
+    ],
+    "inventory_ledger": [
+      {
+        "time_s": 5,
+        "location": "承运站",
+        "sku": "除尘阀",
+        "change": -4,
+        "cause": "first_attempt"
+      }
+    ]
+  },
+  "assets": [
+    "box_1_closed.dae",
+    "truck.dae",
+    "warehouse.dae"
+  ],
+  "asset_library": "out/des_unit_benchmark_20261126/assets/3d",
+  "native_status": "executed",
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "SADD03_C",
+    "reference_case_id": "SADD03_C",
+    "demo_alp": "cases/SADD03_C/SADD03_C.alp",
+    "demo_sha256": "287be16ed8eb85a9938e53b12a0e8dd9048ddc6456a5c8910c377ddb83651bc7",
+    "windows_tested_sha256": "287be16ed8eb85a9938e53b12a0e8dd9048ddc6456a5c8910c377ddb83651bc7",
+    "windows_run_id": "unit-29e3a2b20aa449f68a1200eacd5d8d2e",
+    "mandatory_assertions": 24,
+    "passed_assertions": 24,
+    "proof_binding": "same_hash_alp"
+  },
+  "level_reason": "退回与重发仍关联原货原订单，单独验收拒收、二投收货和订单终态。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG073",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "S5",
+  "source_workflow": "订单发运与交接",
+  "primary_mechanism": "拒收后的原货复投",
+  "primary_mechanism_id": "SADD03",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "event",
+      "fact",
+      "ordered_inventory_ledger",
+      "route",
+      "trip"
+    ],
+    "assertion_count": 24
+  },
+  "domain_reason": "题目主要验收目标属于供应链与履约。",
+  "assertions": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "path": "stop_time_s",
+      "expected": 33,
+      "mandatory": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "path": "orders",
+      "expected": {
+        "O": "delivered"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "path": "ending_inventory",
+      "expected": {
+        "承运站": {
+          "除尘阀": 0
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "path": "loaded_trips",
+      "expected": 3,
+      "mandatory": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "path": "empty_trips",
+      "expected": 0,
+      "mandatory": true
+    },
+    {
+      "id": "fact_attempts",
+      "kind": "fact",
+      "path": "attempts",
+      "expected": 2,
+      "mandatory": true
+    },
+    {
+      "id": "fact_unsuccessful_attempts",
+      "kind": "fact",
+      "path": "unsuccessful_attempts",
+      "expected": 1,
+      "mandatory": true
+    },
+    {
+      "id": "fact_delivery_count",
+      "kind": "fact",
+      "path": "delivery_count",
+      "expected": 1,
+      "mandatory": true
+    },
+    {
+      "id": "fact_final_delivered_qty",
+      "kind": "fact",
+      "path": "final_delivered_qty",
+      "expected": 4,
+      "mandatory": true
+    },
+    {
+      "id": "fact_returned_to_stock_qty",
+      "kind": "fact",
+      "path": "returned_to_stock_qty",
+      "expected": 0,
+      "mandatory": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 5,
+        "event": "departed",
+        "entity": "first_attempt",
+        "carrier": "T",
+        "location": "承运站",
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 13,
+        "event": "arrived",
+        "entity": "first_attempt",
+        "carrier": "T",
+        "location": "客户收货台",
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 17,
+        "event": "delivery_rejected",
+        "entity": "O",
+        "reason": "receiver_unavailable"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 17,
+        "event": "departed",
+        "entity": "return_with_original_cargo",
+        "carrier": "T",
+        "location": "客户收货台",
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 25,
+        "event": "arrived",
+        "entity": "return_with_original_cargo",
+        "carrier": "T",
+        "location": "承运站",
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 25,
+        "event": "cargo_held_on_same_vehicle",
+        "entity": "O",
+        "quantity": 4
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_07",
+      "kind": "event",
+      "expected": {
+        "time_s": 25,
+        "event": "departed",
+        "entity": "second_attempt",
+        "carrier": "T",
+        "location": "承运站",
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_08",
+      "kind": "event",
+      "expected": {
+        "time_s": 33,
+        "event": "arrived",
+        "entity": "second_attempt",
+        "carrier": "T",
+        "location": "客户收货台",
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_09",
+      "kind": "event",
+      "expected": {
+        "time_s": 33,
+        "event": "delivery_accepted",
+        "entity": "O",
+        "quantity": 4,
+        "attempt": 2
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_main",
+      "kind": "route",
+      "path": "main",
+      "expected": {
+        "origin": "承运站",
+        "destination": "客户收货台",
+        "distance_m": 48,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_first_attempt",
+      "kind": "trip",
+      "expected": {
+        "id": "first_attempt",
+        "route": "main",
+        "carrier": "T",
+        "origin": "承运站",
+        "destination": "客户收货台",
+        "depart_s": 5,
+        "arrive_s": 13,
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_return_with_original_cargo",
+      "kind": "trip",
+      "expected": {
+        "id": "return_with_original_cargo",
+        "route": "main",
+        "carrier": "T",
+        "origin": "客户收货台",
+        "destination": "承运站",
+        "depart_s": 17,
+        "arrive_s": 25,
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_second_attempt",
+      "kind": "trip",
+      "expected": {
+        "id": "second_attempt",
+        "route": "main",
+        "carrier": "T",
+        "origin": "承运站",
+        "destination": "客户收货台",
+        "depart_s": 25,
+        "arrive_s": 33,
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 5,
+          "location": "承运站",
+          "sku": "除尘阀",
+          "change": -4,
+          "cause": "first_attempt"
+        }
+      ],
+      "mandatory": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "SADD03_C-CHECK-001",
+      "source_id": "fact_stop_time_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 33,
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-002",
+      "source_id": "fact_orders",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "O": "delivered"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-003",
+      "source_id": "fact_ending_inventory",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "承运站": {
+          "除尘阀": 0
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-004",
+      "source_id": "fact_loaded_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 3,
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-005",
+      "source_id": "fact_empty_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-006",
+      "source_id": "fact_attempts",
+      "kind": "fact",
+      "subject": null,
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-007",
+      "source_id": "fact_unsuccessful_attempts",
+      "kind": "fact",
+      "subject": null,
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-008",
+      "source_id": "fact_delivery_count",
+      "kind": "fact",
+      "subject": null,
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-009",
+      "source_id": "fact_final_delivered_qty",
+      "kind": "fact",
+      "subject": null,
+      "expected": 4,
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-010",
+      "source_id": "fact_returned_to_stock_qty",
+      "kind": "fact",
+      "subject": null,
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-011",
+      "source_id": "event_01",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 5,
+        "event": "departed",
+        "entity": "first_attempt",
+        "carrier": "T",
+        "location": "承运站",
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-012",
+      "source_id": "event_02",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 13,
+        "event": "arrived",
+        "entity": "first_attempt",
+        "carrier": "T",
+        "location": "客户收货台",
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-013",
+      "source_id": "event_03",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 17,
+        "event": "delivery_rejected",
+        "entity": "O",
+        "reason": "receiver_unavailable"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-014",
+      "source_id": "event_04",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 17,
+        "event": "departed",
+        "entity": "return_with_original_cargo",
+        "carrier": "T",
+        "location": "客户收货台",
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-015",
+      "source_id": "event_05",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 25,
+        "event": "arrived",
+        "entity": "return_with_original_cargo",
+        "carrier": "T",
+        "location": "承运站",
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-016",
+      "source_id": "event_06",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 25,
+        "event": "cargo_held_on_same_vehicle",
+        "entity": "O",
+        "quantity": 4
+      },
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-017",
+      "source_id": "event_07",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 25,
+        "event": "departed",
+        "entity": "second_attempt",
+        "carrier": "T",
+        "location": "承运站",
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-018",
+      "source_id": "event_08",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 33,
+        "event": "arrived",
+        "entity": "second_attempt",
+        "carrier": "T",
+        "location": "客户收货台",
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-019",
+      "source_id": "event_09",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 33,
+        "event": "delivery_accepted",
+        "entity": "O",
+        "quantity": 4,
+        "attempt": 2
+      },
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-020",
+      "source_id": "route_main",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "承运站",
+        "destination": "客户收货台",
+        "distance_m": 48,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-021",
+      "source_id": "trip_first_attempt",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "first_attempt",
+        "route": "main",
+        "carrier": "T",
+        "origin": "承运站",
+        "destination": "客户收货台",
+        "depart_s": 5,
+        "arrive_s": 13,
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-022",
+      "source_id": "trip_return_with_original_cargo",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "return_with_original_cargo",
+        "route": "main",
+        "carrier": "T",
+        "origin": "客户收货台",
+        "destination": "承运站",
+        "depart_s": 17,
+        "arrive_s": 25,
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-023",
+      "source_id": "trip_second_attempt",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "second_attempt",
+        "route": "main",
+        "carrier": "T",
+        "origin": "承运站",
+        "destination": "客户收货台",
+        "depart_s": 25,
+        "arrive_s": 33,
+        "cargo": {
+          "除尘阀": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD03_C-CHECK-024",
+      "source_id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "subject": null,
+      "expected": [
+        {
+          "time_s": 5,
+          "location": "承运站",
+          "sku": "除尘阀",
+          "change": -4,
+          "cause": "first_attempt"
+        }
+      ],
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "SADD03_C",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/SADD03_C/SADD03_C.alp",
+    "reference_demo_sha256": "287be16ed8eb85a9938e53b12a0e8dd9048ddc6456a5c8910c377ddb83651bc7",
+    "reference_windows_run_id": "unit-29e3a2b20aa449f68a1200eacd5d8d2e",
+    "status": "strict_pass"
+  },
+  "composition_basis": "business_state"
+}

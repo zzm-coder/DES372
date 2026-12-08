@@ -1,0 +1,119 @@
+{
+  "id": "WEX01_C",
+  "gold": {
+    "assertions": [
+      {
+        "id": "WEX01_C-A01",
+        "kind": "executed_counts",
+        "expected": 3
+      },
+      {
+        "id": "WEX01_C-A02",
+        "kind": "final_ledger",
+        "expected": 16
+      },
+      {
+        "id": "WEX01_C-A03",
+        "kind": "posted_delta",
+        "expected": 0
+      },
+      {
+        "id": "WEX01_C-A04",
+        "kind": "released",
+        "expected": false
+      },
+      {
+        "id": "WEX01_C-A05",
+        "kind": "last_decision_s",
+        "expected": 10
+      },
+      {
+        "id": "WEX01_C-A06",
+        "kind": "reopen_s",
+        "expected": null
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "WEX01_C-CHECK-001",
+      "source_id": "WEX01_C-A01",
+      "kind": "executed_counts",
+      "subject": null,
+      "expected": 3,
+      "required": true
+    },
+    {
+      "id": "WEX01_C-CHECK-002",
+      "source_id": "WEX01_C-A02",
+      "kind": "final_ledger",
+      "subject": null,
+      "expected": 16,
+      "required": true
+    },
+    {
+      "id": "WEX01_C-CHECK-003",
+      "source_id": "WEX01_C-A03",
+      "kind": "posted_delta",
+      "subject": null,
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "WEX01_C-CHECK-004",
+      "source_id": "WEX01_C-A04",
+      "kind": "released",
+      "subject": null,
+      "expected": false,
+      "required": true
+    },
+    {
+      "id": "WEX01_C-CHECK-005",
+      "source_id": "WEX01_C-A05",
+      "kind": "last_decision_s",
+      "subject": null,
+      "expected": 10,
+      "required": true
+    },
+    {
+      "id": "WEX01_C-CHECK-006",
+      "source_id": "WEX01_C-A06",
+      "kind": "reopen_s",
+      "subject": null,
+      "expected": null,
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "WEX01_C-A01",
+      "kind": "executed_counts",
+      "expected": 3
+    },
+    {
+      "id": "WEX01_C-A02",
+      "kind": "final_ledger",
+      "expected": 16
+    },
+    {
+      "id": "WEX01_C-A03",
+      "kind": "posted_delta",
+      "expected": 0
+    },
+    {
+      "id": "WEX01_C-A04",
+      "kind": "released",
+      "expected": false
+    },
+    {
+      "id": "WEX01_C-A05",
+      "kind": "last_decision_s",
+      "expected": 10
+    },
+    {
+      "id": "WEX01_C-A06",
+      "kind": "reopen_s",
+      "expected": null
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+{
+  "id": "WNEW10_C",
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "stock_frozen",
+        "subject": "K1",
+        "at": "旧货架L"
+      },
+      {
+        "time_s": 0,
+        "event": "stock_frozen",
+        "subject": "K2",
+        "at": "旧货架L"
+      },
+      {
+        "time_s": 9.0,
+        "event": "checkpoint_passed",
+        "subject": "K1",
+        "at": "联络点C"
+      },
+      {
+        "time_s": 20.0,
+        "event": "reassignment_end",
+        "subject": "K1",
+        "slot": 1,
+        "at": "新货架R"
+      },
+      {
+        "time_s": 32.0,
+        "event": "empty_return_end",
+        "subject": "FL1",
+        "at": "旧货架L"
+      },
+      {
+        "time_s": 41.0,
+        "event": "checkpoint_passed",
+        "subject": "K2",
+        "at": "联络点C"
+      },
+      {
+        "time_s": 52.0,
+        "event": "reassignment_end",
+        "subject": "K2",
+        "slot": 2,
+        "at": "新货架R"
+      },
+      {
+        "time_s": 52.0,
+        "event": "audit_started",
+        "subject": "relocation"
+      },
+      {
+        "time_s": 57.0,
+        "event": "audit_passed",
+        "subject": "relocation"
+      },
+      {
+        "time_s": 57.0,
+        "event": "stock_unfrozen",
+        "subject": "K1",
+        "at": "新货架R"
+      },
+      {
+        "time_s": 57.0,
+        "event": "stock_unfrozen",
+        "subject": "K2",
+        "at": "新货架R"
+      },
+      {
+        "time_s": 57.0,
+        "event": "pick_start",
+        "subject": "K2",
+        "at": "新货架R"
+      },
+      {
+        "time_s": 61.0,
+        "event": "pick_end",
+        "subject": "K2",
+        "at": "新货架R"
+      },
+      {
+        "time_s": 70.0,
+        "event": "handoff",
+        "subject": "K2",
+        "at": "D"
+      }
+    ],
+    "facts": {
+      "slot_snapshot_after_audit": {
+        "旧货架L": {},
+        "新货架R": {
+          "1": "K1",
+          "2": "K2"
+        }
+      },
+      "unfreeze_s": 57.0,
+      "final_slots": {
+        "旧货架L": {},
+        "新货架R": {
+          "1": "K1"
+        }
+      },
+      "states": {
+        "K1": "in_stock",
+        "K2": "delivered"
+      },
+      "delivered": [
+        "K2"
+      ],
+      "finish_s": 70.0
+    },
+    "assertions": [
+      {
+        "id": "WNEW10_C-G01",
+        "kind": "loaded_route_sequence",
+        "subject": "K1_and_K2",
+        "expected": [
+          {
+            "origin": "旧货架L",
+            "destination": "联络点C",
+            "distance_m": 10,
+            "actor_type": "forklift",
+            "speed_m_s": 2
+          },
+          {
+            "origin": "联络点C",
+            "destination": "新货架R",
+            "distance_m": 14,
+            "actor_type": "forklift",
+            "speed_m_s": 2
+          }
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW10_C-G02",
+        "kind": "slot_snapshot",
+        "subject": "at_audit",
+        "expected": {
+          "旧货架L": {},
+          "新货架R": {
+            "1": "K1",
+            "2": "K2"
+          }
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW10_C-G03",
+        "kind": "event_sequence",
+        "subject": "K2",
+        "expected": [
+          "stock_frozen",
+          "checkpoint_passed",
+          "reassignment_end",
+          "stock_unfrozen",
+          "pick_start",
+          "pick_end",
+          "handoff"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW10_C-G04",
+        "kind": "event_time_s",
+        "subject": "relocation:audit_passed",
+        "expected": 57.0,
+        "required": true
+      },
+      {
+        "id": "WNEW10_C-G05",
+        "kind": "final_slots",
+        "subject": "racks",
+        "expected": {
+          "旧货架L": {},
+          "新货架R": {
+            "1": "K1"
+          }
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW10_C-G06",
+        "kind": "loaded_route",
+        "subject": "K2_on_dispatch",
+        "expected": {
+          "origin": "新货架R",
+          "destination": "D",
+          "distance_m": 18,
+          "actor_type": "worker",
+          "speed_m_s": 2
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW10_C-G07",
+        "kind": "delivered_items",
+        "subject": "D",
+        "expected": [
+          "K2"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW10_C-G08",
+        "kind": "event_count",
+        "subject": "FL1:empty_return_end",
+        "expected": 1,
+        "required": true
+      },
+      {
+        "id": "WNEW10_C-G09",
+        "kind": "finish_time_s",
+        "subject": "case",
+        "expected": 70.0,
+        "required": true
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "WNEW10_C-CHECK-001",
+      "source_id": "WNEW10_C-G01",
+      "kind": "loaded_route_sequence",
+      "subject": "K1_and_K2",
+      "expected": [
+        {
+          "origin": "旧货架L",
+          "destination": "联络点C",
+          "distance_m": 10,
+          "actor_type": "forklift",
+          "speed_m_s": 2
+        },
+        {
+          "origin": "联络点C",
+          "destination": "新货架R",
+          "distance_m": 14,
+          "actor_type": "forklift",
+          "speed_m_s": 2
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW10_C-CHECK-002",
+      "source_id": "WNEW10_C-G02",
+      "kind": "slot_snapshot",
+      "subject": "at_audit",
+      "expected": {
+        "旧货架L": {},
+        "新货架R": {
+          "1": "K1",
+          "2": "K2"
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW10_C-CHECK-003",
+      "source_id": "WNEW10_C-G03",
+      "kind": "event_sequence",
+      "subject": "K2",
+      "expected": [
+        "stock_frozen",
+        "checkpoint_passed",
+        "reassignment_end",
+        "stock_unfrozen",
+        "pick_start",
+        "pick_end",
+        "handoff"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW10_C-CHECK-004",
+      "source_id": "WNEW10_C-G04",
+      "kind": "event_time_s",
+      "subject": "relocation:audit_passed",
+      "expected": 57.0,
+      "required": true
+    },
+    {
+      "id": "WNEW10_C-CHECK-005",
+      "source_id": "WNEW10_C-G05",
+      "kind": "final_slots",
+      "subject": "racks",
+      "expected": {
+        "旧货架L": {},
+        "新货架R": {
+          "1": "K1"
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW10_C-CHECK-006",
+      "source_id": "WNEW10_C-G06",
+      "kind": "loaded_route",
+      "subject": "K2_on_dispatch",
+      "expected": {
+        "origin": "新货架R",
+        "destination": "D",
+        "distance_m": 18,
+        "actor_type": "worker",
+        "speed_m_s": 2
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW10_C-CHECK-007",
+      "source_id": "WNEW10_C-G07",
+      "kind": "delivered_items",
+      "subject": "D",
+      "expected": [
+        "K2"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW10_C-CHECK-008",
+      "source_id": "WNEW10_C-G08",
+      "kind": "event_count",
+      "subject": "FL1:empty_return_end",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "WNEW10_C-CHECK-009",
+      "source_id": "WNEW10_C-G09",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 70.0,
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "WNEW10_C-G01",
+      "kind": "loaded_route_sequence",
+      "subject": "K1_and_K2",
+      "expected": [
+        {
+          "origin": "旧货架L",
+          "destination": "联络点C",
+          "distance_m": 10,
+          "actor_type": "forklift",
+          "speed_m_s": 2
+        },
+        {
+          "origin": "联络点C",
+          "destination": "新货架R",
+          "distance_m": 14,
+          "actor_type": "forklift",
+          "speed_m_s": 2
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW10_C-G02",
+      "kind": "slot_snapshot",
+      "subject": "at_audit",
+      "expected": {
+        "旧货架L": {},
+        "新货架R": {
+          "1": "K1",
+          "2": "K2"
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW10_C-G03",
+      "kind": "event_sequence",
+      "subject": "K2",
+      "expected": [
+        "stock_frozen",
+        "checkpoint_passed",
+        "reassignment_end",
+        "stock_unfrozen",
+        "pick_start",
+        "pick_end",
+        "handoff"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW10_C-G04",
+      "kind": "event_time_s",
+      "subject": "relocation:audit_passed",
+      "expected": 57.0,
+      "required": true
+    },
+    {
+      "id": "WNEW10_C-G05",
+      "kind": "final_slots",
+      "subject": "racks",
+      "expected": {
+        "旧货架L": {},
+        "新货架R": {
+          "1": "K1"
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW10_C-G06",
+      "kind": "loaded_route",
+      "subject": "K2_on_dispatch",
+      "expected": {
+        "origin": "新货架R",
+        "destination": "D",
+        "distance_m": 18,
+        "actor_type": "worker",
+        "speed_m_s": 2
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW10_C-G07",
+      "kind": "delivered_items",
+      "subject": "D",
+      "expected": [
+        "K2"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW10_C-G08",
+      "kind": "event_count",
+      "subject": "FL1:empty_return_end",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "WNEW10_C-G09",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 70.0,
+      "required": true
+    }
+  ]
+}

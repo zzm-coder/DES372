@@ -1,0 +1,9 @@
+{"time_s":0.0,"event":"created","item":"W1","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"created","item":"P","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"transport_loading","item":"P","carrier":"W1"}
+{"time_s":1.0,"event":"transport_loaded","item":"P","carrier":"W1"}
+{"time_s":4.0,"event":"waypoint","item":"P","location_m":[8.0,18.0]}
+{"time_s":4.0,"event":"waypoint","item":"W1","location_m":[8.0,18.0]}
+{"time_s":14.0,"event":"waypoint","item":"P","location_m":[18.0,18.0]}
+{"time_s":14.0,"event":"waypoint","item":"W1","location_m":[18.0,18.0]}
+{"time_s":18.0,"event":"transport_unloaded","item":"P","carrier":"W1","location_m":[18.0,15.0]}

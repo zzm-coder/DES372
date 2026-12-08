@@ -1,0 +1,756 @@
+{
+  "case_id": "SNEW08_A",
+  "receipt": "unit-bbce4d8ed85f4c7a9facbb75be973d34.zip",
+  "task_id": "081355ab7572c2ebea0f",
+  "finished_utc": "2026-11-27T04:38:01.430734+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 32,
+  "assertions_total": 32,
+  "motions": 4,
+  "simulation_time": 28.0,
+  "checks": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "expected": 28,
+      "observed": 28.0,
+      "passed": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "expected": {
+        "O": "delivered"
+      },
+      "observed": {
+        "O": "delivered"
+      },
+      "passed": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "expected": {
+        "中心仓": {
+          "液压阀箱": 0
+        },
+        "区域仓合格货架": {
+          "液压阀箱": 2
+        },
+        "区域仓待验区": {
+          "液压阀箱": 0
+        },
+        "区域仓发货口": {
+          "液压阀箱": 0
+        }
+      },
+      "observed": {
+        "中心仓": {
+          "液压阀箱": 0
+        },
+        "区域仓合格货架": {
+          "液压阀箱": 2
+        },
+        "区域仓待验区": {
+          "液压阀箱": 0
+        },
+        "区域仓发货口": {
+          "液压阀箱": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "expected": 4,
+      "observed": 4,
+      "passed": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "id": "fact_quality_released_qty",
+      "kind": "fact",
+      "expected": 4,
+      "observed": 4,
+      "passed": true
+    },
+    {
+      "id": "fact_customer_delivery_qty",
+      "kind": "fact",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 0,
+        "event": "order_waiting_for_available_stock",
+        "entity": "O",
+        "quantity": 2
+      },
+      "observed": {
+        "time_s": 0.0,
+        "event": "order_waiting_for_available_stock",
+        "entity": "O",
+        "quantity": 2
+      },
+      "passed": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 4,
+        "event": "distribution_replenishment_released",
+        "entity": "X",
+        "quantity": 4
+      },
+      "observed": {
+        "time_s": 4.0,
+        "event": "distribution_replenishment_released",
+        "entity": "X",
+        "quantity": 4
+      },
+      "passed": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 4,
+        "event": "departed",
+        "entity": "inbound",
+        "carrier": "IN",
+        "location": "中心仓",
+        "cargo": {
+          "液压阀箱": 4
+        }
+      },
+      "observed": {
+        "time_s": 4.0,
+        "event": "departed",
+        "entity": "inbound",
+        "carrier": "IN",
+        "location": "中心仓",
+        "cargo": {
+          "液压阀箱": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 11,
+        "event": "arrived",
+        "entity": "inbound",
+        "carrier": "IN",
+        "location": "区域仓待验区",
+        "cargo": {
+          "液压阀箱": 4
+        }
+      },
+      "observed": {
+        "time_s": 11.0,
+        "event": "arrived",
+        "entity": "inbound",
+        "carrier": "IN",
+        "location": "区域仓待验区",
+        "cargo": {
+          "液压阀箱": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 11,
+        "event": "batch_quality_hold_started",
+        "entity": "X",
+        "quantity": 4
+      },
+      "observed": {
+        "time_s": 11.0,
+        "event": "batch_quality_hold_started",
+        "entity": "X",
+        "quantity": 4
+      },
+      "passed": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 13,
+        "event": "batch_quality_released",
+        "entity": "X",
+        "quantity": 4
+      },
+      "observed": {
+        "time_s": 13.0,
+        "event": "batch_quality_released",
+        "entity": "X",
+        "quantity": 4
+      },
+      "passed": true
+    },
+    {
+      "id": "event_07",
+      "kind": "event",
+      "expected": {
+        "time_s": 13,
+        "event": "departed",
+        "entity": "stow",
+        "carrier": "F",
+        "location": "区域仓待验区",
+        "cargo": {
+          "液压阀箱": 4
+        }
+      },
+      "observed": {
+        "time_s": 13.0,
+        "event": "departed",
+        "entity": "stow",
+        "carrier": "F",
+        "location": "区域仓待验区",
+        "cargo": {
+          "液压阀箱": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_08",
+      "kind": "event",
+      "expected": {
+        "time_s": 17,
+        "event": "arrived",
+        "entity": "stow",
+        "carrier": "F",
+        "location": "区域仓合格货架",
+        "cargo": {
+          "液压阀箱": 4
+        }
+      },
+      "observed": {
+        "time_s": 17.0,
+        "event": "arrived",
+        "entity": "stow",
+        "carrier": "F",
+        "location": "区域仓合格货架",
+        "cargo": {
+          "液压阀箱": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_09",
+      "kind": "event",
+      "expected": {
+        "time_s": 17,
+        "event": "inventory_available",
+        "entity": "X",
+        "quantity": 4
+      },
+      "observed": {
+        "time_s": 17.0,
+        "event": "inventory_available",
+        "entity": "X",
+        "quantity": 4
+      },
+      "passed": true
+    },
+    {
+      "id": "event_10",
+      "kind": "event",
+      "expected": {
+        "time_s": 17,
+        "event": "order_allocated",
+        "entity": "O",
+        "quantity": 2
+      },
+      "observed": {
+        "time_s": 17.0,
+        "event": "order_allocated",
+        "entity": "O",
+        "quantity": 2
+      },
+      "passed": true
+    },
+    {
+      "id": "event_11",
+      "kind": "event",
+      "expected": {
+        "time_s": 18,
+        "event": "pick_completed",
+        "entity": "O",
+        "quantity": 2
+      },
+      "observed": {
+        "time_s": 18.0,
+        "event": "pick_completed",
+        "entity": "O",
+        "quantity": 2
+      },
+      "passed": true
+    },
+    {
+      "id": "event_12",
+      "kind": "event",
+      "expected": {
+        "time_s": 18,
+        "event": "departed",
+        "entity": "pick",
+        "carrier": "F",
+        "location": "区域仓合格货架",
+        "cargo": {
+          "液压阀箱": 2
+        }
+      },
+      "observed": {
+        "time_s": 18.0,
+        "event": "departed",
+        "entity": "pick",
+        "carrier": "F",
+        "location": "区域仓合格货架",
+        "cargo": {
+          "液压阀箱": 2
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_13",
+      "kind": "event",
+      "expected": {
+        "time_s": 22,
+        "event": "arrived",
+        "entity": "pick",
+        "carrier": "F",
+        "location": "区域仓发货口",
+        "cargo": {
+          "液压阀箱": 2
+        }
+      },
+      "observed": {
+        "time_s": 22.0,
+        "event": "arrived",
+        "entity": "pick",
+        "carrier": "F",
+        "location": "区域仓发货口",
+        "cargo": {
+          "液压阀箱": 2
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_14",
+      "kind": "event",
+      "expected": {
+        "time_s": 22,
+        "event": "departed",
+        "entity": "delivery",
+        "carrier": "OUT",
+        "location": "区域仓发货口",
+        "cargo": {
+          "液压阀箱": 2
+        }
+      },
+      "observed": {
+        "time_s": 22.0,
+        "event": "departed",
+        "entity": "delivery",
+        "carrier": "OUT",
+        "location": "区域仓发货口",
+        "cargo": {
+          "液压阀箱": 2
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_15",
+      "kind": "event",
+      "expected": {
+        "time_s": 28,
+        "event": "arrived",
+        "entity": "delivery",
+        "carrier": "OUT",
+        "location": "终端客户",
+        "cargo": {
+          "液压阀箱": 2
+        }
+      },
+      "observed": {
+        "time_s": 28.0,
+        "event": "arrived",
+        "entity": "delivery",
+        "carrier": "OUT",
+        "location": "终端客户",
+        "cargo": {
+          "液压阀箱": 2
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_16",
+      "kind": "event",
+      "expected": {
+        "time_s": 28,
+        "event": "order_delivered",
+        "entity": "O",
+        "quantity": 2
+      },
+      "observed": {
+        "time_s": 28.0,
+        "event": "order_delivered",
+        "entity": "O",
+        "quantity": 2
+      },
+      "passed": true
+    },
+    {
+      "id": "route_inbound",
+      "kind": "route",
+      "expected": {
+        "origin": "中心仓",
+        "destination": "区域仓待验区",
+        "distance_m": 35,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 7
+      },
+      "observed": {
+        "origin": "中心仓",
+        "destination": "区域仓待验区",
+        "geometry": "straight",
+        "distance_m": 34.99999999988594,
+        "speed_mps": 5.0,
+        "duration_s": 6.999999999977187
+      },
+      "passed": true
+    },
+    {
+      "id": "route_stow",
+      "kind": "route",
+      "expected": {
+        "origin": "区域仓待验区",
+        "destination": "区域仓合格货架",
+        "distance_m": 8,
+        "speed_mps": 2,
+        "geometry": "straight",
+        "duration_s": 4
+      },
+      "observed": {
+        "origin": "区域仓待验区",
+        "destination": "区域仓合格货架",
+        "geometry": "straight",
+        "distance_m": 8.000000000065054,
+        "speed_mps": 2.0,
+        "duration_s": 4.000000000032527
+      },
+      "passed": true
+    },
+    {
+      "id": "route_pick",
+      "kind": "route",
+      "expected": {
+        "origin": "区域仓合格货架",
+        "destination": "区域仓发货口",
+        "distance_m": 8,
+        "speed_mps": 2,
+        "geometry": "straight",
+        "duration_s": 4
+      },
+      "observed": {
+        "origin": "区域仓合格货架",
+        "destination": "区域仓发货口",
+        "geometry": "straight",
+        "distance_m": 8.000000000016552,
+        "speed_mps": 2.0,
+        "duration_s": 4.000000000008276
+      },
+      "passed": true
+    },
+    {
+      "id": "route_delivery",
+      "kind": "route",
+      "expected": {
+        "origin": "区域仓发货口",
+        "destination": "终端客户",
+        "distance_m": 24,
+        "speed_mps": 4,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "observed": {
+        "origin": "区域仓发货口",
+        "destination": "终端客户",
+        "geometry": "straight",
+        "distance_m": 24.000000000010825,
+        "speed_mps": 4.0,
+        "duration_s": 6.000000000002706
+      },
+      "passed": true
+    },
+    {
+      "id": "trip_inbound",
+      "kind": "trip",
+      "expected": {
+        "id": "inbound",
+        "route": "inbound",
+        "carrier": "IN",
+        "origin": "中心仓",
+        "destination": "区域仓待验区",
+        "depart_s": 4,
+        "arrive_s": 11,
+        "cargo": {
+          "液压阀箱": 4
+        }
+      },
+      "observed": {
+        "id": "inbound",
+        "route": "inbound",
+        "carrier": "IN",
+        "origin": "中心仓",
+        "destination": "区域仓待验区",
+        "depart_s": 4,
+        "arrive_s": 11,
+        "cargo": {
+          "液压阀箱": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "trip_stow",
+      "kind": "trip",
+      "expected": {
+        "id": "stow",
+        "route": "stow",
+        "carrier": "F",
+        "origin": "区域仓待验区",
+        "destination": "区域仓合格货架",
+        "depart_s": 13,
+        "arrive_s": 17,
+        "cargo": {
+          "液压阀箱": 4
+        }
+      },
+      "observed": {
+        "id": "stow",
+        "route": "stow",
+        "carrier": "F",
+        "origin": "区域仓待验区",
+        "destination": "区域仓合格货架",
+        "depart_s": 13,
+        "arrive_s": 17,
+        "cargo": {
+          "液压阀箱": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "trip_pick",
+      "kind": "trip",
+      "expected": {
+        "id": "pick",
+        "route": "pick",
+        "carrier": "F",
+        "origin": "区域仓合格货架",
+        "destination": "区域仓发货口",
+        "depart_s": 18,
+        "arrive_s": 22,
+        "cargo": {
+          "液压阀箱": 2
+        }
+      },
+      "observed": {
+        "id": "pick",
+        "route": "pick",
+        "carrier": "F",
+        "origin": "区域仓合格货架",
+        "destination": "区域仓发货口",
+        "depart_s": 18,
+        "arrive_s": 22,
+        "cargo": {
+          "液压阀箱": 2
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "trip_delivery",
+      "kind": "trip",
+      "expected": {
+        "id": "delivery",
+        "route": "delivery",
+        "carrier": "OUT",
+        "origin": "区域仓发货口",
+        "destination": "终端客户",
+        "depart_s": 22,
+        "arrive_s": 28,
+        "cargo": {
+          "液压阀箱": 2
+        }
+      },
+      "observed": {
+        "id": "delivery",
+        "route": "delivery",
+        "carrier": "OUT",
+        "origin": "区域仓发货口",
+        "destination": "终端客户",
+        "depart_s": 22,
+        "arrive_s": 28,
+        "cargo": {
+          "液压阀箱": 2
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 4,
+          "location": "中心仓",
+          "sku": "液压阀箱",
+          "change": -4,
+          "cause": "inbound"
+        },
+        {
+          "time_s": 11,
+          "location": "区域仓待验区",
+          "sku": "液压阀箱",
+          "change": 4,
+          "cause": "inbound"
+        },
+        {
+          "time_s": 13,
+          "location": "区域仓待验区",
+          "sku": "液压阀箱",
+          "change": -4,
+          "cause": "stow"
+        },
+        {
+          "time_s": 17,
+          "location": "区域仓合格货架",
+          "sku": "液压阀箱",
+          "change": 4,
+          "cause": "stow"
+        },
+        {
+          "time_s": 18,
+          "location": "区域仓合格货架",
+          "sku": "液压阀箱",
+          "change": -2,
+          "cause": "pick"
+        },
+        {
+          "time_s": 22,
+          "location": "区域仓发货口",
+          "sku": "液压阀箱",
+          "change": 2,
+          "cause": "pick"
+        },
+        {
+          "time_s": 22,
+          "location": "区域仓发货口",
+          "sku": "液压阀箱",
+          "change": -2,
+          "cause": "delivery"
+        }
+      ],
+      "observed": [
+        {
+          "time_s": 4.0,
+          "location": "中心仓",
+          "sku": "液压阀箱",
+          "change": -4,
+          "cause": "inbound"
+        },
+        {
+          "time_s": 11.0,
+          "location": "区域仓待验区",
+          "sku": "液压阀箱",
+          "change": 4,
+          "cause": "inbound"
+        },
+        {
+          "time_s": 13.0,
+          "location": "区域仓待验区",
+          "sku": "液压阀箱",
+          "change": -4,
+          "cause": "stow"
+        },
+        {
+          "time_s": 17.0,
+          "location": "区域仓合格货架",
+          "sku": "液压阀箱",
+          "change": 4,
+          "cause": "stow"
+        },
+        {
+          "time_s": 18.0,
+          "location": "区域仓合格货架",
+          "sku": "液压阀箱",
+          "change": -2,
+          "cause": "pick"
+        },
+        {
+          "time_s": 22.0,
+          "location": "区域仓发货口",
+          "sku": "液压阀箱",
+          "change": 2,
+          "cause": "pick"
+        },
+        {
+          "time_s": 22.0,
+          "location": "区域仓发货口",
+          "sku": "液压阀箱",
+          "change": -2,
+          "cause": "delivery"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "level": "integrated",
+  "domain": "S",
+  "attempts": [
+    {
+      "case_id": "SNEW08_A",
+      "receipt": "unit-bbce4d8ed85f4c7a9facbb75be973d34.zip",
+      "task_id": "081355ab7572c2ebea0f",
+      "finished_utc": "2026-11-27T04:38:01.430734+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 32,
+      "assertions_total": 32,
+      "motions": 4,
+      "simulation_time": 28.0
+    }
+  ]
+}

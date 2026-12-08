@@ -1,0 +1,546 @@
+{
+  "case_id": "SNEW04_C",
+  "receipt": "unit-0fd7fbb57e69483585dc852c5ae19804.zip",
+  "task_id": "5f216f96ecdc32d7697d",
+  "finished_utc": "2026-11-27T04:30:45.219387+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 20,
+  "assertions_total": 20,
+  "motions": 3,
+  "simulation_time": 22.0,
+  "checks": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "expected": 22,
+      "observed": 22.0,
+      "passed": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "expected": {
+        "E": "delivered",
+        "W": "awaiting_dispatch"
+      },
+      "observed": {
+        "E": "delivered",
+        "W": "awaiting_dispatch"
+      },
+      "passed": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "expected": {
+        "供货点A": {
+          "控制器箱（东区）": 0,
+          "控制器箱（西区）": 0
+        },
+        "供货点B": {
+          "控制器箱（东区）": 0
+        },
+        "越库月台": {
+          "控制器箱（东区）": 0,
+          "控制器箱（西区）": 1
+        }
+      },
+      "observed": {
+        "供货点A": {
+          "控制器箱（东区）": 0,
+          "控制器箱（西区）": 0
+        },
+        "供货点B": {
+          "控制器箱（东区）": 0
+        },
+        "越库月台": {
+          "控制器箱（东区）": 0,
+          "控制器箱（西区）": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "expected": 3,
+      "observed": 3,
+      "passed": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 0,
+        "event": "departed",
+        "entity": "in_b",
+        "carrier": "B",
+        "location": "供货点B",
+        "cargo": {
+          "控制器箱（东区）": 4
+        }
+      },
+      "observed": {
+        "time_s": 0.0,
+        "event": "departed",
+        "entity": "in_b",
+        "carrier": "B",
+        "location": "供货点B",
+        "cargo": {
+          "控制器箱（东区）": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 1,
+        "event": "departed",
+        "entity": "in_a",
+        "carrier": "A",
+        "location": "供货点A",
+        "cargo": {
+          "控制器箱（东区）": 3,
+          "控制器箱（西区）": 1
+        }
+      },
+      "observed": {
+        "time_s": 1.0,
+        "event": "departed",
+        "entity": "in_a",
+        "carrier": "A",
+        "location": "供货点A",
+        "cargo": {
+          "控制器箱（东区）": 3,
+          "控制器箱（西区）": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 7,
+        "event": "arrived",
+        "entity": "in_b",
+        "carrier": "B",
+        "location": "越库月台",
+        "cargo": {
+          "控制器箱（东区）": 4
+        }
+      },
+      "observed": {
+        "time_s": 7.0,
+        "event": "arrived",
+        "entity": "in_b",
+        "carrier": "B",
+        "location": "越库月台",
+        "cargo": {
+          "控制器箱（东区）": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 9,
+        "event": "arrived",
+        "entity": "in_a",
+        "carrier": "A",
+        "location": "越库月台",
+        "cargo": {
+          "控制器箱（东区）": 3,
+          "控制器箱（西区）": 1
+        }
+      },
+      "observed": {
+        "time_s": 9.0,
+        "event": "arrived",
+        "entity": "in_a",
+        "carrier": "A",
+        "location": "越库月台",
+        "cargo": {
+          "控制器箱（东区）": 3,
+          "控制器箱（西区）": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 13,
+        "event": "consolidation_completed",
+        "entity": "E",
+        "quantity": 7
+      },
+      "observed": {
+        "time_s": 13.0,
+        "event": "consolidation_completed",
+        "entity": "E",
+        "quantity": 7
+      },
+      "passed": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 13,
+        "event": "departed",
+        "entity": "east",
+        "carrier": "C",
+        "location": "越库月台",
+        "cargo": {
+          "控制器箱（东区）": 7
+        }
+      },
+      "observed": {
+        "time_s": 13.0,
+        "event": "departed",
+        "entity": "east",
+        "carrier": "C",
+        "location": "越库月台",
+        "cargo": {
+          "控制器箱（东区）": 7
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_07",
+      "kind": "event",
+      "expected": {
+        "time_s": 22,
+        "event": "arrived",
+        "entity": "east",
+        "carrier": "C",
+        "location": "东区收货台",
+        "cargo": {
+          "控制器箱（东区）": 7
+        }
+      },
+      "observed": {
+        "time_s": 22.0,
+        "event": "arrived",
+        "entity": "east",
+        "carrier": "C",
+        "location": "东区收货台",
+        "cargo": {
+          "控制器箱（东区）": 7
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_08",
+      "kind": "event",
+      "expected": {
+        "time_s": 22,
+        "event": "order_delivered",
+        "entity": "E",
+        "quantity": 7
+      },
+      "observed": {
+        "time_s": 22.0,
+        "event": "order_delivered",
+        "entity": "E",
+        "quantity": 7
+      },
+      "passed": true
+    },
+    {
+      "id": "route_a",
+      "kind": "route",
+      "expected": {
+        "origin": "供货点A",
+        "destination": "越库月台",
+        "distance_m": 32,
+        "speed_mps": 4,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "observed": {
+        "origin": "供货点A",
+        "destination": "越库月台",
+        "geometry": "straight",
+        "distance_m": 31.99999999988369,
+        "speed_mps": 4.0,
+        "duration_s": 7.999999999970923
+      },
+      "passed": true
+    },
+    {
+      "id": "route_b",
+      "kind": "route",
+      "expected": {
+        "origin": "供货点B",
+        "destination": "越库月台",
+        "distance_m": 42,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 7
+      },
+      "observed": {
+        "origin": "供货点B",
+        "destination": "越库月台",
+        "geometry": "straight",
+        "distance_m": 41.99999999997117,
+        "speed_mps": 6.0,
+        "duration_s": 6.999999999995196
+      },
+      "passed": true
+    },
+    {
+      "id": "route_c",
+      "kind": "route",
+      "expected": {
+        "origin": "越库月台",
+        "destination": "东区收货台",
+        "distance_m": 54,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 9
+      },
+      "observed": {
+        "origin": "越库月台",
+        "destination": "东区收货台",
+        "geometry": "straight",
+        "distance_m": 54.00000000020687,
+        "speed_mps": 6.0,
+        "duration_s": 9.000000000034477
+      },
+      "passed": true
+    },
+    {
+      "id": "trip_in_b",
+      "kind": "trip",
+      "expected": {
+        "id": "in_b",
+        "route": "b",
+        "carrier": "B",
+        "origin": "供货点B",
+        "destination": "越库月台",
+        "depart_s": 0,
+        "arrive_s": 7,
+        "cargo": {
+          "控制器箱（东区）": 4
+        }
+      },
+      "observed": {
+        "id": "in_b",
+        "route": "b",
+        "carrier": "B",
+        "origin": "供货点B",
+        "destination": "越库月台",
+        "depart_s": 0,
+        "arrive_s": 7,
+        "cargo": {
+          "控制器箱（东区）": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "trip_in_a",
+      "kind": "trip",
+      "expected": {
+        "id": "in_a",
+        "route": "a",
+        "carrier": "A",
+        "origin": "供货点A",
+        "destination": "越库月台",
+        "depart_s": 1,
+        "arrive_s": 9,
+        "cargo": {
+          "控制器箱（东区）": 3,
+          "控制器箱（西区）": 1
+        }
+      },
+      "observed": {
+        "id": "in_a",
+        "route": "a",
+        "carrier": "A",
+        "origin": "供货点A",
+        "destination": "越库月台",
+        "depart_s": 1,
+        "arrive_s": 9,
+        "cargo": {
+          "控制器箱（东区）": 3,
+          "控制器箱（西区）": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "trip_east",
+      "kind": "trip",
+      "expected": {
+        "id": "east",
+        "route": "c",
+        "carrier": "C",
+        "origin": "越库月台",
+        "destination": "东区收货台",
+        "depart_s": 13,
+        "arrive_s": 22,
+        "cargo": {
+          "控制器箱（东区）": 7
+        }
+      },
+      "observed": {
+        "id": "east",
+        "route": "c",
+        "carrier": "C",
+        "origin": "越库月台",
+        "destination": "东区收货台",
+        "depart_s": 13,
+        "arrive_s": 22,
+        "cargo": {
+          "控制器箱（东区）": 7
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 0,
+          "location": "供货点B",
+          "sku": "控制器箱（东区）",
+          "change": -4,
+          "cause": "供货点B_dispatch"
+        },
+        {
+          "time_s": 1,
+          "location": "供货点A",
+          "sku": "控制器箱（东区）",
+          "change": -3,
+          "cause": "供货点A_dispatch"
+        },
+        {
+          "time_s": 1,
+          "location": "供货点A",
+          "sku": "控制器箱（西区）",
+          "change": -1,
+          "cause": "供货点A_dispatch"
+        },
+        {
+          "time_s": 7,
+          "location": "越库月台",
+          "sku": "控制器箱（东区）",
+          "change": 4,
+          "cause": "供货点B_receipt"
+        },
+        {
+          "time_s": 9,
+          "location": "越库月台",
+          "sku": "控制器箱（东区）",
+          "change": 3,
+          "cause": "供货点A_receipt"
+        },
+        {
+          "time_s": 9,
+          "location": "越库月台",
+          "sku": "控制器箱（西区）",
+          "change": 1,
+          "cause": "供货点A_receipt"
+        },
+        {
+          "time_s": 13,
+          "location": "越库月台",
+          "sku": "控制器箱（东区）",
+          "change": -7,
+          "cause": "dispatch_east"
+        }
+      ],
+      "observed": [
+        {
+          "time_s": 0.0,
+          "location": "供货点B",
+          "sku": "控制器箱（东区）",
+          "change": -4,
+          "cause": "供货点B_dispatch"
+        },
+        {
+          "time_s": 1.0,
+          "location": "供货点A",
+          "sku": "控制器箱（东区）",
+          "change": -3,
+          "cause": "供货点A_dispatch"
+        },
+        {
+          "time_s": 1.0,
+          "location": "供货点A",
+          "sku": "控制器箱（西区）",
+          "change": -1,
+          "cause": "供货点A_dispatch"
+        },
+        {
+          "time_s": 7.0,
+          "location": "越库月台",
+          "sku": "控制器箱（东区）",
+          "change": 4,
+          "cause": "供货点B_receipt"
+        },
+        {
+          "time_s": 9.0,
+          "location": "越库月台",
+          "sku": "控制器箱（东区）",
+          "change": 3,
+          "cause": "供货点A_receipt"
+        },
+        {
+          "time_s": 9.0,
+          "location": "越库月台",
+          "sku": "控制器箱（西区）",
+          "change": 1,
+          "cause": "供货点A_receipt"
+        },
+        {
+          "time_s": 13.0,
+          "location": "越库月台",
+          "sku": "控制器箱（东区）",
+          "change": -7,
+          "cause": "dispatch_east"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "level": "composed",
+  "domain": "S",
+  "attempts": [
+    {
+      "case_id": "SNEW04_C",
+      "receipt": "unit-0fd7fbb57e69483585dc852c5ae19804.zip",
+      "task_id": "5f216f96ecdc32d7697d",
+      "finished_utc": "2026-11-27T04:30:45.219387+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 20,
+      "assertions_total": 20,
+      "motions": 3,
+      "simulation_time": 22.0
+    }
+  ]
+}

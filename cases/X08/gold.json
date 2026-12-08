@@ -1,0 +1,114 @@
+{
+  "id": "X08",
+  "gold": {
+    "events": [
+      {
+        "time_s": 4,
+        "event": "waypoint",
+        "item": "P",
+        "location_m": [
+          8,
+          18
+        ]
+      },
+      {
+        "time_s": 14,
+        "event": "waypoint",
+        "item": "P",
+        "location_m": [
+          18,
+          18
+        ]
+      },
+      {
+        "time_s": 18,
+        "event": "transport_unloaded",
+        "item": "P",
+        "carrier": "W1",
+        "location_m": [
+          18,
+          15
+        ]
+      }
+    ],
+    "facts": {
+      "delivery_order": [
+        "P"
+      ],
+      "loaded_distance_m": 16,
+      "loaded_trips": 1
+    }
+  },
+  "checks": [
+    {
+      "id": "X08-CHECK-001",
+      "kind": "final_fact",
+      "subject": "delivery_order",
+      "expected": [
+        "P"
+      ],
+      "required": true
+    },
+    {
+      "id": "X08-CHECK-002",
+      "kind": "final_fact",
+      "subject": "loaded_distance_m",
+      "expected": 16,
+      "required": true
+    },
+    {
+      "id": "X08-CHECK-003",
+      "kind": "final_fact",
+      "subject": "loaded_trips",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "X08-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "P",
+      "expected": {
+        "time_s": 4,
+        "event": "waypoint",
+        "item": "P",
+        "location_m": [
+          8,
+          18
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "X08-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "P",
+      "expected": {
+        "time_s": 14,
+        "event": "waypoint",
+        "item": "P",
+        "location_m": [
+          18,
+          18
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "X08-CHECK-006",
+      "kind": "event_checkpoint",
+      "subject": "P",
+      "expected": {
+        "time_s": 18,
+        "event": "transport_unloaded",
+        "item": "P",
+        "carrier": "W1",
+        "location_m": [
+          18,
+          15
+        ]
+      },
+      "required": true
+    }
+  ],
+  "assertions": null
+}

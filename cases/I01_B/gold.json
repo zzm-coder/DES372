@@ -1,0 +1,192 @@
+{
+  "id": "I01_B",
+  "gold": {
+    "events": [
+      {
+        "time_s": 3,
+        "event": "service_end",
+        "item": "P1",
+        "stage": "press"
+      },
+      {
+        "time_s": 4,
+        "event": "inspection_pass",
+        "item": "P1"
+      },
+      {
+        "time_s": 6,
+        "event": "service_end",
+        "item": "P2",
+        "stage": "press"
+      },
+      {
+        "time_s": 7,
+        "event": "inspection_fail",
+        "item": "P2"
+      },
+      {
+        "time_s": 9,
+        "event": "rework_end",
+        "item": "P2"
+      },
+      {
+        "time_s": 10,
+        "event": "inspection_pass",
+        "item": "P2"
+      },
+      {
+        "time_s": 10,
+        "event": "conveyor_exit",
+        "item": "P1"
+      },
+      {
+        "time_s": 16,
+        "event": "conveyor_exit",
+        "item": "P2"
+      }
+    ],
+    "facts": {
+      "delivery_order": [
+        "P1",
+        "P2"
+      ],
+      "reworked": [
+        "P2"
+      ],
+      "inspection_counts": {
+        "P1": 1,
+        "P2": 2
+      },
+      "delivered_qty": 2
+    }
+  },
+  "checks": [
+    {
+      "id": "I01_B-CHECK-001",
+      "kind": "final_fact",
+      "subject": "delivery_order",
+      "expected": [
+        "P1",
+        "P2"
+      ],
+      "required": true
+    },
+    {
+      "id": "I01_B-CHECK-002",
+      "kind": "final_fact",
+      "subject": "reworked",
+      "expected": [
+        "P2"
+      ],
+      "required": true
+    },
+    {
+      "id": "I01_B-CHECK-003",
+      "kind": "final_fact",
+      "subject": "inspection_counts",
+      "expected": {
+        "P1": 1,
+        "P2": 2
+      },
+      "required": true
+    },
+    {
+      "id": "I01_B-CHECK-004",
+      "kind": "final_fact",
+      "subject": "delivered_qty",
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "I01_B-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "P1",
+      "expected": {
+        "time_s": 3,
+        "event": "service_end",
+        "item": "P1",
+        "stage": "press"
+      },
+      "required": true
+    },
+    {
+      "id": "I01_B-CHECK-006",
+      "kind": "event_checkpoint",
+      "subject": "P1",
+      "expected": {
+        "time_s": 4,
+        "event": "inspection_pass",
+        "item": "P1"
+      },
+      "required": true
+    },
+    {
+      "id": "I01_B-CHECK-007",
+      "kind": "event_checkpoint",
+      "subject": "P2",
+      "expected": {
+        "time_s": 6,
+        "event": "service_end",
+        "item": "P2",
+        "stage": "press"
+      },
+      "required": true
+    },
+    {
+      "id": "I01_B-CHECK-008",
+      "kind": "event_checkpoint",
+      "subject": "P2",
+      "expected": {
+        "time_s": 7,
+        "event": "inspection_fail",
+        "item": "P2"
+      },
+      "required": true
+    },
+    {
+      "id": "I01_B-CHECK-009",
+      "kind": "event_checkpoint",
+      "subject": "P2",
+      "expected": {
+        "time_s": 9,
+        "event": "rework_end",
+        "item": "P2"
+      },
+      "required": true
+    },
+    {
+      "id": "I01_B-CHECK-010",
+      "kind": "event_checkpoint",
+      "subject": "P2",
+      "expected": {
+        "time_s": 10,
+        "event": "inspection_pass",
+        "item": "P2"
+      },
+      "required": true
+    },
+    {
+      "id": "I01_B-CHECK-011",
+      "kind": "event_checkpoint",
+      "subject": "P1",
+      "expected": {
+        "time_s": 10,
+        "event": "conveyor_exit",
+        "item": "P1"
+      },
+      "required": true
+    },
+    {
+      "id": "I01_B-CHECK-012",
+      "kind": "event_checkpoint",
+      "subject": "P2",
+      "expected": {
+        "time_s": 16,
+        "event": "conveyor_exit",
+        "item": "P2"
+      },
+      "required": true
+    }
+  ],
+  "assertions": null
+}

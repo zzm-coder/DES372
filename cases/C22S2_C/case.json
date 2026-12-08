@@ -1,0 +1,1143 @@
+{
+  "id": "C22S2_C",
+  "title": "同一输送带限定通过三次",
+  "parent_id": "C22S2",
+  "variant_id": "C",
+  "variant_type": "原参数变体",
+  "source_suite": "legacy200",
+  "original_level": "组合",
+  "original_difficulty": "困难",
+  "original_split": "author_review_pending_not_frozen",
+  "prior_exposure": false,
+  "historical_or_related_exposure": false,
+  "source_lineage": {
+    "source_id": "BT047",
+    "source_family": "C22",
+    "source_group": "new60",
+    "historically_exposed": false,
+    "physical_rewrite": true,
+    "score_based_filtering": false
+  },
+  "split_group": "SG066",
+  "level": "integrated",
+  "level_reason": "有序物料链 U06 → U01 → U05 → U06 → U01 → U05 → U06 → U01 → U05。金标核验逐件工序、交接及终点。",
+  "primary_domain": "H",
+  "domains": [
+    "M",
+    "H"
+  ],
+  "domain_reason": "主家族“同一物理带有限重复通过”以物料流动或交接为焦点，金标含实际移运。",
+  "workflow_id": "H2",
+  "workflow": "带式输送和带路复用",
+  "source_workflow": "共享资源与有限重入",
+  "journey_or_checkpoints": "散热片料箱 · 带运(循环使用带) → 驻点人工服务(观察员) → 车辆载运(配送叉车) → 带运(循环使用带) → 驻点人工服务(观察员) → 车辆载运(配送叉车) → 带运(循环使用带) → 加工(最终检测机) → 车辆载运(配送叉车)",
+  "primary_mechanism_id": "C22",
+  "primary_mechanism": "同一物理带有限重复通过",
+  "mechanisms": [
+    "同一物理带有限重复通过",
+    "驻点服务",
+    "移动载运",
+    "带式输送",
+    "规定有序必经点",
+    "有限重访",
+    "车辆与输送带交接"
+  ],
+  "unit_ids": [
+    "U01",
+    "U05",
+    "U06"
+  ],
+  "classification_evidence": {
+    "raw_action_chains": [
+      [
+        "convey",
+        "load",
+        "transport",
+        "convey",
+        "load",
+        "transport",
+        "convey",
+        "process",
+        "transport"
+      ]
+    ],
+    "unit_chains": [
+      [
+        "U06",
+        "U01",
+        "U05",
+        "U06",
+        "U01",
+        "U05",
+        "U06",
+        "U01",
+        "U05"
+      ]
+    ],
+    "max_chain_units": 3,
+    "max_chain_steps": 9,
+    "journey_groups": 1,
+    "constraints": [
+      "规定有序必经点",
+      "有限重访",
+      "车辆与输送带交接"
+    ],
+    "mandatory_assertions": 18,
+    "predicates": [
+      "completion_once",
+      "functional_inventory",
+      "initial_inventory",
+      "journey_timing_and_transport_distance",
+      "material_transfer_continuity",
+      "ordered_business_journey",
+      "physical_belt_identity_geometry_speed",
+      "resource_identity_capacity_and_site",
+      "resource_numeric_parameters",
+      "resource_occupancy_and_release",
+      "road_geometry_connectivity"
+    ]
+  },
+  "prompt": "请为车间设计同一输送带限定通过三次的离散事件仿真模型。\n\n先说明现场布置：从带末口向下延伸8.75米到东南角，这一段是双向直路；从东南角向左延伸15米到西南角，这一段是双向直路；从西南角向上延伸8.75米到入带口，这一段是双向直路；从带末口向右延伸12米到交付口，这一段是双向直路；循环使用带从入带口通到带末口，向右运行，长15米，速度0.6米/秒。\n\n配送叉车配置了1台叉车，开始停在西南角，运行速度1.2米/秒，每台每次运1件；观察员为1名驻点人员，固定服务地点是带末口，每个资源单元一次服务1件；最终检测机为1台同型设备组成的资源池，固定服务地点是带末口，每个资源单元一次服务1件。\n\n作业开始时，入带口已有7个散热片料箱。\n\n散热片料箱共7件依次沿循环使用带输送，然后在带末口由观察员人工处理6秒，然后由配送叉车从带末口送到入带口，途中依次经过东南角、西南角，车辆自身装载3秒、卸载3秒，然后沿循环使用带输送，然后在带末口由观察员人工处理4秒，然后由配送叉车从带末口送到入带口，途中依次经过东南角、西南角，车辆自身装载3秒、卸载3秒，然后沿循环使用带输送，然后在带末口由最终检测机加工9秒，然后由配送叉车从带末口送到交付口，车辆自身装载3秒、卸载3秒，在交付口完成交付。\n\n车辆按上述路网行驶，空载接货也使用同一路网。列明的途经点只通行，只有每趟的装卸端点发生装卸。每个归属点有足够停车位容纳所列车辆。\n\n等待区允许排队。服务完成即释放人员或设备。车辆卸货后释放并可接下一项属于自己的任务。全部物料各完成一次交付后结束。最后交付后无需再空载返回。",
+  "inputs": null,
+  "gold": {
+    "ordered_journeys": [
+      {
+        "material": "散热片料箱",
+        "count": 7,
+        "source": "入带口",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "循环使用带"
+          },
+          {
+            "kind": "load",
+            "resource": "观察员",
+            "duration_s": 6,
+            "location": "带末口"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "带末口",
+            "destination": "入带口",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "via": [
+              "东南角",
+              "西南角"
+            ],
+            "loaded_shortest_distance_m": 32.5
+          },
+          {
+            "kind": "convey",
+            "conveyor": "循环使用带"
+          },
+          {
+            "kind": "load",
+            "resource": "观察员",
+            "duration_s": 4,
+            "location": "带末口"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "带末口",
+            "destination": "入带口",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "via": [
+              "东南角",
+              "西南角"
+            ],
+            "loaded_shortest_distance_m": 32.5
+          },
+          {
+            "kind": "convey",
+            "conveyor": "循环使用带"
+          },
+          {
+            "kind": "process",
+            "resource": "最终检测机",
+            "duration_s": 9,
+            "location": "带末口"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "带末口",
+            "destination": "交付口",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "loaded_shortest_distance_m": 12.0
+          }
+        ]
+      }
+    ],
+    "physical": {
+      "roads_undirected": [
+        {
+          "from": "带末口",
+          "to": "东南角",
+          "length_m": 8.75,
+          "direction": "向下"
+        },
+        {
+          "from": "东南角",
+          "to": "西南角",
+          "length_m": 15.0,
+          "direction": "向左"
+        },
+        {
+          "from": "西南角",
+          "to": "入带口",
+          "length_m": 8.75,
+          "direction": "向上"
+        },
+        {
+          "from": "带末口",
+          "to": "交付口",
+          "length_m": 12.0,
+          "direction": "向右"
+        }
+      ],
+      "exclusive_road_list": true,
+      "conveyors": [
+        {
+          "id": "循环使用带",
+          "from": "入带口",
+          "to": "带末口",
+          "length_m": 15.0,
+          "speed_mps": 0.6,
+          "direction": "向右"
+        }
+      ],
+      "relative_constraints": [],
+      "one_valid_layout_m": {
+        "入带口": [
+          0.0,
+          0.0
+        ],
+        "带末口": [
+          15.0,
+          0.0
+        ],
+        "东南角": [
+          15.0,
+          8.75
+        ],
+        "西南角": [
+          0.0,
+          8.75
+        ],
+        "交付口": [
+          27.0,
+          0.0
+        ]
+      },
+      "layout_policy": "坐标仅为可行性见证，允许整体平移；保留原文明示方向、距离和连接，不强制坐标原点或画布像素。相对位置不自动生成道路。"
+    },
+    "resources": {
+      "配送叉车": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "西南角",
+        "speed_mps": 1.2,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "观察员": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "带末口"
+      },
+      "最终检测机": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "带末口"
+      }
+    },
+    "racks": [],
+    "completion": {
+      "created": 7,
+      "completed": 7,
+      "each_item_completed_once": true,
+      "stop_when": "all_requested_items_delivered"
+    },
+    "initial_batches_at_zero": {
+      "散热片料箱": 7
+    },
+    "full_spatial_gold_required": true,
+    "public_conventions": {
+      "home_capacity": "enough_for_all_declared_vehicles",
+      "rack_pick_additional_time_s": 0,
+      "no_required_final_empty_return": true,
+      "stationary_services_release_immediately": true
+    }
+  },
+  "assertions": [
+    {
+      "id": "C22S2_C-A001",
+      "category": "物料",
+      "predicate": "initial_inventory",
+      "target": "system",
+      "expected": {
+        "散热片料箱": 7
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S2_C-A002",
+      "category": "物料",
+      "predicate": "completion_once",
+      "target": "system",
+      "expected": {
+        "created": 7,
+        "completed": 7,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_delivery_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S2_C-A003",
+      "category": "流程",
+      "predicate": "functional_inventory",
+      "target": "system",
+      "expected": {
+        "resources": [
+          "最终检测机",
+          "观察员",
+          "配送叉车"
+        ],
+        "belts": [
+          "循环使用带"
+        ],
+        "racks": []
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_business_component_inventory"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S2_C-A004",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "配送叉车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "西南角",
+        "speed_mps": 1.2,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S2_C-A005",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "观察员",
+      "expected": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "带末口"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S2_C-A006",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "最终检测机",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "带末口"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S2_C-A007",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "配送叉车",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 1.2,
+        "cargo_capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S2_C-A008",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "观察员",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S2_C-A009",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "最终检测机",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S2_C-A010",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "散热片料箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "散热片料箱",
+        "count": 7,
+        "source": "入带口",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "循环使用带"
+          },
+          {
+            "kind": "load",
+            "resource": "观察员",
+            "duration_s": 6,
+            "location": "带末口"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "带末口",
+            "destination": "入带口",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "via": [
+              "东南角",
+              "西南角"
+            ],
+            "loaded_shortest_distance_m": 32.5
+          },
+          {
+            "kind": "convey",
+            "conveyor": "循环使用带"
+          },
+          {
+            "kind": "load",
+            "resource": "观察员",
+            "duration_s": 4,
+            "location": "带末口"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "带末口",
+            "destination": "入带口",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "via": [
+              "东南角",
+              "西南角"
+            ],
+            "loaded_shortest_distance_m": 32.5
+          },
+          {
+            "kind": "convey",
+            "conveyor": "循环使用带"
+          },
+          {
+            "kind": "process",
+            "resource": "最终检测机",
+            "duration_s": 9,
+            "location": "带末口"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "带末口",
+            "destination": "交付口",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "loaded_shortest_distance_m": 12.0
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S2_C-A011",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "散热片料箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "duration_s": 6
+        },
+        {
+          "step_index": 2,
+          "loading_s": 3,
+          "unloading_s": 3,
+          "loaded_shortest_distance_m": 32.5
+        },
+        {
+          "step_index": 4,
+          "duration_s": 4
+        },
+        {
+          "step_index": 5,
+          "loading_s": 3,
+          "unloading_s": 3,
+          "loaded_shortest_distance_m": 32.5
+        },
+        {
+          "step_index": 7,
+          "duration_s": 9
+        },
+        {
+          "step_index": 8,
+          "loading_s": 3,
+          "unloading_s": 3,
+          "loaded_shortest_distance_m": 12.0
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S2_C-A012",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "带末口",
+        "东南角"
+      ],
+      "expected": {
+        "from": "带末口",
+        "to": "东南角",
+        "length_m": 8.75,
+        "direction": "向下"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S2_C-A013",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "东南角",
+        "西南角"
+      ],
+      "expected": {
+        "from": "东南角",
+        "to": "西南角",
+        "length_m": 15.0,
+        "direction": "向左"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S2_C-A014",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "西南角",
+        "入带口"
+      ],
+      "expected": {
+        "from": "西南角",
+        "to": "入带口",
+        "length_m": 8.75,
+        "direction": "向上"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S2_C-A015",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "带末口",
+        "交付口"
+      ],
+      "expected": {
+        "from": "带末口",
+        "to": "交付口",
+        "length_m": 12.0,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S2_C-A016",
+      "category": "物理路径",
+      "predicate": "physical_belt_identity_geometry_speed",
+      "target": "循环使用带",
+      "expected": {
+        "id": "循环使用带",
+        "from": "入带口",
+        "to": "带末口",
+        "length_m": 15.0,
+        "speed_mps": 0.6,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S2_C-A017",
+      "category": "资源",
+      "predicate": "resource_occupancy_and_release",
+      "target": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S2_C-A018",
+      "category": "物理路径",
+      "predicate": "material_transfer_continuity",
+      "target": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "movement_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "C22S2_C",
+    "reference_case_id": "C22S2_C",
+    "demo_alp": "cases/C22S2_C/des_7_cca7c2.alp",
+    "demo_sha256": "fc888c3f60c27bbe2676f79762f3373a88849638fe25ea24f2f24a077399e505",
+    "windows_tested_sha256": "227d61d93bc8340b83ba58b2e2172a385a91867906fa2c07540ccfd5f64f3ad2",
+    "windows_run_id": "run-1795248051529-68c9cc7e-0d03-47c4-854c-34703e5790af",
+    "mandatory_assertions": 18,
+    "passed_assertions": 18,
+    "proof_binding": "same_lineage_instrumented_alp"
+  },
+  "checks": [
+    {
+      "id": "C22S2_C-CHECK-001",
+      "source_id": "C22S2_C-A001",
+      "kind": "initial_inventory",
+      "subject": "system",
+      "expected": {
+        "散热片料箱": 7
+      },
+      "required": true,
+      "evidence": [
+        "initial_state"
+      ]
+    },
+    {
+      "id": "C22S2_C-CHECK-002",
+      "source_id": "C22S2_C-A002",
+      "kind": "completion_once",
+      "subject": "system",
+      "expected": {
+        "created": 7,
+        "completed": 7,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "required": true,
+      "evidence": [
+        "per_item_delivery_trace"
+      ]
+    },
+    {
+      "id": "C22S2_C-CHECK-003",
+      "source_id": "C22S2_C-A003",
+      "kind": "functional_inventory",
+      "subject": "system",
+      "expected": {
+        "resources": [
+          "最终检测机",
+          "观察员",
+          "配送叉车"
+        ],
+        "belts": [
+          "循环使用带"
+        ],
+        "racks": []
+      },
+      "required": true,
+      "evidence": [
+        "native_business_component_inventory"
+      ]
+    },
+    {
+      "id": "C22S2_C-CHECK-004",
+      "source_id": "C22S2_C-A004",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "配送叉车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "西南角",
+        "speed_mps": 1.2,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C22S2_C-CHECK-005",
+      "source_id": "C22S2_C-A005",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "观察员",
+      "expected": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "带末口"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C22S2_C-CHECK-006",
+      "source_id": "C22S2_C-A006",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "最终检测机",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "带末口"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C22S2_C-CHECK-007",
+      "source_id": "C22S2_C-A007",
+      "kind": "resource_numeric_parameters",
+      "subject": "配送叉车",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 1.2,
+        "cargo_capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C22S2_C-CHECK-008",
+      "source_id": "C22S2_C-A008",
+      "kind": "resource_numeric_parameters",
+      "subject": "观察员",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C22S2_C-CHECK-009",
+      "source_id": "C22S2_C-A009",
+      "kind": "resource_numeric_parameters",
+      "subject": "最终检测机",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C22S2_C-CHECK-010",
+      "source_id": "C22S2_C-A010",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "散热片料箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "散热片料箱",
+        "count": 7,
+        "source": "入带口",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "循环使用带"
+          },
+          {
+            "kind": "load",
+            "resource": "观察员",
+            "duration_s": 6,
+            "location": "带末口"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "带末口",
+            "destination": "入带口",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "via": [
+              "东南角",
+              "西南角"
+            ],
+            "loaded_shortest_distance_m": 32.5
+          },
+          {
+            "kind": "convey",
+            "conveyor": "循环使用带"
+          },
+          {
+            "kind": "load",
+            "resource": "观察员",
+            "duration_s": 4,
+            "location": "带末口"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "带末口",
+            "destination": "入带口",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "via": [
+              "东南角",
+              "西南角"
+            ],
+            "loaded_shortest_distance_m": 32.5
+          },
+          {
+            "kind": "convey",
+            "conveyor": "循环使用带"
+          },
+          {
+            "kind": "process",
+            "resource": "最终检测机",
+            "duration_s": 9,
+            "location": "带末口"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "带末口",
+            "destination": "交付口",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "loaded_shortest_distance_m": 12.0
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C22S2_C-CHECK-011",
+      "source_id": "C22S2_C-A011",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "散热片料箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "duration_s": 6
+        },
+        {
+          "step_index": 2,
+          "loading_s": 3,
+          "unloading_s": 3,
+          "loaded_shortest_distance_m": 32.5
+        },
+        {
+          "step_index": 4,
+          "duration_s": 4
+        },
+        {
+          "step_index": 5,
+          "loading_s": 3,
+          "unloading_s": 3,
+          "loaded_shortest_distance_m": 32.5
+        },
+        {
+          "step_index": 7,
+          "duration_s": 9
+        },
+        {
+          "step_index": 8,
+          "loading_s": 3,
+          "unloading_s": 3,
+          "loaded_shortest_distance_m": 12.0
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C22S2_C-CHECK-012",
+      "source_id": "C22S2_C-A012",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "带末口",
+        "东南角"
+      ],
+      "expected": {
+        "from": "带末口",
+        "to": "东南角",
+        "length_m": 8.75,
+        "direction": "向下"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C22S2_C-CHECK-013",
+      "source_id": "C22S2_C-A013",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "东南角",
+        "西南角"
+      ],
+      "expected": {
+        "from": "东南角",
+        "to": "西南角",
+        "length_m": 15.0,
+        "direction": "向左"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C22S2_C-CHECK-014",
+      "source_id": "C22S2_C-A014",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "西南角",
+        "入带口"
+      ],
+      "expected": {
+        "from": "西南角",
+        "to": "入带口",
+        "length_m": 8.75,
+        "direction": "向上"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C22S2_C-CHECK-015",
+      "source_id": "C22S2_C-A015",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "带末口",
+        "交付口"
+      ],
+      "expected": {
+        "from": "带末口",
+        "to": "交付口",
+        "length_m": 12.0,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C22S2_C-CHECK-016",
+      "source_id": "C22S2_C-A016",
+      "kind": "physical_belt_identity_geometry_speed",
+      "subject": "循环使用带",
+      "expected": {
+        "id": "循环使用带",
+        "from": "入带口",
+        "to": "带末口",
+        "length_m": 15.0,
+        "speed_mps": 0.6,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ]
+    },
+    {
+      "id": "C22S2_C-CHECK-017",
+      "source_id": "C22S2_C-A017",
+      "kind": "resource_occupancy_and_release",
+      "subject": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "required": true,
+      "evidence": [
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C22S2_C-CHECK-018",
+      "source_id": "C22S2_C-A018",
+      "kind": "material_transfer_continuity",
+      "subject": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "required": true,
+      "evidence": [
+        "movement_trace"
+      ]
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_lineage_instrumented_alp",
+    "evidence_generation": "inherited_native_200",
+    "reference_case_id": "C22S2_C",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/C22S2_C/des_7_cca7c2.alp",
+    "reference_demo_sha256": "fc888c3f60c27bbe2676f79762f3373a88849638fe25ea24f2f24a077399e505",
+    "reference_windows_run_id": "run-1795248051529-68c9cc7e-0d03-47c4-854c-34703e5790af",
+    "status": "strict_pass"
+  },
+  "composition_basis": "ordered_workflow"
+}

@@ -1,0 +1,1 @@
+{"case_id":"WNEW10_A","status":"completed","simulation_time":44.0,"facts":{"slot_snapshot_after_audit":{"旧货架L":{},"新货架R":{"1":"K1","2":"K2"}},"unfreeze_s":32.0,"final_slots":{"旧货架L":{},"新货架R":{"1":"K1"}},"states":{"K1":"in_stock","K2":"delivered"},"delivered":["K2"],"finish_s":44.0},"event_count":45}

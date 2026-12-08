@@ -1,0 +1,7 @@
+{"time_s":0.0,"event":"created","item":"L1","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"created","item":"L2","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"created","item":"G","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"grouped","item":"G","members":["L1","L2"]}
+{"time_s":6.0,"event":"ungrouped","item":"G","members":["L1","L2"]}
+{"time_s":6.0,"event":"batch_member_released","item":"L1","group":"G"}
+{"time_s":6.0,"event":"batch_member_released","item":"L2","group":"G"}

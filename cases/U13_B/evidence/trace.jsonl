@@ -1,0 +1,8 @@
+{"time_s":0.0,"event":"created","item":"K1","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"created","item":"K2","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"created","item":"K3","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"created","item":"K4","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"created","item":"K5","location_m":[8.0,15.0]}
+{"time_s":1.0,"event":"reserved","item":"O1","items":["K1","K2","K3","K4"],"rack":"K"}
+{"time_s":2.0,"event":"reservation_refused","item":"O2","quantity":2,"rack":"K"}
+{"time_s":4.0,"event":"reservation_released","item":"O1","items":["K1","K2","K3","K4"],"rack":"K"}

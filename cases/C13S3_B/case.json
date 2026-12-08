@@ -1,0 +1,2135 @@
+{
+  "id": "C13S3_B",
+  "title": "双来源重入后汇合终加工与发运",
+  "parent_id": "C13S3",
+  "variant_id": "B",
+  "variant_type": "原参数变体",
+  "source_suite": "legacy200",
+  "original_level": "集成",
+  "original_difficulty": "困难",
+  "original_split": "author_review_pending_not_frozen",
+  "prior_exposure": false,
+  "historical_or_related_exposure": false,
+  "source_lineage": {
+    "source_id": "BT060",
+    "source_family": "C13",
+    "source_group": "new60",
+    "historically_exposed": false,
+    "physical_rewrite": true,
+    "score_based_filtering": false
+  },
+  "split_group": "SG039",
+  "level": "integrated",
+  "level_reason": "有序物料链 U08 → U05 → U01 → U05 → U01 → U05 → U01 → U05 → U01 → U05 → U01 → U05 → U01 → U06。金标核验逐件工序、交接及终点。",
+  "primary_domain": "W",
+  "domains": [
+    "M",
+    "H",
+    "W"
+  ],
+  "domain_reason": "实际货架拣选及在架库存属于验收范围。",
+  "workflow_id": "W2",
+  "workflow": "拣选和出库",
+  "source_workflow": "共享资源与有限重入",
+  "journey_or_checkpoints": "铝壳周转箱 · 货架拣选(西货架架) → 车辆载运(配送叉车) → 驻点人工服务(初检员) → 车辆载运(配送叉车) → 加工(共享主机) → 车辆载运(配送叉车) → 加工(修整机) → 车辆载运(配送叉车) → 加工(共享主机) → 车辆载运(配送叉车) → 加工(共同终加工机) → 车辆载运(配送叉车) → 驻点人工服务(发运员) → 带运(发运带) / 陶瓷坯体箱 · 货架拣选(南货架架) → 车辆载运(配送叉车) → 驻点人工服务(初检员) → 车辆载运(配送叉车) → 加工(共享主机) → 车辆载运(配送叉车) → 加工(共同终加工机) → 车辆载运(配送叉车) → 驻点人工服务(发运员) → 带运(发运带)",
+  "primary_mechanism_id": "C13",
+  "primary_mechanism": "同一加工资源重复访问",
+  "mechanisms": [
+    "同一加工资源重复访问",
+    "驻点服务",
+    "移动载运",
+    "带式输送",
+    "库存拣选",
+    "2个已标注的物料旅程组",
+    "有限重访",
+    "车辆与输送带交接"
+  ],
+  "unit_ids": [
+    "U01",
+    "U05",
+    "U06",
+    "U08"
+  ],
+  "classification_evidence": {
+    "raw_action_chains": [
+      [
+        "rack_pick",
+        "transport",
+        "load",
+        "transport",
+        "process",
+        "transport",
+        "process",
+        "transport",
+        "process",
+        "transport",
+        "process",
+        "transport",
+        "load",
+        "convey"
+      ],
+      [
+        "rack_pick",
+        "transport",
+        "load",
+        "transport",
+        "process",
+        "transport",
+        "process",
+        "transport",
+        "load",
+        "convey"
+      ]
+    ],
+    "unit_chains": [
+      [
+        "U08",
+        "U05",
+        "U01",
+        "U05",
+        "U01",
+        "U05",
+        "U01",
+        "U05",
+        "U01",
+        "U05",
+        "U01",
+        "U05",
+        "U01",
+        "U06"
+      ],
+      [
+        "U08",
+        "U05",
+        "U01",
+        "U05",
+        "U01",
+        "U05",
+        "U01",
+        "U05",
+        "U01",
+        "U06"
+      ]
+    ],
+    "max_chain_units": 4,
+    "max_chain_steps": 14,
+    "journey_groups": 2,
+    "constraints": [
+      "2个已标注的物料旅程组",
+      "有限重访",
+      "车辆与输送带交接"
+    ],
+    "mandatory_assertions": 30,
+    "predicates": [
+      "completion_once",
+      "functional_inventory",
+      "initial_inventory",
+      "journey_timing_and_transport_distance",
+      "material_transfer_continuity",
+      "ordered_business_journey",
+      "physical_belt_identity_geometry_speed",
+      "rack_initial_inventory_and_capacity",
+      "resource_identity_capacity_and_site",
+      "resource_numeric_parameters",
+      "resource_occupancy_and_release",
+      "road_geometry_connectivity"
+    ]
+  },
+  "prompt": "我们需要一个双来源重入后汇合终加工与发运的离散事件仿真模型。\n\n先说明现场情况是：从西货架向右延伸10米到初检台，这一段是双向直路；从初检台向右延伸10米到主加工位，这一段是双向直路；从主加工位向右延伸10米到终加工位，这一段是双向直路；从终加工位向右延伸10米到发运台，这一段是双向直路；从南货架向上延伸12米到初检台，这一段是双向直路；从主加工位向下延伸12米到修整位，这一段是双向直路；发运带从发运台通到交付口，向上运行，长18米，速度0.96米/秒。\n\n配送叉车共有3台叉车，开始停在初检台，行驶速度1.8米/秒，每台每次运1件；初检员为1名驻点人员，固定服务地点是初检台，每个资源单元一次服务1件；共享主机为1台同型设备组成的资源池，固定服务地点是主加工位，每个资源单元一次服务1件；修整机为1台同型设备组成的资源池，固定服务地点是修整位，每个资源单元一次服务1件；共同终加工机为1台同型设备组成的资源池，固定服务地点是终加工位，每个资源单元一次服务1件；发运员为1名驻点人员，固定服务地点是发运台，每个资源单元一次服务1件；西货架架位于西货架，容量19件，实际初始库存为6个铝壳周转箱，出架动作不另计作业时间；南货架架位于南货架，容量19件，实际初始库存为7个陶瓷坯体箱，出架动作不另计作业时间。\n\n开班时，西货架已有6个铝壳周转箱，南货架已有7个陶瓷坯体箱。\n\n铝壳周转箱共6件依次从西货架架取出，然后由配送叉车从西货架送到初检台，车辆自身装载2秒、卸载2秒，然后在初检台由初检员服务3秒，然后由配送叉车从初检台送到主加工位，车辆自身装载2秒、卸载2秒，然后在主加工位由共享主机加工8秒，然后由配送叉车从主加工位送到修整位，车辆自身装载2秒、卸载2秒，然后在修整位由修整机加工5秒，然后由配送叉车从修整位送到主加工位，车辆自身装载2秒、卸载2秒，然后在主加工位由共享主机加工4秒，然后由配送叉车从主加工位送到终加工位，车辆自身装载2秒、卸载2秒，然后在终加工位由共同终加工机加工7秒，然后由配送叉车从终加工位送到发运台，车辆自身装载2秒、卸载2秒，然后在发运台由发运员服务4秒，然后沿发运带输送，在交付口送达后完成该件任务。\n陶瓷坯体箱共7件依次从南货架架取出，然后由配送叉车从南货架送到初检台，车辆自身装载2秒、卸载2秒，然后在初检台由初检员服务3秒，然后由配送叉车从初检台送到主加工位，车辆自身装载2秒、卸载2秒，然后在主加工位由共享主机加工8秒，然后由配送叉车从主加工位送到终加工位，车辆自身装载2秒、卸载2秒，然后在终加工位由共同终加工机加工7秒，然后由配送叉车从终加工位送到发运台，车辆自身装载2秒、卸载2秒，然后在发运台由发运员服务4秒，然后沿发运带输送，在交付口送达后完成该件任务。\n\n车辆按上述路网行驶，空载接货也使用同一路网。每个归属点有足够停车位容纳所列车辆。\n\n等待区允许排队。服务完成即释放人员或设备。车辆卸货后释放并可接下一项属于自己的任务。全部物料各完成一次交付后结束。最后交付后无需再空载返回。",
+  "inputs": null,
+  "gold": {
+    "ordered_journeys": [
+      {
+        "material": "铝壳周转箱",
+        "count": 6,
+        "source": "西货架",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "rack_pick",
+            "rack": "西货架架",
+            "location": "西货架"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "西货架",
+            "destination": "初检台",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "load",
+            "resource": "初检员",
+            "duration_s": 3,
+            "location": "初检台"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "初检台",
+            "destination": "主加工位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "共享主机",
+            "duration_s": 8,
+            "location": "主加工位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "主加工位",
+            "destination": "修整位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 12.0
+          },
+          {
+            "kind": "process",
+            "resource": "修整机",
+            "duration_s": 5,
+            "location": "修整位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "修整位",
+            "destination": "主加工位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 12.0
+          },
+          {
+            "kind": "process",
+            "resource": "共享主机",
+            "duration_s": 4,
+            "location": "主加工位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "主加工位",
+            "destination": "终加工位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "共同终加工机",
+            "duration_s": 7,
+            "location": "终加工位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "终加工位",
+            "destination": "发运台",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "load",
+            "resource": "发运员",
+            "duration_s": 4,
+            "location": "发运台"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "发运带"
+          }
+        ]
+      },
+      {
+        "material": "陶瓷坯体箱",
+        "count": 7,
+        "source": "南货架",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "rack_pick",
+            "rack": "南货架架",
+            "location": "南货架"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "南货架",
+            "destination": "初检台",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 12.0
+          },
+          {
+            "kind": "load",
+            "resource": "初检员",
+            "duration_s": 3,
+            "location": "初检台"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "初检台",
+            "destination": "主加工位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "共享主机",
+            "duration_s": 8,
+            "location": "主加工位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "主加工位",
+            "destination": "终加工位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "共同终加工机",
+            "duration_s": 7,
+            "location": "终加工位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "终加工位",
+            "destination": "发运台",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "load",
+            "resource": "发运员",
+            "duration_s": 4,
+            "location": "发运台"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "发运带"
+          }
+        ]
+      }
+    ],
+    "physical": {
+      "roads_undirected": [
+        {
+          "from": "西货架",
+          "to": "初检台",
+          "length_m": 10.0,
+          "direction": "向右"
+        },
+        {
+          "from": "初检台",
+          "to": "主加工位",
+          "length_m": 10.0,
+          "direction": "向右"
+        },
+        {
+          "from": "主加工位",
+          "to": "终加工位",
+          "length_m": 10.0,
+          "direction": "向右"
+        },
+        {
+          "from": "终加工位",
+          "to": "发运台",
+          "length_m": 10.0,
+          "direction": "向右"
+        },
+        {
+          "from": "南货架",
+          "to": "初检台",
+          "length_m": 12.0,
+          "direction": "向上"
+        },
+        {
+          "from": "主加工位",
+          "to": "修整位",
+          "length_m": 12.0,
+          "direction": "向下"
+        }
+      ],
+      "exclusive_road_list": true,
+      "conveyors": [
+        {
+          "id": "发运带",
+          "from": "发运台",
+          "to": "交付口",
+          "length_m": 18.0,
+          "speed_mps": 0.96,
+          "direction": "向上"
+        }
+      ],
+      "relative_constraints": [],
+      "one_valid_layout_m": {
+        "西货架": [
+          0.0,
+          0.0
+        ],
+        "南货架": [
+          10.0,
+          12.0
+        ],
+        "初检台": [
+          10.0,
+          0.0
+        ],
+        "主加工位": [
+          20.0,
+          0.0
+        ],
+        "修整位": [
+          20.0,
+          12.0
+        ],
+        "终加工位": [
+          30.0,
+          0.0
+        ],
+        "发运台": [
+          40.0,
+          0.0
+        ],
+        "交付口": [
+          40.0,
+          -18.0
+        ]
+      },
+      "layout_policy": "坐标仅为可行性见证，允许整体平移；保留原文明示方向、距离和连接，不强制坐标原点或画布像素。相对位置不自动生成道路。"
+    },
+    "resources": {
+      "配送叉车": {
+        "kind": "carrier",
+        "capacity": 3,
+        "home": "初检台",
+        "speed_mps": 1.8,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "初检员": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "初检台"
+      },
+      "共享主机": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "主加工位"
+      },
+      "修整机": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "修整位"
+      },
+      "共同终加工机": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "终加工位"
+      },
+      "发运员": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "发运台"
+      }
+    },
+    "racks": [
+      {
+        "id": "西货架架",
+        "capacity": 19,
+        "initial_inventory": {
+          "铝壳周转箱": 6
+        },
+        "location": "西货架"
+      },
+      {
+        "id": "南货架架",
+        "capacity": 19,
+        "initial_inventory": {
+          "陶瓷坯体箱": 7
+        },
+        "location": "南货架"
+      }
+    ],
+    "completion": {
+      "created": 13,
+      "completed": 13,
+      "each_item_completed_once": true,
+      "stop_when": "all_requested_items_delivered"
+    },
+    "initial_batches_at_zero": {
+      "铝壳周转箱": 6,
+      "陶瓷坯体箱": 7
+    },
+    "full_spatial_gold_required": true,
+    "public_conventions": {
+      "home_capacity": "enough_for_all_declared_vehicles",
+      "rack_pick_additional_time_s": 0,
+      "no_required_final_empty_return": true,
+      "stationary_services_release_immediately": true
+    }
+  },
+  "assertions": [
+    {
+      "id": "C13S3_B-A001",
+      "category": "物料",
+      "predicate": "initial_inventory",
+      "target": "system",
+      "expected": {
+        "铝壳周转箱": 6,
+        "陶瓷坯体箱": 7
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A002",
+      "category": "物料",
+      "predicate": "completion_once",
+      "target": "system",
+      "expected": {
+        "created": 13,
+        "completed": 13,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_delivery_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A003",
+      "category": "流程",
+      "predicate": "functional_inventory",
+      "target": "system",
+      "expected": {
+        "resources": [
+          "修整机",
+          "共享主机",
+          "共同终加工机",
+          "初检员",
+          "发运员",
+          "配送叉车"
+        ],
+        "belts": [
+          "发运带"
+        ],
+        "racks": [
+          "南货架架",
+          "西货架架"
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_business_component_inventory"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A004",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "配送叉车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 3,
+        "home": "初检台",
+        "speed_mps": 1.8,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A005",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "初检员",
+      "expected": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "初检台"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A006",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "共享主机",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "主加工位"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A007",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "修整机",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "修整位"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A008",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "共同终加工机",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "终加工位"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A009",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "发运员",
+      "expected": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "发运台"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A010",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "配送叉车",
+      "expected": {
+        "capacity": 3,
+        "speed_mps": 1.8,
+        "cargo_capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A011",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "初检员",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A012",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "共享主机",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A013",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "修整机",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A014",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "共同终加工机",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A015",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "发运员",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A016",
+      "category": "物料",
+      "predicate": "rack_initial_inventory_and_capacity",
+      "target": "西货架架",
+      "expected": {
+        "id": "西货架架",
+        "capacity": 19,
+        "initial_inventory": {
+          "铝壳周转箱": 6
+        },
+        "location": "西货架"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state",
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A017",
+      "category": "物料",
+      "predicate": "rack_initial_inventory_and_capacity",
+      "target": "南货架架",
+      "expected": {
+        "id": "南货架架",
+        "capacity": 19,
+        "initial_inventory": {
+          "陶瓷坯体箱": 7
+        },
+        "location": "南货架"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state",
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A018",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "铝壳周转箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "铝壳周转箱",
+        "count": 6,
+        "source": "西货架",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "rack_pick",
+            "rack": "西货架架",
+            "location": "西货架"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "西货架",
+            "destination": "初检台",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "load",
+            "resource": "初检员",
+            "duration_s": 3,
+            "location": "初检台"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "初检台",
+            "destination": "主加工位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "共享主机",
+            "duration_s": 8,
+            "location": "主加工位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "主加工位",
+            "destination": "修整位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 12.0
+          },
+          {
+            "kind": "process",
+            "resource": "修整机",
+            "duration_s": 5,
+            "location": "修整位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "修整位",
+            "destination": "主加工位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 12.0
+          },
+          {
+            "kind": "process",
+            "resource": "共享主机",
+            "duration_s": 4,
+            "location": "主加工位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "主加工位",
+            "destination": "终加工位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "共同终加工机",
+            "duration_s": 7,
+            "location": "终加工位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "终加工位",
+            "destination": "发运台",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "load",
+            "resource": "发运员",
+            "duration_s": 4,
+            "location": "发运台"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "发运带"
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A019",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "陶瓷坯体箱",
+        "item_ids": null,
+        "journey_index": 1
+      },
+      "expected": {
+        "material": "陶瓷坯体箱",
+        "count": 7,
+        "source": "南货架",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "rack_pick",
+            "rack": "南货架架",
+            "location": "南货架"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "南货架",
+            "destination": "初检台",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 12.0
+          },
+          {
+            "kind": "load",
+            "resource": "初检员",
+            "duration_s": 3,
+            "location": "初检台"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "初检台",
+            "destination": "主加工位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "共享主机",
+            "duration_s": 8,
+            "location": "主加工位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "主加工位",
+            "destination": "终加工位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "共同终加工机",
+            "duration_s": 7,
+            "location": "终加工位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "终加工位",
+            "destination": "发运台",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "load",
+            "resource": "发运员",
+            "duration_s": 4,
+            "location": "发运台"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "发运带"
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A020",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "铝壳周转箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        },
+        {
+          "step_index": 2,
+          "duration_s": 3
+        },
+        {
+          "step_index": 3,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        },
+        {
+          "step_index": 4,
+          "duration_s": 8
+        },
+        {
+          "step_index": 5,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 12.0
+        },
+        {
+          "step_index": 6,
+          "duration_s": 5
+        },
+        {
+          "step_index": 7,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 12.0
+        },
+        {
+          "step_index": 8,
+          "duration_s": 4
+        },
+        {
+          "step_index": 9,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        },
+        {
+          "step_index": 10,
+          "duration_s": 7
+        },
+        {
+          "step_index": 11,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        },
+        {
+          "step_index": 12,
+          "duration_s": 4
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A021",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "陶瓷坯体箱",
+        "journey_index": 1
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 12.0
+        },
+        {
+          "step_index": 2,
+          "duration_s": 3
+        },
+        {
+          "step_index": 3,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        },
+        {
+          "step_index": 4,
+          "duration_s": 8
+        },
+        {
+          "step_index": 5,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        },
+        {
+          "step_index": 6,
+          "duration_s": 7
+        },
+        {
+          "step_index": 7,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        },
+        {
+          "step_index": 8,
+          "duration_s": 4
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A022",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "西货架",
+        "初检台"
+      ],
+      "expected": {
+        "from": "西货架",
+        "to": "初检台",
+        "length_m": 10.0,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A023",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "初检台",
+        "主加工位"
+      ],
+      "expected": {
+        "from": "初检台",
+        "to": "主加工位",
+        "length_m": 10.0,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A024",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "主加工位",
+        "终加工位"
+      ],
+      "expected": {
+        "from": "主加工位",
+        "to": "终加工位",
+        "length_m": 10.0,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A025",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "终加工位",
+        "发运台"
+      ],
+      "expected": {
+        "from": "终加工位",
+        "to": "发运台",
+        "length_m": 10.0,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A026",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "南货架",
+        "初检台"
+      ],
+      "expected": {
+        "from": "南货架",
+        "to": "初检台",
+        "length_m": 12.0,
+        "direction": "向上"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A027",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "主加工位",
+        "修整位"
+      ],
+      "expected": {
+        "from": "主加工位",
+        "to": "修整位",
+        "length_m": 12.0,
+        "direction": "向下"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A028",
+      "category": "物理路径",
+      "predicate": "physical_belt_identity_geometry_speed",
+      "target": "发运带",
+      "expected": {
+        "id": "发运带",
+        "from": "发运台",
+        "to": "交付口",
+        "length_m": 18.0,
+        "speed_mps": 0.96,
+        "direction": "向上"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A029",
+      "category": "资源",
+      "predicate": "resource_occupancy_and_release",
+      "target": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S3_B-A030",
+      "category": "物理路径",
+      "predicate": "material_transfer_continuity",
+      "target": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "movement_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "C13S3_B",
+    "reference_case_id": "C13S3_B",
+    "demo_alp": "cases/C13S3_B/des_13_82a81b.alp",
+    "demo_sha256": "298fb982c09ab15dc72c7678554c9966c6c26499fef1709ce6fd1b3e1bcde47a",
+    "windows_tested_sha256": "6933f4b4c33004c75dd038d49d79c03677195eb2dcde6068500a3e3fbd1ae83c",
+    "windows_run_id": "run-1795243339370-1cbe4fa0-194d-4c68-bfbd-52853522ea50",
+    "mandatory_assertions": 30,
+    "passed_assertions": 30,
+    "proof_binding": "same_lineage_instrumented_alp"
+  },
+  "checks": [
+    {
+      "id": "C13S3_B-CHECK-001",
+      "source_id": "C13S3_B-A001",
+      "kind": "initial_inventory",
+      "subject": "system",
+      "expected": {
+        "铝壳周转箱": 6,
+        "陶瓷坯体箱": 7
+      },
+      "required": true,
+      "evidence": [
+        "initial_state"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-002",
+      "source_id": "C13S3_B-A002",
+      "kind": "completion_once",
+      "subject": "system",
+      "expected": {
+        "created": 13,
+        "completed": 13,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "required": true,
+      "evidence": [
+        "per_item_delivery_trace"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-003",
+      "source_id": "C13S3_B-A003",
+      "kind": "functional_inventory",
+      "subject": "system",
+      "expected": {
+        "resources": [
+          "修整机",
+          "共享主机",
+          "共同终加工机",
+          "初检员",
+          "发运员",
+          "配送叉车"
+        ],
+        "belts": [
+          "发运带"
+        ],
+        "racks": [
+          "南货架架",
+          "西货架架"
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "native_business_component_inventory"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-004",
+      "source_id": "C13S3_B-A004",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "配送叉车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 3,
+        "home": "初检台",
+        "speed_mps": 1.8,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-005",
+      "source_id": "C13S3_B-A005",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "初检员",
+      "expected": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "初检台"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-006",
+      "source_id": "C13S3_B-A006",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "共享主机",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "主加工位"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-007",
+      "source_id": "C13S3_B-A007",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "修整机",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "修整位"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-008",
+      "source_id": "C13S3_B-A008",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "共同终加工机",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "终加工位"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-009",
+      "source_id": "C13S3_B-A009",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "发运员",
+      "expected": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "发运台"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-010",
+      "source_id": "C13S3_B-A010",
+      "kind": "resource_numeric_parameters",
+      "subject": "配送叉车",
+      "expected": {
+        "capacity": 3,
+        "speed_mps": 1.8,
+        "cargo_capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-011",
+      "source_id": "C13S3_B-A011",
+      "kind": "resource_numeric_parameters",
+      "subject": "初检员",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-012",
+      "source_id": "C13S3_B-A012",
+      "kind": "resource_numeric_parameters",
+      "subject": "共享主机",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-013",
+      "source_id": "C13S3_B-A013",
+      "kind": "resource_numeric_parameters",
+      "subject": "修整机",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-014",
+      "source_id": "C13S3_B-A014",
+      "kind": "resource_numeric_parameters",
+      "subject": "共同终加工机",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-015",
+      "source_id": "C13S3_B-A015",
+      "kind": "resource_numeric_parameters",
+      "subject": "发运员",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-016",
+      "source_id": "C13S3_B-A016",
+      "kind": "rack_initial_inventory_and_capacity",
+      "subject": "西货架架",
+      "expected": {
+        "id": "西货架架",
+        "capacity": 19,
+        "initial_inventory": {
+          "铝壳周转箱": 6
+        },
+        "location": "西货架"
+      },
+      "required": true,
+      "evidence": [
+        "initial_state",
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-017",
+      "source_id": "C13S3_B-A017",
+      "kind": "rack_initial_inventory_and_capacity",
+      "subject": "南货架架",
+      "expected": {
+        "id": "南货架架",
+        "capacity": 19,
+        "initial_inventory": {
+          "陶瓷坯体箱": 7
+        },
+        "location": "南货架"
+      },
+      "required": true,
+      "evidence": [
+        "initial_state",
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-018",
+      "source_id": "C13S3_B-A018",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "铝壳周转箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "铝壳周转箱",
+        "count": 6,
+        "source": "西货架",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "rack_pick",
+            "rack": "西货架架",
+            "location": "西货架"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "西货架",
+            "destination": "初检台",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "load",
+            "resource": "初检员",
+            "duration_s": 3,
+            "location": "初检台"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "初检台",
+            "destination": "主加工位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "共享主机",
+            "duration_s": 8,
+            "location": "主加工位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "主加工位",
+            "destination": "修整位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 12.0
+          },
+          {
+            "kind": "process",
+            "resource": "修整机",
+            "duration_s": 5,
+            "location": "修整位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "修整位",
+            "destination": "主加工位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 12.0
+          },
+          {
+            "kind": "process",
+            "resource": "共享主机",
+            "duration_s": 4,
+            "location": "主加工位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "主加工位",
+            "destination": "终加工位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "共同终加工机",
+            "duration_s": 7,
+            "location": "终加工位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "终加工位",
+            "destination": "发运台",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "load",
+            "resource": "发运员",
+            "duration_s": 4,
+            "location": "发运台"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "发运带"
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-019",
+      "source_id": "C13S3_B-A019",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "陶瓷坯体箱",
+        "item_ids": null,
+        "journey_index": 1
+      },
+      "expected": {
+        "material": "陶瓷坯体箱",
+        "count": 7,
+        "source": "南货架",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "rack_pick",
+            "rack": "南货架架",
+            "location": "南货架"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "南货架",
+            "destination": "初检台",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 12.0
+          },
+          {
+            "kind": "load",
+            "resource": "初检员",
+            "duration_s": 3,
+            "location": "初检台"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "初检台",
+            "destination": "主加工位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "共享主机",
+            "duration_s": 8,
+            "location": "主加工位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "主加工位",
+            "destination": "终加工位",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "共同终加工机",
+            "duration_s": 7,
+            "location": "终加工位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "终加工位",
+            "destination": "发运台",
+            "loading_s": 2,
+            "unloading_s": 2,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "load",
+            "resource": "发运员",
+            "duration_s": 4,
+            "location": "发运台"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "发运带"
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-020",
+      "source_id": "C13S3_B-A020",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "铝壳周转箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        },
+        {
+          "step_index": 2,
+          "duration_s": 3
+        },
+        {
+          "step_index": 3,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        },
+        {
+          "step_index": 4,
+          "duration_s": 8
+        },
+        {
+          "step_index": 5,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 12.0
+        },
+        {
+          "step_index": 6,
+          "duration_s": 5
+        },
+        {
+          "step_index": 7,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 12.0
+        },
+        {
+          "step_index": 8,
+          "duration_s": 4
+        },
+        {
+          "step_index": 9,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        },
+        {
+          "step_index": 10,
+          "duration_s": 7
+        },
+        {
+          "step_index": 11,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        },
+        {
+          "step_index": 12,
+          "duration_s": 4
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-021",
+      "source_id": "C13S3_B-A021",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "陶瓷坯体箱",
+        "journey_index": 1
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 12.0
+        },
+        {
+          "step_index": 2,
+          "duration_s": 3
+        },
+        {
+          "step_index": 3,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        },
+        {
+          "step_index": 4,
+          "duration_s": 8
+        },
+        {
+          "step_index": 5,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        },
+        {
+          "step_index": 6,
+          "duration_s": 7
+        },
+        {
+          "step_index": 7,
+          "loading_s": 2,
+          "unloading_s": 2,
+          "loaded_shortest_distance_m": 10.0
+        },
+        {
+          "step_index": 8,
+          "duration_s": 4
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-022",
+      "source_id": "C13S3_B-A022",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "西货架",
+        "初检台"
+      ],
+      "expected": {
+        "from": "西货架",
+        "to": "初检台",
+        "length_m": 10.0,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-023",
+      "source_id": "C13S3_B-A023",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "初检台",
+        "主加工位"
+      ],
+      "expected": {
+        "from": "初检台",
+        "to": "主加工位",
+        "length_m": 10.0,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-024",
+      "source_id": "C13S3_B-A024",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "主加工位",
+        "终加工位"
+      ],
+      "expected": {
+        "from": "主加工位",
+        "to": "终加工位",
+        "length_m": 10.0,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-025",
+      "source_id": "C13S3_B-A025",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "终加工位",
+        "发运台"
+      ],
+      "expected": {
+        "from": "终加工位",
+        "to": "发运台",
+        "length_m": 10.0,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-026",
+      "source_id": "C13S3_B-A026",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "南货架",
+        "初检台"
+      ],
+      "expected": {
+        "from": "南货架",
+        "to": "初检台",
+        "length_m": 12.0,
+        "direction": "向上"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-027",
+      "source_id": "C13S3_B-A027",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "主加工位",
+        "修整位"
+      ],
+      "expected": {
+        "from": "主加工位",
+        "to": "修整位",
+        "length_m": 12.0,
+        "direction": "向下"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-028",
+      "source_id": "C13S3_B-A028",
+      "kind": "physical_belt_identity_geometry_speed",
+      "subject": "发运带",
+      "expected": {
+        "id": "发运带",
+        "from": "发运台",
+        "to": "交付口",
+        "length_m": 18.0,
+        "speed_mps": 0.96,
+        "direction": "向上"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-029",
+      "source_id": "C13S3_B-A029",
+      "kind": "resource_occupancy_and_release",
+      "subject": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "required": true,
+      "evidence": [
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C13S3_B-CHECK-030",
+      "source_id": "C13S3_B-A030",
+      "kind": "material_transfer_continuity",
+      "subject": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "required": true,
+      "evidence": [
+        "movement_trace"
+      ]
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_lineage_instrumented_alp",
+    "evidence_generation": "inherited_native_200",
+    "reference_case_id": "C13S3_B",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/C13S3_B/des_13_82a81b.alp",
+    "reference_demo_sha256": "298fb982c09ab15dc72c7678554c9966c6c26499fef1709ce6fd1b3e1bcde47a",
+    "reference_windows_run_id": "run-1795243339370-1cbe4fa0-194d-4c68-bfbd-52853522ea50",
+    "status": "strict_pass"
+  },
+  "composition_basis": "ordered_workflow"
+}

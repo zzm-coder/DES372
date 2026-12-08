@@ -1,0 +1,34 @@
+{
+  "case_id": "U11_B",
+  "prompt_sha256": "947a0b15e30b35bc599351dc8d3d7c6111aef7e48afadd470223440f03b1747b",
+  "project_sha256": "ae0aee8ce29e00af0f304e5834f5a932f2b89b161b3b9a83a885131d0799bc51",
+  "tested_project_sha256": "ae0aee8ce29e00af0f304e5834f5a932f2b89b161b3b9a83a885131d0799bc51",
+  "run_id": "unit-a2ac6dcee60944eb87dfb031ca3e2918",
+  "receipt": "unit-a2ac6dcee60944eb87dfb031ca3e2918.zip",
+  "receipt_sha256": "21c09d08e63bce30308d07b5830f422f096532439223f09e992bc34964978b76",
+  "task_id": "d8551f2029f9fe4c4e5a",
+  "finished_utc": "2026-11-27T15:42:09.723885+00:00",
+  "checked": 5,
+  "passed": 5,
+  "status": "passed",
+  "proof_binding": "same_hash_alp",
+  "evidence_sha256": {
+    "native_manifest.json": "b9b38be8c3259929037b80d8ba6801e0e0d1162233f10a38a41fd28d2bb4c414",
+    "result.json": "987f95efa03fd4abff32ffa7d41418577f0718a4f32a587afb2a152c8fbd747b",
+    "trace.jsonl": "78652ad0dade2be7e8410808e9a7a12e036f34462c0a5dfe361cc4bb6a3af3f2",
+    "runtime.log": "793647c44b209114ed99a2c44deb52adcee2e0a155fd505055187d816e5973c4",
+    "export.log": "f24849e20526c317edf4b28b23a53adff0f010f4d902384b3879a83f3395b67a"
+  },
+  "gold_verdict": {
+    "id": "U11_B",
+    "level": "basic",
+    "title": "故障停机后续作",
+    "status": "pass",
+    "facts_passed": 2,
+    "facts_expected": 2,
+    "events_passed": 3,
+    "events_expected": 3,
+    "simulation_time_s": 15.0,
+    "issues": []
+  }
+}

@@ -1,0 +1,1023 @@
+{
+  "id": "C18S2_C",
+  "gold": {
+    "ordered_journeys": [
+      {
+        "material": "陶瓷坯体箱",
+        "count": 6,
+        "source": "西架口",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "rack_pick",
+            "rack": "西货架",
+            "location": "西架口"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "西架口",
+            "destination": "检验位",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "loaded_shortest_distance_m": 12.0
+          },
+          {
+            "kind": "process",
+            "resource": "检验机",
+            "duration_s": 8,
+            "location": "检验位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "检验位",
+            "destination": "交付口",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "loaded_shortest_distance_m": 12.0
+          }
+        ]
+      },
+      {
+        "material": "阀体料盘",
+        "count": 7,
+        "source": "南架口",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "rack_pick",
+            "rack": "南货架",
+            "location": "南架口"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "南架口",
+            "destination": "检验位",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "检验机",
+            "duration_s": 8,
+            "location": "检验位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "检验位",
+            "destination": "交付口",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "loaded_shortest_distance_m": 12.0
+          }
+        ]
+      }
+    ],
+    "physical": {
+      "roads_undirected": [
+        {
+          "from": "西架口",
+          "to": "检验位",
+          "length_m": 12.0,
+          "direction": "向右"
+        },
+        {
+          "from": "检验位",
+          "to": "交付口",
+          "length_m": 12.0,
+          "direction": "向右"
+        },
+        {
+          "from": "南架口",
+          "to": "检验位",
+          "length_m": 10.0,
+          "direction": "向上"
+        }
+      ],
+      "exclusive_road_list": true,
+      "conveyors": [],
+      "relative_constraints": [],
+      "one_valid_layout_m": {
+        "西架口": [
+          0.0,
+          0.0
+        ],
+        "南架口": [
+          12.0,
+          10.0
+        ],
+        "检验位": [
+          12.0,
+          0.0
+        ],
+        "交付口": [
+          24.0,
+          0.0
+        ]
+      },
+      "layout_policy": "坐标仅为可行性见证，允许整体平移；保留原文明示方向、距离和连接，不强制坐标原点或画布像素。相对位置不自动生成道路。"
+    },
+    "resources": {
+      "配送叉车": {
+        "kind": "carrier",
+        "capacity": 2,
+        "home": "检验位",
+        "speed_mps": 1.2,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "检验机": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "检验位"
+      }
+    },
+    "racks": [
+      {
+        "id": "西货架",
+        "capacity": 20,
+        "initial_inventory": {
+          "陶瓷坯体箱": 6
+        },
+        "location": "西架口"
+      },
+      {
+        "id": "南货架",
+        "capacity": 20,
+        "initial_inventory": {
+          "阀体料盘": 7
+        },
+        "location": "南架口"
+      }
+    ],
+    "completion": {
+      "created": 13,
+      "completed": 13,
+      "each_item_completed_once": true,
+      "stop_when": "all_requested_items_delivered"
+    },
+    "initial_batches_at_zero": {
+      "陶瓷坯体箱": 6,
+      "阀体料盘": 7
+    },
+    "full_spatial_gold_required": true,
+    "public_conventions": {
+      "home_capacity": "enough_for_all_declared_vehicles",
+      "rack_pick_additional_time_s": 0,
+      "no_required_final_empty_return": true,
+      "stationary_services_release_immediately": true
+    }
+  },
+  "checks": [
+    {
+      "id": "C18S2_C-CHECK-001",
+      "source_id": "C18S2_C-A001",
+      "kind": "initial_inventory",
+      "subject": "system",
+      "expected": {
+        "陶瓷坯体箱": 6,
+        "阀体料盘": 7
+      },
+      "required": true,
+      "evidence": [
+        "initial_state"
+      ]
+    },
+    {
+      "id": "C18S2_C-CHECK-002",
+      "source_id": "C18S2_C-A002",
+      "kind": "completion_once",
+      "subject": "system",
+      "expected": {
+        "created": 13,
+        "completed": 13,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "required": true,
+      "evidence": [
+        "per_item_delivery_trace"
+      ]
+    },
+    {
+      "id": "C18S2_C-CHECK-003",
+      "source_id": "C18S2_C-A003",
+      "kind": "functional_inventory",
+      "subject": "system",
+      "expected": {
+        "resources": [
+          "检验机",
+          "配送叉车"
+        ],
+        "belts": [],
+        "racks": [
+          "南货架",
+          "西货架"
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "native_business_component_inventory"
+      ]
+    },
+    {
+      "id": "C18S2_C-CHECK-004",
+      "source_id": "C18S2_C-A004",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "配送叉车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 2,
+        "home": "检验位",
+        "speed_mps": 1.2,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C18S2_C-CHECK-005",
+      "source_id": "C18S2_C-A005",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "检验机",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "检验位"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C18S2_C-CHECK-006",
+      "source_id": "C18S2_C-A006",
+      "kind": "resource_numeric_parameters",
+      "subject": "配送叉车",
+      "expected": {
+        "capacity": 2,
+        "speed_mps": 1.2,
+        "cargo_capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C18S2_C-CHECK-007",
+      "source_id": "C18S2_C-A007",
+      "kind": "resource_numeric_parameters",
+      "subject": "检验机",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C18S2_C-CHECK-008",
+      "source_id": "C18S2_C-A008",
+      "kind": "rack_initial_inventory_and_capacity",
+      "subject": "西货架",
+      "expected": {
+        "id": "西货架",
+        "capacity": 20,
+        "initial_inventory": {
+          "陶瓷坯体箱": 6
+        },
+        "location": "西架口"
+      },
+      "required": true,
+      "evidence": [
+        "initial_state",
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C18S2_C-CHECK-009",
+      "source_id": "C18S2_C-A009",
+      "kind": "rack_initial_inventory_and_capacity",
+      "subject": "南货架",
+      "expected": {
+        "id": "南货架",
+        "capacity": 20,
+        "initial_inventory": {
+          "阀体料盘": 7
+        },
+        "location": "南架口"
+      },
+      "required": true,
+      "evidence": [
+        "initial_state",
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C18S2_C-CHECK-010",
+      "source_id": "C18S2_C-A010",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "陶瓷坯体箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "陶瓷坯体箱",
+        "count": 6,
+        "source": "西架口",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "rack_pick",
+            "rack": "西货架",
+            "location": "西架口"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "西架口",
+            "destination": "检验位",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "loaded_shortest_distance_m": 12.0
+          },
+          {
+            "kind": "process",
+            "resource": "检验机",
+            "duration_s": 8,
+            "location": "检验位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "检验位",
+            "destination": "交付口",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "loaded_shortest_distance_m": 12.0
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C18S2_C-CHECK-011",
+      "source_id": "C18S2_C-A011",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "阀体料盘",
+        "item_ids": null,
+        "journey_index": 1
+      },
+      "expected": {
+        "material": "阀体料盘",
+        "count": 7,
+        "source": "南架口",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "rack_pick",
+            "rack": "南货架",
+            "location": "南架口"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "南架口",
+            "destination": "检验位",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "检验机",
+            "duration_s": 8,
+            "location": "检验位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "检验位",
+            "destination": "交付口",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "loaded_shortest_distance_m": 12.0
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C18S2_C-CHECK-012",
+      "source_id": "C18S2_C-A012",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "陶瓷坯体箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "loading_s": 3,
+          "unloading_s": 3,
+          "loaded_shortest_distance_m": 12.0
+        },
+        {
+          "step_index": 2,
+          "duration_s": 8
+        },
+        {
+          "step_index": 3,
+          "loading_s": 3,
+          "unloading_s": 3,
+          "loaded_shortest_distance_m": 12.0
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C18S2_C-CHECK-013",
+      "source_id": "C18S2_C-A013",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "阀体料盘",
+        "journey_index": 1
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "loading_s": 3,
+          "unloading_s": 3,
+          "loaded_shortest_distance_m": 10.0
+        },
+        {
+          "step_index": 2,
+          "duration_s": 8
+        },
+        {
+          "step_index": 3,
+          "loading_s": 3,
+          "unloading_s": 3,
+          "loaded_shortest_distance_m": 12.0
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C18S2_C-CHECK-014",
+      "source_id": "C18S2_C-A014",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "西架口",
+        "检验位"
+      ],
+      "expected": {
+        "from": "西架口",
+        "to": "检验位",
+        "length_m": 12.0,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C18S2_C-CHECK-015",
+      "source_id": "C18S2_C-A015",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "检验位",
+        "交付口"
+      ],
+      "expected": {
+        "from": "检验位",
+        "to": "交付口",
+        "length_m": 12.0,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C18S2_C-CHECK-016",
+      "source_id": "C18S2_C-A016",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "南架口",
+        "检验位"
+      ],
+      "expected": {
+        "from": "南架口",
+        "to": "检验位",
+        "length_m": 10.0,
+        "direction": "向上"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C18S2_C-CHECK-017",
+      "source_id": "C18S2_C-A017",
+      "kind": "resource_occupancy_and_release",
+      "subject": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "required": true,
+      "evidence": [
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C18S2_C-CHECK-018",
+      "source_id": "C18S2_C-A018",
+      "kind": "material_transfer_continuity",
+      "subject": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "required": true,
+      "evidence": [
+        "movement_trace"
+      ]
+    }
+  ],
+  "assertions": [
+    {
+      "id": "C18S2_C-A001",
+      "category": "物料",
+      "predicate": "initial_inventory",
+      "target": "system",
+      "expected": {
+        "陶瓷坯体箱": 6,
+        "阀体料盘": 7
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C18S2_C-A002",
+      "category": "物料",
+      "predicate": "completion_once",
+      "target": "system",
+      "expected": {
+        "created": 13,
+        "completed": 13,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_delivery_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C18S2_C-A003",
+      "category": "流程",
+      "predicate": "functional_inventory",
+      "target": "system",
+      "expected": {
+        "resources": [
+          "检验机",
+          "配送叉车"
+        ],
+        "belts": [],
+        "racks": [
+          "南货架",
+          "西货架"
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_business_component_inventory"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C18S2_C-A004",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "配送叉车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 2,
+        "home": "检验位",
+        "speed_mps": 1.2,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C18S2_C-A005",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "检验机",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "检验位"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C18S2_C-A006",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "配送叉车",
+      "expected": {
+        "capacity": 2,
+        "speed_mps": 1.2,
+        "cargo_capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C18S2_C-A007",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "检验机",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C18S2_C-A008",
+      "category": "物料",
+      "predicate": "rack_initial_inventory_and_capacity",
+      "target": "西货架",
+      "expected": {
+        "id": "西货架",
+        "capacity": 20,
+        "initial_inventory": {
+          "陶瓷坯体箱": 6
+        },
+        "location": "西架口"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state",
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C18S2_C-A009",
+      "category": "物料",
+      "predicate": "rack_initial_inventory_and_capacity",
+      "target": "南货架",
+      "expected": {
+        "id": "南货架",
+        "capacity": 20,
+        "initial_inventory": {
+          "阀体料盘": 7
+        },
+        "location": "南架口"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state",
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C18S2_C-A010",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "陶瓷坯体箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "陶瓷坯体箱",
+        "count": 6,
+        "source": "西架口",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "rack_pick",
+            "rack": "西货架",
+            "location": "西架口"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "西架口",
+            "destination": "检验位",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "loaded_shortest_distance_m": 12.0
+          },
+          {
+            "kind": "process",
+            "resource": "检验机",
+            "duration_s": 8,
+            "location": "检验位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "检验位",
+            "destination": "交付口",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "loaded_shortest_distance_m": 12.0
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C18S2_C-A011",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "阀体料盘",
+        "item_ids": null,
+        "journey_index": 1
+      },
+      "expected": {
+        "material": "阀体料盘",
+        "count": 7,
+        "source": "南架口",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "rack_pick",
+            "rack": "南货架",
+            "location": "南架口"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "南架口",
+            "destination": "检验位",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "loaded_shortest_distance_m": 10.0
+          },
+          {
+            "kind": "process",
+            "resource": "检验机",
+            "duration_s": 8,
+            "location": "检验位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "检验位",
+            "destination": "交付口",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "loaded_shortest_distance_m": 12.0
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C18S2_C-A012",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "陶瓷坯体箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "loading_s": 3,
+          "unloading_s": 3,
+          "loaded_shortest_distance_m": 12.0
+        },
+        {
+          "step_index": 2,
+          "duration_s": 8
+        },
+        {
+          "step_index": 3,
+          "loading_s": 3,
+          "unloading_s": 3,
+          "loaded_shortest_distance_m": 12.0
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C18S2_C-A013",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "阀体料盘",
+        "journey_index": 1
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "loading_s": 3,
+          "unloading_s": 3,
+          "loaded_shortest_distance_m": 10.0
+        },
+        {
+          "step_index": 2,
+          "duration_s": 8
+        },
+        {
+          "step_index": 3,
+          "loading_s": 3,
+          "unloading_s": 3,
+          "loaded_shortest_distance_m": 12.0
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C18S2_C-A014",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "西架口",
+        "检验位"
+      ],
+      "expected": {
+        "from": "西架口",
+        "to": "检验位",
+        "length_m": 12.0,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C18S2_C-A015",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "检验位",
+        "交付口"
+      ],
+      "expected": {
+        "from": "检验位",
+        "to": "交付口",
+        "length_m": 12.0,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C18S2_C-A016",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "南架口",
+        "检验位"
+      ],
+      "expected": {
+        "from": "南架口",
+        "to": "检验位",
+        "length_m": 10.0,
+        "direction": "向上"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C18S2_C-A017",
+      "category": "资源",
+      "predicate": "resource_occupancy_and_release",
+      "target": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C18S2_C-A018",
+      "category": "物理路径",
+      "predicate": "material_transfer_continuity",
+      "target": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "movement_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "U04_B",
+  "gold": {
+    "events": [
+      {
+        "time_s": 2,
+        "event": "inspection_pass",
+        "item": "S1"
+      },
+      {
+        "time_s": 4,
+        "event": "inspection_fail",
+        "item": "S2"
+      }
+    ],
+    "facts": {
+      "passed": [
+        "S1"
+      ],
+      "quarantined": [
+        "S2"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "U04_B-CHECK-001",
+      "kind": "final_fact",
+      "subject": "passed",
+      "expected": [
+        "S1"
+      ],
+      "required": true
+    },
+    {
+      "id": "U04_B-CHECK-002",
+      "kind": "final_fact",
+      "subject": "quarantined",
+      "expected": [
+        "S2"
+      ],
+      "required": true
+    },
+    {
+      "id": "U04_B-CHECK-003",
+      "kind": "event_checkpoint",
+      "subject": "S1",
+      "expected": {
+        "time_s": 2,
+        "event": "inspection_pass",
+        "item": "S1"
+      },
+      "required": true
+    },
+    {
+      "id": "U04_B-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "S2",
+      "expected": {
+        "time_s": 4,
+        "event": "inspection_fail",
+        "item": "S2"
+      },
+      "required": true
+    }
+  ],
+  "assertions": null
+}

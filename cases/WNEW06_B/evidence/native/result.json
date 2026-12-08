@@ -1,0 +1,1 @@
+{"case_id":"WNEW06_B","status":"completed","simulation_time":52.0,"facts":{"final_locations":{"P1":"Q","P2":"D"},"final_usable_inventory":[],"delivered_items":["P2"],"final_stock":{"C":[],"R":[],"Q":["P1"]},"finish_s":52.0},"event_count":33}

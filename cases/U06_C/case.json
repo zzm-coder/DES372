@@ -1,0 +1,140 @@
+{
+  "id": "U06_C",
+  "title": "定速传送带上的两个料盒",
+  "parent_id": "U06",
+  "variant_id": "C",
+  "variant_type": "需求清单转写",
+  "source_suite": "unit24",
+  "original_level": "unit",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG094",
+  "level": "basic",
+  "level_reason": "到件间隔和带上容量是同一输送单元的条件。",
+  "primary_domain": "H",
+  "domains": [
+    "H"
+  ],
+  "domain_reason": "该题给一个主要业务域，见题面及逐项金标。",
+  "workflow_id": "H2",
+  "workflow": "带式输送和带路复用",
+  "source_workflow": null,
+  "journey_or_checkpoints": "10s C1/conveyor_exit → 12s C2/conveyor_exit",
+  "primary_mechanism_id": "C01",
+  "primary_mechanism": "单条传送带输送",
+  "mechanisms": [
+    "单条传送带输送",
+    "带式输送"
+  ],
+  "unit_ids": [
+    "U06"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 1,
+    "constraints": [],
+    "required_event_types": [
+      "conveyor_exit"
+    ],
+    "fact_keys": [
+      "delivery_order"
+    ],
+    "required_event_count": 2,
+    "required_fact_count": 1
+  },
+  "prompt": "请按下面的现场记录搭建仿真并输出对应结果。\n\n- 从料口A沿一条15米长、速度恒为1.5米/秒的直传送带送到B。\n- 料盒C1在0秒、C2在2秒进入带首，带上可同时容纳两盒，料盒在带上随带匀速前进，从带尾离开即交付。",
+  "inputs": {
+    "belt": "Belt1",
+    "origin": "A",
+    "destination": "B",
+    "length_m": 15,
+    "speed_mps": 1.5,
+    "entries_s": {
+      "C1": 0,
+      "C2": 2
+    },
+    "capacity": 2
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 10,
+        "event": "conveyor_exit",
+        "item": "C1"
+      },
+      {
+        "time_s": 12,
+        "event": "conveyor_exit",
+        "item": "C2"
+      }
+    ],
+    "facts": {
+      "delivery_order": [
+        "C1",
+        "C2"
+      ]
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "U06_C",
+    "reference_case_id": "U06_C",
+    "demo_alp": "cases/U06_C/U06_C.alp",
+    "demo_sha256": "30e58588c099871b19c5f6fa7a8f042f131d5b3d5ee0ff6af421b9c2cb6d3466",
+    "windows_tested_sha256": "30e58588c099871b19c5f6fa7a8f042f131d5b3d5ee0ff6af421b9c2cb6d3466",
+    "windows_run_id": "unit-9f1069f794dd40e1b3c65aa7c901098a",
+    "mandatory_assertions": 3,
+    "passed_assertions": 3,
+    "proof_binding": "same_hash_alp"
+  },
+  "variant_of": "U06",
+  "checks": [
+    {
+      "id": "U06_C-CHECK-001",
+      "kind": "final_fact",
+      "subject": "delivery_order",
+      "expected": [
+        "C1",
+        "C2"
+      ],
+      "required": true
+    },
+    {
+      "id": "U06_C-CHECK-002",
+      "kind": "event_checkpoint",
+      "subject": "C1",
+      "expected": {
+        "time_s": 10,
+        "event": "conveyor_exit",
+        "item": "C1"
+      },
+      "required": true
+    },
+    {
+      "id": "U06_C-CHECK-003",
+      "kind": "event_checkpoint",
+      "subject": "C2",
+      "expected": {
+        "time_s": 12,
+        "event": "conveyor_exit",
+        "item": "C2"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "per_case_372",
+    "reference_case_id": "U06_C",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/U06_C/U06_C.alp",
+    "reference_demo_sha256": "30e58588c099871b19c5f6fa7a8f042f131d5b3d5ee0ff6af421b9c2cb6d3466",
+    "reference_windows_run_id": "unit-9f1069f794dd40e1b3c65aa7c901098a",
+    "status": "strict_pass"
+  },
+  "composition_basis": "single_unit"
+}

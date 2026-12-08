@@ -1,0 +1,1470 @@
+{
+  "id": "C13S2_A",
+  "title": "不同类别有不同有限复访次数",
+  "parent_id": "C13S2",
+  "variant_id": "A",
+  "variant_type": "原参数变体",
+  "source_suite": "legacy200",
+  "original_level": "集成",
+  "original_difficulty": "困难",
+  "original_split": "author_review_pending_not_frozen",
+  "prior_exposure": false,
+  "historical_or_related_exposure": false,
+  "source_lineage": {
+    "source_id": "BT040",
+    "source_family": "C13",
+    "source_group": "new60",
+    "historically_exposed": false,
+    "physical_rewrite": true,
+    "score_based_filtering": false
+  },
+  "split_group": "SG038",
+  "level": "composed",
+  "level_reason": "题面和金标规定多个可分别验收的工序或移运任务及其衔接。业务验收边界是题设工序与物料逐件到达；按单元组合归类。",
+  "primary_domain": "M",
+  "domains": [
+    "M",
+    "H"
+  ],
+  "domain_reason": "主家族“同一加工资源重复访问”的生产或工序资源由实际加工金标支撑。",
+  "workflow_id": "M6",
+  "workflow": "共享资源与有限重访",
+  "source_workflow": "共享资源与有限重入",
+  "journey_or_checkpoints": "装有连接件的周转箱 · 车辆载运(配送叉车) → 加工(共用热处理炉) → 车辆载运(配送叉车) → 加工(抛光机) → 车辆载运(配送叉车) → 加工(共用热处理炉) → 车辆载运(配送叉车) → 驻点人工服务(终检员) → 车辆载运(配送叉车) / 塑料件箱 · 车辆载运(配送叉车) → 加工(共用热处理炉) → 车辆载运(配送叉车) → 驻点人工服务(终检员) → 车辆载运(配送叉车)",
+  "primary_mechanism_id": "C13",
+  "primary_mechanism": "同一加工资源重复访问",
+  "mechanisms": [
+    "同一加工资源重复访问",
+    "驻点服务",
+    "移动载运",
+    "2个已标注的物料旅程组",
+    "有限重访"
+  ],
+  "unit_ids": [
+    "U01",
+    "U05"
+  ],
+  "classification_evidence": {
+    "raw_action_chains": [
+      [
+        "transport",
+        "process",
+        "transport",
+        "process",
+        "transport",
+        "process",
+        "transport",
+        "load",
+        "transport"
+      ],
+      [
+        "transport",
+        "process",
+        "transport",
+        "load",
+        "transport"
+      ]
+    ],
+    "unit_chains": [
+      [
+        "U05",
+        "U01",
+        "U05",
+        "U01",
+        "U05",
+        "U01",
+        "U05",
+        "U01",
+        "U05"
+      ],
+      [
+        "U05",
+        "U01",
+        "U05",
+        "U01",
+        "U05"
+      ]
+    ],
+    "max_chain_units": 2,
+    "max_chain_steps": 9,
+    "journey_groups": 2,
+    "constraints": [
+      "2个已标注的物料旅程组",
+      "有限重访"
+    ],
+    "mandatory_assertions": 21,
+    "predicates": [
+      "completion_once",
+      "functional_inventory",
+      "initial_inventory",
+      "journey_timing_and_transport_distance",
+      "material_transfer_continuity",
+      "ordered_business_journey",
+      "resource_identity_capacity_and_site",
+      "resource_numeric_parameters",
+      "resource_occupancy_and_release",
+      "road_geometry_connectivity"
+    ]
+  },
+  "prompt": "请模拟不同类别有不同有限复访次数的离散事件仿真模型。\n\n开始时，备料台已有4个装有连接件的周转箱，备料台已有5个塑料件箱。\n\n装有连接件的周转箱共4件依次由配送叉车从备料台送到炉位，车辆自身装载1秒、卸载1秒，然后在炉位由共用热处理炉加工8秒，然后由配送叉车从炉位送到抛光位，车辆自身装载1秒、卸载1秒，然后在抛光位由抛光机加工5秒，然后由配送叉车从抛光位送到炉位，车辆自身装载1秒、卸载1秒，然后在炉位由共用热处理炉加工4秒，然后由配送叉车从炉位送到终检台，车辆自身装载1秒、卸载1秒，然后在终检台由终检员服务3秒，然后由配送叉车从终检台送到交付口，车辆自身装载1秒、卸载1秒，在交付口完成交付。\n塑料件箱共5件依次由配送叉车从备料台送到炉位，车辆自身装载1秒、卸载1秒，然后在炉位由共用热处理炉加工6秒，然后由配送叉车从炉位送到终检台，车辆自身装载1秒、卸载1秒，然后在终检台由终检员服务3秒，然后由配送叉车从终检台送到交付口，车辆自身装载1秒、卸载1秒，在交付口完成交付。\n\n配送叉车共有2台叉车，开始停在炉位，行驶速度1.5米/秒，每台每次运1件；共用热处理炉为1台同型设备组成的资源池，固定服务地点是炉位，每个资源单元一次服务1件；抛光机为1台同型设备组成的资源池，固定服务地点是抛光位，每个资源单元一次服务1件；终检员为1名驻点人员，固定服务地点是终检台，每个资源单元一次服务1件。\n\n现场路线如下：从备料台向右延伸8米到炉位，这一段是双向直路；从炉位向右延伸8米到抛光位，这一段是双向直路；从炉位向下延伸8米到终检台，这一段是双向直路；从终检台向右延伸8米到交付口，这一段是双向直路。\n\n车辆按上述路网行驶，空载接货也使用同一路网。每个归属点有足够停车位容纳所列车辆。\n\n等待区允许排队。服务完成即释放人员或设备。车辆卸货后释放并可接下一项属于自己的任务。全部物料各完成一次交付后结束。最后交付后无需再空载返回。",
+  "inputs": null,
+  "gold": {
+    "ordered_journeys": [
+      {
+        "material": "装有连接件的周转箱",
+        "count": 4,
+        "source": "备料台",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "备料台",
+            "destination": "炉位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "process",
+            "resource": "共用热处理炉",
+            "duration_s": 8,
+            "location": "炉位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "炉位",
+            "destination": "抛光位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "process",
+            "resource": "抛光机",
+            "duration_s": 5,
+            "location": "抛光位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "抛光位",
+            "destination": "炉位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "process",
+            "resource": "共用热处理炉",
+            "duration_s": 4,
+            "location": "炉位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "炉位",
+            "destination": "终检台",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "load",
+            "resource": "终检员",
+            "duration_s": 3,
+            "location": "终检台"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "终检台",
+            "destination": "交付口",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          }
+        ]
+      },
+      {
+        "material": "塑料件箱",
+        "count": 5,
+        "source": "备料台",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "备料台",
+            "destination": "炉位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "process",
+            "resource": "共用热处理炉",
+            "duration_s": 6,
+            "location": "炉位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "炉位",
+            "destination": "终检台",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "load",
+            "resource": "终检员",
+            "duration_s": 3,
+            "location": "终检台"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "终检台",
+            "destination": "交付口",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          }
+        ]
+      }
+    ],
+    "physical": {
+      "roads_undirected": [
+        {
+          "from": "备料台",
+          "to": "炉位",
+          "length_m": 8.0,
+          "direction": "向右"
+        },
+        {
+          "from": "炉位",
+          "to": "抛光位",
+          "length_m": 8.0,
+          "direction": "向右"
+        },
+        {
+          "from": "炉位",
+          "to": "终检台",
+          "length_m": 8.0,
+          "direction": "向下"
+        },
+        {
+          "from": "终检台",
+          "to": "交付口",
+          "length_m": 8.0,
+          "direction": "向右"
+        }
+      ],
+      "exclusive_road_list": true,
+      "conveyors": [],
+      "relative_constraints": [],
+      "one_valid_layout_m": {
+        "备料台": [
+          0.0,
+          0.0
+        ],
+        "炉位": [
+          8.0,
+          0.0
+        ],
+        "抛光位": [
+          16.0,
+          0.0
+        ],
+        "终检台": [
+          8.0,
+          8.0
+        ],
+        "交付口": [
+          16.0,
+          8.0
+        ]
+      },
+      "layout_policy": "坐标仅为可行性见证，允许整体平移；保留原文明示方向、距离和连接，不强制坐标原点或画布像素。相对位置不自动生成道路。"
+    },
+    "resources": {
+      "配送叉车": {
+        "kind": "carrier",
+        "capacity": 2,
+        "home": "炉位",
+        "speed_mps": 1.5,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "共用热处理炉": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "炉位"
+      },
+      "抛光机": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "抛光位"
+      },
+      "终检员": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "终检台"
+      }
+    },
+    "racks": [],
+    "completion": {
+      "created": 9,
+      "completed": 9,
+      "each_item_completed_once": true,
+      "stop_when": "all_requested_items_delivered"
+    },
+    "initial_batches_at_zero": {
+      "装有连接件的周转箱": 4,
+      "塑料件箱": 5
+    },
+    "full_spatial_gold_required": true,
+    "public_conventions": {
+      "home_capacity": "enough_for_all_declared_vehicles",
+      "rack_pick_additional_time_s": 0,
+      "no_required_final_empty_return": true,
+      "stationary_services_release_immediately": true
+    }
+  },
+  "assertions": [
+    {
+      "id": "C13S2_A-A001",
+      "category": "物料",
+      "predicate": "initial_inventory",
+      "target": "system",
+      "expected": {
+        "装有连接件的周转箱": 4,
+        "塑料件箱": 5
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S2_A-A002",
+      "category": "物料",
+      "predicate": "completion_once",
+      "target": "system",
+      "expected": {
+        "created": 9,
+        "completed": 9,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_delivery_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S2_A-A003",
+      "category": "流程",
+      "predicate": "functional_inventory",
+      "target": "system",
+      "expected": {
+        "resources": [
+          "共用热处理炉",
+          "抛光机",
+          "终检员",
+          "配送叉车"
+        ],
+        "belts": [],
+        "racks": []
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_business_component_inventory"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S2_A-A004",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "配送叉车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 2,
+        "home": "炉位",
+        "speed_mps": 1.5,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S2_A-A005",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "共用热处理炉",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "炉位"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S2_A-A006",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "抛光机",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "抛光位"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S2_A-A007",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "终检员",
+      "expected": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "终检台"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S2_A-A008",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "配送叉车",
+      "expected": {
+        "capacity": 2,
+        "speed_mps": 1.5,
+        "cargo_capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S2_A-A009",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "共用热处理炉",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S2_A-A010",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "抛光机",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S2_A-A011",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "终检员",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S2_A-A012",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "装有连接件的周转箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "装有连接件的周转箱",
+        "count": 4,
+        "source": "备料台",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "备料台",
+            "destination": "炉位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "process",
+            "resource": "共用热处理炉",
+            "duration_s": 8,
+            "location": "炉位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "炉位",
+            "destination": "抛光位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "process",
+            "resource": "抛光机",
+            "duration_s": 5,
+            "location": "抛光位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "抛光位",
+            "destination": "炉位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "process",
+            "resource": "共用热处理炉",
+            "duration_s": 4,
+            "location": "炉位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "炉位",
+            "destination": "终检台",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "load",
+            "resource": "终检员",
+            "duration_s": 3,
+            "location": "终检台"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "终检台",
+            "destination": "交付口",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S2_A-A013",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "塑料件箱",
+        "item_ids": null,
+        "journey_index": 1
+      },
+      "expected": {
+        "material": "塑料件箱",
+        "count": 5,
+        "source": "备料台",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "备料台",
+            "destination": "炉位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "process",
+            "resource": "共用热处理炉",
+            "duration_s": 6,
+            "location": "炉位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "炉位",
+            "destination": "终检台",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "load",
+            "resource": "终检员",
+            "duration_s": 3,
+            "location": "终检台"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "终检台",
+            "destination": "交付口",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S2_A-A014",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "装有连接件的周转箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        },
+        {
+          "step_index": 1,
+          "duration_s": 8
+        },
+        {
+          "step_index": 2,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        },
+        {
+          "step_index": 3,
+          "duration_s": 5
+        },
+        {
+          "step_index": 4,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        },
+        {
+          "step_index": 5,
+          "duration_s": 4
+        },
+        {
+          "step_index": 6,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        },
+        {
+          "step_index": 7,
+          "duration_s": 3
+        },
+        {
+          "step_index": 8,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S2_A-A015",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "塑料件箱",
+        "journey_index": 1
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        },
+        {
+          "step_index": 1,
+          "duration_s": 6
+        },
+        {
+          "step_index": 2,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        },
+        {
+          "step_index": 3,
+          "duration_s": 3
+        },
+        {
+          "step_index": 4,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S2_A-A016",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "备料台",
+        "炉位"
+      ],
+      "expected": {
+        "from": "备料台",
+        "to": "炉位",
+        "length_m": 8.0,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S2_A-A017",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "炉位",
+        "抛光位"
+      ],
+      "expected": {
+        "from": "炉位",
+        "to": "抛光位",
+        "length_m": 8.0,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S2_A-A018",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "炉位",
+        "终检台"
+      ],
+      "expected": {
+        "from": "炉位",
+        "to": "终检台",
+        "length_m": 8.0,
+        "direction": "向下"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S2_A-A019",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "终检台",
+        "交付口"
+      ],
+      "expected": {
+        "from": "终检台",
+        "to": "交付口",
+        "length_m": 8.0,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S2_A-A020",
+      "category": "资源",
+      "predicate": "resource_occupancy_and_release",
+      "target": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C13S2_A-A021",
+      "category": "物理路径",
+      "predicate": "material_transfer_continuity",
+      "target": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "movement_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "C13S2_A",
+    "reference_case_id": "C13S2_A",
+    "demo_alp": "cases/C13S2_A/des_9_4a0292.alp",
+    "demo_sha256": "9a650289eecfc5eb66ba9b152998eb6c9f5e5cacc8e5d83b1ddd4f94d90534df",
+    "windows_tested_sha256": "a81cbdb37903f79970305e74e30112efb08a211bcbbf0c1cbf9e0395d7ebf8bc",
+    "windows_run_id": "run-1795243093840-23c987de-9511-486b-91bf-8086c15a8988",
+    "mandatory_assertions": 21,
+    "passed_assertions": 21,
+    "proof_binding": "same_lineage_instrumented_alp"
+  },
+  "checks": [
+    {
+      "id": "C13S2_A-CHECK-001",
+      "source_id": "C13S2_A-A001",
+      "kind": "initial_inventory",
+      "subject": "system",
+      "expected": {
+        "装有连接件的周转箱": 4,
+        "塑料件箱": 5
+      },
+      "required": true,
+      "evidence": [
+        "initial_state"
+      ]
+    },
+    {
+      "id": "C13S2_A-CHECK-002",
+      "source_id": "C13S2_A-A002",
+      "kind": "completion_once",
+      "subject": "system",
+      "expected": {
+        "created": 9,
+        "completed": 9,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "required": true,
+      "evidence": [
+        "per_item_delivery_trace"
+      ]
+    },
+    {
+      "id": "C13S2_A-CHECK-003",
+      "source_id": "C13S2_A-A003",
+      "kind": "functional_inventory",
+      "subject": "system",
+      "expected": {
+        "resources": [
+          "共用热处理炉",
+          "抛光机",
+          "终检员",
+          "配送叉车"
+        ],
+        "belts": [],
+        "racks": []
+      },
+      "required": true,
+      "evidence": [
+        "native_business_component_inventory"
+      ]
+    },
+    {
+      "id": "C13S2_A-CHECK-004",
+      "source_id": "C13S2_A-A004",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "配送叉车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 2,
+        "home": "炉位",
+        "speed_mps": 1.5,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C13S2_A-CHECK-005",
+      "source_id": "C13S2_A-A005",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "共用热处理炉",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "炉位"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C13S2_A-CHECK-006",
+      "source_id": "C13S2_A-A006",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "抛光机",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "抛光位"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C13S2_A-CHECK-007",
+      "source_id": "C13S2_A-A007",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "终检员",
+      "expected": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "终检台"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C13S2_A-CHECK-008",
+      "source_id": "C13S2_A-A008",
+      "kind": "resource_numeric_parameters",
+      "subject": "配送叉车",
+      "expected": {
+        "capacity": 2,
+        "speed_mps": 1.5,
+        "cargo_capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C13S2_A-CHECK-009",
+      "source_id": "C13S2_A-A009",
+      "kind": "resource_numeric_parameters",
+      "subject": "共用热处理炉",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C13S2_A-CHECK-010",
+      "source_id": "C13S2_A-A010",
+      "kind": "resource_numeric_parameters",
+      "subject": "抛光机",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C13S2_A-CHECK-011",
+      "source_id": "C13S2_A-A011",
+      "kind": "resource_numeric_parameters",
+      "subject": "终检员",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C13S2_A-CHECK-012",
+      "source_id": "C13S2_A-A012",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "装有连接件的周转箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "装有连接件的周转箱",
+        "count": 4,
+        "source": "备料台",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "备料台",
+            "destination": "炉位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "process",
+            "resource": "共用热处理炉",
+            "duration_s": 8,
+            "location": "炉位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "炉位",
+            "destination": "抛光位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "process",
+            "resource": "抛光机",
+            "duration_s": 5,
+            "location": "抛光位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "抛光位",
+            "destination": "炉位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "process",
+            "resource": "共用热处理炉",
+            "duration_s": 4,
+            "location": "炉位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "炉位",
+            "destination": "终检台",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "load",
+            "resource": "终检员",
+            "duration_s": 3,
+            "location": "终检台"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "终检台",
+            "destination": "交付口",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C13S2_A-CHECK-013",
+      "source_id": "C13S2_A-A013",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "塑料件箱",
+        "item_ids": null,
+        "journey_index": 1
+      },
+      "expected": {
+        "material": "塑料件箱",
+        "count": 5,
+        "source": "备料台",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "备料台",
+            "destination": "炉位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "process",
+            "resource": "共用热处理炉",
+            "duration_s": 6,
+            "location": "炉位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "炉位",
+            "destination": "终检台",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "load",
+            "resource": "终检员",
+            "duration_s": 3,
+            "location": "终检台"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "终检台",
+            "destination": "交付口",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C13S2_A-CHECK-014",
+      "source_id": "C13S2_A-A014",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "装有连接件的周转箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        },
+        {
+          "step_index": 1,
+          "duration_s": 8
+        },
+        {
+          "step_index": 2,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        },
+        {
+          "step_index": 3,
+          "duration_s": 5
+        },
+        {
+          "step_index": 4,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        },
+        {
+          "step_index": 5,
+          "duration_s": 4
+        },
+        {
+          "step_index": 6,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        },
+        {
+          "step_index": 7,
+          "duration_s": 3
+        },
+        {
+          "step_index": 8,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C13S2_A-CHECK-015",
+      "source_id": "C13S2_A-A015",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "塑料件箱",
+        "journey_index": 1
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        },
+        {
+          "step_index": 1,
+          "duration_s": 6
+        },
+        {
+          "step_index": 2,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        },
+        {
+          "step_index": 3,
+          "duration_s": 3
+        },
+        {
+          "step_index": 4,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C13S2_A-CHECK-016",
+      "source_id": "C13S2_A-A016",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "备料台",
+        "炉位"
+      ],
+      "expected": {
+        "from": "备料台",
+        "to": "炉位",
+        "length_m": 8.0,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C13S2_A-CHECK-017",
+      "source_id": "C13S2_A-A017",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "炉位",
+        "抛光位"
+      ],
+      "expected": {
+        "from": "炉位",
+        "to": "抛光位",
+        "length_m": 8.0,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C13S2_A-CHECK-018",
+      "source_id": "C13S2_A-A018",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "炉位",
+        "终检台"
+      ],
+      "expected": {
+        "from": "炉位",
+        "to": "终检台",
+        "length_m": 8.0,
+        "direction": "向下"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C13S2_A-CHECK-019",
+      "source_id": "C13S2_A-A019",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "终检台",
+        "交付口"
+      ],
+      "expected": {
+        "from": "终检台",
+        "to": "交付口",
+        "length_m": 8.0,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C13S2_A-CHECK-020",
+      "source_id": "C13S2_A-A020",
+      "kind": "resource_occupancy_and_release",
+      "subject": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "required": true,
+      "evidence": [
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C13S2_A-CHECK-021",
+      "source_id": "C13S2_A-A021",
+      "kind": "material_transfer_continuity",
+      "subject": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "required": true,
+      "evidence": [
+        "movement_trace"
+      ]
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_lineage_instrumented_alp",
+    "evidence_generation": "inherited_native_200",
+    "reference_case_id": "C13S2_A",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/C13S2_A/des_9_4a0292.alp",
+    "reference_demo_sha256": "9a650289eecfc5eb66ba9b152998eb6c9f5e5cacc8e5d83b1ddd4f94d90534df",
+    "reference_windows_run_id": "run-1795243093840-23c987de-9511-486b-91bf-8086c15a8988",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

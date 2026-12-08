@@ -1,0 +1,21 @@
+{
+  "case_id": "C02S4_C",
+  "prompt_sha256": "3e8b593cc519ecc1a44ad8f6bf64dfe915c9ff4f04fcea89c351452ba5ebf556",
+  "project_sha256": "cf587ce75a73b0523dc7e2e22392514e9e734ed7cafb44efc1a74550e19fe426",
+  "tested_project_sha256": "103fb6f56c83f3e99b6019e209eb69b1420f236844dcdf42a7411c58fa2ac301",
+  "run_id": "run-1795794527000-8130d4e4-a66d-4074-a2c2-0f68f45cf267",
+  "receipt": "C02S4_C-60e57af0763b49a32ec3-attempt-1795794509614092200.zip",
+  "task_id": "C02S4_C-60e57af0763b49a32ec3",
+  "checked": 10,
+  "passed": 10,
+  "status": "passed",
+  "proof_binding": "same_lineage_instrumented_alp",
+  "model_label_source_case_id": "C02S4_A",
+  "evidence_sha256": {
+    "observed.json": "908bc47bce28877e4b286f165e050c8d05b9eebdff702a373333067ce030b4de",
+    "assertions.json": "eabe1add8266ce57e62432ee86bd392315a2bdddd0b74e8612bf336e2d94ad6c",
+    "native_evidence.zip": "86b10381df0047f737810d73b6150ac3e47c949a96a2ec63e31824bd54f117a4",
+    "execution_binding.json": "d43a93af573ae6dd95f7c3cfab613df9f03e3c8b58748f556525698c29e5406f",
+    "model_label_prompt.txt": "345ef061f9f851426cf9b0f570dfa0ce9ffa73ed27c424ac4054005c7ae43731"
+  }
+}

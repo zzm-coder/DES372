@@ -1,0 +1,1392 @@
+{
+  "id": "SADD05_B",
+  "gold": {
+    "assertions": [
+      {
+        "id": "fact_stop_time_s",
+        "kind": "fact",
+        "path": "stop_time_s",
+        "expected": 29,
+        "mandatory": true
+      },
+      {
+        "id": "fact_orders",
+        "kind": "fact",
+        "path": "orders",
+        "expected": {
+          "P": "reconciled",
+          "O": "delivered"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_ending_inventory",
+        "kind": "fact",
+        "path": "ending_inventory",
+        "expected": {
+          "采购供应点": {
+            "齿条箱": 0,
+            "错齿箱": 0
+          },
+          "替补供货点": {
+            "齿条箱": 0
+          },
+          "中转仓验收区": {
+            "齿条箱": 0,
+            "错齿箱": 1
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_loaded_trips",
+        "kind": "fact",
+        "path": "loaded_trips",
+        "expected": 3,
+        "mandatory": true
+      },
+      {
+        "id": "fact_empty_trips",
+        "kind": "fact",
+        "path": "empty_trips",
+        "expected": 0,
+        "mandatory": true
+      },
+      {
+        "id": "fact_accepted_main_shipment_qty",
+        "kind": "fact",
+        "path": "accepted_main_shipment_qty",
+        "expected": 3,
+        "mandatory": true
+      },
+      {
+        "id": "fact_replacement_qty",
+        "kind": "fact",
+        "path": "replacement_qty",
+        "expected": 1,
+        "mandatory": true
+      },
+      {
+        "id": "fact_quarantined_sku",
+        "kind": "fact",
+        "path": "quarantined_sku",
+        "expected": "错齿箱",
+        "mandatory": true
+      },
+      {
+        "id": "fact_quarantined_qty",
+        "kind": "fact",
+        "path": "quarantined_qty",
+        "expected": 1,
+        "mandatory": true
+      },
+      {
+        "id": "event_01",
+        "kind": "event",
+        "expected": {
+          "time_s": 2,
+          "event": "departed",
+          "entity": "regular",
+          "carrier": "A",
+          "location": "采购供应点",
+          "cargo": {
+            "齿条箱": 3,
+            "错齿箱": 1
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_02",
+        "kind": "event",
+        "expected": {
+          "time_s": 8,
+          "event": "arrived",
+          "entity": "regular",
+          "carrier": "A",
+          "location": "中转仓验收区",
+          "cargo": {
+            "齿条箱": 3,
+            "错齿箱": 1
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_03",
+        "kind": "event",
+        "expected": {
+          "time_s": 11,
+          "event": "correct_items_accepted",
+          "entity": "P",
+          "quantity": 3
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_04",
+        "kind": "event",
+        "expected": {
+          "time_s": 11,
+          "event": "wrong_items_isolated",
+          "entity": "P",
+          "quantity": 1,
+          "sku": "错齿箱"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_05",
+        "kind": "event",
+        "expected": {
+          "time_s": 11,
+          "event": "replacement_requested",
+          "entity": "P",
+          "quantity": 1
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_06",
+        "kind": "event",
+        "expected": {
+          "time_s": 15,
+          "event": "departed",
+          "entity": "replacement",
+          "carrier": "B",
+          "location": "替补供货点",
+          "cargo": {
+            "齿条箱": 1
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_07",
+        "kind": "event",
+        "expected": {
+          "time_s": 21,
+          "event": "arrived",
+          "entity": "replacement",
+          "carrier": "B",
+          "location": "中转仓验收区",
+          "cargo": {
+            "齿条箱": 1
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_08",
+        "kind": "event",
+        "expected": {
+          "time_s": 21,
+          "event": "replacement_accepted",
+          "entity": "P",
+          "quantity": 1
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_09",
+        "kind": "event",
+        "expected": {
+          "time_s": 21,
+          "event": "departed",
+          "entity": "customer",
+          "carrier": "T",
+          "location": "中转仓验收区",
+          "cargo": {
+            "齿条箱": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_10",
+        "kind": "event",
+        "expected": {
+          "time_s": 29,
+          "event": "arrived",
+          "entity": "customer",
+          "carrier": "T",
+          "location": "客户收货台",
+          "cargo": {
+            "齿条箱": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_11",
+        "kind": "event",
+        "expected": {
+          "time_s": 29,
+          "event": "order_delivered",
+          "entity": "O",
+          "quantity": 4
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_supplier",
+        "kind": "route",
+        "path": "supplier",
+        "expected": {
+          "origin": "采购供应点",
+          "destination": "中转仓验收区",
+          "distance_m": 24,
+          "speed_mps": 4,
+          "geometry": "straight",
+          "duration_s": 6
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_replacement",
+        "kind": "route",
+        "path": "replacement",
+        "expected": {
+          "origin": "替补供货点",
+          "destination": "中转仓验收区",
+          "distance_m": 30,
+          "speed_mps": 5,
+          "geometry": "straight",
+          "duration_s": 6
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_customer",
+        "kind": "route",
+        "path": "customer",
+        "expected": {
+          "origin": "中转仓验收区",
+          "destination": "客户收货台",
+          "distance_m": 32,
+          "speed_mps": 4,
+          "geometry": "straight",
+          "duration_s": 8
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_regular",
+        "kind": "trip",
+        "expected": {
+          "id": "regular",
+          "route": "supplier",
+          "carrier": "A",
+          "origin": "采购供应点",
+          "destination": "中转仓验收区",
+          "depart_s": 2,
+          "arrive_s": 8,
+          "cargo": {
+            "齿条箱": 3,
+            "错齿箱": 1
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_replacement",
+        "kind": "trip",
+        "expected": {
+          "id": "replacement",
+          "route": "replacement",
+          "carrier": "B",
+          "origin": "替补供货点",
+          "destination": "中转仓验收区",
+          "depart_s": 15,
+          "arrive_s": 21,
+          "cargo": {
+            "齿条箱": 1
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_customer",
+        "kind": "trip",
+        "expected": {
+          "id": "customer",
+          "route": "customer",
+          "carrier": "T",
+          "origin": "中转仓验收区",
+          "destination": "客户收货台",
+          "depart_s": 21,
+          "arrive_s": 29,
+          "cargo": {
+            "齿条箱": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "stock_transactions",
+        "kind": "ordered_inventory_ledger",
+        "expected": [
+          {
+            "time_s": 2,
+            "location": "采购供应点",
+            "sku": "齿条箱",
+            "change": -3,
+            "cause": "regular"
+          },
+          {
+            "time_s": 2,
+            "location": "采购供应点",
+            "sku": "错齿箱",
+            "change": -1,
+            "cause": "regular"
+          },
+          {
+            "time_s": 11,
+            "location": "中转仓验收区",
+            "sku": "齿条箱",
+            "change": 3,
+            "cause": "accept"
+          },
+          {
+            "time_s": 11,
+            "location": "中转仓验收区",
+            "sku": "错齿箱",
+            "change": 1,
+            "cause": "hold_for_return"
+          },
+          {
+            "time_s": 15,
+            "location": "替补供货点",
+            "sku": "齿条箱",
+            "change": -1,
+            "cause": "replacement"
+          },
+          {
+            "time_s": 21,
+            "location": "中转仓验收区",
+            "sku": "齿条箱",
+            "change": 1,
+            "cause": "replacement"
+          },
+          {
+            "time_s": 21,
+            "location": "中转仓验收区",
+            "sku": "齿条箱",
+            "change": -4,
+            "cause": "customer"
+          }
+        ],
+        "mandatory": true
+      }
+    ],
+    "facts": {
+      "stop_time_s": 29,
+      "orders": {
+        "P": "reconciled",
+        "O": "delivered"
+      },
+      "ending_inventory": {
+        "采购供应点": {
+          "齿条箱": 0,
+          "错齿箱": 0
+        },
+        "替补供货点": {
+          "齿条箱": 0
+        },
+        "中转仓验收区": {
+          "齿条箱": 0,
+          "错齿箱": 1
+        }
+      },
+      "loaded_trips": 3,
+      "empty_trips": 0,
+      "accepted_main_shipment_qty": 3,
+      "replacement_qty": 1,
+      "quarantined_sku": "错齿箱",
+      "quarantined_qty": 1
+    },
+    "events": [
+      {
+        "time_s": 2,
+        "event": "departed",
+        "entity": "regular",
+        "carrier": "A",
+        "location": "采购供应点",
+        "cargo": {
+          "齿条箱": 3,
+          "错齿箱": 1
+        }
+      },
+      {
+        "time_s": 8,
+        "event": "arrived",
+        "entity": "regular",
+        "carrier": "A",
+        "location": "中转仓验收区",
+        "cargo": {
+          "齿条箱": 3,
+          "错齿箱": 1
+        }
+      },
+      {
+        "time_s": 11,
+        "event": "correct_items_accepted",
+        "entity": "P",
+        "quantity": 3
+      },
+      {
+        "time_s": 11,
+        "event": "wrong_items_isolated",
+        "entity": "P",
+        "quantity": 1,
+        "sku": "错齿箱"
+      },
+      {
+        "time_s": 11,
+        "event": "replacement_requested",
+        "entity": "P",
+        "quantity": 1
+      },
+      {
+        "time_s": 15,
+        "event": "departed",
+        "entity": "replacement",
+        "carrier": "B",
+        "location": "替补供货点",
+        "cargo": {
+          "齿条箱": 1
+        }
+      },
+      {
+        "time_s": 21,
+        "event": "arrived",
+        "entity": "replacement",
+        "carrier": "B",
+        "location": "中转仓验收区",
+        "cargo": {
+          "齿条箱": 1
+        }
+      },
+      {
+        "time_s": 21,
+        "event": "replacement_accepted",
+        "entity": "P",
+        "quantity": 1
+      },
+      {
+        "time_s": 21,
+        "event": "departed",
+        "entity": "customer",
+        "carrier": "T",
+        "location": "中转仓验收区",
+        "cargo": {
+          "齿条箱": 4
+        }
+      },
+      {
+        "time_s": 29,
+        "event": "arrived",
+        "entity": "customer",
+        "carrier": "T",
+        "location": "客户收货台",
+        "cargo": {
+          "齿条箱": 4
+        }
+      },
+      {
+        "time_s": 29,
+        "event": "order_delivered",
+        "entity": "O",
+        "quantity": 4
+      }
+    ],
+    "trips": [
+      {
+        "id": "regular",
+        "route": "supplier",
+        "carrier": "A",
+        "origin": "采购供应点",
+        "destination": "中转仓验收区",
+        "depart_s": 2,
+        "arrive_s": 8,
+        "cargo": {
+          "齿条箱": 3,
+          "错齿箱": 1
+        }
+      },
+      {
+        "id": "replacement",
+        "route": "replacement",
+        "carrier": "B",
+        "origin": "替补供货点",
+        "destination": "中转仓验收区",
+        "depart_s": 15,
+        "arrive_s": 21,
+        "cargo": {
+          "齿条箱": 1
+        }
+      },
+      {
+        "id": "customer",
+        "route": "customer",
+        "carrier": "T",
+        "origin": "中转仓验收区",
+        "destination": "客户收货台",
+        "depart_s": 21,
+        "arrive_s": 29,
+        "cargo": {
+          "齿条箱": 4
+        }
+      }
+    ],
+    "inventory_ledger": [
+      {
+        "time_s": 2,
+        "location": "采购供应点",
+        "sku": "齿条箱",
+        "change": -3,
+        "cause": "regular"
+      },
+      {
+        "time_s": 2,
+        "location": "采购供应点",
+        "sku": "错齿箱",
+        "change": -1,
+        "cause": "regular"
+      },
+      {
+        "time_s": 11,
+        "location": "中转仓验收区",
+        "sku": "齿条箱",
+        "change": 3,
+        "cause": "accept"
+      },
+      {
+        "time_s": 11,
+        "location": "中转仓验收区",
+        "sku": "错齿箱",
+        "change": 1,
+        "cause": "hold_for_return"
+      },
+      {
+        "time_s": 15,
+        "location": "替补供货点",
+        "sku": "齿条箱",
+        "change": -1,
+        "cause": "replacement"
+      },
+      {
+        "time_s": 21,
+        "location": "中转仓验收区",
+        "sku": "齿条箱",
+        "change": 1,
+        "cause": "replacement"
+      },
+      {
+        "time_s": 21,
+        "location": "中转仓验收区",
+        "sku": "齿条箱",
+        "change": -4,
+        "cause": "customer"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "SADD05_B-CHECK-001",
+      "source_id": "fact_stop_time_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 29,
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-002",
+      "source_id": "fact_orders",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "P": "reconciled",
+        "O": "delivered"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-003",
+      "source_id": "fact_ending_inventory",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "采购供应点": {
+          "齿条箱": 0,
+          "错齿箱": 0
+        },
+        "替补供货点": {
+          "齿条箱": 0
+        },
+        "中转仓验收区": {
+          "齿条箱": 0,
+          "错齿箱": 1
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-004",
+      "source_id": "fact_loaded_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 3,
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-005",
+      "source_id": "fact_empty_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-006",
+      "source_id": "fact_accepted_main_shipment_qty",
+      "kind": "fact",
+      "subject": null,
+      "expected": 3,
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-007",
+      "source_id": "fact_replacement_qty",
+      "kind": "fact",
+      "subject": null,
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-008",
+      "source_id": "fact_quarantined_sku",
+      "kind": "fact",
+      "subject": null,
+      "expected": "错齿箱",
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-009",
+      "source_id": "fact_quarantined_qty",
+      "kind": "fact",
+      "subject": null,
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-010",
+      "source_id": "event_01",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 2,
+        "event": "departed",
+        "entity": "regular",
+        "carrier": "A",
+        "location": "采购供应点",
+        "cargo": {
+          "齿条箱": 3,
+          "错齿箱": 1
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-011",
+      "source_id": "event_02",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 8,
+        "event": "arrived",
+        "entity": "regular",
+        "carrier": "A",
+        "location": "中转仓验收区",
+        "cargo": {
+          "齿条箱": 3,
+          "错齿箱": 1
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-012",
+      "source_id": "event_03",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 11,
+        "event": "correct_items_accepted",
+        "entity": "P",
+        "quantity": 3
+      },
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-013",
+      "source_id": "event_04",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 11,
+        "event": "wrong_items_isolated",
+        "entity": "P",
+        "quantity": 1,
+        "sku": "错齿箱"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-014",
+      "source_id": "event_05",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 11,
+        "event": "replacement_requested",
+        "entity": "P",
+        "quantity": 1
+      },
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-015",
+      "source_id": "event_06",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 15,
+        "event": "departed",
+        "entity": "replacement",
+        "carrier": "B",
+        "location": "替补供货点",
+        "cargo": {
+          "齿条箱": 1
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-016",
+      "source_id": "event_07",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 21,
+        "event": "arrived",
+        "entity": "replacement",
+        "carrier": "B",
+        "location": "中转仓验收区",
+        "cargo": {
+          "齿条箱": 1
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-017",
+      "source_id": "event_08",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 21,
+        "event": "replacement_accepted",
+        "entity": "P",
+        "quantity": 1
+      },
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-018",
+      "source_id": "event_09",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 21,
+        "event": "departed",
+        "entity": "customer",
+        "carrier": "T",
+        "location": "中转仓验收区",
+        "cargo": {
+          "齿条箱": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-019",
+      "source_id": "event_10",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 29,
+        "event": "arrived",
+        "entity": "customer",
+        "carrier": "T",
+        "location": "客户收货台",
+        "cargo": {
+          "齿条箱": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-020",
+      "source_id": "event_11",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 29,
+        "event": "order_delivered",
+        "entity": "O",
+        "quantity": 4
+      },
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-021",
+      "source_id": "route_supplier",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "采购供应点",
+        "destination": "中转仓验收区",
+        "distance_m": 24,
+        "speed_mps": 4,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-022",
+      "source_id": "route_replacement",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "替补供货点",
+        "destination": "中转仓验收区",
+        "distance_m": 30,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-023",
+      "source_id": "route_customer",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "中转仓验收区",
+        "destination": "客户收货台",
+        "distance_m": 32,
+        "speed_mps": 4,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-024",
+      "source_id": "trip_regular",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "regular",
+        "route": "supplier",
+        "carrier": "A",
+        "origin": "采购供应点",
+        "destination": "中转仓验收区",
+        "depart_s": 2,
+        "arrive_s": 8,
+        "cargo": {
+          "齿条箱": 3,
+          "错齿箱": 1
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-025",
+      "source_id": "trip_replacement",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "replacement",
+        "route": "replacement",
+        "carrier": "B",
+        "origin": "替补供货点",
+        "destination": "中转仓验收区",
+        "depart_s": 15,
+        "arrive_s": 21,
+        "cargo": {
+          "齿条箱": 1
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-026",
+      "source_id": "trip_customer",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "customer",
+        "route": "customer",
+        "carrier": "T",
+        "origin": "中转仓验收区",
+        "destination": "客户收货台",
+        "depart_s": 21,
+        "arrive_s": 29,
+        "cargo": {
+          "齿条箱": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD05_B-CHECK-027",
+      "source_id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "subject": null,
+      "expected": [
+        {
+          "time_s": 2,
+          "location": "采购供应点",
+          "sku": "齿条箱",
+          "change": -3,
+          "cause": "regular"
+        },
+        {
+          "time_s": 2,
+          "location": "采购供应点",
+          "sku": "错齿箱",
+          "change": -1,
+          "cause": "regular"
+        },
+        {
+          "time_s": 11,
+          "location": "中转仓验收区",
+          "sku": "齿条箱",
+          "change": 3,
+          "cause": "accept"
+        },
+        {
+          "time_s": 11,
+          "location": "中转仓验收区",
+          "sku": "错齿箱",
+          "change": 1,
+          "cause": "hold_for_return"
+        },
+        {
+          "time_s": 15,
+          "location": "替补供货点",
+          "sku": "齿条箱",
+          "change": -1,
+          "cause": "replacement"
+        },
+        {
+          "time_s": 21,
+          "location": "中转仓验收区",
+          "sku": "齿条箱",
+          "change": 1,
+          "cause": "replacement"
+        },
+        {
+          "time_s": 21,
+          "location": "中转仓验收区",
+          "sku": "齿条箱",
+          "change": -4,
+          "cause": "customer"
+        }
+      ],
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "path": "stop_time_s",
+      "expected": 29,
+      "mandatory": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "path": "orders",
+      "expected": {
+        "P": "reconciled",
+        "O": "delivered"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "path": "ending_inventory",
+      "expected": {
+        "采购供应点": {
+          "齿条箱": 0,
+          "错齿箱": 0
+        },
+        "替补供货点": {
+          "齿条箱": 0
+        },
+        "中转仓验收区": {
+          "齿条箱": 0,
+          "错齿箱": 1
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "path": "loaded_trips",
+      "expected": 3,
+      "mandatory": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "path": "empty_trips",
+      "expected": 0,
+      "mandatory": true
+    },
+    {
+      "id": "fact_accepted_main_shipment_qty",
+      "kind": "fact",
+      "path": "accepted_main_shipment_qty",
+      "expected": 3,
+      "mandatory": true
+    },
+    {
+      "id": "fact_replacement_qty",
+      "kind": "fact",
+      "path": "replacement_qty",
+      "expected": 1,
+      "mandatory": true
+    },
+    {
+      "id": "fact_quarantined_sku",
+      "kind": "fact",
+      "path": "quarantined_sku",
+      "expected": "错齿箱",
+      "mandatory": true
+    },
+    {
+      "id": "fact_quarantined_qty",
+      "kind": "fact",
+      "path": "quarantined_qty",
+      "expected": 1,
+      "mandatory": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 2,
+        "event": "departed",
+        "entity": "regular",
+        "carrier": "A",
+        "location": "采购供应点",
+        "cargo": {
+          "齿条箱": 3,
+          "错齿箱": 1
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 8,
+        "event": "arrived",
+        "entity": "regular",
+        "carrier": "A",
+        "location": "中转仓验收区",
+        "cargo": {
+          "齿条箱": 3,
+          "错齿箱": 1
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 11,
+        "event": "correct_items_accepted",
+        "entity": "P",
+        "quantity": 3
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 11,
+        "event": "wrong_items_isolated",
+        "entity": "P",
+        "quantity": 1,
+        "sku": "错齿箱"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 11,
+        "event": "replacement_requested",
+        "entity": "P",
+        "quantity": 1
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 15,
+        "event": "departed",
+        "entity": "replacement",
+        "carrier": "B",
+        "location": "替补供货点",
+        "cargo": {
+          "齿条箱": 1
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_07",
+      "kind": "event",
+      "expected": {
+        "time_s": 21,
+        "event": "arrived",
+        "entity": "replacement",
+        "carrier": "B",
+        "location": "中转仓验收区",
+        "cargo": {
+          "齿条箱": 1
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_08",
+      "kind": "event",
+      "expected": {
+        "time_s": 21,
+        "event": "replacement_accepted",
+        "entity": "P",
+        "quantity": 1
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_09",
+      "kind": "event",
+      "expected": {
+        "time_s": 21,
+        "event": "departed",
+        "entity": "customer",
+        "carrier": "T",
+        "location": "中转仓验收区",
+        "cargo": {
+          "齿条箱": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_10",
+      "kind": "event",
+      "expected": {
+        "time_s": 29,
+        "event": "arrived",
+        "entity": "customer",
+        "carrier": "T",
+        "location": "客户收货台",
+        "cargo": {
+          "齿条箱": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_11",
+      "kind": "event",
+      "expected": {
+        "time_s": 29,
+        "event": "order_delivered",
+        "entity": "O",
+        "quantity": 4
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_supplier",
+      "kind": "route",
+      "path": "supplier",
+      "expected": {
+        "origin": "采购供应点",
+        "destination": "中转仓验收区",
+        "distance_m": 24,
+        "speed_mps": 4,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_replacement",
+      "kind": "route",
+      "path": "replacement",
+      "expected": {
+        "origin": "替补供货点",
+        "destination": "中转仓验收区",
+        "distance_m": 30,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_customer",
+      "kind": "route",
+      "path": "customer",
+      "expected": {
+        "origin": "中转仓验收区",
+        "destination": "客户收货台",
+        "distance_m": 32,
+        "speed_mps": 4,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_regular",
+      "kind": "trip",
+      "expected": {
+        "id": "regular",
+        "route": "supplier",
+        "carrier": "A",
+        "origin": "采购供应点",
+        "destination": "中转仓验收区",
+        "depart_s": 2,
+        "arrive_s": 8,
+        "cargo": {
+          "齿条箱": 3,
+          "错齿箱": 1
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_replacement",
+      "kind": "trip",
+      "expected": {
+        "id": "replacement",
+        "route": "replacement",
+        "carrier": "B",
+        "origin": "替补供货点",
+        "destination": "中转仓验收区",
+        "depart_s": 15,
+        "arrive_s": 21,
+        "cargo": {
+          "齿条箱": 1
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_customer",
+      "kind": "trip",
+      "expected": {
+        "id": "customer",
+        "route": "customer",
+        "carrier": "T",
+        "origin": "中转仓验收区",
+        "destination": "客户收货台",
+        "depart_s": 21,
+        "arrive_s": 29,
+        "cargo": {
+          "齿条箱": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 2,
+          "location": "采购供应点",
+          "sku": "齿条箱",
+          "change": -3,
+          "cause": "regular"
+        },
+        {
+          "time_s": 2,
+          "location": "采购供应点",
+          "sku": "错齿箱",
+          "change": -1,
+          "cause": "regular"
+        },
+        {
+          "time_s": 11,
+          "location": "中转仓验收区",
+          "sku": "齿条箱",
+          "change": 3,
+          "cause": "accept"
+        },
+        {
+          "time_s": 11,
+          "location": "中转仓验收区",
+          "sku": "错齿箱",
+          "change": 1,
+          "cause": "hold_for_return"
+        },
+        {
+          "time_s": 15,
+          "location": "替补供货点",
+          "sku": "齿条箱",
+          "change": -1,
+          "cause": "replacement"
+        },
+        {
+          "time_s": 21,
+          "location": "中转仓验收区",
+          "sku": "齿条箱",
+          "change": 1,
+          "cause": "replacement"
+        },
+        {
+          "time_s": 21,
+          "location": "中转仓验收区",
+          "sku": "齿条箱",
+          "change": -4,
+          "cause": "customer"
+        }
+      ],
+      "mandatory": true
+    }
+  ]
+}

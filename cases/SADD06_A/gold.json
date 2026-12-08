@@ -1,0 +1,869 @@
+{
+  "id": "SADD06_A",
+  "gold": {
+    "assertions": [
+      {
+        "id": "fact_stop_time_s",
+        "kind": "fact",
+        "path": "stop_time_s",
+        "expected": 16,
+        "mandatory": true
+      },
+      {
+        "id": "fact_orders",
+        "kind": "fact",
+        "path": "orders",
+        "expected": {
+          "D": "delivered",
+          "C": "return_credited"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_ending_inventory",
+        "kind": "fact",
+        "path": "ending_inventory",
+        "expected": {
+          "周转包装站": {
+            "装有泵配件的塑料周转箱": 0,
+            "空塑料周转箱": 3
+          },
+          "装配用户点": {
+            "空塑料周转箱": 0,
+            "装有泵配件的塑料周转箱": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_loaded_trips",
+        "kind": "fact",
+        "path": "loaded_trips",
+        "expected": 2,
+        "mandatory": true
+      },
+      {
+        "id": "fact_empty_trips",
+        "kind": "fact",
+        "path": "empty_trips",
+        "expected": 0,
+        "mandatory": true
+      },
+      {
+        "id": "fact_total_packaging_units",
+        "kind": "fact",
+        "path": "total_packaging_units",
+        "expected": 6,
+        "mandatory": true
+      },
+      {
+        "id": "fact_return_packaging_qty",
+        "kind": "fact",
+        "path": "return_packaging_qty",
+        "expected": 2,
+        "mandatory": true
+      },
+      {
+        "id": "fact_product_units_delivered",
+        "kind": "fact",
+        "path": "product_units_delivered",
+        "expected": 3,
+        "mandatory": true
+      },
+      {
+        "id": "event_01",
+        "kind": "event",
+        "expected": {
+          "time_s": 1,
+          "event": "departed",
+          "entity": "outbound_full",
+          "carrier": "T",
+          "location": "周转包装站",
+          "cargo": {
+            "装有泵配件的塑料周转箱": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_02",
+        "kind": "event",
+        "expected": {
+          "time_s": 7,
+          "event": "arrived",
+          "entity": "outbound_full",
+          "carrier": "T",
+          "location": "装配用户点",
+          "cargo": {
+            "装有泵配件的塑料周转箱": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_03",
+        "kind": "event",
+        "expected": {
+          "time_s": 10,
+          "event": "full_containers_accepted",
+          "entity": "D",
+          "quantity": 3
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_04",
+        "kind": "event",
+        "expected": {
+          "time_s": 10,
+          "event": "departed",
+          "entity": "return_empties",
+          "carrier": "T",
+          "location": "装配用户点",
+          "cargo": {
+            "空塑料周转箱": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_05",
+        "kind": "event",
+        "expected": {
+          "time_s": 16,
+          "event": "arrived",
+          "entity": "return_empties",
+          "carrier": "T",
+          "location": "周转包装站",
+          "cargo": {
+            "空塑料周转箱": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_06",
+        "kind": "event",
+        "expected": {
+          "time_s": 16,
+          "event": "empty_pool_credit_posted",
+          "entity": "C",
+          "quantity": 2
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_loop",
+        "kind": "route",
+        "path": "loop",
+        "expected": {
+          "origin": "周转包装站",
+          "destination": "装配用户点",
+          "distance_m": 24,
+          "speed_mps": 4,
+          "geometry": "straight",
+          "duration_s": 6
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_outbound_full",
+        "kind": "trip",
+        "expected": {
+          "id": "outbound_full",
+          "route": "loop",
+          "carrier": "T",
+          "origin": "周转包装站",
+          "destination": "装配用户点",
+          "depart_s": 1,
+          "arrive_s": 7,
+          "cargo": {
+            "装有泵配件的塑料周转箱": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_return_empties",
+        "kind": "trip",
+        "expected": {
+          "id": "return_empties",
+          "route": "loop",
+          "carrier": "T",
+          "origin": "装配用户点",
+          "destination": "周转包装站",
+          "depart_s": 10,
+          "arrive_s": 16,
+          "cargo": {
+            "空塑料周转箱": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "stock_transactions",
+        "kind": "ordered_inventory_ledger",
+        "expected": [
+          {
+            "time_s": 1,
+            "location": "周转包装站",
+            "sku": "装有泵配件的塑料周转箱",
+            "change": -3,
+            "cause": "outbound"
+          },
+          {
+            "time_s": 10,
+            "location": "装配用户点",
+            "sku": "装有泵配件的塑料周转箱",
+            "change": 3,
+            "cause": "deliver_full"
+          },
+          {
+            "time_s": 10,
+            "location": "装配用户点",
+            "sku": "空塑料周转箱",
+            "change": -2,
+            "cause": "take empties"
+          },
+          {
+            "time_s": 16,
+            "location": "周转包装站",
+            "sku": "空塑料周转箱",
+            "change": 2,
+            "cause": "empty packaging return"
+          }
+        ],
+        "mandatory": true
+      }
+    ],
+    "facts": {
+      "stop_time_s": 16,
+      "orders": {
+        "D": "delivered",
+        "C": "return_credited"
+      },
+      "ending_inventory": {
+        "周转包装站": {
+          "装有泵配件的塑料周转箱": 0,
+          "空塑料周转箱": 3
+        },
+        "装配用户点": {
+          "空塑料周转箱": 0,
+          "装有泵配件的塑料周转箱": 3
+        }
+      },
+      "loaded_trips": 2,
+      "empty_trips": 0,
+      "total_packaging_units": 6,
+      "return_packaging_qty": 2,
+      "product_units_delivered": 3
+    },
+    "events": [
+      {
+        "time_s": 1,
+        "event": "departed",
+        "entity": "outbound_full",
+        "carrier": "T",
+        "location": "周转包装站",
+        "cargo": {
+          "装有泵配件的塑料周转箱": 3
+        }
+      },
+      {
+        "time_s": 7,
+        "event": "arrived",
+        "entity": "outbound_full",
+        "carrier": "T",
+        "location": "装配用户点",
+        "cargo": {
+          "装有泵配件的塑料周转箱": 3
+        }
+      },
+      {
+        "time_s": 10,
+        "event": "full_containers_accepted",
+        "entity": "D",
+        "quantity": 3
+      },
+      {
+        "time_s": 10,
+        "event": "departed",
+        "entity": "return_empties",
+        "carrier": "T",
+        "location": "装配用户点",
+        "cargo": {
+          "空塑料周转箱": 2
+        }
+      },
+      {
+        "time_s": 16,
+        "event": "arrived",
+        "entity": "return_empties",
+        "carrier": "T",
+        "location": "周转包装站",
+        "cargo": {
+          "空塑料周转箱": 2
+        }
+      },
+      {
+        "time_s": 16,
+        "event": "empty_pool_credit_posted",
+        "entity": "C",
+        "quantity": 2
+      }
+    ],
+    "trips": [
+      {
+        "id": "outbound_full",
+        "route": "loop",
+        "carrier": "T",
+        "origin": "周转包装站",
+        "destination": "装配用户点",
+        "depart_s": 1,
+        "arrive_s": 7,
+        "cargo": {
+          "装有泵配件的塑料周转箱": 3
+        }
+      },
+      {
+        "id": "return_empties",
+        "route": "loop",
+        "carrier": "T",
+        "origin": "装配用户点",
+        "destination": "周转包装站",
+        "depart_s": 10,
+        "arrive_s": 16,
+        "cargo": {
+          "空塑料周转箱": 2
+        }
+      }
+    ],
+    "inventory_ledger": [
+      {
+        "time_s": 1,
+        "location": "周转包装站",
+        "sku": "装有泵配件的塑料周转箱",
+        "change": -3,
+        "cause": "outbound"
+      },
+      {
+        "time_s": 10,
+        "location": "装配用户点",
+        "sku": "装有泵配件的塑料周转箱",
+        "change": 3,
+        "cause": "deliver_full"
+      },
+      {
+        "time_s": 10,
+        "location": "装配用户点",
+        "sku": "空塑料周转箱",
+        "change": -2,
+        "cause": "take empties"
+      },
+      {
+        "time_s": 16,
+        "location": "周转包装站",
+        "sku": "空塑料周转箱",
+        "change": 2,
+        "cause": "empty packaging return"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "SADD06_A-CHECK-001",
+      "source_id": "fact_stop_time_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 16,
+      "required": true
+    },
+    {
+      "id": "SADD06_A-CHECK-002",
+      "source_id": "fact_orders",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "D": "delivered",
+        "C": "return_credited"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_A-CHECK-003",
+      "source_id": "fact_ending_inventory",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "周转包装站": {
+          "装有泵配件的塑料周转箱": 0,
+          "空塑料周转箱": 3
+        },
+        "装配用户点": {
+          "空塑料周转箱": 0,
+          "装有泵配件的塑料周转箱": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_A-CHECK-004",
+      "source_id": "fact_loaded_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "SADD06_A-CHECK-005",
+      "source_id": "fact_empty_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "SADD06_A-CHECK-006",
+      "source_id": "fact_total_packaging_units",
+      "kind": "fact",
+      "subject": null,
+      "expected": 6,
+      "required": true
+    },
+    {
+      "id": "SADD06_A-CHECK-007",
+      "source_id": "fact_return_packaging_qty",
+      "kind": "fact",
+      "subject": null,
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "SADD06_A-CHECK-008",
+      "source_id": "fact_product_units_delivered",
+      "kind": "fact",
+      "subject": null,
+      "expected": 3,
+      "required": true
+    },
+    {
+      "id": "SADD06_A-CHECK-009",
+      "source_id": "event_01",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 1,
+        "event": "departed",
+        "entity": "outbound_full",
+        "carrier": "T",
+        "location": "周转包装站",
+        "cargo": {
+          "装有泵配件的塑料周转箱": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_A-CHECK-010",
+      "source_id": "event_02",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 7,
+        "event": "arrived",
+        "entity": "outbound_full",
+        "carrier": "T",
+        "location": "装配用户点",
+        "cargo": {
+          "装有泵配件的塑料周转箱": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_A-CHECK-011",
+      "source_id": "event_03",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 10,
+        "event": "full_containers_accepted",
+        "entity": "D",
+        "quantity": 3
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_A-CHECK-012",
+      "source_id": "event_04",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 10,
+        "event": "departed",
+        "entity": "return_empties",
+        "carrier": "T",
+        "location": "装配用户点",
+        "cargo": {
+          "空塑料周转箱": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_A-CHECK-013",
+      "source_id": "event_05",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 16,
+        "event": "arrived",
+        "entity": "return_empties",
+        "carrier": "T",
+        "location": "周转包装站",
+        "cargo": {
+          "空塑料周转箱": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_A-CHECK-014",
+      "source_id": "event_06",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 16,
+        "event": "empty_pool_credit_posted",
+        "entity": "C",
+        "quantity": 2
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_A-CHECK-015",
+      "source_id": "route_loop",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "周转包装站",
+        "destination": "装配用户点",
+        "distance_m": 24,
+        "speed_mps": 4,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_A-CHECK-016",
+      "source_id": "trip_outbound_full",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "outbound_full",
+        "route": "loop",
+        "carrier": "T",
+        "origin": "周转包装站",
+        "destination": "装配用户点",
+        "depart_s": 1,
+        "arrive_s": 7,
+        "cargo": {
+          "装有泵配件的塑料周转箱": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_A-CHECK-017",
+      "source_id": "trip_return_empties",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "return_empties",
+        "route": "loop",
+        "carrier": "T",
+        "origin": "装配用户点",
+        "destination": "周转包装站",
+        "depart_s": 10,
+        "arrive_s": 16,
+        "cargo": {
+          "空塑料周转箱": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_A-CHECK-018",
+      "source_id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "subject": null,
+      "expected": [
+        {
+          "time_s": 1,
+          "location": "周转包装站",
+          "sku": "装有泵配件的塑料周转箱",
+          "change": -3,
+          "cause": "outbound"
+        },
+        {
+          "time_s": 10,
+          "location": "装配用户点",
+          "sku": "装有泵配件的塑料周转箱",
+          "change": 3,
+          "cause": "deliver_full"
+        },
+        {
+          "time_s": 10,
+          "location": "装配用户点",
+          "sku": "空塑料周转箱",
+          "change": -2,
+          "cause": "take empties"
+        },
+        {
+          "time_s": 16,
+          "location": "周转包装站",
+          "sku": "空塑料周转箱",
+          "change": 2,
+          "cause": "empty packaging return"
+        }
+      ],
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "path": "stop_time_s",
+      "expected": 16,
+      "mandatory": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "path": "orders",
+      "expected": {
+        "D": "delivered",
+        "C": "return_credited"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "path": "ending_inventory",
+      "expected": {
+        "周转包装站": {
+          "装有泵配件的塑料周转箱": 0,
+          "空塑料周转箱": 3
+        },
+        "装配用户点": {
+          "空塑料周转箱": 0,
+          "装有泵配件的塑料周转箱": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "path": "loaded_trips",
+      "expected": 2,
+      "mandatory": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "path": "empty_trips",
+      "expected": 0,
+      "mandatory": true
+    },
+    {
+      "id": "fact_total_packaging_units",
+      "kind": "fact",
+      "path": "total_packaging_units",
+      "expected": 6,
+      "mandatory": true
+    },
+    {
+      "id": "fact_return_packaging_qty",
+      "kind": "fact",
+      "path": "return_packaging_qty",
+      "expected": 2,
+      "mandatory": true
+    },
+    {
+      "id": "fact_product_units_delivered",
+      "kind": "fact",
+      "path": "product_units_delivered",
+      "expected": 3,
+      "mandatory": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 1,
+        "event": "departed",
+        "entity": "outbound_full",
+        "carrier": "T",
+        "location": "周转包装站",
+        "cargo": {
+          "装有泵配件的塑料周转箱": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 7,
+        "event": "arrived",
+        "entity": "outbound_full",
+        "carrier": "T",
+        "location": "装配用户点",
+        "cargo": {
+          "装有泵配件的塑料周转箱": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 10,
+        "event": "full_containers_accepted",
+        "entity": "D",
+        "quantity": 3
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 10,
+        "event": "departed",
+        "entity": "return_empties",
+        "carrier": "T",
+        "location": "装配用户点",
+        "cargo": {
+          "空塑料周转箱": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 16,
+        "event": "arrived",
+        "entity": "return_empties",
+        "carrier": "T",
+        "location": "周转包装站",
+        "cargo": {
+          "空塑料周转箱": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 16,
+        "event": "empty_pool_credit_posted",
+        "entity": "C",
+        "quantity": 2
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_loop",
+      "kind": "route",
+      "path": "loop",
+      "expected": {
+        "origin": "周转包装站",
+        "destination": "装配用户点",
+        "distance_m": 24,
+        "speed_mps": 4,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_outbound_full",
+      "kind": "trip",
+      "expected": {
+        "id": "outbound_full",
+        "route": "loop",
+        "carrier": "T",
+        "origin": "周转包装站",
+        "destination": "装配用户点",
+        "depart_s": 1,
+        "arrive_s": 7,
+        "cargo": {
+          "装有泵配件的塑料周转箱": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_return_empties",
+      "kind": "trip",
+      "expected": {
+        "id": "return_empties",
+        "route": "loop",
+        "carrier": "T",
+        "origin": "装配用户点",
+        "destination": "周转包装站",
+        "depart_s": 10,
+        "arrive_s": 16,
+        "cargo": {
+          "空塑料周转箱": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 1,
+          "location": "周转包装站",
+          "sku": "装有泵配件的塑料周转箱",
+          "change": -3,
+          "cause": "outbound"
+        },
+        {
+          "time_s": 10,
+          "location": "装配用户点",
+          "sku": "装有泵配件的塑料周转箱",
+          "change": 3,
+          "cause": "deliver_full"
+        },
+        {
+          "time_s": 10,
+          "location": "装配用户点",
+          "sku": "空塑料周转箱",
+          "change": -2,
+          "cause": "take empties"
+        },
+        {
+          "time_s": 16,
+          "location": "周转包装站",
+          "sku": "空塑料周转箱",
+          "change": 2,
+          "cause": "empty packaging return"
+        }
+      ],
+      "mandatory": true
+    }
+  ]
+}

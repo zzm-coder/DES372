@@ -1,0 +1,260 @@
+{
+  "id": "WNEW07_B",
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "storage_zone_allocated",
+        "subject": "X1",
+        "zone": "R"
+      },
+      {
+        "time_s": 0,
+        "event": "loaded_departure",
+        "subject": "X1",
+        "at": "P"
+      },
+      {
+        "time_s": 4.0,
+        "event": "checkpoint_passed",
+        "subject": "X1",
+        "at": "G"
+      },
+      {
+        "time_s": 14.0,
+        "event": "loaded_arrival",
+        "subject": "X1",
+        "at": "R"
+      },
+      {
+        "time_s": 16.0,
+        "event": "putaway_end",
+        "subject": "X1",
+        "at": "R"
+      }
+    ],
+    "facts": {
+      "allocated_zone": "R",
+      "location": "X1:R",
+      "final_stock": {
+        "R": [
+          "X1"
+        ]
+      },
+      "finish_s": 16.0
+    },
+    "assertions": [
+      {
+        "id": "WNEW07_B-G01",
+        "kind": "selected_zone",
+        "subject": "X1",
+        "expected": "R",
+        "required": true
+      },
+      {
+        "id": "WNEW07_B-G02",
+        "kind": "zone_temperature_c",
+        "subject": "X1",
+        "expected": 2,
+        "required": true
+      },
+      {
+        "id": "WNEW07_B-G03",
+        "kind": "loaded_route_sequence",
+        "subject": "X1",
+        "expected": [
+          {
+            "origin": "P",
+            "destination": "G",
+            "distance_m": 6,
+            "actor_type": "forklift",
+            "speed_m_s": 1.5
+          },
+          {
+            "origin": "G",
+            "destination": "R",
+            "distance_m": 15,
+            "actor_type": "forklift",
+            "speed_m_s": 1.5
+          }
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW07_B-G04",
+        "kind": "event_sequence",
+        "subject": "X1",
+        "expected": [
+          "storage_zone_allocated",
+          "loaded_departure",
+          "checkpoint_passed",
+          "loaded_arrival",
+          "putaway_end"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW07_B-G05",
+        "kind": "final_stock",
+        "subject": "racks",
+        "expected": {
+          "R": [
+            "X1"
+          ]
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW07_B-G06",
+        "kind": "finish_time_s",
+        "subject": "case",
+        "expected": 16.0,
+        "required": true
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "WNEW07_B-CHECK-001",
+      "source_id": "WNEW07_B-G01",
+      "kind": "selected_zone",
+      "subject": "X1",
+      "expected": "R",
+      "required": true
+    },
+    {
+      "id": "WNEW07_B-CHECK-002",
+      "source_id": "WNEW07_B-G02",
+      "kind": "zone_temperature_c",
+      "subject": "X1",
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "WNEW07_B-CHECK-003",
+      "source_id": "WNEW07_B-G03",
+      "kind": "loaded_route_sequence",
+      "subject": "X1",
+      "expected": [
+        {
+          "origin": "P",
+          "destination": "G",
+          "distance_m": 6,
+          "actor_type": "forklift",
+          "speed_m_s": 1.5
+        },
+        {
+          "origin": "G",
+          "destination": "R",
+          "distance_m": 15,
+          "actor_type": "forklift",
+          "speed_m_s": 1.5
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW07_B-CHECK-004",
+      "source_id": "WNEW07_B-G04",
+      "kind": "event_sequence",
+      "subject": "X1",
+      "expected": [
+        "storage_zone_allocated",
+        "loaded_departure",
+        "checkpoint_passed",
+        "loaded_arrival",
+        "putaway_end"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW07_B-CHECK-005",
+      "source_id": "WNEW07_B-G05",
+      "kind": "final_stock",
+      "subject": "racks",
+      "expected": {
+        "R": [
+          "X1"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW07_B-CHECK-006",
+      "source_id": "WNEW07_B-G06",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 16.0,
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "WNEW07_B-G01",
+      "kind": "selected_zone",
+      "subject": "X1",
+      "expected": "R",
+      "required": true
+    },
+    {
+      "id": "WNEW07_B-G02",
+      "kind": "zone_temperature_c",
+      "subject": "X1",
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "WNEW07_B-G03",
+      "kind": "loaded_route_sequence",
+      "subject": "X1",
+      "expected": [
+        {
+          "origin": "P",
+          "destination": "G",
+          "distance_m": 6,
+          "actor_type": "forklift",
+          "speed_m_s": 1.5
+        },
+        {
+          "origin": "G",
+          "destination": "R",
+          "distance_m": 15,
+          "actor_type": "forklift",
+          "speed_m_s": 1.5
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW07_B-G04",
+      "kind": "event_sequence",
+      "subject": "X1",
+      "expected": [
+        "storage_zone_allocated",
+        "loaded_departure",
+        "checkpoint_passed",
+        "loaded_arrival",
+        "putaway_end"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW07_B-G05",
+      "kind": "final_stock",
+      "subject": "racks",
+      "expected": {
+        "R": [
+          "X1"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW07_B-G06",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 16.0,
+      "required": true
+    }
+  ]
+}

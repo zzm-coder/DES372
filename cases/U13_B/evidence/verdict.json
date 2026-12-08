@@ -1,0 +1,34 @@
+{
+  "case_id": "U13_B",
+  "prompt_sha256": "70bf18329c82e5c79b9dc92561fabbaea4cce891bef5c398dbc56c2429a9cae1",
+  "project_sha256": "2dc492d4f210c32b19291eb217e12cf49a76a47e52a044cd3a56cb0cdc980560",
+  "tested_project_sha256": "2dc492d4f210c32b19291eb217e12cf49a76a47e52a044cd3a56cb0cdc980560",
+  "run_id": "unit-a2ac6dcee60944eb87dfb031ca3e2918",
+  "receipt": "unit-a2ac6dcee60944eb87dfb031ca3e2918.zip",
+  "receipt_sha256": "21c09d08e63bce30308d07b5830f422f096532439223f09e992bc34964978b76",
+  "task_id": "d8551f2029f9fe4c4e5a",
+  "finished_utc": "2026-11-27T15:43:06.665155+00:00",
+  "checked": 7,
+  "passed": 7,
+  "status": "passed",
+  "proof_binding": "same_hash_alp",
+  "evidence_sha256": {
+    "native_manifest.json": "10e8dc2616a793be6ffd5b8c18a8014e509d6d3329c9ab837299299f5eb40fa3",
+    "result.json": "0950e60ca7dbd3e39064650f8b0a473a9c4a1014e7e2f9bd204989f0355eb480",
+    "trace.jsonl": "70d0ba195c904fbe21ae530b72b3e2b22b6ea3ba41c4fb84039d9c350815a7b8",
+    "runtime.log": "eec87b49376abde624d75de67126436a7a65aa6ad0ada7bf99f02d4cd3846f3f",
+    "export.log": "712acb6b1903a4b524849c3a3ff270d65faa3aa4bd9ae4154d80566566b005dc"
+  },
+  "gold_verdict": {
+    "id": "U13_B",
+    "level": "basic",
+    "title": "不超配的库存预留",
+    "status": "pass",
+    "facts_passed": 4,
+    "facts_expected": 4,
+    "events_passed": 3,
+    "events_expected": 3,
+    "simulation_time_s": 4.0,
+    "issues": []
+  }
+}

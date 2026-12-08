@@ -1,0 +1,395 @@
+{
+  "case_id": "SADD04_A",
+  "receipt": "unit-29e3a2b20aa449f68a1200eacd5d8d2e.zip",
+  "task_id": "8c4cd2edbd8eb1304241",
+  "finished_utc": "2026-11-27T03:55:12.140310+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 19,
+  "assertions_total": 19,
+  "motions": 2,
+  "simulation_time": 11.0,
+  "checks": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "expected": 11,
+      "observed": 11.0,
+      "passed": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "expected": {
+        "A": "delivered",
+        "B": "delivered"
+      },
+      "observed": {
+        "B": "delivered",
+        "A": "delivered"
+      },
+      "passed": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "expected": {
+        "配送中心": {
+          "工业喷嘴（A票）": 0,
+          "工业喷嘴（B票）": 0
+        }
+      },
+      "observed": {
+        "配送中心": {
+          "工业喷嘴（A票）": 0,
+          "工业喷嘴（B票）": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "id": "fact_visit_order",
+      "kind": "fact",
+      "expected": [
+        "B",
+        "A"
+      ],
+      "observed": [
+        "B",
+        "A"
+      ],
+      "passed": true
+    },
+    {
+      "id": "fact_distinct_vehicles_used",
+      "kind": "fact",
+      "expected": 1,
+      "observed": 1,
+      "passed": true
+    },
+    {
+      "id": "fact_delivered_qty",
+      "kind": "fact",
+      "expected": {
+        "A": 2,
+        "B": 3
+      },
+      "observed": {
+        "B": 3,
+        "A": 2
+      },
+      "passed": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 1,
+        "event": "departed",
+        "entity": "first_stop",
+        "carrier": "T",
+        "location": "配送中心",
+        "cargo": {
+          "工业喷嘴（A票）": 2,
+          "工业喷嘴（B票）": 3
+        }
+      },
+      "observed": {
+        "time_s": 1.0,
+        "event": "departed",
+        "entity": "first_stop",
+        "carrier": "T",
+        "location": "配送中心",
+        "cargo": {
+          "工业喷嘴（A票）": 2,
+          "工业喷嘴（B票）": 3
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 5,
+        "event": "arrived",
+        "entity": "first_stop",
+        "carrier": "T",
+        "location": "网点B",
+        "cargo": {
+          "工业喷嘴（A票）": 2,
+          "工业喷嘴（B票）": 3
+        }
+      },
+      "observed": {
+        "time_s": 5.0,
+        "event": "arrived",
+        "entity": "first_stop",
+        "carrier": "T",
+        "location": "网点B",
+        "cargo": {
+          "工业喷嘴（A票）": 2,
+          "工业喷嘴（B票）": 3
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 7,
+        "event": "order_delivered",
+        "entity": "B",
+        "quantity": 3
+      },
+      "observed": {
+        "time_s": 7.0,
+        "event": "order_delivered",
+        "entity": "B",
+        "quantity": 3
+      },
+      "passed": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 7,
+        "event": "departed",
+        "entity": "second_stop",
+        "carrier": "T",
+        "location": "网点B",
+        "cargo": {
+          "工业喷嘴（A票）": 2
+        }
+      },
+      "observed": {
+        "time_s": 7.0,
+        "event": "departed",
+        "entity": "second_stop",
+        "carrier": "T",
+        "location": "网点B",
+        "cargo": {
+          "工业喷嘴（A票）": 2
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 10,
+        "event": "arrived",
+        "entity": "second_stop",
+        "carrier": "T",
+        "location": "网点A",
+        "cargo": {
+          "工业喷嘴（A票）": 2
+        }
+      },
+      "observed": {
+        "time_s": 10.0,
+        "event": "arrived",
+        "entity": "second_stop",
+        "carrier": "T",
+        "location": "网点A",
+        "cargo": {
+          "工业喷嘴（A票）": 2
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 11,
+        "event": "order_delivered",
+        "entity": "A",
+        "quantity": 2
+      },
+      "observed": {
+        "time_s": 11.0,
+        "event": "order_delivered",
+        "entity": "A",
+        "quantity": 2
+      },
+      "passed": true
+    },
+    {
+      "id": "route_to_b",
+      "kind": "route",
+      "expected": {
+        "origin": "配送中心",
+        "destination": "网点B",
+        "distance_m": 20,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 4
+      },
+      "observed": {
+        "origin": "配送中心",
+        "destination": "网点B",
+        "geometry": "straight",
+        "distance_m": 20.000000000004164,
+        "speed_mps": 5.0,
+        "duration_s": 4.000000000000833
+      },
+      "passed": true
+    },
+    {
+      "id": "route_b_to_a",
+      "kind": "route",
+      "expected": {
+        "origin": "网点B",
+        "destination": "网点A",
+        "distance_m": 15,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 3
+      },
+      "observed": {
+        "origin": "网点B",
+        "destination": "网点A",
+        "geometry": "straight",
+        "distance_m": 14.999999999993241,
+        "speed_mps": 5.0,
+        "duration_s": 2.999999999998648
+      },
+      "passed": true
+    },
+    {
+      "id": "trip_first_stop",
+      "kind": "trip",
+      "expected": {
+        "id": "first_stop",
+        "route": "to_b",
+        "carrier": "T",
+        "origin": "配送中心",
+        "destination": "网点B",
+        "depart_s": 1,
+        "arrive_s": 5,
+        "cargo": {
+          "工业喷嘴（A票）": 2,
+          "工业喷嘴（B票）": 3
+        }
+      },
+      "observed": {
+        "id": "first_stop",
+        "route": "to_b",
+        "carrier": "T",
+        "origin": "配送中心",
+        "destination": "网点B",
+        "depart_s": 1,
+        "arrive_s": 5,
+        "cargo": {
+          "工业喷嘴（A票）": 2,
+          "工业喷嘴（B票）": 3
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "trip_second_stop",
+      "kind": "trip",
+      "expected": {
+        "id": "second_stop",
+        "route": "b_to_a",
+        "carrier": "T",
+        "origin": "网点B",
+        "destination": "网点A",
+        "depart_s": 7,
+        "arrive_s": 10,
+        "cargo": {
+          "工业喷嘴（A票）": 2
+        }
+      },
+      "observed": {
+        "id": "second_stop",
+        "route": "b_to_a",
+        "carrier": "T",
+        "origin": "网点B",
+        "destination": "网点A",
+        "depart_s": 7,
+        "arrive_s": 10,
+        "cargo": {
+          "工业喷嘴（A票）": 2
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 1,
+          "location": "配送中心",
+          "sku": "工业喷嘴（A票）",
+          "change": -2,
+          "cause": "milk_run"
+        },
+        {
+          "time_s": 1,
+          "location": "配送中心",
+          "sku": "工业喷嘴（B票）",
+          "change": -3,
+          "cause": "milk_run"
+        }
+      ],
+      "observed": [
+        {
+          "time_s": 1.0,
+          "location": "配送中心",
+          "sku": "工业喷嘴（A票）",
+          "change": -2,
+          "cause": "milk_run"
+        },
+        {
+          "time_s": 1.0,
+          "location": "配送中心",
+          "sku": "工业喷嘴（B票）",
+          "change": -3,
+          "cause": "milk_run"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "level": "composed",
+  "domain": "S",
+  "attempts": [
+    {
+      "case_id": "SADD04_A",
+      "receipt": "unit-29e3a2b20aa449f68a1200eacd5d8d2e.zip",
+      "task_id": "8c4cd2edbd8eb1304241",
+      "finished_utc": "2026-11-27T03:55:12.140310+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 19,
+      "assertions_total": 19,
+      "motions": 2,
+      "simulation_time": 11.0
+    }
+  ]
+}

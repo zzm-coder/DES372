@@ -1,0 +1,426 @@
+{
+  "id": "WNEW04_C",
+  "parent_id": "WNEW04",
+  "variant_id": "C",
+  "title": "越库直送与关闭月台暂存",
+  "level": "integrated",
+  "primary_domain": "W",
+  "domains": [
+    "W",
+    "H"
+  ],
+  "workflow": "月台暂存与分拨",
+  "mechanisms": [
+    "越库暂存与放行时窗",
+    "车辆回程衔接"
+  ],
+  "prompt": "仓库收货口P有A1和A2两箱，叉车起初在P，作业顺序按箱号。A1去已开放的集货位D1，A2去尚未开放的D2。P到D1是一条14 m双向直巷，P到缓冲位B是10 m直巷，B到D2是16 m直巷。叉车速度2 m/s，每次载一箱，每次装和卸各用4 s。先直送A1，卸下后原路空车回P，随后将A2卸在B暂存。叉车在B等待D2于60 s统一开放，开放后从B再次装起A2，沿B到D2交接，再结束。记录两个箱子的实际送达和A2在B登记的起止时刻。",
+  "inputs": {
+    "items": [
+      "A1",
+      "A2"
+    ],
+    "destinations": {
+      "A1": "D1",
+      "A2": "D2"
+    },
+    "staging_capacity": 1,
+    "staging_node": "B",
+    "forklift_start": "P",
+    "forklift_capacity_items": 1,
+    "load_time_s": 4,
+    "unload_time_s": 4,
+    "D2_open_time_s": 60,
+    "routes": [
+      {
+        "origin": "P",
+        "destination": "D1",
+        "distance_m": 14,
+        "actor_type": "forklift",
+        "speed_m_s": 2,
+        "bidirectional": true
+      },
+      {
+        "origin": "P",
+        "destination": "B",
+        "distance_m": 10,
+        "actor_type": "forklift",
+        "speed_m_s": 2
+      },
+      {
+        "origin": "B",
+        "destination": "D2",
+        "distance_m": 16,
+        "actor_type": "forklift",
+        "speed_m_s": 2
+      }
+    ]
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "load_start",
+        "subject": "A1",
+        "at": "P"
+      },
+      {
+        "time_s": 15.0,
+        "event": "dock_delivered",
+        "subject": "A1",
+        "at": "D1"
+      },
+      {
+        "time_s": 22.0,
+        "event": "empty_return_end",
+        "subject": "FL1",
+        "at": "P"
+      },
+      {
+        "time_s": 22.0,
+        "event": "load_start",
+        "subject": "A2",
+        "at": "P"
+      },
+      {
+        "time_s": 35.0,
+        "event": "storage_start",
+        "subject": "A2",
+        "at": "B"
+      },
+      {
+        "time_s": 60,
+        "event": "dock_open",
+        "subject": "D2"
+      },
+      {
+        "time_s": 60,
+        "event": "storage_end",
+        "subject": "A2",
+        "at": "B"
+      },
+      {
+        "time_s": 60,
+        "event": "load_start",
+        "subject": "A2",
+        "at": "B"
+      },
+      {
+        "time_s": 76.0,
+        "event": "dock_delivered",
+        "subject": "A2",
+        "at": "D2"
+      }
+    ],
+    "facts": {
+      "deliveries": {
+        "A1": "D1",
+        "A2": "D2"
+      },
+      "A2_staging_interval_s": [
+        35.0,
+        60
+      ],
+      "empty_return_count": 1,
+      "finish_s": 76.0
+    },
+    "assertions": [
+      {
+        "id": "WNEW04_C-G01",
+        "kind": "delivery_locations",
+        "subject": "items",
+        "expected": {
+          "A1": "D1",
+          "A2": "D2"
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW04_C-G02",
+        "kind": "loaded_route",
+        "subject": "A1",
+        "expected": {
+          "origin": "P",
+          "destination": "D1",
+          "distance_m": 14,
+          "actor_type": "forklift",
+          "speed_m_s": 2
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW04_C-G03",
+        "kind": "loaded_route_sequence",
+        "subject": "A2",
+        "expected": [
+          {
+            "origin": "P",
+            "destination": "B",
+            "distance_m": 10,
+            "actor_type": "forklift",
+            "speed_m_s": 2
+          },
+          {
+            "origin": "B",
+            "destination": "D2",
+            "distance_m": 16,
+            "actor_type": "forklift",
+            "speed_m_s": 2
+          }
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW04_C-G04",
+        "kind": "storage_interval_s",
+        "subject": "A2:B",
+        "expected": [
+          35.0,
+          60
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW04_C-G05",
+        "kind": "event_time_s",
+        "subject": "D2:dock_open",
+        "expected": 60,
+        "required": true
+      },
+      {
+        "id": "WNEW04_C-G06",
+        "kind": "event_count",
+        "subject": "FL1:empty_return_end",
+        "expected": 1,
+        "required": true
+      },
+      {
+        "id": "WNEW04_C-G07",
+        "kind": "finish_time_s",
+        "subject": "case",
+        "expected": 76.0,
+        "required": true
+      }
+    ]
+  },
+  "assets": [
+    {
+      "role": "forklift",
+      "model": "forklift.dae"
+    },
+    {
+      "role": "material",
+      "model": "box_1_closed.dae"
+    }
+  ],
+  "native_verified": true,
+  "variant_relation": "parametric_same_mechanism",
+  "level_reason": "A2 由叉车送入缓冲位并登记暂存，以 D2 月台开放为放行条件，再经载运交接。金标分别核对路线、暂存和逐件目的地。 断言 WNEW04_C-G01, WNEW04_C-G03, WNEW04_C-G04, WNEW04_C-G05。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG108",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "W4",
+  "source_workflow": "月台暂存与分拨",
+  "primary_mechanism": "越库暂存与放行时窗",
+  "primary_mechanism_id": "WNEW04",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "delivery_locations",
+      "event_count",
+      "event_time_s",
+      "finish_time_s",
+      "loaded_route",
+      "loaded_route_sequence",
+      "storage_interval_s"
+    ],
+    "assertion_count": 7
+  },
+  "domain_reason": "题目主要验收目标属于仓库作业。",
+  "assertions": [
+    {
+      "id": "WNEW04_C-G01",
+      "kind": "delivery_locations",
+      "subject": "items",
+      "expected": {
+        "A1": "D1",
+        "A2": "D2"
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW04_C-G02",
+      "kind": "loaded_route",
+      "subject": "A1",
+      "expected": {
+        "origin": "P",
+        "destination": "D1",
+        "distance_m": 14,
+        "actor_type": "forklift",
+        "speed_m_s": 2
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW04_C-G03",
+      "kind": "loaded_route_sequence",
+      "subject": "A2",
+      "expected": [
+        {
+          "origin": "P",
+          "destination": "B",
+          "distance_m": 10,
+          "actor_type": "forklift",
+          "speed_m_s": 2
+        },
+        {
+          "origin": "B",
+          "destination": "D2",
+          "distance_m": 16,
+          "actor_type": "forklift",
+          "speed_m_s": 2
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW04_C-G04",
+      "kind": "storage_interval_s",
+      "subject": "A2:B",
+      "expected": [
+        35.0,
+        60
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW04_C-G05",
+      "kind": "event_time_s",
+      "subject": "D2:dock_open",
+      "expected": 60,
+      "required": true
+    },
+    {
+      "id": "WNEW04_C-G06",
+      "kind": "event_count",
+      "subject": "FL1:empty_return_end",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "WNEW04_C-G07",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 76.0,
+      "required": true
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "WNEW04_C",
+    "reference_case_id": "WNEW04_C",
+    "demo_alp": "cases/WNEW04_C/WNEW04_C.alp",
+    "demo_sha256": "a72ba0b33a2ae47035698306c94cc91d2f4c2d2153fe957d6505f053aca60a09",
+    "windows_tested_sha256": "a72ba0b33a2ae47035698306c94cc91d2f4c2d2153fe957d6505f053aca60a09",
+    "windows_run_id": "unit-ea32df3269dd4871ab7eefc5a49b64cf",
+    "mandatory_assertions": 7,
+    "passed_assertions": 7,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "WNEW04_C-CHECK-001",
+      "source_id": "WNEW04_C-G01",
+      "kind": "delivery_locations",
+      "subject": "items",
+      "expected": {
+        "A1": "D1",
+        "A2": "D2"
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW04_C-CHECK-002",
+      "source_id": "WNEW04_C-G02",
+      "kind": "loaded_route",
+      "subject": "A1",
+      "expected": {
+        "origin": "P",
+        "destination": "D1",
+        "distance_m": 14,
+        "actor_type": "forklift",
+        "speed_m_s": 2
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW04_C-CHECK-003",
+      "source_id": "WNEW04_C-G03",
+      "kind": "loaded_route_sequence",
+      "subject": "A2",
+      "expected": [
+        {
+          "origin": "P",
+          "destination": "B",
+          "distance_m": 10,
+          "actor_type": "forklift",
+          "speed_m_s": 2
+        },
+        {
+          "origin": "B",
+          "destination": "D2",
+          "distance_m": 16,
+          "actor_type": "forklift",
+          "speed_m_s": 2
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW04_C-CHECK-004",
+      "source_id": "WNEW04_C-G04",
+      "kind": "storage_interval_s",
+      "subject": "A2:B",
+      "expected": [
+        35.0,
+        60
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW04_C-CHECK-005",
+      "source_id": "WNEW04_C-G05",
+      "kind": "event_time_s",
+      "subject": "D2:dock_open",
+      "expected": 60,
+      "required": true
+    },
+    {
+      "id": "WNEW04_C-CHECK-006",
+      "source_id": "WNEW04_C-G06",
+      "kind": "event_count",
+      "subject": "FL1:empty_return_end",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "WNEW04_C-CHECK-007",
+      "source_id": "WNEW04_C-G07",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 76.0,
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "WNEW04_C",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/WNEW04_C/WNEW04_C.alp",
+    "reference_demo_sha256": "a72ba0b33a2ae47035698306c94cc91d2f4c2d2153fe957d6505f053aca60a09",
+    "reference_windows_run_id": "unit-ea32df3269dd4871ab7eefc5a49b64cf",
+    "status": "strict_pass"
+  },
+  "composition_basis": "ordered_workflow"
+}

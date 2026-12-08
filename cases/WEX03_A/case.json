@@ -1,0 +1,292 @@
+{
+  "id": "WEX03_A",
+  "parent_id": "WEX03",
+  "variant_id": "A",
+  "title": "两类空包装分区套叠回库",
+  "level": "integrated",
+  "primary_domain": "W",
+  "domains": [
+    "W",
+    "H"
+  ],
+  "workflow": "月台暂存与分拨",
+  "mechanisms": [
+    "回收包装分类归库与按容量套叠",
+    "分区车辆专送",
+    "每个包装的栈成员身份"
+  ],
+  "prompt": "空包装回库时，收集位D有按序到齐的折叠框f1、f2、f3、f4、f5和周转筐b1、b2、b3。0秒两名工人各用一辆推车同时发走：折叠框全送F，沿12米通道以2米/秒推行；周转筐全送B，沿8米通道以2米/秒推行。每辆车可一趟装齐本类包装。两个回收位起初均空，到达即依各自题列编号顺序套叠，F每栈最多3个，B每栈最多2个，满栈才开下一栈。装车、卸车、套叠不另计时。记录两处到达时间、每栈从底到顶的编号、各处当前已用栈还空几层。",
+  "inputs": {
+    "items": {
+      "F": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5"
+      ],
+      "B": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "capacity_per_stack": {
+      "F": 3,
+      "B": 2
+    },
+    "lengths_m": {
+      "F": 12,
+      "B": 8
+    },
+    "speeds_mps": {
+      "F": 2,
+      "B": 2
+    },
+    "origin": "D",
+    "destinations": [
+      "F",
+      "B"
+    ]
+  },
+  "gold": {
+    "assertions": [
+      {
+        "id": "WEX03_A-A01",
+        "kind": "arrival_s",
+        "expected": {
+          "F": 6,
+          "B": 4
+        }
+      },
+      {
+        "id": "WEX03_A-A02",
+        "kind": "stacks_bottom_to_top",
+        "expected": {
+          "F": [
+            [
+              "f1",
+              "f2",
+              "f3"
+            ],
+            [
+              "f4",
+              "f5"
+            ]
+          ],
+          "B": [
+            [
+              "b1",
+              "b2"
+            ],
+            [
+              "b3"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "WEX03_A-A03",
+        "kind": "stack_count",
+        "expected": {
+          "F": 2,
+          "B": 2
+        }
+      },
+      {
+        "id": "WEX03_A-A04",
+        "kind": "unused_layers_in_open_stacks",
+        "expected": {
+          "F": 1,
+          "B": 1
+        }
+      },
+      {
+        "id": "WEX03_A-A05",
+        "kind": "final_total",
+        "expected": 8
+      }
+    ]
+  },
+  "assets": [
+    "收集位D",
+    "回收位F",
+    "回收位B",
+    "人工推车两辆",
+    "回收包装"
+  ],
+  "variant_relation": "两类末栈均不满",
+  "native_verified": true,
+  "level_reason": "搬运后的目标是记入有编号和容量的分区回收储位，堆栈配置是落位验收字段。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG104",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "W4",
+  "source_workflow": "接收空包装 → 分型分车配送 → 分区依序套叠 → 核对栈与占用",
+  "primary_mechanism": "回收包装分类归库与按容量套叠",
+  "primary_mechanism_id": "WEX03",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "arrival_s",
+      "final_total",
+      "stack_count",
+      "stacks_bottom_to_top",
+      "unused_layers_in_open_stacks"
+    ],
+    "assertion_count": 5
+  },
+  "domain_reason": "题目主要验收目标属于仓库作业。",
+  "assertions": [
+    {
+      "id": "WEX03_A-A01",
+      "kind": "arrival_s",
+      "expected": {
+        "F": 6,
+        "B": 4
+      }
+    },
+    {
+      "id": "WEX03_A-A02",
+      "kind": "stacks_bottom_to_top",
+      "expected": {
+        "F": [
+          [
+            "f1",
+            "f2",
+            "f3"
+          ],
+          [
+            "f4",
+            "f5"
+          ]
+        ],
+        "B": [
+          [
+            "b1",
+            "b2"
+          ],
+          [
+            "b3"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "WEX03_A-A03",
+      "kind": "stack_count",
+      "expected": {
+        "F": 2,
+        "B": 2
+      }
+    },
+    {
+      "id": "WEX03_A-A04",
+      "kind": "unused_layers_in_open_stacks",
+      "expected": {
+        "F": 1,
+        "B": 1
+      }
+    },
+    {
+      "id": "WEX03_A-A05",
+      "kind": "final_total",
+      "expected": 8
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "WEX03_A",
+    "reference_case_id": "WEX03_A",
+    "demo_alp": "cases/WEX03_A/WEX03_A.alp",
+    "demo_sha256": "befc15fe37ccc74d39241cae3ef5ecff1b591ca3902cb255fe47467abb348bdd",
+    "windows_tested_sha256": "befc15fe37ccc74d39241cae3ef5ecff1b591ca3902cb255fe47467abb348bdd",
+    "windows_run_id": "unit-d3926fcb0ffe40d8b4b1f8b81c71adda",
+    "mandatory_assertions": 5,
+    "passed_assertions": 5,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "WEX03_A-CHECK-001",
+      "source_id": "WEX03_A-A01",
+      "kind": "arrival_s",
+      "subject": null,
+      "expected": {
+        "F": 6,
+        "B": 4
+      },
+      "required": true
+    },
+    {
+      "id": "WEX03_A-CHECK-002",
+      "source_id": "WEX03_A-A02",
+      "kind": "stacks_bottom_to_top",
+      "subject": null,
+      "expected": {
+        "F": [
+          [
+            "f1",
+            "f2",
+            "f3"
+          ],
+          [
+            "f4",
+            "f5"
+          ]
+        ],
+        "B": [
+          [
+            "b1",
+            "b2"
+          ],
+          [
+            "b3"
+          ]
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WEX03_A-CHECK-003",
+      "source_id": "WEX03_A-A03",
+      "kind": "stack_count",
+      "subject": null,
+      "expected": {
+        "F": 2,
+        "B": 2
+      },
+      "required": true
+    },
+    {
+      "id": "WEX03_A-CHECK-004",
+      "source_id": "WEX03_A-A04",
+      "kind": "unused_layers_in_open_stacks",
+      "subject": null,
+      "expected": {
+        "F": 1,
+        "B": 1
+      },
+      "required": true
+    },
+    {
+      "id": "WEX03_A-CHECK-005",
+      "source_id": "WEX03_A-A05",
+      "kind": "final_total",
+      "subject": null,
+      "expected": 8,
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "WEX03_A",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/WEX03_A/WEX03_A.alp",
+    "reference_demo_sha256": "befc15fe37ccc74d39241cae3ef5ecff1b591ca3902cb255fe47467abb348bdd",
+    "reference_windows_run_id": "unit-d3926fcb0ffe40d8b4b1f8b81c71adda",
+    "status": "strict_pass"
+  },
+  "composition_basis": "business_state"
+}

@@ -1,0 +1,1013 @@
+{
+  "id": "C17S2_A",
+  "title": "隔离货架由各自专车配送",
+  "parent_id": "C17S2",
+  "variant_id": "A",
+  "variant_type": "原参数变体",
+  "source_suite": "legacy200",
+  "original_level": "组合",
+  "original_difficulty": "中等",
+  "original_split": "author_review_pending_not_frozen",
+  "prior_exposure": false,
+  "historical_or_related_exposure": false,
+  "source_lineage": {
+    "source_id": "BT006",
+    "source_family": "C17",
+    "source_group": "new60",
+    "historically_exposed": false,
+    "physical_rewrite": true,
+    "score_based_filtering": false
+  },
+  "split_group": "SG050",
+  "level": "composed",
+  "level_reason": "题面和金标规定多个可分别验收的工序或移运任务及其衔接。业务验收边界是题设工序与物料逐件到达；按单元组合归类。",
+  "primary_domain": "W",
+  "domains": [
+    "H",
+    "W"
+  ],
+  "domain_reason": "实际货架拣选及在架库存属于验收范围。",
+  "workflow_id": "W2",
+  "workflow": "拣选和出库",
+  "source_workflow": "厂内车辆配送",
+  "journey_or_checkpoints": "轴承周转箱 · 货架拣选(甲专车货架) → 车辆载运(甲专车) / 待检电机 · 货架拣选(乙专车货架) → 车辆载运(乙专车)",
+  "primary_mechanism_id": "C17",
+  "primary_mechanism": "隔离路线与专属车辆",
+  "mechanisms": [
+    "隔离路线与专属车辆",
+    "移动载运",
+    "库存拣选",
+    "2个已标注的物料旅程组"
+  ],
+  "unit_ids": [
+    "U05",
+    "U08"
+  ],
+  "classification_evidence": {
+    "raw_action_chains": [
+      [
+        "rack_pick",
+        "transport"
+      ],
+      [
+        "rack_pick",
+        "transport"
+      ]
+    ],
+    "unit_chains": [
+      [
+        "U08",
+        "U05"
+      ],
+      [
+        "U08",
+        "U05"
+      ]
+    ],
+    "max_chain_units": 2,
+    "max_chain_steps": 2,
+    "journey_groups": 2,
+    "constraints": [
+      "2个已标注的物料旅程组"
+    ],
+    "mandatory_assertions": 18,
+    "predicates": [
+      "completion_once",
+      "functional_inventory",
+      "initial_inventory",
+      "journey_timing_and_transport_distance",
+      "material_transfer_continuity",
+      "ordered_business_journey",
+      "rack_initial_inventory_and_capacity",
+      "relative_placement",
+      "resource_identity_capacity_and_site",
+      "resource_numeric_parameters",
+      "resource_occupancy_and_release",
+      "road_geometry_connectivity"
+    ]
+  },
+  "prompt": "请模拟隔离货架由各自专车配送的离散事件仿真模型。\n\n开始时，甲取货位已有5个轴承周转箱，乙取货位已有4个待检电机。\n\n轴承周转箱共5件依次从甲专车货架取出，然后由甲专车从甲取货位送到甲交付位，车辆自身装载1秒、卸载1秒，在甲交付位完成交付。\n待检电机共4件依次从乙专车货架取出，然后由乙专车从乙取货位送到乙交付位，车辆自身装载1秒、卸载1秒，在乙交付位完成交付。\n\n甲专车共有1台叉车，开始停在甲取货位，行驶速度1.5米/秒，每台每次运1件；乙专车共有1台叉车，开始停在乙取货位，行驶速度1.5米/秒，每台每次运1件；甲专车货架位于甲取货位，容量10件，实际初始库存为5个轴承周转箱，出架动作不另计作业时间；乙专车货架位于乙取货位，容量10件，实际初始库存为4个待检电机，出架动作不另计作业时间。\n\n现场路线如下：从甲取货位向右延伸15米到甲交付位，这一段是双向直路；从乙取货位向右延伸18米到乙交付位，这一段是双向直路；乙取货位在甲取货位下侧12米。\n\n车辆按上述路网行驶，空载接货也使用同一路网。每个归属点有足够停车位容纳所列车辆。\n\n等待区允许排队。车辆卸货后释放并可接下一项属于自己的任务。全部物料各完成一次交付后结束。最后交付后无需再空载返回。",
+  "inputs": null,
+  "gold": {
+    "ordered_journeys": [
+      {
+        "material": "轴承周转箱",
+        "count": 5,
+        "source": "甲取货位",
+        "sink": "甲交付位",
+        "steps": [
+          {
+            "kind": "rack_pick",
+            "rack": "甲专车货架",
+            "location": "甲取货位"
+          },
+          {
+            "kind": "transport",
+            "resource": "甲专车",
+            "origin": "甲取货位",
+            "destination": "甲交付位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 15.0
+          }
+        ]
+      },
+      {
+        "material": "待检电机",
+        "count": 4,
+        "source": "乙取货位",
+        "sink": "乙交付位",
+        "steps": [
+          {
+            "kind": "rack_pick",
+            "rack": "乙专车货架",
+            "location": "乙取货位"
+          },
+          {
+            "kind": "transport",
+            "resource": "乙专车",
+            "origin": "乙取货位",
+            "destination": "乙交付位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 18.0
+          }
+        ]
+      }
+    ],
+    "physical": {
+      "roads_undirected": [
+        {
+          "from": "甲取货位",
+          "to": "甲交付位",
+          "length_m": 15.0,
+          "direction": "向右"
+        },
+        {
+          "from": "乙取货位",
+          "to": "乙交付位",
+          "length_m": 18.0,
+          "direction": "向右"
+        }
+      ],
+      "exclusive_road_list": true,
+      "conveyors": [],
+      "relative_constraints": [
+        {
+          "subject": "乙取货位",
+          "reference": "甲取货位",
+          "direction": "向下",
+          "distance_m": 12
+        }
+      ],
+      "one_valid_layout_m": {
+        "甲取货位": [
+          0.0,
+          0.0
+        ],
+        "甲交付位": [
+          15.0,
+          0.0
+        ],
+        "乙取货位": [
+          0.0,
+          12.0
+        ],
+        "乙交付位": [
+          18.0,
+          12.0
+        ]
+      },
+      "layout_policy": "坐标仅为可行性见证，允许整体平移；保留原文明示方向、距离和连接，不强制坐标原点或画布像素。相对位置不自动生成道路。"
+    },
+    "resources": {
+      "甲专车": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "甲取货位",
+        "speed_mps": 1.5,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "乙专车": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "乙取货位",
+        "speed_mps": 1.5,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      }
+    },
+    "racks": [
+      {
+        "id": "甲专车货架",
+        "capacity": 10,
+        "initial_inventory": {
+          "轴承周转箱": 5
+        },
+        "location": "甲取货位"
+      },
+      {
+        "id": "乙专车货架",
+        "capacity": 10,
+        "initial_inventory": {
+          "待检电机": 4
+        },
+        "location": "乙取货位"
+      }
+    ],
+    "completion": {
+      "created": 9,
+      "completed": 9,
+      "each_item_completed_once": true,
+      "stop_when": "all_requested_items_delivered"
+    },
+    "initial_batches_at_zero": {
+      "轴承周转箱": 5,
+      "待检电机": 4
+    },
+    "full_spatial_gold_required": true,
+    "public_conventions": {
+      "home_capacity": "enough_for_all_declared_vehicles",
+      "rack_pick_additional_time_s": 0,
+      "no_required_final_empty_return": true,
+      "stationary_services_release_immediately": true
+    }
+  },
+  "assertions": [
+    {
+      "id": "C17S2_A-A001",
+      "category": "物料",
+      "predicate": "initial_inventory",
+      "target": "system",
+      "expected": {
+        "轴承周转箱": 5,
+        "待检电机": 4
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S2_A-A002",
+      "category": "物料",
+      "predicate": "completion_once",
+      "target": "system",
+      "expected": {
+        "created": 9,
+        "completed": 9,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_delivery_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S2_A-A003",
+      "category": "流程",
+      "predicate": "functional_inventory",
+      "target": "system",
+      "expected": {
+        "resources": [
+          "乙专车",
+          "甲专车"
+        ],
+        "belts": [],
+        "racks": [
+          "乙专车货架",
+          "甲专车货架"
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_business_component_inventory"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S2_A-A004",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "甲专车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "甲取货位",
+        "speed_mps": 1.5,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S2_A-A005",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "乙专车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "乙取货位",
+        "speed_mps": 1.5,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S2_A-A006",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "甲专车",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 1.5,
+        "cargo_capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S2_A-A007",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "乙专车",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 1.5,
+        "cargo_capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S2_A-A008",
+      "category": "物料",
+      "predicate": "rack_initial_inventory_and_capacity",
+      "target": "甲专车货架",
+      "expected": {
+        "id": "甲专车货架",
+        "capacity": 10,
+        "initial_inventory": {
+          "轴承周转箱": 5
+        },
+        "location": "甲取货位"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state",
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S2_A-A009",
+      "category": "物料",
+      "predicate": "rack_initial_inventory_and_capacity",
+      "target": "乙专车货架",
+      "expected": {
+        "id": "乙专车货架",
+        "capacity": 10,
+        "initial_inventory": {
+          "待检电机": 4
+        },
+        "location": "乙取货位"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state",
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S2_A-A010",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "轴承周转箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "轴承周转箱",
+        "count": 5,
+        "source": "甲取货位",
+        "sink": "甲交付位",
+        "steps": [
+          {
+            "kind": "rack_pick",
+            "rack": "甲专车货架",
+            "location": "甲取货位"
+          },
+          {
+            "kind": "transport",
+            "resource": "甲专车",
+            "origin": "甲取货位",
+            "destination": "甲交付位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 15.0
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S2_A-A011",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "待检电机",
+        "item_ids": null,
+        "journey_index": 1
+      },
+      "expected": {
+        "material": "待检电机",
+        "count": 4,
+        "source": "乙取货位",
+        "sink": "乙交付位",
+        "steps": [
+          {
+            "kind": "rack_pick",
+            "rack": "乙专车货架",
+            "location": "乙取货位"
+          },
+          {
+            "kind": "transport",
+            "resource": "乙专车",
+            "origin": "乙取货位",
+            "destination": "乙交付位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 18.0
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S2_A-A012",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "轴承周转箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 15.0
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S2_A-A013",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "待检电机",
+        "journey_index": 1
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 18.0
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S2_A-A014",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "甲取货位",
+        "甲交付位"
+      ],
+      "expected": {
+        "from": "甲取货位",
+        "to": "甲交付位",
+        "length_m": 15.0,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S2_A-A015",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "乙取货位",
+        "乙交付位"
+      ],
+      "expected": {
+        "from": "乙取货位",
+        "to": "乙交付位",
+        "length_m": 18.0,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S2_A-A016",
+      "category": "物理路径",
+      "predicate": "relative_placement",
+      "target": "named_sites",
+      "expected": {
+        "subject": "乙取货位",
+        "reference": "甲取货位",
+        "direction": "向下",
+        "distance_m": 12
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S2_A-A017",
+      "category": "资源",
+      "predicate": "resource_occupancy_and_release",
+      "target": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C17S2_A-A018",
+      "category": "物理路径",
+      "predicate": "material_transfer_continuity",
+      "target": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "movement_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "C17S2_A",
+    "reference_case_id": "C17S2_A",
+    "demo_alp": "cases/C17S2_A/des_9_39b611.alp",
+    "demo_sha256": "376b59535121fa6ea9fd751eb99bc441b16873ebbf097a96ff81f3f9b72dcf6a",
+    "windows_tested_sha256": "885fa30aa1c3be513c24512b9b53b4bc2f52e36a93890402ee7b5bd10c529bf5",
+    "windows_run_id": "run-1795245192197-b8634d1c-8bc1-43ac-a88d-92e915cdb130",
+    "mandatory_assertions": 18,
+    "passed_assertions": 18,
+    "proof_binding": "same_lineage_instrumented_alp"
+  },
+  "checks": [
+    {
+      "id": "C17S2_A-CHECK-001",
+      "source_id": "C17S2_A-A001",
+      "kind": "initial_inventory",
+      "subject": "system",
+      "expected": {
+        "轴承周转箱": 5,
+        "待检电机": 4
+      },
+      "required": true,
+      "evidence": [
+        "initial_state"
+      ]
+    },
+    {
+      "id": "C17S2_A-CHECK-002",
+      "source_id": "C17S2_A-A002",
+      "kind": "completion_once",
+      "subject": "system",
+      "expected": {
+        "created": 9,
+        "completed": 9,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "required": true,
+      "evidence": [
+        "per_item_delivery_trace"
+      ]
+    },
+    {
+      "id": "C17S2_A-CHECK-003",
+      "source_id": "C17S2_A-A003",
+      "kind": "functional_inventory",
+      "subject": "system",
+      "expected": {
+        "resources": [
+          "乙专车",
+          "甲专车"
+        ],
+        "belts": [],
+        "racks": [
+          "乙专车货架",
+          "甲专车货架"
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "native_business_component_inventory"
+      ]
+    },
+    {
+      "id": "C17S2_A-CHECK-004",
+      "source_id": "C17S2_A-A004",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "甲专车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "甲取货位",
+        "speed_mps": 1.5,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C17S2_A-CHECK-005",
+      "source_id": "C17S2_A-A005",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "乙专车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "乙取货位",
+        "speed_mps": 1.5,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C17S2_A-CHECK-006",
+      "source_id": "C17S2_A-A006",
+      "kind": "resource_numeric_parameters",
+      "subject": "甲专车",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 1.5,
+        "cargo_capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C17S2_A-CHECK-007",
+      "source_id": "C17S2_A-A007",
+      "kind": "resource_numeric_parameters",
+      "subject": "乙专车",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 1.5,
+        "cargo_capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C17S2_A-CHECK-008",
+      "source_id": "C17S2_A-A008",
+      "kind": "rack_initial_inventory_and_capacity",
+      "subject": "甲专车货架",
+      "expected": {
+        "id": "甲专车货架",
+        "capacity": 10,
+        "initial_inventory": {
+          "轴承周转箱": 5
+        },
+        "location": "甲取货位"
+      },
+      "required": true,
+      "evidence": [
+        "initial_state",
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C17S2_A-CHECK-009",
+      "source_id": "C17S2_A-A009",
+      "kind": "rack_initial_inventory_and_capacity",
+      "subject": "乙专车货架",
+      "expected": {
+        "id": "乙专车货架",
+        "capacity": 10,
+        "initial_inventory": {
+          "待检电机": 4
+        },
+        "location": "乙取货位"
+      },
+      "required": true,
+      "evidence": [
+        "initial_state",
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C17S2_A-CHECK-010",
+      "source_id": "C17S2_A-A010",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "轴承周转箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "轴承周转箱",
+        "count": 5,
+        "source": "甲取货位",
+        "sink": "甲交付位",
+        "steps": [
+          {
+            "kind": "rack_pick",
+            "rack": "甲专车货架",
+            "location": "甲取货位"
+          },
+          {
+            "kind": "transport",
+            "resource": "甲专车",
+            "origin": "甲取货位",
+            "destination": "甲交付位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 15.0
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C17S2_A-CHECK-011",
+      "source_id": "C17S2_A-A011",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "待检电机",
+        "item_ids": null,
+        "journey_index": 1
+      },
+      "expected": {
+        "material": "待检电机",
+        "count": 4,
+        "source": "乙取货位",
+        "sink": "乙交付位",
+        "steps": [
+          {
+            "kind": "rack_pick",
+            "rack": "乙专车货架",
+            "location": "乙取货位"
+          },
+          {
+            "kind": "transport",
+            "resource": "乙专车",
+            "origin": "乙取货位",
+            "destination": "乙交付位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 18.0
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C17S2_A-CHECK-012",
+      "source_id": "C17S2_A-A012",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "轴承周转箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 15.0
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C17S2_A-CHECK-013",
+      "source_id": "C17S2_A-A013",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "待检电机",
+        "journey_index": 1
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 18.0
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C17S2_A-CHECK-014",
+      "source_id": "C17S2_A-A014",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "甲取货位",
+        "甲交付位"
+      ],
+      "expected": {
+        "from": "甲取货位",
+        "to": "甲交付位",
+        "length_m": 15.0,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C17S2_A-CHECK-015",
+      "source_id": "C17S2_A-A015",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "乙取货位",
+        "乙交付位"
+      ],
+      "expected": {
+        "from": "乙取货位",
+        "to": "乙交付位",
+        "length_m": 18.0,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C17S2_A-CHECK-016",
+      "source_id": "C17S2_A-A016",
+      "kind": "relative_placement",
+      "subject": "named_sites",
+      "expected": {
+        "subject": "乙取货位",
+        "reference": "甲取货位",
+        "direction": "向下",
+        "distance_m": 12
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C17S2_A-CHECK-017",
+      "source_id": "C17S2_A-A017",
+      "kind": "resource_occupancy_and_release",
+      "subject": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "required": true,
+      "evidence": [
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C17S2_A-CHECK-018",
+      "source_id": "C17S2_A-A018",
+      "kind": "material_transfer_continuity",
+      "subject": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "required": true,
+      "evidence": [
+        "movement_trace"
+      ]
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_lineage_instrumented_alp",
+    "evidence_generation": "inherited_native_200",
+    "reference_case_id": "C17S2_A",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/C17S2_A/des_9_39b611.alp",
+    "reference_demo_sha256": "376b59535121fa6ea9fd751eb99bc441b16873ebbf097a96ff81f3f9b72dcf6a",
+    "reference_windows_run_id": "run-1795245192197-b8634d1c-8bc1-43ac-a88d-92e915cdb130",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

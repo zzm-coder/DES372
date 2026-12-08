@@ -1,0 +1,1363 @@
+{
+  "id": "SNEW03_B",
+  "parent_id": "SNEW03",
+  "variant_id": "B",
+  "variant_relation": "numerical_parameters_and_operational_context",
+  "title": "先发后补的欠交履约",
+  "level": "integrated",
+  "primary_domain": "S",
+  "domains": [
+    "H",
+    "S"
+  ],
+  "workflow": "正向交付与签收",
+  "mechanisms": [
+    "分批交付与欠交关闭",
+    "补货到站",
+    "单车空返再装"
+  ],
+  "prompt": "客户开场订O，共7箱电气柜。配送站现货只有3箱，允许立即分批发货，缺的4箱挂欠交。供货点备齐剩余货物，容量4箱的IN车第14秒发往配送站。配送站唯一的OUT车容量4箱，开场停在站内，先送完现货立即空返，欠货到站且OUT可用后送出余额。供货点至配送站为45米直线通道，行驶速度5米/秒。配送站至客户卸货区为24米直线通道，行驶速度4米/秒，OUT空返沿原路。装卸均不耗时。O足量交付时结束，本班次无其他订单。",
+  "inputs": {
+    "parameters": {
+      "order_qty": 7,
+      "supplier_dispatch_s": 14,
+      "split_allowed": true
+    },
+    "paths": {
+      "inbound": {
+        "origin": "供货点",
+        "destination": "配送站",
+        "distance_m": 45,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 9
+      },
+      "outbound": {
+        "origin": "配送站",
+        "destination": "客户卸货区",
+        "distance_m": 24,
+        "speed_mps": 4,
+        "geometry": "straight",
+        "duration_s": 6
+      }
+    },
+    "carriers": {
+      "IN": {
+        "start": "供货点",
+        "capacity": 4,
+        "asset": "truck.dae"
+      },
+      "OUT": {
+        "start": "配送站",
+        "capacity": 4,
+        "asset": "truck.dae"
+      }
+    },
+    "initial_inventory": {
+      "供货点": {
+        "电气柜": 4
+      },
+      "配送站": {
+        "电气柜": 3
+      }
+    }
+  },
+  "gold": {
+    "assertions": [
+      {
+        "id": "fact_stop_time_s",
+        "kind": "fact",
+        "path": "stop_time_s",
+        "expected": 29,
+        "mandatory": true
+      },
+      {
+        "id": "fact_orders",
+        "kind": "fact",
+        "path": "orders",
+        "expected": {
+          "O": "fulfilled"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_ending_inventory",
+        "kind": "fact",
+        "path": "ending_inventory",
+        "expected": {
+          "供货点": {
+            "电气柜": 0
+          },
+          "配送站": {
+            "电气柜": 0
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_loaded_trips",
+        "kind": "fact",
+        "path": "loaded_trips",
+        "expected": 3,
+        "mandatory": true
+      },
+      {
+        "id": "fact_empty_trips",
+        "kind": "fact",
+        "path": "empty_trips",
+        "expected": 1,
+        "mandatory": true
+      },
+      {
+        "id": "event_01",
+        "kind": "event",
+        "expected": {
+          "time_s": 0,
+          "event": "order_received",
+          "entity": "O",
+          "quantity": 7
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_02",
+        "kind": "event",
+        "expected": {
+          "time_s": 0,
+          "event": "backorder_created",
+          "entity": "O",
+          "quantity": 4
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_03",
+        "kind": "event",
+        "expected": {
+          "time_s": 0,
+          "event": "departed",
+          "entity": "first",
+          "carrier": "OUT",
+          "location": "配送站",
+          "cargo": {
+            "电气柜": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_04",
+        "kind": "event",
+        "expected": {
+          "time_s": 6,
+          "event": "arrived",
+          "entity": "first",
+          "carrier": "OUT",
+          "location": "客户卸货区",
+          "cargo": {
+            "电气柜": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_05",
+        "kind": "event",
+        "expected": {
+          "time_s": 6,
+          "event": "partial_delivery",
+          "entity": "O",
+          "delivered": 3,
+          "outstanding": 4
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_06",
+        "kind": "event",
+        "expected": {
+          "time_s": 6,
+          "event": "departed",
+          "entity": "return",
+          "carrier": "OUT",
+          "location": "客户卸货区",
+          "cargo": {}
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_07",
+        "kind": "event",
+        "expected": {
+          "time_s": 12,
+          "event": "arrived",
+          "entity": "return",
+          "carrier": "OUT",
+          "location": "配送站",
+          "cargo": {}
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_08",
+        "kind": "event",
+        "expected": {
+          "time_s": 14,
+          "event": "departed",
+          "entity": "replenishment",
+          "carrier": "IN",
+          "location": "供货点",
+          "cargo": {
+            "电气柜": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_09",
+        "kind": "event",
+        "expected": {
+          "time_s": 23,
+          "event": "arrived",
+          "entity": "replenishment",
+          "carrier": "IN",
+          "location": "配送站",
+          "cargo": {
+            "电气柜": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_10",
+        "kind": "event",
+        "expected": {
+          "time_s": 23,
+          "event": "departed",
+          "entity": "balance",
+          "carrier": "OUT",
+          "location": "配送站",
+          "cargo": {
+            "电气柜": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_11",
+        "kind": "event",
+        "expected": {
+          "time_s": 29,
+          "event": "arrived",
+          "entity": "balance",
+          "carrier": "OUT",
+          "location": "客户卸货区",
+          "cargo": {
+            "电气柜": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_12",
+        "kind": "event",
+        "expected": {
+          "time_s": 29,
+          "event": "order_closed",
+          "entity": "O",
+          "delivered_total": 7
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_inbound",
+        "kind": "route",
+        "path": "inbound",
+        "expected": {
+          "origin": "供货点",
+          "destination": "配送站",
+          "distance_m": 45,
+          "speed_mps": 5,
+          "geometry": "straight",
+          "duration_s": 9
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_outbound",
+        "kind": "route",
+        "path": "outbound",
+        "expected": {
+          "origin": "配送站",
+          "destination": "客户卸货区",
+          "distance_m": 24,
+          "speed_mps": 4,
+          "geometry": "straight",
+          "duration_s": 6
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_first",
+        "kind": "trip",
+        "expected": {
+          "id": "first",
+          "route": "outbound",
+          "carrier": "OUT",
+          "origin": "配送站",
+          "destination": "客户卸货区",
+          "depart_s": 0,
+          "arrive_s": 6,
+          "cargo": {
+            "电气柜": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_return",
+        "kind": "trip",
+        "expected": {
+          "id": "return",
+          "route": "outbound",
+          "carrier": "OUT",
+          "origin": "客户卸货区",
+          "destination": "配送站",
+          "depart_s": 6,
+          "arrive_s": 12,
+          "cargo": {}
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_replenishment",
+        "kind": "trip",
+        "expected": {
+          "id": "replenishment",
+          "route": "inbound",
+          "carrier": "IN",
+          "origin": "供货点",
+          "destination": "配送站",
+          "depart_s": 14,
+          "arrive_s": 23,
+          "cargo": {
+            "电气柜": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_balance",
+        "kind": "trip",
+        "expected": {
+          "id": "balance",
+          "route": "outbound",
+          "carrier": "OUT",
+          "origin": "配送站",
+          "destination": "客户卸货区",
+          "depart_s": 23,
+          "arrive_s": 29,
+          "cargo": {
+            "电气柜": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "stock_transactions",
+        "kind": "ordered_inventory_ledger",
+        "expected": [
+          {
+            "time_s": 0,
+            "location": "配送站",
+            "sku": "电气柜",
+            "change": -3,
+            "cause": "first"
+          },
+          {
+            "time_s": 14,
+            "location": "供货点",
+            "sku": "电气柜",
+            "change": -4,
+            "cause": "replenishment"
+          },
+          {
+            "time_s": 23,
+            "location": "配送站",
+            "sku": "电气柜",
+            "change": 4,
+            "cause": "replenishment"
+          },
+          {
+            "time_s": 23,
+            "location": "配送站",
+            "sku": "电气柜",
+            "change": -4,
+            "cause": "balance"
+          }
+        ],
+        "mandatory": true
+      }
+    ],
+    "facts": {
+      "stop_time_s": 29,
+      "orders": {
+        "O": "fulfilled"
+      },
+      "ending_inventory": {
+        "供货点": {
+          "电气柜": 0
+        },
+        "配送站": {
+          "电气柜": 0
+        }
+      },
+      "loaded_trips": 3,
+      "empty_trips": 1
+    },
+    "events": [
+      {
+        "time_s": 0,
+        "event": "order_received",
+        "entity": "O",
+        "quantity": 7
+      },
+      {
+        "time_s": 0,
+        "event": "backorder_created",
+        "entity": "O",
+        "quantity": 4
+      },
+      {
+        "time_s": 0,
+        "event": "departed",
+        "entity": "first",
+        "carrier": "OUT",
+        "location": "配送站",
+        "cargo": {
+          "电气柜": 3
+        }
+      },
+      {
+        "time_s": 6,
+        "event": "arrived",
+        "entity": "first",
+        "carrier": "OUT",
+        "location": "客户卸货区",
+        "cargo": {
+          "电气柜": 3
+        }
+      },
+      {
+        "time_s": 6,
+        "event": "partial_delivery",
+        "entity": "O",
+        "delivered": 3,
+        "outstanding": 4
+      },
+      {
+        "time_s": 6,
+        "event": "departed",
+        "entity": "return",
+        "carrier": "OUT",
+        "location": "客户卸货区",
+        "cargo": {}
+      },
+      {
+        "time_s": 12,
+        "event": "arrived",
+        "entity": "return",
+        "carrier": "OUT",
+        "location": "配送站",
+        "cargo": {}
+      },
+      {
+        "time_s": 14,
+        "event": "departed",
+        "entity": "replenishment",
+        "carrier": "IN",
+        "location": "供货点",
+        "cargo": {
+          "电气柜": 4
+        }
+      },
+      {
+        "time_s": 23,
+        "event": "arrived",
+        "entity": "replenishment",
+        "carrier": "IN",
+        "location": "配送站",
+        "cargo": {
+          "电气柜": 4
+        }
+      },
+      {
+        "time_s": 23,
+        "event": "departed",
+        "entity": "balance",
+        "carrier": "OUT",
+        "location": "配送站",
+        "cargo": {
+          "电气柜": 4
+        }
+      },
+      {
+        "time_s": 29,
+        "event": "arrived",
+        "entity": "balance",
+        "carrier": "OUT",
+        "location": "客户卸货区",
+        "cargo": {
+          "电气柜": 4
+        }
+      },
+      {
+        "time_s": 29,
+        "event": "order_closed",
+        "entity": "O",
+        "delivered_total": 7
+      }
+    ],
+    "trips": [
+      {
+        "id": "first",
+        "route": "outbound",
+        "carrier": "OUT",
+        "origin": "配送站",
+        "destination": "客户卸货区",
+        "depart_s": 0,
+        "arrive_s": 6,
+        "cargo": {
+          "电气柜": 3
+        }
+      },
+      {
+        "id": "return",
+        "route": "outbound",
+        "carrier": "OUT",
+        "origin": "客户卸货区",
+        "destination": "配送站",
+        "depart_s": 6,
+        "arrive_s": 12,
+        "cargo": {}
+      },
+      {
+        "id": "replenishment",
+        "route": "inbound",
+        "carrier": "IN",
+        "origin": "供货点",
+        "destination": "配送站",
+        "depart_s": 14,
+        "arrive_s": 23,
+        "cargo": {
+          "电气柜": 4
+        }
+      },
+      {
+        "id": "balance",
+        "route": "outbound",
+        "carrier": "OUT",
+        "origin": "配送站",
+        "destination": "客户卸货区",
+        "depart_s": 23,
+        "arrive_s": 29,
+        "cargo": {
+          "电气柜": 4
+        }
+      }
+    ],
+    "inventory_ledger": [
+      {
+        "time_s": 0,
+        "location": "配送站",
+        "sku": "电气柜",
+        "change": -3,
+        "cause": "first"
+      },
+      {
+        "time_s": 14,
+        "location": "供货点",
+        "sku": "电气柜",
+        "change": -4,
+        "cause": "replenishment"
+      },
+      {
+        "time_s": 23,
+        "location": "配送站",
+        "sku": "电气柜",
+        "change": 4,
+        "cause": "replenishment"
+      },
+      {
+        "time_s": 23,
+        "location": "配送站",
+        "sku": "电气柜",
+        "change": -4,
+        "cause": "balance"
+      }
+    ]
+  },
+  "assets": [
+    "box_1_closed.dae",
+    "truck.dae",
+    "warehouse.dae"
+  ],
+  "asset_library": "out/des_unit_benchmark_20261126/assets/3d",
+  "native_status": "executed",
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "SNEW03_B",
+    "reference_case_id": "SNEW03_B",
+    "demo_alp": "cases/SNEW03_B/SNEW03_B.alp",
+    "demo_sha256": "2f94760df3f6b76eb3824b1937594b4b037ed6c7a778b52d60f2b704e1652984",
+    "windows_tested_sha256": "2f94760df3f6b76eb3824b1937594b4b037ed6c7a778b52d60f2b704e1652984",
+    "windows_run_id": "unit-0fd7fbb57e69483585dc852c5ae19804",
+    "mandatory_assertions": 24,
+    "passed_assertions": 24,
+    "proof_binding": "same_hash_alp"
+  },
+  "level_reason": "补货和两次发运共用同一订单标识，关单和库存作为业务终态。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG084",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "S4",
+  "source_workflow": "补货与网络调拨",
+  "primary_mechanism": "分批交付与欠交关闭",
+  "primary_mechanism_id": "SNEW03",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "event",
+      "fact",
+      "ordered_inventory_ledger",
+      "route",
+      "trip"
+    ],
+    "assertion_count": 24
+  },
+  "domain_reason": "题目主要验收目标属于供应链与履约。",
+  "assertions": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "path": "stop_time_s",
+      "expected": 29,
+      "mandatory": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "path": "orders",
+      "expected": {
+        "O": "fulfilled"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "path": "ending_inventory",
+      "expected": {
+        "供货点": {
+          "电气柜": 0
+        },
+        "配送站": {
+          "电气柜": 0
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "path": "loaded_trips",
+      "expected": 3,
+      "mandatory": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "path": "empty_trips",
+      "expected": 1,
+      "mandatory": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 0,
+        "event": "order_received",
+        "entity": "O",
+        "quantity": 7
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 0,
+        "event": "backorder_created",
+        "entity": "O",
+        "quantity": 4
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 0,
+        "event": "departed",
+        "entity": "first",
+        "carrier": "OUT",
+        "location": "配送站",
+        "cargo": {
+          "电气柜": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 6,
+        "event": "arrived",
+        "entity": "first",
+        "carrier": "OUT",
+        "location": "客户卸货区",
+        "cargo": {
+          "电气柜": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 6,
+        "event": "partial_delivery",
+        "entity": "O",
+        "delivered": 3,
+        "outstanding": 4
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 6,
+        "event": "departed",
+        "entity": "return",
+        "carrier": "OUT",
+        "location": "客户卸货区",
+        "cargo": {}
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_07",
+      "kind": "event",
+      "expected": {
+        "time_s": 12,
+        "event": "arrived",
+        "entity": "return",
+        "carrier": "OUT",
+        "location": "配送站",
+        "cargo": {}
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_08",
+      "kind": "event",
+      "expected": {
+        "time_s": 14,
+        "event": "departed",
+        "entity": "replenishment",
+        "carrier": "IN",
+        "location": "供货点",
+        "cargo": {
+          "电气柜": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_09",
+      "kind": "event",
+      "expected": {
+        "time_s": 23,
+        "event": "arrived",
+        "entity": "replenishment",
+        "carrier": "IN",
+        "location": "配送站",
+        "cargo": {
+          "电气柜": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_10",
+      "kind": "event",
+      "expected": {
+        "time_s": 23,
+        "event": "departed",
+        "entity": "balance",
+        "carrier": "OUT",
+        "location": "配送站",
+        "cargo": {
+          "电气柜": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_11",
+      "kind": "event",
+      "expected": {
+        "time_s": 29,
+        "event": "arrived",
+        "entity": "balance",
+        "carrier": "OUT",
+        "location": "客户卸货区",
+        "cargo": {
+          "电气柜": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_12",
+      "kind": "event",
+      "expected": {
+        "time_s": 29,
+        "event": "order_closed",
+        "entity": "O",
+        "delivered_total": 7
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_inbound",
+      "kind": "route",
+      "path": "inbound",
+      "expected": {
+        "origin": "供货点",
+        "destination": "配送站",
+        "distance_m": 45,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 9
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_outbound",
+      "kind": "route",
+      "path": "outbound",
+      "expected": {
+        "origin": "配送站",
+        "destination": "客户卸货区",
+        "distance_m": 24,
+        "speed_mps": 4,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_first",
+      "kind": "trip",
+      "expected": {
+        "id": "first",
+        "route": "outbound",
+        "carrier": "OUT",
+        "origin": "配送站",
+        "destination": "客户卸货区",
+        "depart_s": 0,
+        "arrive_s": 6,
+        "cargo": {
+          "电气柜": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_return",
+      "kind": "trip",
+      "expected": {
+        "id": "return",
+        "route": "outbound",
+        "carrier": "OUT",
+        "origin": "客户卸货区",
+        "destination": "配送站",
+        "depart_s": 6,
+        "arrive_s": 12,
+        "cargo": {}
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_replenishment",
+      "kind": "trip",
+      "expected": {
+        "id": "replenishment",
+        "route": "inbound",
+        "carrier": "IN",
+        "origin": "供货点",
+        "destination": "配送站",
+        "depart_s": 14,
+        "arrive_s": 23,
+        "cargo": {
+          "电气柜": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_balance",
+      "kind": "trip",
+      "expected": {
+        "id": "balance",
+        "route": "outbound",
+        "carrier": "OUT",
+        "origin": "配送站",
+        "destination": "客户卸货区",
+        "depart_s": 23,
+        "arrive_s": 29,
+        "cargo": {
+          "电气柜": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 0,
+          "location": "配送站",
+          "sku": "电气柜",
+          "change": -3,
+          "cause": "first"
+        },
+        {
+          "time_s": 14,
+          "location": "供货点",
+          "sku": "电气柜",
+          "change": -4,
+          "cause": "replenishment"
+        },
+        {
+          "time_s": 23,
+          "location": "配送站",
+          "sku": "电气柜",
+          "change": 4,
+          "cause": "replenishment"
+        },
+        {
+          "time_s": 23,
+          "location": "配送站",
+          "sku": "电气柜",
+          "change": -4,
+          "cause": "balance"
+        }
+      ],
+      "mandatory": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "SNEW03_B-CHECK-001",
+      "source_id": "fact_stop_time_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 29,
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-002",
+      "source_id": "fact_orders",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "O": "fulfilled"
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-003",
+      "source_id": "fact_ending_inventory",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "供货点": {
+          "电气柜": 0
+        },
+        "配送站": {
+          "电气柜": 0
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-004",
+      "source_id": "fact_loaded_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 3,
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-005",
+      "source_id": "fact_empty_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-006",
+      "source_id": "event_01",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 0,
+        "event": "order_received",
+        "entity": "O",
+        "quantity": 7
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-007",
+      "source_id": "event_02",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 0,
+        "event": "backorder_created",
+        "entity": "O",
+        "quantity": 4
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-008",
+      "source_id": "event_03",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 0,
+        "event": "departed",
+        "entity": "first",
+        "carrier": "OUT",
+        "location": "配送站",
+        "cargo": {
+          "电气柜": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-009",
+      "source_id": "event_04",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 6,
+        "event": "arrived",
+        "entity": "first",
+        "carrier": "OUT",
+        "location": "客户卸货区",
+        "cargo": {
+          "电气柜": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-010",
+      "source_id": "event_05",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 6,
+        "event": "partial_delivery",
+        "entity": "O",
+        "delivered": 3,
+        "outstanding": 4
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-011",
+      "source_id": "event_06",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 6,
+        "event": "departed",
+        "entity": "return",
+        "carrier": "OUT",
+        "location": "客户卸货区",
+        "cargo": {}
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-012",
+      "source_id": "event_07",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 12,
+        "event": "arrived",
+        "entity": "return",
+        "carrier": "OUT",
+        "location": "配送站",
+        "cargo": {}
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-013",
+      "source_id": "event_08",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 14,
+        "event": "departed",
+        "entity": "replenishment",
+        "carrier": "IN",
+        "location": "供货点",
+        "cargo": {
+          "电气柜": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-014",
+      "source_id": "event_09",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 23,
+        "event": "arrived",
+        "entity": "replenishment",
+        "carrier": "IN",
+        "location": "配送站",
+        "cargo": {
+          "电气柜": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-015",
+      "source_id": "event_10",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 23,
+        "event": "departed",
+        "entity": "balance",
+        "carrier": "OUT",
+        "location": "配送站",
+        "cargo": {
+          "电气柜": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-016",
+      "source_id": "event_11",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 29,
+        "event": "arrived",
+        "entity": "balance",
+        "carrier": "OUT",
+        "location": "客户卸货区",
+        "cargo": {
+          "电气柜": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-017",
+      "source_id": "event_12",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 29,
+        "event": "order_closed",
+        "entity": "O",
+        "delivered_total": 7
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-018",
+      "source_id": "route_inbound",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "供货点",
+        "destination": "配送站",
+        "distance_m": 45,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 9
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-019",
+      "source_id": "route_outbound",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "配送站",
+        "destination": "客户卸货区",
+        "distance_m": 24,
+        "speed_mps": 4,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-020",
+      "source_id": "trip_first",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "first",
+        "route": "outbound",
+        "carrier": "OUT",
+        "origin": "配送站",
+        "destination": "客户卸货区",
+        "depart_s": 0,
+        "arrive_s": 6,
+        "cargo": {
+          "电气柜": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-021",
+      "source_id": "trip_return",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "return",
+        "route": "outbound",
+        "carrier": "OUT",
+        "origin": "客户卸货区",
+        "destination": "配送站",
+        "depart_s": 6,
+        "arrive_s": 12,
+        "cargo": {}
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-022",
+      "source_id": "trip_replenishment",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "replenishment",
+        "route": "inbound",
+        "carrier": "IN",
+        "origin": "供货点",
+        "destination": "配送站",
+        "depart_s": 14,
+        "arrive_s": 23,
+        "cargo": {
+          "电气柜": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-023",
+      "source_id": "trip_balance",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "balance",
+        "route": "outbound",
+        "carrier": "OUT",
+        "origin": "配送站",
+        "destination": "客户卸货区",
+        "depart_s": 23,
+        "arrive_s": 29,
+        "cargo": {
+          "电气柜": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW03_B-CHECK-024",
+      "source_id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "subject": null,
+      "expected": [
+        {
+          "time_s": 0,
+          "location": "配送站",
+          "sku": "电气柜",
+          "change": -3,
+          "cause": "first"
+        },
+        {
+          "time_s": 14,
+          "location": "供货点",
+          "sku": "电气柜",
+          "change": -4,
+          "cause": "replenishment"
+        },
+        {
+          "time_s": 23,
+          "location": "配送站",
+          "sku": "电气柜",
+          "change": 4,
+          "cause": "replenishment"
+        },
+        {
+          "time_s": 23,
+          "location": "配送站",
+          "sku": "电气柜",
+          "change": -4,
+          "cause": "balance"
+        }
+      ],
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "SNEW03_B",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/SNEW03_B/SNEW03_B.alp",
+    "reference_demo_sha256": "2f94760df3f6b76eb3824b1937594b4b037ed6c7a778b52d60f2b704e1652984",
+    "reference_windows_run_id": "unit-0fd7fbb57e69483585dc852c5ae19804",
+    "status": "strict_pass"
+  },
+  "composition_basis": "business_state"
+}

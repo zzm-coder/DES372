@@ -1,0 +1,82 @@
+{
+  "id": "U05",
+  "gold": {
+    "events": [
+      {
+        "time_s": 8,
+        "event": "transport_unloaded",
+        "item": "P1"
+      },
+      {
+        "time_s": 22,
+        "event": "transport_unloaded",
+        "item": "P2"
+      }
+    ],
+    "facts": {
+      "delivery_order": [
+        "P1",
+        "P2"
+      ],
+      "final_vehicle_site": "B",
+      "loaded_trips": 2,
+      "empty_trips": 1
+    }
+  },
+  "checks": [
+    {
+      "id": "U05-CHECK-001",
+      "kind": "final_fact",
+      "subject": "delivery_order",
+      "expected": [
+        "P1",
+        "P2"
+      ],
+      "required": true
+    },
+    {
+      "id": "U05-CHECK-002",
+      "kind": "final_fact",
+      "subject": "final_vehicle_site",
+      "expected": "B",
+      "required": true
+    },
+    {
+      "id": "U05-CHECK-003",
+      "kind": "final_fact",
+      "subject": "loaded_trips",
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "U05-CHECK-004",
+      "kind": "final_fact",
+      "subject": "empty_trips",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "U05-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "P1",
+      "expected": {
+        "time_s": 8,
+        "event": "transport_unloaded",
+        "item": "P1"
+      },
+      "required": true
+    },
+    {
+      "id": "U05-CHECK-006",
+      "kind": "event_checkpoint",
+      "subject": "P2",
+      "expected": {
+        "time_s": 22,
+        "event": "transport_unloaded",
+        "item": "P2"
+      },
+      "required": true
+    }
+  ],
+  "assertions": null
+}

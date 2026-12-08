@@ -1,0 +1,457 @@
+{
+  "case_id": "SADD01_C",
+  "receipt": "unit-277c2da50bb74f2ba5e90c47298ad86b.zip",
+  "task_id": "86b60973473822a4a651",
+  "finished_utc": "2026-11-27T03:49:14.621435+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 21,
+  "assertions_total": 21,
+  "motions": 2,
+  "simulation_time": 21.0,
+  "checks": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "expected": 21,
+      "observed": 21.0,
+      "passed": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "expected": {
+        "A": "received",
+        "B": "received"
+      },
+      "observed": {
+        "A": "received",
+        "B": "received"
+      },
+      "passed": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "expected": {
+        "供货点A": {
+          "A批铜管": 0
+        },
+        "供货点B": {
+          "B批铜管": 0
+        },
+        "共享月台门区": {
+          "A批铜管": 3,
+          "B批铜管": 5
+        }
+      },
+      "observed": {
+        "供货点A": {
+          "A批铜管": 0
+        },
+        "供货点B": {
+          "B批铜管": 0
+        },
+        "共享月台门区": {
+          "A批铜管": 3,
+          "B批铜管": 5
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "id": "fact_dock_service_order",
+      "kind": "fact",
+      "expected": [
+        "A",
+        "B"
+      ],
+      "observed": [
+        "A",
+        "B"
+      ],
+      "passed": true
+    },
+    {
+      "id": "fact_dock_capacity",
+      "kind": "fact",
+      "expected": 1,
+      "observed": 1,
+      "passed": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 1,
+        "event": "departed",
+        "entity": "b_in",
+        "carrier": "B",
+        "location": "供货点B",
+        "cargo": {
+          "B批铜管": 5
+        }
+      },
+      "observed": {
+        "time_s": 1.0,
+        "event": "departed",
+        "entity": "b_in",
+        "carrier": "B",
+        "location": "供货点B",
+        "cargo": {
+          "B批铜管": 5
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 4,
+        "event": "departed",
+        "entity": "a_in",
+        "carrier": "A",
+        "location": "供货点A",
+        "cargo": {
+          "A批铜管": 3
+        }
+      },
+      "observed": {
+        "time_s": 4.0,
+        "event": "departed",
+        "entity": "a_in",
+        "carrier": "A",
+        "location": "供货点A",
+        "cargo": {
+          "A批铜管": 3
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 5,
+        "event": "arrived",
+        "entity": "b_in",
+        "carrier": "B",
+        "location": "共享月台门区",
+        "cargo": {
+          "B批铜管": 5
+        }
+      },
+      "observed": {
+        "time_s": 5.0,
+        "event": "arrived",
+        "entity": "b_in",
+        "carrier": "B",
+        "location": "共享月台门区",
+        "cargo": {
+          "B批铜管": 5
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 5,
+        "event": "dock_wait_started",
+        "entity": "B"
+      },
+      "observed": {
+        "time_s": 5.0,
+        "event": "dock_wait_started",
+        "entity": "B"
+      },
+      "passed": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 11,
+        "event": "arrived",
+        "entity": "a_in",
+        "carrier": "A",
+        "location": "共享月台门区",
+        "cargo": {
+          "A批铜管": 3
+        }
+      },
+      "observed": {
+        "time_s": 11.0,
+        "event": "arrived",
+        "entity": "a_in",
+        "carrier": "A",
+        "location": "共享月台门区",
+        "cargo": {
+          "A批铜管": 3
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 11,
+        "event": "dock_service_started",
+        "entity": "A"
+      },
+      "observed": {
+        "time_s": 11.0,
+        "event": "dock_service_started",
+        "entity": "A"
+      },
+      "passed": true
+    },
+    {
+      "id": "event_07",
+      "kind": "event",
+      "expected": {
+        "time_s": 16,
+        "event": "dock_service_finished",
+        "entity": "A"
+      },
+      "observed": {
+        "time_s": 16.0,
+        "event": "dock_service_finished",
+        "entity": "A"
+      },
+      "passed": true
+    },
+    {
+      "id": "event_08",
+      "kind": "event",
+      "expected": {
+        "time_s": 16,
+        "event": "dock_service_started",
+        "entity": "B"
+      },
+      "observed": {
+        "time_s": 16.0,
+        "event": "dock_service_started",
+        "entity": "B"
+      },
+      "passed": true
+    },
+    {
+      "id": "event_09",
+      "kind": "event",
+      "expected": {
+        "time_s": 21,
+        "event": "dock_service_finished",
+        "entity": "B"
+      },
+      "observed": {
+        "time_s": 21.0,
+        "event": "dock_service_finished",
+        "entity": "B"
+      },
+      "passed": true
+    },
+    {
+      "id": "route_a",
+      "kind": "route",
+      "expected": {
+        "origin": "供货点A",
+        "destination": "共享月台门区",
+        "distance_m": 42,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 7
+      },
+      "observed": {
+        "origin": "供货点A",
+        "destination": "共享月台门区",
+        "geometry": "straight",
+        "distance_m": 42.00000000000147,
+        "speed_mps": 6.0,
+        "duration_s": 7.000000000000245
+      },
+      "passed": true
+    },
+    {
+      "id": "route_b",
+      "kind": "route",
+      "expected": {
+        "origin": "供货点B",
+        "destination": "共享月台门区",
+        "distance_m": 24,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 4
+      },
+      "observed": {
+        "origin": "供货点B",
+        "destination": "共享月台门区",
+        "geometry": "straight",
+        "distance_m": 23.9999999999991,
+        "speed_mps": 6.0,
+        "duration_s": 3.9999999999998503
+      },
+      "passed": true
+    },
+    {
+      "id": "trip_b_in",
+      "kind": "trip",
+      "expected": {
+        "id": "b_in",
+        "route": "b",
+        "carrier": "B",
+        "origin": "供货点B",
+        "destination": "共享月台门区",
+        "depart_s": 1,
+        "arrive_s": 5,
+        "cargo": {
+          "B批铜管": 5
+        }
+      },
+      "observed": {
+        "id": "b_in",
+        "route": "b",
+        "carrier": "B",
+        "origin": "供货点B",
+        "destination": "共享月台门区",
+        "depart_s": 1,
+        "arrive_s": 5,
+        "cargo": {
+          "B批铜管": 5
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "trip_a_in",
+      "kind": "trip",
+      "expected": {
+        "id": "a_in",
+        "route": "a",
+        "carrier": "A",
+        "origin": "供货点A",
+        "destination": "共享月台门区",
+        "depart_s": 4,
+        "arrive_s": 11,
+        "cargo": {
+          "A批铜管": 3
+        }
+      },
+      "observed": {
+        "id": "a_in",
+        "route": "a",
+        "carrier": "A",
+        "origin": "供货点A",
+        "destination": "共享月台门区",
+        "depart_s": 4,
+        "arrive_s": 11,
+        "cargo": {
+          "A批铜管": 3
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 1,
+          "location": "供货点B",
+          "sku": "B批铜管",
+          "change": -5,
+          "cause": "b_in"
+        },
+        {
+          "time_s": 4,
+          "location": "供货点A",
+          "sku": "A批铜管",
+          "change": -3,
+          "cause": "a_in"
+        },
+        {
+          "time_s": 16,
+          "location": "共享月台门区",
+          "sku": "A批铜管",
+          "change": 3,
+          "cause": "unload_a"
+        },
+        {
+          "time_s": 21,
+          "location": "共享月台门区",
+          "sku": "B批铜管",
+          "change": 5,
+          "cause": "unload_b"
+        }
+      ],
+      "observed": [
+        {
+          "time_s": 1.0,
+          "location": "供货点B",
+          "sku": "B批铜管",
+          "change": -5,
+          "cause": "b_in"
+        },
+        {
+          "time_s": 4.0,
+          "location": "供货点A",
+          "sku": "A批铜管",
+          "change": -3,
+          "cause": "a_in"
+        },
+        {
+          "time_s": 16.0,
+          "location": "共享月台门区",
+          "sku": "A批铜管",
+          "change": 3,
+          "cause": "unload_a"
+        },
+        {
+          "time_s": 21.0,
+          "location": "共享月台门区",
+          "sku": "B批铜管",
+          "change": 5,
+          "cause": "unload_b"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "level": "composed",
+  "domain": "S",
+  "attempts": [
+    {
+      "case_id": "SADD01_C",
+      "receipt": "unit-277c2da50bb74f2ba5e90c47298ad86b.zip",
+      "task_id": "86b60973473822a4a651",
+      "finished_utc": "2026-11-27T03:49:14.621435+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 21,
+      "assertions_total": 21,
+      "motions": 2,
+      "simulation_time": 21.0
+    }
+  ]
+}

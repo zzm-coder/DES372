@@ -1,0 +1,313 @@
+{
+  "id": "WNEW04_B",
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "load_start",
+        "subject": "A1",
+        "at": "P"
+      },
+      {
+        "time_s": 14.0,
+        "event": "dock_delivered",
+        "subject": "A1",
+        "at": "D1"
+      },
+      {
+        "time_s": 22.0,
+        "event": "empty_return_end",
+        "subject": "FL1",
+        "at": "P"
+      },
+      {
+        "time_s": 22.0,
+        "event": "load_start",
+        "subject": "A2",
+        "at": "P"
+      },
+      {
+        "time_s": 34.0,
+        "event": "storage_start",
+        "subject": "A2",
+        "at": "B"
+      },
+      {
+        "time_s": 52,
+        "event": "dock_open",
+        "subject": "D2"
+      },
+      {
+        "time_s": 52,
+        "event": "storage_end",
+        "subject": "A2",
+        "at": "B"
+      },
+      {
+        "time_s": 52,
+        "event": "load_start",
+        "subject": "A2",
+        "at": "B"
+      },
+      {
+        "time_s": 64.66666666666667,
+        "event": "dock_delivered",
+        "subject": "A2",
+        "at": "D2"
+      }
+    ],
+    "facts": {
+      "deliveries": {
+        "A1": "D1",
+        "A2": "D2"
+      },
+      "A2_staging_interval_s": [
+        34.0,
+        52
+      ],
+      "empty_return_count": 1,
+      "finish_s": 64.66666666666667
+    },
+    "assertions": [
+      {
+        "id": "WNEW04_B-G01",
+        "kind": "delivery_locations",
+        "subject": "items",
+        "expected": {
+          "A1": "D1",
+          "A2": "D2"
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW04_B-G02",
+        "kind": "loaded_route",
+        "subject": "A1",
+        "expected": {
+          "origin": "P",
+          "destination": "D1",
+          "distance_m": 12,
+          "actor_type": "forklift",
+          "speed_m_s": 1.5
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW04_B-G03",
+        "kind": "loaded_route_sequence",
+        "subject": "A2",
+        "expected": [
+          {
+            "origin": "P",
+            "destination": "B",
+            "distance_m": 9,
+            "actor_type": "forklift",
+            "speed_m_s": 1.5
+          },
+          {
+            "origin": "B",
+            "destination": "D2",
+            "distance_m": 10,
+            "actor_type": "forklift",
+            "speed_m_s": 1.5
+          }
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW04_B-G04",
+        "kind": "storage_interval_s",
+        "subject": "A2:B",
+        "expected": [
+          34.0,
+          52
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW04_B-G05",
+        "kind": "event_time_s",
+        "subject": "D2:dock_open",
+        "expected": 52,
+        "required": true
+      },
+      {
+        "id": "WNEW04_B-G06",
+        "kind": "event_count",
+        "subject": "FL1:empty_return_end",
+        "expected": 1,
+        "required": true
+      },
+      {
+        "id": "WNEW04_B-G07",
+        "kind": "finish_time_s",
+        "subject": "case",
+        "expected": 64.66666666666667,
+        "required": true
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "WNEW04_B-CHECK-001",
+      "source_id": "WNEW04_B-G01",
+      "kind": "delivery_locations",
+      "subject": "items",
+      "expected": {
+        "A1": "D1",
+        "A2": "D2"
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW04_B-CHECK-002",
+      "source_id": "WNEW04_B-G02",
+      "kind": "loaded_route",
+      "subject": "A1",
+      "expected": {
+        "origin": "P",
+        "destination": "D1",
+        "distance_m": 12,
+        "actor_type": "forklift",
+        "speed_m_s": 1.5
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW04_B-CHECK-003",
+      "source_id": "WNEW04_B-G03",
+      "kind": "loaded_route_sequence",
+      "subject": "A2",
+      "expected": [
+        {
+          "origin": "P",
+          "destination": "B",
+          "distance_m": 9,
+          "actor_type": "forklift",
+          "speed_m_s": 1.5
+        },
+        {
+          "origin": "B",
+          "destination": "D2",
+          "distance_m": 10,
+          "actor_type": "forklift",
+          "speed_m_s": 1.5
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW04_B-CHECK-004",
+      "source_id": "WNEW04_B-G04",
+      "kind": "storage_interval_s",
+      "subject": "A2:B",
+      "expected": [
+        34.0,
+        52
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW04_B-CHECK-005",
+      "source_id": "WNEW04_B-G05",
+      "kind": "event_time_s",
+      "subject": "D2:dock_open",
+      "expected": 52,
+      "required": true
+    },
+    {
+      "id": "WNEW04_B-CHECK-006",
+      "source_id": "WNEW04_B-G06",
+      "kind": "event_count",
+      "subject": "FL1:empty_return_end",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "WNEW04_B-CHECK-007",
+      "source_id": "WNEW04_B-G07",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 64.66666666666667,
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "WNEW04_B-G01",
+      "kind": "delivery_locations",
+      "subject": "items",
+      "expected": {
+        "A1": "D1",
+        "A2": "D2"
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW04_B-G02",
+      "kind": "loaded_route",
+      "subject": "A1",
+      "expected": {
+        "origin": "P",
+        "destination": "D1",
+        "distance_m": 12,
+        "actor_type": "forklift",
+        "speed_m_s": 1.5
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW04_B-G03",
+      "kind": "loaded_route_sequence",
+      "subject": "A2",
+      "expected": [
+        {
+          "origin": "P",
+          "destination": "B",
+          "distance_m": 9,
+          "actor_type": "forklift",
+          "speed_m_s": 1.5
+        },
+        {
+          "origin": "B",
+          "destination": "D2",
+          "distance_m": 10,
+          "actor_type": "forklift",
+          "speed_m_s": 1.5
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW04_B-G04",
+      "kind": "storage_interval_s",
+      "subject": "A2:B",
+      "expected": [
+        34.0,
+        52
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW04_B-G05",
+      "kind": "event_time_s",
+      "subject": "D2:dock_open",
+      "expected": 52,
+      "required": true
+    },
+    {
+      "id": "WNEW04_B-G06",
+      "kind": "event_count",
+      "subject": "FL1:empty_return_end",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "WNEW04_B-G07",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 64.66666666666667,
+      "required": true
+    }
+  ]
+}

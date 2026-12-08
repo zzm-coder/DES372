@@ -1,0 +1,258 @@
+{
+  "id": "SEX02_A",
+  "parent_id": "SEX02",
+  "variant_id": "A",
+  "title": "装车封签与客户改址",
+  "level": "integrated",
+  "primary_domain": "S",
+  "domains": [
+    "H",
+    "S"
+  ],
+  "workflow": "发运计划与运输资源",
+  "mechanisms": [
+    "按实物封签状态改址",
+    "多次修订的目的地生效顺序",
+    "实际交付点与订单一致性"
+  ],
+  "prompt": "订单O7原定送往E，3箱部件和货车已在发货台D。第0秒起依次装车，每箱2秒，最后一箱装完立即封签并发车。客户可能多次请求改址：M1于第3秒请求改往W，M2于第8秒请求改往E。尚未封签时受理更改，后受理的地址取代先前地址；已封签的车继续走生效地址，同一秒先封签再处理请求。D至E、W、N的可行路径均为独立直路，长度依次为9、15、12米，车速3米/秒，抵达即签收。请核对每次改单的受理结果、实际运送路线、签收地和时间。",
+  "inputs": {
+    "order": "O7",
+    "origin": "D",
+    "initial_destination": "E",
+    "quantity": 3,
+    "load_start_s": 0,
+    "load_per_box_s": 2,
+    "changes": [
+      {
+        "id": "M1",
+        "t_s": 3,
+        "destination": "W"
+      },
+      {
+        "id": "M2",
+        "t_s": 8,
+        "destination": "E"
+      }
+    ],
+    "road_m": {
+      "E": 9,
+      "W": 15,
+      "N": 12
+    },
+    "speed_mps": 3,
+    "same_time_order": [
+      "seal",
+      "change"
+    ]
+  },
+  "gold": {
+    "assertions": [
+      {
+        "id": "SEX02_A-A01",
+        "kind": "seal_and_depart_s",
+        "expected": 6
+      },
+      {
+        "id": "SEX02_A-A02",
+        "kind": "accepted_changes",
+        "expected": [
+          "M1"
+        ]
+      },
+      {
+        "id": "SEX02_A-A03",
+        "kind": "refused_changes",
+        "expected": [
+          "M2"
+        ]
+      },
+      {
+        "id": "SEX02_A-A04",
+        "kind": "effective_destination",
+        "expected": "W"
+      },
+      {
+        "id": "SEX02_A-A05",
+        "kind": "loaded_route",
+        "expected": [
+          "D",
+          "W"
+        ]
+      },
+      {
+        "id": "SEX02_A-A06",
+        "kind": "signed_s",
+        "expected": 11
+      },
+      {
+        "id": "SEX02_A-A07",
+        "kind": "delivered_qty",
+        "expected": 3
+      }
+    ]
+  },
+  "assets": [
+    "发货台D",
+    "收件点E/W/N",
+    "货车",
+    "封签",
+    "改单台账"
+  ],
+  "variant_relation": "封签前改址、途中再改被拒",
+  "native_verified": true,
+  "level_reason": "订单控制决定实际运输和签收地点；签收时刻与交付数量有单独断言。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG080",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "S2",
+  "source_workflow": "受理原订单 → 逐箱装车 → 按封签状态处理改址 → 运至生效收件点签收",
+  "primary_mechanism": "按实物封签状态改址",
+  "primary_mechanism_id": "SEX02",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "accepted_changes",
+      "delivered_qty",
+      "effective_destination",
+      "loaded_route",
+      "refused_changes",
+      "seal_and_depart_s",
+      "signed_s"
+    ],
+    "assertion_count": 7
+  },
+  "domain_reason": "题目主要验收目标属于供应链与履约。",
+  "assertions": [
+    {
+      "id": "SEX02_A-A01",
+      "kind": "seal_and_depart_s",
+      "expected": 6
+    },
+    {
+      "id": "SEX02_A-A02",
+      "kind": "accepted_changes",
+      "expected": [
+        "M1"
+      ]
+    },
+    {
+      "id": "SEX02_A-A03",
+      "kind": "refused_changes",
+      "expected": [
+        "M2"
+      ]
+    },
+    {
+      "id": "SEX02_A-A04",
+      "kind": "effective_destination",
+      "expected": "W"
+    },
+    {
+      "id": "SEX02_A-A05",
+      "kind": "loaded_route",
+      "expected": [
+        "D",
+        "W"
+      ]
+    },
+    {
+      "id": "SEX02_A-A06",
+      "kind": "signed_s",
+      "expected": 11
+    },
+    {
+      "id": "SEX02_A-A07",
+      "kind": "delivered_qty",
+      "expected": 3
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "SEX02_A",
+    "reference_case_id": "SEX02_A",
+    "demo_alp": "cases/SEX02_A/SEX02_A.alp",
+    "demo_sha256": "4a150913cfd6a6866e0d2e7d9ade6a7f4f1827f5204aac802c4fd15c65a6abd0",
+    "windows_tested_sha256": "4a150913cfd6a6866e0d2e7d9ade6a7f4f1827f5204aac802c4fd15c65a6abd0",
+    "windows_run_id": "unit-7a96f4502bb54d248c84c741f22fc280",
+    "mandatory_assertions": 7,
+    "passed_assertions": 7,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "SEX02_A-CHECK-001",
+      "source_id": "SEX02_A-A01",
+      "kind": "seal_and_depart_s",
+      "subject": null,
+      "expected": 6,
+      "required": true
+    },
+    {
+      "id": "SEX02_A-CHECK-002",
+      "source_id": "SEX02_A-A02",
+      "kind": "accepted_changes",
+      "subject": null,
+      "expected": [
+        "M1"
+      ],
+      "required": true
+    },
+    {
+      "id": "SEX02_A-CHECK-003",
+      "source_id": "SEX02_A-A03",
+      "kind": "refused_changes",
+      "subject": null,
+      "expected": [
+        "M2"
+      ],
+      "required": true
+    },
+    {
+      "id": "SEX02_A-CHECK-004",
+      "source_id": "SEX02_A-A04",
+      "kind": "effective_destination",
+      "subject": null,
+      "expected": "W",
+      "required": true
+    },
+    {
+      "id": "SEX02_A-CHECK-005",
+      "source_id": "SEX02_A-A05",
+      "kind": "loaded_route",
+      "subject": null,
+      "expected": [
+        "D",
+        "W"
+      ],
+      "required": true
+    },
+    {
+      "id": "SEX02_A-CHECK-006",
+      "source_id": "SEX02_A-A06",
+      "kind": "signed_s",
+      "subject": null,
+      "expected": 11,
+      "required": true
+    },
+    {
+      "id": "SEX02_A-CHECK-007",
+      "source_id": "SEX02_A-A07",
+      "kind": "delivered_qty",
+      "subject": null,
+      "expected": 3,
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "SEX02_A",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/SEX02_A/SEX02_A.alp",
+    "reference_demo_sha256": "4a150913cfd6a6866e0d2e7d9ade6a7f4f1827f5204aac802c4fd15c65a6abd0",
+    "reference_windows_run_id": "unit-7a96f4502bb54d248c84c741f22fc280",
+    "status": "strict_pass"
+  },
+  "composition_basis": "business_state"
+}

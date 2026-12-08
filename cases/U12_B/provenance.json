@@ -1,0 +1,17 @@
+{
+  "case_id": "U12_B",
+  "project": "U12_B/U12_B.alp",
+  "project_sha256": "48e980aa6cd9b6c3d4b77a53782b0a7d0cc856b2c8a2b81873114e5c0ba5a3f2",
+  "model_name": "U12_B",
+  "prompt_sha256": "3507187d233bd9d3d1a4140b8a8bbe3341192b2345c20a515da421ed9e4ff898",
+  "source_case_id": "U12",
+  "source_project_sha256": "4854feb50b25aa2b24c92ed03ce18c0f936cd976b4c346c89ccc1c9897c6c28a",
+  "source_windows_tested_project_sha256": "4854feb50b25aa2b24c92ed03ce18c0f936cd976b4c346c89ccc1c9897c6c28a",
+  "source_archive": "累计验证工程_01_基础_44题.zip",
+  "modification": "case_and_presentation_identity",
+  "native_status": "awaiting_case_specific_windows_evidence",
+  "assets": {
+    "3d/box_1_closed.dae": "e2481c113b536c54fbdb1f94817a302b2b1cab50cc2622a63ae05a6278ecd0b6",
+    "3d/worker.dae": "0c3812f2b5e8087f3615d336af48264b738dc535e2dedf5542f8d16b2ed965b5"
+  }
+}

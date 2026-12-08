@@ -1,0 +1,140 @@
+{
+  "id": "X06",
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "order_accepted",
+        "item": "O1"
+      },
+      {
+        "time_s": 1,
+        "event": "order_accepted",
+        "item": "O2"
+      },
+      {
+        "time_s": 2,
+        "event": "reserved",
+        "item": "O1"
+      },
+      {
+        "time_s": 3,
+        "event": "reservation_refused",
+        "item": "O2"
+      },
+      {
+        "time_s": 5,
+        "event": "order_closed",
+        "item": "O1"
+      }
+    ],
+    "facts": {
+      "closed_orders": [
+        "O1"
+      ],
+      "unallocated_orders": [
+        "O2"
+      ],
+      "on_hand": 1,
+      "reserved_qty": 0,
+      "available": 1
+    }
+  },
+  "checks": [
+    {
+      "id": "X06-CHECK-001",
+      "kind": "final_fact",
+      "subject": "closed_orders",
+      "expected": [
+        "O1"
+      ],
+      "required": true
+    },
+    {
+      "id": "X06-CHECK-002",
+      "kind": "final_fact",
+      "subject": "unallocated_orders",
+      "expected": [
+        "O2"
+      ],
+      "required": true
+    },
+    {
+      "id": "X06-CHECK-003",
+      "kind": "final_fact",
+      "subject": "on_hand",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "X06-CHECK-004",
+      "kind": "final_fact",
+      "subject": "reserved_qty",
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "X06-CHECK-005",
+      "kind": "final_fact",
+      "subject": "available",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "X06-CHECK-006",
+      "kind": "event_checkpoint",
+      "subject": "O1",
+      "expected": {
+        "time_s": 0,
+        "event": "order_accepted",
+        "item": "O1"
+      },
+      "required": true
+    },
+    {
+      "id": "X06-CHECK-007",
+      "kind": "event_checkpoint",
+      "subject": "O2",
+      "expected": {
+        "time_s": 1,
+        "event": "order_accepted",
+        "item": "O2"
+      },
+      "required": true
+    },
+    {
+      "id": "X06-CHECK-008",
+      "kind": "event_checkpoint",
+      "subject": "O1",
+      "expected": {
+        "time_s": 2,
+        "event": "reserved",
+        "item": "O1"
+      },
+      "required": true
+    },
+    {
+      "id": "X06-CHECK-009",
+      "kind": "event_checkpoint",
+      "subject": "O2",
+      "expected": {
+        "time_s": 3,
+        "event": "reservation_refused",
+        "item": "O2"
+      },
+      "required": true
+    },
+    {
+      "id": "X06-CHECK-010",
+      "kind": "event_checkpoint",
+      "subject": "O1",
+      "expected": {
+        "time_s": 5,
+        "event": "order_closed",
+        "item": "O1"
+      },
+      "required": true
+    }
+  ],
+  "assertions": null
+}

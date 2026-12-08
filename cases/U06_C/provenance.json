@@ -1,0 +1,16 @@
+{
+  "case_id": "U06_C",
+  "project": "U06_C/U06_C.alp",
+  "project_sha256": "30e58588c099871b19c5f6fa7a8f042f131d5b3d5ee0ff6af421b9c2cb6d3466",
+  "model_name": "U06_C",
+  "prompt_sha256": "7c8e459852a75b4d4d4abf12c7579251911d7d508e2d8ced1f44aac49e62b532",
+  "source_case_id": "U06",
+  "source_project_sha256": "3eea3cb8e5f6f73ad5519e3fa01dc0906eb2abda973e629318c6f97ecdfd07fd",
+  "source_windows_tested_project_sha256": "3eea3cb8e5f6f73ad5519e3fa01dc0906eb2abda973e629318c6f97ecdfd07fd",
+  "source_archive": "累计验证工程_01_基础_44题.zip",
+  "modification": "case_and_presentation_identity",
+  "native_status": "awaiting_case_specific_windows_evidence",
+  "assets": {
+    "3d/box_1_closed.dae": "e2481c113b536c54fbdb1f94817a302b2b1cab50cc2622a63ae05a6278ecd0b6"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "id": "U03_B",
+  "title": "暂时编组与原件拆出",
+  "parent_id": "U03",
+  "variant_id": "B",
+  "variant_type": "自然语言改写",
+  "source_suite": "unit24",
+  "original_level": "unit",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG092",
+  "level": "basic",
+  "level_reason": "编组与就地拆组共同验收一次临时分组的生命周期，中间无独立作业。",
+  "primary_domain": "M",
+  "domains": [
+    "M"
+  ],
+  "domain_reason": "该题给一个主要业务域，见题面及逐项金标。",
+  "workflow_id": "M2",
+  "workflow": "装配与编拆组",
+  "source_workflow": null,
+  "journey_or_checkpoints": "0s G/grouped → 6s G/ungrouped",
+  "primary_mechanism_id": "U03",
+  "primary_mechanism": "暂时编组与原件拆出",
+  "mechanisms": [
+    "暂时编组与原件拆出",
+    "可逆编组"
+  ],
+  "unit_ids": [
+    "U03"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 1,
+    "constraints": [],
+    "required_event_types": [
+      "grouped",
+      "ungrouped"
+    ],
+    "fact_keys": [
+      "active_groups",
+      "released_items"
+    ],
+    "required_event_count": 2,
+    "required_fact_count": 2
+  },
+  "prompt": "在预处理台上执行一次就地编组与拆组。永久编号L1、L2的样盒在0秒临时组成G，6秒后仍在同一台上解组。编、拆组是瞬时事件，结束时请检查两只样盒的编号和是否还有搬运组。",
+  "inputs": {
+    "site": "J",
+    "members": [
+      "L1",
+      "L2"
+    ],
+    "group": "G",
+    "group_at_s": 0,
+    "hold_s": 6
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "grouped",
+        "item": "G"
+      },
+      {
+        "time_s": 6,
+        "event": "ungrouped",
+        "item": "G"
+      }
+    ],
+    "facts": {
+      "released_items": [
+        "L1",
+        "L2"
+      ],
+      "active_groups": []
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "U03_B",
+    "reference_case_id": "U03_B",
+    "demo_alp": "cases/U03_B/U03_B.alp",
+    "demo_sha256": "fec3b8f52f392e77e2508005e9b42c4c4db037efc89b02602ce187c82d023653",
+    "windows_tested_sha256": "fec3b8f52f392e77e2508005e9b42c4c4db037efc89b02602ce187c82d023653",
+    "windows_run_id": "unit-348101f6938d432dab899aeb05b7984a",
+    "mandatory_assertions": 4,
+    "passed_assertions": 4,
+    "proof_binding": "same_hash_alp"
+  },
+  "variant_of": "U03",
+  "checks": [
+    {
+      "id": "U03_B-CHECK-001",
+      "kind": "final_fact",
+      "subject": "released_items",
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "required": true
+    },
+    {
+      "id": "U03_B-CHECK-002",
+      "kind": "final_fact",
+      "subject": "active_groups",
+      "expected": [],
+      "required": true
+    },
+    {
+      "id": "U03_B-CHECK-003",
+      "kind": "event_checkpoint",
+      "subject": "G",
+      "expected": {
+        "time_s": 0,
+        "event": "grouped",
+        "item": "G"
+      },
+      "required": true
+    },
+    {
+      "id": "U03_B-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "G",
+      "expected": {
+        "time_s": 6,
+        "event": "ungrouped",
+        "item": "G"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "per_case_372",
+    "reference_case_id": "U03_B",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/U03_B/U03_B.alp",
+    "reference_demo_sha256": "fec3b8f52f392e77e2508005e9b42c4c4db037efc89b02602ce187c82d023653",
+    "reference_windows_run_id": "unit-348101f6938d432dab899aeb05b7984a",
+    "status": "strict_pass"
+  },
+  "composition_basis": "single_unit"
+}

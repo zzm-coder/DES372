@@ -1,0 +1,129 @@
+{
+  "case_id": "WNEW09_B",
+  "receipt": "unit-5c7eadbc06334b31a3e49f387dc34add.zip",
+  "task_id": "6ac009cd5f2539d332d1",
+  "finished_utc": "2026-11-27T04:39:06.830689+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 7,
+  "assertions_total": 7,
+  "motions": 4,
+  "simulation_time": 43.0,
+  "checks": [
+    {
+      "id": "WNEW09_B-G01",
+      "kind": "exclusive_occupancies_s",
+      "expected": {
+        "FL1": [
+          0,
+          16.0
+        ],
+        "W1": [
+          20.0,
+          43.0
+        ]
+      },
+      "observed": {
+        "FL1": [
+          0.0,
+          16.0
+        ],
+        "W1": [
+          20.0,
+          43.0
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "WNEW09_B-G02",
+      "kind": "delay_after_aisle_exit_s",
+      "expected": 4,
+      "observed": 4.0,
+      "passed": true
+    },
+    {
+      "id": "WNEW09_B-G03",
+      "kind": "event_time_s",
+      "expected": 10.0,
+      "observed": 10.0,
+      "passed": true
+    },
+    {
+      "id": "WNEW09_B-G04",
+      "kind": "loaded_route",
+      "expected": {
+        "origin": "入口",
+        "destination": "R",
+        "distance_m": 9,
+        "actor_type": "forklift",
+        "speed_m_s": 1.5
+      },
+      "observed": {
+        "origin": "入口",
+        "destination": "R",
+        "distance_m": 9.0,
+        "actor_type": "forklift",
+        "speed_m_s": 1.5
+      },
+      "passed": true
+    },
+    {
+      "id": "WNEW09_B-G05",
+      "kind": "loaded_route",
+      "expected": {
+        "origin": "K",
+        "destination": "入口",
+        "distance_m": 15,
+        "actor_type": "worker",
+        "speed_m_s": 1.5
+      },
+      "observed": {
+        "origin": "K",
+        "destination": "入口",
+        "distance_m": 15.0,
+        "actor_type": "worker",
+        "speed_m_s": 1.5
+      },
+      "passed": true
+    },
+    {
+      "id": "WNEW09_B-G06",
+      "kind": "delivered_items",
+      "expected": [
+        "B1"
+      ],
+      "observed": [
+        "B1"
+      ],
+      "passed": true
+    },
+    {
+      "id": "WNEW09_B-G07",
+      "kind": "finish_time_s",
+      "expected": 43.0,
+      "observed": 43.0,
+      "passed": true
+    }
+  ],
+  "level": "composed",
+  "domain": "W",
+  "attempts": [
+    {
+      "case_id": "WNEW09_B",
+      "receipt": "unit-5c7eadbc06334b31a3e49f387dc34add.zip",
+      "task_id": "6ac009cd5f2539d332d1",
+      "finished_utc": "2026-11-27T04:39:06.830689+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 7,
+      "assertions_total": 7,
+      "motions": 4,
+      "simulation_time": 43.0
+    }
+  ]
+}

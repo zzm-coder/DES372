@@ -1,0 +1,17 @@
+{
+  "task_id": "C21S4_B-d4f094910732da446ffc",
+  "case_id": "C21S4_B",
+  "status": "completed",
+  "uploaded": false,
+  "started_unix": 1795794541.6805766,
+  "result": {
+    "case_id": "C21S4_B",
+    "status": "completed",
+    "expected": 4,
+    "created": 4,
+    "completed": 4,
+    "simulation_time": 374.390487,
+    "business_logic_verified": false
+  },
+  "finished_unix": 1795794563.587856
+}

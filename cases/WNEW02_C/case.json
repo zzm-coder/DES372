@@ -1,0 +1,428 @@
+{
+  "id": "WNEW02_C",
+  "parent_id": "WNEW02",
+  "variant_id": "C",
+  "title": "先到期先拣与同效期平局处理",
+  "level": "composed",
+  "primary_domain": "W",
+  "domains": [
+    "W",
+    "H"
+  ],
+  "workflow": "拣选和出库",
+  "mechanisms": [
+    "效期优先拣选"
+  ],
+  "prompt": "冷藏库R的一排货位中有同种食材Q1（剩余1天）、Q2（剩余4天）、Q3（剩余6天）、Q4（剩余1天）、Q5（剩余4天）、Q6（剩余8天），外观箱号可区分。冷库门旁发货缓冲台P需补4箱。库工从R开始，按剩余保质期从短到长拣出，剩余天数相同先取编号数值较小的一箱。每箱就地拣出用4 s。从R到P是9 m直巷，工人速度1.5 m/s，每次只带一箱，到P随即放下。还有拣选任务时沿原巷空手返回，最后一次放下后结束，记录送达编号顺序和R的在架编号。",
+  "inputs": {
+    "remaining_life_days": {
+      "Q1": 1,
+      "Q2": 4,
+      "Q3": 6,
+      "Q4": 1,
+      "Q5": 4,
+      "Q6": 8
+    },
+    "pick_order": [
+      "remaining_life_days_ascending",
+      "numeric_id_ascending"
+    ],
+    "to_pick": 4,
+    "pick_duration_s": 4,
+    "worker_start": "R",
+    "worker_capacity": 1,
+    "routes": [
+      {
+        "origin": "R",
+        "destination": "P",
+        "distance_m": 9,
+        "actor_type": "worker",
+        "speed_m_s": 1.5,
+        "bidirectional": true
+      }
+    ],
+    "empty_return_policy": "as_needed"
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "pick_start",
+        "subject": "Q1",
+        "rack": "R",
+        "actor": "W1"
+      },
+      {
+        "time_s": 4,
+        "event": "pick_end",
+        "subject": "Q1",
+        "rack": "R",
+        "actor": "W1"
+      },
+      {
+        "time_s": 10.0,
+        "event": "buffer_delivered",
+        "subject": "Q1",
+        "at": "P",
+        "actor": "W1"
+      },
+      {
+        "time_s": 16.0,
+        "event": "empty_return_end",
+        "subject": "W1",
+        "at": "R"
+      },
+      {
+        "time_s": 16.0,
+        "event": "pick_start",
+        "subject": "Q4",
+        "rack": "R",
+        "actor": "W1"
+      },
+      {
+        "time_s": 20.0,
+        "event": "pick_end",
+        "subject": "Q4",
+        "rack": "R",
+        "actor": "W1"
+      },
+      {
+        "time_s": 26.0,
+        "event": "buffer_delivered",
+        "subject": "Q4",
+        "at": "P",
+        "actor": "W1"
+      },
+      {
+        "time_s": 32.0,
+        "event": "empty_return_end",
+        "subject": "W1",
+        "at": "R"
+      },
+      {
+        "time_s": 32.0,
+        "event": "pick_start",
+        "subject": "Q2",
+        "rack": "R",
+        "actor": "W1"
+      },
+      {
+        "time_s": 36.0,
+        "event": "pick_end",
+        "subject": "Q2",
+        "rack": "R",
+        "actor": "W1"
+      },
+      {
+        "time_s": 42.0,
+        "event": "buffer_delivered",
+        "subject": "Q2",
+        "at": "P",
+        "actor": "W1"
+      },
+      {
+        "time_s": 48.0,
+        "event": "empty_return_end",
+        "subject": "W1",
+        "at": "R"
+      },
+      {
+        "time_s": 48.0,
+        "event": "pick_start",
+        "subject": "Q5",
+        "rack": "R",
+        "actor": "W1"
+      },
+      {
+        "time_s": 52.0,
+        "event": "pick_end",
+        "subject": "Q5",
+        "rack": "R",
+        "actor": "W1"
+      },
+      {
+        "time_s": 58.0,
+        "event": "buffer_delivered",
+        "subject": "Q5",
+        "at": "P",
+        "actor": "W1"
+      }
+    ],
+    "facts": {
+      "pick_order": [
+        "Q1",
+        "Q4",
+        "Q2",
+        "Q5"
+      ],
+      "remaining_stock": [
+        "Q3",
+        "Q6"
+      ],
+      "finish_s": 58.0
+    },
+    "assertions": [
+      {
+        "id": "WNEW02_C-G01",
+        "kind": "pick_order",
+        "subject": "R",
+        "expected": [
+          "Q1",
+          "Q4",
+          "Q2",
+          "Q5"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW02_C-G02",
+        "kind": "initial_stock",
+        "subject": "R",
+        "expected": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW02_C-G03",
+        "kind": "final_stock",
+        "subject": "R",
+        "expected": [
+          "Q3",
+          "Q6"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW02_C-G04",
+        "kind": "loaded_route",
+        "subject": "all_picked_items",
+        "expected": {
+          "origin": "R",
+          "destination": "P",
+          "distance_m": 9,
+          "actor_type": "worker",
+          "speed_m_s": 1.5
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW02_C-G05",
+        "kind": "event_count",
+        "subject": "W1:empty_return_end",
+        "expected": 3,
+        "required": true
+      },
+      {
+        "id": "WNEW02_C-G06",
+        "kind": "finish_time_s",
+        "subject": "case",
+        "expected": 58.0,
+        "required": true
+      }
+    ]
+  },
+  "assets": [
+    {
+      "role": "worker",
+      "model": "worker.dae"
+    },
+    {
+      "role": "rack",
+      "model": "rack",
+      "visualization": "procedural_shelf",
+      "implementation": "out/des_unit_benchmark_20261126/build_alp.py:Scene.shelf"
+    },
+    {
+      "role": "material",
+      "model": "box_1_closed.dae"
+    }
+  ],
+  "native_verified": true,
+  "variant_relation": "parametric_same_mechanism",
+  "level_reason": "主要验收原库位拣序及缓冲交接；接收方业务状态只到本地缓存交付。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG106",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "W2",
+  "source_workflow": "拣选与出库",
+  "primary_mechanism": "效期优先拣选",
+  "primary_mechanism_id": "WNEW02",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "event_count",
+      "final_stock",
+      "finish_time_s",
+      "initial_stock",
+      "loaded_route",
+      "pick_order"
+    ],
+    "assertion_count": 6
+  },
+  "domain_reason": "题目主要验收目标属于仓库作业。",
+  "assertions": [
+    {
+      "id": "WNEW02_C-G01",
+      "kind": "pick_order",
+      "subject": "R",
+      "expected": [
+        "Q1",
+        "Q4",
+        "Q2",
+        "Q5"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW02_C-G02",
+      "kind": "initial_stock",
+      "subject": "R",
+      "expected": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW02_C-G03",
+      "kind": "final_stock",
+      "subject": "R",
+      "expected": [
+        "Q3",
+        "Q6"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW02_C-G04",
+      "kind": "loaded_route",
+      "subject": "all_picked_items",
+      "expected": {
+        "origin": "R",
+        "destination": "P",
+        "distance_m": 9,
+        "actor_type": "worker",
+        "speed_m_s": 1.5
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW02_C-G05",
+      "kind": "event_count",
+      "subject": "W1:empty_return_end",
+      "expected": 3,
+      "required": true
+    },
+    {
+      "id": "WNEW02_C-G06",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 58.0,
+      "required": true
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "WNEW02_C",
+    "reference_case_id": "WNEW02_C",
+    "demo_alp": "cases/WNEW02_C/WNEW02_C.alp",
+    "demo_sha256": "2df09cafea244a7ce7b056e517d7a075f2d3d711d2b7fcd9d1aea673c902beec",
+    "windows_tested_sha256": "2df09cafea244a7ce7b056e517d7a075f2d3d711d2b7fcd9d1aea673c902beec",
+    "windows_run_id": "unit-1199054bc1c84512a07b00e81ca5b6c4",
+    "mandatory_assertions": 6,
+    "passed_assertions": 6,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "WNEW02_C-CHECK-001",
+      "source_id": "WNEW02_C-G01",
+      "kind": "pick_order",
+      "subject": "R",
+      "expected": [
+        "Q1",
+        "Q4",
+        "Q2",
+        "Q5"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW02_C-CHECK-002",
+      "source_id": "WNEW02_C-G02",
+      "kind": "initial_stock",
+      "subject": "R",
+      "expected": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW02_C-CHECK-003",
+      "source_id": "WNEW02_C-G03",
+      "kind": "final_stock",
+      "subject": "R",
+      "expected": [
+        "Q3",
+        "Q6"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW02_C-CHECK-004",
+      "source_id": "WNEW02_C-G04",
+      "kind": "loaded_route",
+      "subject": "all_picked_items",
+      "expected": {
+        "origin": "R",
+        "destination": "P",
+        "distance_m": 9,
+        "actor_type": "worker",
+        "speed_m_s": 1.5
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW02_C-CHECK-005",
+      "source_id": "WNEW02_C-G05",
+      "kind": "event_count",
+      "subject": "W1:empty_return_end",
+      "expected": 3,
+      "required": true
+    },
+    {
+      "id": "WNEW02_C-CHECK-006",
+      "source_id": "WNEW02_C-G06",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 58.0,
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "WNEW02_C",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/WNEW02_C/WNEW02_C.alp",
+    "reference_demo_sha256": "2df09cafea244a7ce7b056e517d7a075f2d3d711d2b7fcd9d1aea673c902beec",
+    "reference_windows_run_id": "unit-1199054bc1c84512a07b00e81ca5b6c4",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

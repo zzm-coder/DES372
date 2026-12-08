@@ -1,0 +1,58 @@
+{
+  "id": "U06",
+  "gold": {
+    "events": [
+      {
+        "time_s": 10,
+        "event": "conveyor_exit",
+        "item": "C1"
+      },
+      {
+        "time_s": 12,
+        "event": "conveyor_exit",
+        "item": "C2"
+      }
+    ],
+    "facts": {
+      "delivery_order": [
+        "C1",
+        "C2"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "U06-CHECK-001",
+      "kind": "final_fact",
+      "subject": "delivery_order",
+      "expected": [
+        "C1",
+        "C2"
+      ],
+      "required": true
+    },
+    {
+      "id": "U06-CHECK-002",
+      "kind": "event_checkpoint",
+      "subject": "C1",
+      "expected": {
+        "time_s": 10,
+        "event": "conveyor_exit",
+        "item": "C1"
+      },
+      "required": true
+    },
+    {
+      "id": "U06-CHECK-003",
+      "kind": "event_checkpoint",
+      "subject": "C2",
+      "expected": {
+        "time_s": 12,
+        "event": "conveyor_exit",
+        "item": "C2"
+      },
+      "required": true
+    }
+  ],
+  "assertions": null
+}

@@ -1,0 +1,733 @@
+{
+  "id": "SNEW02_A",
+  "parent_id": "SNEW02",
+  "variant_id": "A",
+  "variant_relation": "numerical_parameters_and_operational_context",
+  "title": "多品项整单允诺",
+  "level": "integrated",
+  "primary_domain": "S",
+  "domains": [
+    "H",
+    "S"
+  ],
+  "workflow": "接单与库存承诺",
+  "mechanisms": [
+    "整单库存承诺"
+  ],
+  "prompt": "请做一个整单允诺仿真。开场配货仓有接头5件、阀芯3件。客户O1在第1秒需接头2件和阀芯2件，O2在第3秒需接头1件和阀芯2件。按接单顺序核对可承诺库存。每张订单的两个品项都齐才同意并留货，否则拒单，所有品项都不扣减。货车T起始在仓内，容量4件，第10秒把获同意订单一次送出，配货仓至客户交付台为35米直线通道，行驶速度5米/秒。装卸不耗时。货到交付台且两张订单状态确定后结束。",
+  "inputs": {
+    "parameters": {
+      "order_arrivals_s": {
+        "O1": 1,
+        "O2": 3
+      },
+      "order_quantities": {
+        "O1": {
+          "接头": 2,
+          "阀芯": 2
+        },
+        "O2": {
+          "接头": 1,
+          "阀芯": 2
+        }
+      },
+      "dispatch_s": 10
+    },
+    "paths": {
+      "main": {
+        "origin": "配货仓",
+        "destination": "客户交付台",
+        "distance_m": 35,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 7
+      }
+    },
+    "carriers": {
+      "T": {
+        "start": "配货仓",
+        "capacity": 4,
+        "asset": "truck.dae"
+      }
+    },
+    "initial_inventory": {
+      "配货仓": {
+        "接头": 5,
+        "阀芯": 3
+      }
+    }
+  },
+  "gold": {
+    "assertions": [
+      {
+        "id": "fact_stop_time_s",
+        "kind": "fact",
+        "path": "stop_time_s",
+        "expected": 17,
+        "mandatory": true
+      },
+      {
+        "id": "fact_orders",
+        "kind": "fact",
+        "path": "orders",
+        "expected": {
+          "O1": "delivered",
+          "O2": "rejected"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_ending_inventory",
+        "kind": "fact",
+        "path": "ending_inventory",
+        "expected": {
+          "配货仓": {
+            "接头": 3,
+            "阀芯": 1
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_loaded_trips",
+        "kind": "fact",
+        "path": "loaded_trips",
+        "expected": 1,
+        "mandatory": true
+      },
+      {
+        "id": "fact_empty_trips",
+        "kind": "fact",
+        "path": "empty_trips",
+        "expected": 0,
+        "mandatory": true
+      },
+      {
+        "id": "event_01",
+        "kind": "event",
+        "expected": {
+          "time_s": 1,
+          "event": "all_lines_confirmed",
+          "entity": "O1",
+          "quantity": {
+            "接头": 2,
+            "阀芯": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_02",
+        "kind": "event",
+        "expected": {
+          "time_s": 3,
+          "event": "order_rejected",
+          "entity": "O2",
+          "insufficient_sku": "阀芯"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_03",
+        "kind": "event",
+        "expected": {
+          "time_s": 10,
+          "event": "departed",
+          "entity": "dispatch",
+          "carrier": "T",
+          "location": "配货仓",
+          "cargo": {
+            "接头": 2,
+            "阀芯": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_04",
+        "kind": "event",
+        "expected": {
+          "time_s": 17,
+          "event": "arrived",
+          "entity": "dispatch",
+          "carrier": "T",
+          "location": "客户交付台",
+          "cargo": {
+            "接头": 2,
+            "阀芯": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_05",
+        "kind": "event",
+        "expected": {
+          "time_s": 17,
+          "event": "order_delivered",
+          "entity": "O1",
+          "quantity": {
+            "接头": 2,
+            "阀芯": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_main",
+        "kind": "route",
+        "path": "main",
+        "expected": {
+          "origin": "配货仓",
+          "destination": "客户交付台",
+          "distance_m": 35,
+          "speed_mps": 5,
+          "geometry": "straight",
+          "duration_s": 7
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_dispatch",
+        "kind": "trip",
+        "expected": {
+          "id": "dispatch",
+          "route": "main",
+          "carrier": "T",
+          "origin": "配货仓",
+          "destination": "客户交付台",
+          "depart_s": 10,
+          "arrive_s": 17,
+          "cargo": {
+            "接头": 2,
+            "阀芯": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "stock_transactions",
+        "kind": "ordered_inventory_ledger",
+        "expected": [
+          {
+            "time_s": 10,
+            "location": "配货仓",
+            "sku": "接头",
+            "change": -2,
+            "cause": "dispatch"
+          },
+          {
+            "time_s": 10,
+            "location": "配货仓",
+            "sku": "阀芯",
+            "change": -2,
+            "cause": "dispatch"
+          }
+        ],
+        "mandatory": true
+      }
+    ],
+    "facts": {
+      "stop_time_s": 17,
+      "orders": {
+        "O1": "delivered",
+        "O2": "rejected"
+      },
+      "ending_inventory": {
+        "配货仓": {
+          "接头": 3,
+          "阀芯": 1
+        }
+      },
+      "loaded_trips": 1,
+      "empty_trips": 0
+    },
+    "events": [
+      {
+        "time_s": 1,
+        "event": "all_lines_confirmed",
+        "entity": "O1",
+        "quantity": {
+          "接头": 2,
+          "阀芯": 2
+        }
+      },
+      {
+        "time_s": 3,
+        "event": "order_rejected",
+        "entity": "O2",
+        "insufficient_sku": "阀芯"
+      },
+      {
+        "time_s": 10,
+        "event": "departed",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "配货仓",
+        "cargo": {
+          "接头": 2,
+          "阀芯": 2
+        }
+      },
+      {
+        "time_s": 17,
+        "event": "arrived",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "客户交付台",
+        "cargo": {
+          "接头": 2,
+          "阀芯": 2
+        }
+      },
+      {
+        "time_s": 17,
+        "event": "order_delivered",
+        "entity": "O1",
+        "quantity": {
+          "接头": 2,
+          "阀芯": 2
+        }
+      }
+    ],
+    "trips": [
+      {
+        "id": "dispatch",
+        "route": "main",
+        "carrier": "T",
+        "origin": "配货仓",
+        "destination": "客户交付台",
+        "depart_s": 10,
+        "arrive_s": 17,
+        "cargo": {
+          "接头": 2,
+          "阀芯": 2
+        }
+      }
+    ],
+    "inventory_ledger": [
+      {
+        "time_s": 10,
+        "location": "配货仓",
+        "sku": "接头",
+        "change": -2,
+        "cause": "dispatch"
+      },
+      {
+        "time_s": 10,
+        "location": "配货仓",
+        "sku": "阀芯",
+        "change": -2,
+        "cause": "dispatch"
+      }
+    ]
+  },
+  "assets": [
+    "box_1_closed.dae",
+    "truck.dae",
+    "warehouse.dae"
+  ],
+  "asset_library": "out/des_unit_benchmark_20261126/assets/3d",
+  "native_status": "executed",
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "SNEW02_A",
+    "reference_case_id": "SNEW02_A",
+    "demo_alp": "cases/SNEW02_A/SNEW02_A.alp",
+    "demo_sha256": "f2cbca8d36739136951d6163607215d17aa3f296753dc388bcf1ce321b0e4011",
+    "windows_tested_sha256": "f2cbca8d36739136951d6163607215d17aa3f296753dc388bcf1ce321b0e4011",
+    "windows_run_id": "unit-43d13b0abafd4dbba6232c923b47335f",
+    "mandatory_assertions": 13,
+    "passed_assertions": 13,
+    "proof_binding": "same_hash_alp"
+  },
+  "level_reason": "从整单确认和分配到客户交货，订单级决定与状态并行核验。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG083",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "S1",
+  "source_workflow": "订单承诺与库存分配",
+  "primary_mechanism": "整单库存承诺",
+  "primary_mechanism_id": "SNEW02",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "event",
+      "fact",
+      "ordered_inventory_ledger",
+      "route",
+      "trip"
+    ],
+    "assertion_count": 13
+  },
+  "domain_reason": "题目主要验收目标属于供应链与履约。",
+  "assertions": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "path": "stop_time_s",
+      "expected": 17,
+      "mandatory": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "path": "orders",
+      "expected": {
+        "O1": "delivered",
+        "O2": "rejected"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "path": "ending_inventory",
+      "expected": {
+        "配货仓": {
+          "接头": 3,
+          "阀芯": 1
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "path": "loaded_trips",
+      "expected": 1,
+      "mandatory": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "path": "empty_trips",
+      "expected": 0,
+      "mandatory": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 1,
+        "event": "all_lines_confirmed",
+        "entity": "O1",
+        "quantity": {
+          "接头": 2,
+          "阀芯": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 3,
+        "event": "order_rejected",
+        "entity": "O2",
+        "insufficient_sku": "阀芯"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 10,
+        "event": "departed",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "配货仓",
+        "cargo": {
+          "接头": 2,
+          "阀芯": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 17,
+        "event": "arrived",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "客户交付台",
+        "cargo": {
+          "接头": 2,
+          "阀芯": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 17,
+        "event": "order_delivered",
+        "entity": "O1",
+        "quantity": {
+          "接头": 2,
+          "阀芯": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_main",
+      "kind": "route",
+      "path": "main",
+      "expected": {
+        "origin": "配货仓",
+        "destination": "客户交付台",
+        "distance_m": 35,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 7
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_dispatch",
+      "kind": "trip",
+      "expected": {
+        "id": "dispatch",
+        "route": "main",
+        "carrier": "T",
+        "origin": "配货仓",
+        "destination": "客户交付台",
+        "depart_s": 10,
+        "arrive_s": 17,
+        "cargo": {
+          "接头": 2,
+          "阀芯": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 10,
+          "location": "配货仓",
+          "sku": "接头",
+          "change": -2,
+          "cause": "dispatch"
+        },
+        {
+          "time_s": 10,
+          "location": "配货仓",
+          "sku": "阀芯",
+          "change": -2,
+          "cause": "dispatch"
+        }
+      ],
+      "mandatory": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "SNEW02_A-CHECK-001",
+      "source_id": "fact_stop_time_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 17,
+      "required": true
+    },
+    {
+      "id": "SNEW02_A-CHECK-002",
+      "source_id": "fact_orders",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "O1": "delivered",
+        "O2": "rejected"
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_A-CHECK-003",
+      "source_id": "fact_ending_inventory",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "配货仓": {
+          "接头": 3,
+          "阀芯": 1
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_A-CHECK-004",
+      "source_id": "fact_loaded_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "SNEW02_A-CHECK-005",
+      "source_id": "fact_empty_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "SNEW02_A-CHECK-006",
+      "source_id": "event_01",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 1,
+        "event": "all_lines_confirmed",
+        "entity": "O1",
+        "quantity": {
+          "接头": 2,
+          "阀芯": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_A-CHECK-007",
+      "source_id": "event_02",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 3,
+        "event": "order_rejected",
+        "entity": "O2",
+        "insufficient_sku": "阀芯"
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_A-CHECK-008",
+      "source_id": "event_03",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 10,
+        "event": "departed",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "配货仓",
+        "cargo": {
+          "接头": 2,
+          "阀芯": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_A-CHECK-009",
+      "source_id": "event_04",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 17,
+        "event": "arrived",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "客户交付台",
+        "cargo": {
+          "接头": 2,
+          "阀芯": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_A-CHECK-010",
+      "source_id": "event_05",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 17,
+        "event": "order_delivered",
+        "entity": "O1",
+        "quantity": {
+          "接头": 2,
+          "阀芯": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_A-CHECK-011",
+      "source_id": "route_main",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "配货仓",
+        "destination": "客户交付台",
+        "distance_m": 35,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 7
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_A-CHECK-012",
+      "source_id": "trip_dispatch",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "dispatch",
+        "route": "main",
+        "carrier": "T",
+        "origin": "配货仓",
+        "destination": "客户交付台",
+        "depart_s": 10,
+        "arrive_s": 17,
+        "cargo": {
+          "接头": 2,
+          "阀芯": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_A-CHECK-013",
+      "source_id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "subject": null,
+      "expected": [
+        {
+          "time_s": 10,
+          "location": "配货仓",
+          "sku": "接头",
+          "change": -2,
+          "cause": "dispatch"
+        },
+        {
+          "time_s": 10,
+          "location": "配货仓",
+          "sku": "阀芯",
+          "change": -2,
+          "cause": "dispatch"
+        }
+      ],
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "SNEW02_A",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/SNEW02_A/SNEW02_A.alp",
+    "reference_demo_sha256": "f2cbca8d36739136951d6163607215d17aa3f296753dc388bcf1ce321b0e4011",
+    "reference_windows_run_id": "unit-43d13b0abafd4dbba6232c923b47335f",
+    "status": "strict_pass"
+  },
+  "composition_basis": "business_state"
+}

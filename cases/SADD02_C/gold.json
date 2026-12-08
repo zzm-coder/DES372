@@ -1,0 +1,935 @@
+{
+  "id": "SADD02_C",
+  "gold": {
+    "assertions": [
+      {
+        "id": "fact_stop_time_s",
+        "kind": "fact",
+        "path": "stop_time_s",
+        "expected": 20,
+        "mandatory": true
+      },
+      {
+        "id": "fact_orders",
+        "kind": "fact",
+        "path": "orders",
+        "expected": {
+          "R": "stocked",
+          "D": "delivered"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_ending_inventory",
+        "kind": "fact",
+        "path": "ending_inventory",
+        "expected": {
+          "区域缓冲仓": {
+            "弯管": 10
+          },
+          "中心仓": {
+            "弯管": 0
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_loaded_trips",
+        "kind": "fact",
+        "path": "loaded_trips",
+        "expected": 2,
+        "mandatory": true
+      },
+      {
+        "id": "fact_empty_trips",
+        "kind": "fact",
+        "path": "empty_trips",
+        "expected": 0,
+        "mandatory": true
+      },
+      {
+        "id": "fact_max_inventory_and_reserved",
+        "kind": "fact",
+        "path": "max_inventory_and_reserved",
+        "expected": 10,
+        "mandatory": true
+      },
+      {
+        "id": "fact_reserve_at_s",
+        "kind": "fact",
+        "path": "reserve_at_s",
+        "expected": 12,
+        "mandatory": true
+      },
+      {
+        "id": "event_01",
+        "kind": "event",
+        "expected": {
+          "time_s": 0,
+          "event": "upstream_release_deferred",
+          "entity": "R",
+          "request": 6,
+          "available_slots": 2
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_02",
+        "kind": "event",
+        "expected": {
+          "time_s": 12,
+          "event": "departed",
+          "entity": "outbound",
+          "carrier": "T_OUT",
+          "location": "区域缓冲仓",
+          "cargo": {
+            "弯管": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_03",
+        "kind": "event",
+        "expected": {
+          "time_s": 12,
+          "event": "upstream_release_authorized",
+          "entity": "R",
+          "reserved_slots": 6
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_04",
+        "kind": "event",
+        "expected": {
+          "time_s": 12,
+          "event": "departed",
+          "entity": "inbound",
+          "carrier": "T_IN",
+          "location": "中心仓",
+          "cargo": {
+            "弯管": 6
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_05",
+        "kind": "event",
+        "expected": {
+          "time_s": 20,
+          "event": "arrived",
+          "entity": "outbound",
+          "carrier": "T_OUT",
+          "location": "门店交货台",
+          "cargo": {
+            "弯管": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_06",
+        "kind": "event",
+        "expected": {
+          "time_s": 20,
+          "event": "arrived",
+          "entity": "inbound",
+          "carrier": "T_IN",
+          "location": "区域缓冲仓",
+          "cargo": {
+            "弯管": 6
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_07",
+        "kind": "event",
+        "expected": {
+          "time_s": 20,
+          "event": "store_delivery_completed",
+          "entity": "D"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_08",
+        "kind": "event",
+        "expected": {
+          "time_s": 20,
+          "event": "replenishment_stocked",
+          "entity": "R",
+          "quantity": 6
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_out",
+        "kind": "route",
+        "path": "out",
+        "expected": {
+          "origin": "区域缓冲仓",
+          "destination": "门店交货台",
+          "distance_m": 48,
+          "speed_mps": 6,
+          "geometry": "straight",
+          "duration_s": 8
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_in",
+        "kind": "route",
+        "path": "in",
+        "expected": {
+          "origin": "中心仓",
+          "destination": "区域缓冲仓",
+          "distance_m": 48,
+          "speed_mps": 6,
+          "geometry": "straight",
+          "duration_s": 8
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_outbound",
+        "kind": "trip",
+        "expected": {
+          "id": "outbound",
+          "route": "out",
+          "carrier": "T_OUT",
+          "origin": "区域缓冲仓",
+          "destination": "门店交货台",
+          "depart_s": 12,
+          "arrive_s": 20,
+          "cargo": {
+            "弯管": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_inbound",
+        "kind": "trip",
+        "expected": {
+          "id": "inbound",
+          "route": "in",
+          "carrier": "T_IN",
+          "origin": "中心仓",
+          "destination": "区域缓冲仓",
+          "depart_s": 12,
+          "arrive_s": 20,
+          "cargo": {
+            "弯管": 6
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "stock_transactions",
+        "kind": "ordered_inventory_ledger",
+        "expected": [
+          {
+            "time_s": 12,
+            "location": "区域缓冲仓",
+            "sku": "弯管",
+            "change": -4,
+            "cause": "outbound"
+          },
+          {
+            "time_s": 12,
+            "location": "中心仓",
+            "sku": "弯管",
+            "change": -6,
+            "cause": "inbound"
+          },
+          {
+            "time_s": 20,
+            "location": "区域缓冲仓",
+            "sku": "弯管",
+            "change": 6,
+            "cause": "inbound"
+          }
+        ],
+        "mandatory": true
+      }
+    ],
+    "facts": {
+      "stop_time_s": 20,
+      "orders": {
+        "R": "stocked",
+        "D": "delivered"
+      },
+      "ending_inventory": {
+        "区域缓冲仓": {
+          "弯管": 10
+        },
+        "中心仓": {
+          "弯管": 0
+        }
+      },
+      "loaded_trips": 2,
+      "empty_trips": 0,
+      "max_inventory_and_reserved": 10,
+      "reserve_at_s": 12
+    },
+    "events": [
+      {
+        "time_s": 0,
+        "event": "upstream_release_deferred",
+        "entity": "R",
+        "request": 6,
+        "available_slots": 2
+      },
+      {
+        "time_s": 12,
+        "event": "departed",
+        "entity": "outbound",
+        "carrier": "T_OUT",
+        "location": "区域缓冲仓",
+        "cargo": {
+          "弯管": 4
+        }
+      },
+      {
+        "time_s": 12,
+        "event": "upstream_release_authorized",
+        "entity": "R",
+        "reserved_slots": 6
+      },
+      {
+        "time_s": 12,
+        "event": "departed",
+        "entity": "inbound",
+        "carrier": "T_IN",
+        "location": "中心仓",
+        "cargo": {
+          "弯管": 6
+        }
+      },
+      {
+        "time_s": 20,
+        "event": "arrived",
+        "entity": "outbound",
+        "carrier": "T_OUT",
+        "location": "门店交货台",
+        "cargo": {
+          "弯管": 4
+        }
+      },
+      {
+        "time_s": 20,
+        "event": "arrived",
+        "entity": "inbound",
+        "carrier": "T_IN",
+        "location": "区域缓冲仓",
+        "cargo": {
+          "弯管": 6
+        }
+      },
+      {
+        "time_s": 20,
+        "event": "store_delivery_completed",
+        "entity": "D"
+      },
+      {
+        "time_s": 20,
+        "event": "replenishment_stocked",
+        "entity": "R",
+        "quantity": 6
+      }
+    ],
+    "trips": [
+      {
+        "id": "outbound",
+        "route": "out",
+        "carrier": "T_OUT",
+        "origin": "区域缓冲仓",
+        "destination": "门店交货台",
+        "depart_s": 12,
+        "arrive_s": 20,
+        "cargo": {
+          "弯管": 4
+        }
+      },
+      {
+        "id": "inbound",
+        "route": "in",
+        "carrier": "T_IN",
+        "origin": "中心仓",
+        "destination": "区域缓冲仓",
+        "depart_s": 12,
+        "arrive_s": 20,
+        "cargo": {
+          "弯管": 6
+        }
+      }
+    ],
+    "inventory_ledger": [
+      {
+        "time_s": 12,
+        "location": "区域缓冲仓",
+        "sku": "弯管",
+        "change": -4,
+        "cause": "outbound"
+      },
+      {
+        "time_s": 12,
+        "location": "中心仓",
+        "sku": "弯管",
+        "change": -6,
+        "cause": "inbound"
+      },
+      {
+        "time_s": 20,
+        "location": "区域缓冲仓",
+        "sku": "弯管",
+        "change": 6,
+        "cause": "inbound"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "SADD02_C-CHECK-001",
+      "source_id": "fact_stop_time_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 20,
+      "required": true
+    },
+    {
+      "id": "SADD02_C-CHECK-002",
+      "source_id": "fact_orders",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "R": "stocked",
+        "D": "delivered"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_C-CHECK-003",
+      "source_id": "fact_ending_inventory",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "区域缓冲仓": {
+          "弯管": 10
+        },
+        "中心仓": {
+          "弯管": 0
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_C-CHECK-004",
+      "source_id": "fact_loaded_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "SADD02_C-CHECK-005",
+      "source_id": "fact_empty_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "SADD02_C-CHECK-006",
+      "source_id": "fact_max_inventory_and_reserved",
+      "kind": "fact",
+      "subject": null,
+      "expected": 10,
+      "required": true
+    },
+    {
+      "id": "SADD02_C-CHECK-007",
+      "source_id": "fact_reserve_at_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 12,
+      "required": true
+    },
+    {
+      "id": "SADD02_C-CHECK-008",
+      "source_id": "event_01",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 0,
+        "event": "upstream_release_deferred",
+        "entity": "R",
+        "request": 6,
+        "available_slots": 2
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_C-CHECK-009",
+      "source_id": "event_02",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 12,
+        "event": "departed",
+        "entity": "outbound",
+        "carrier": "T_OUT",
+        "location": "区域缓冲仓",
+        "cargo": {
+          "弯管": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_C-CHECK-010",
+      "source_id": "event_03",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 12,
+        "event": "upstream_release_authorized",
+        "entity": "R",
+        "reserved_slots": 6
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_C-CHECK-011",
+      "source_id": "event_04",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 12,
+        "event": "departed",
+        "entity": "inbound",
+        "carrier": "T_IN",
+        "location": "中心仓",
+        "cargo": {
+          "弯管": 6
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_C-CHECK-012",
+      "source_id": "event_05",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 20,
+        "event": "arrived",
+        "entity": "outbound",
+        "carrier": "T_OUT",
+        "location": "门店交货台",
+        "cargo": {
+          "弯管": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_C-CHECK-013",
+      "source_id": "event_06",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 20,
+        "event": "arrived",
+        "entity": "inbound",
+        "carrier": "T_IN",
+        "location": "区域缓冲仓",
+        "cargo": {
+          "弯管": 6
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_C-CHECK-014",
+      "source_id": "event_07",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 20,
+        "event": "store_delivery_completed",
+        "entity": "D"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_C-CHECK-015",
+      "source_id": "event_08",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 20,
+        "event": "replenishment_stocked",
+        "entity": "R",
+        "quantity": 6
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_C-CHECK-016",
+      "source_id": "route_out",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "区域缓冲仓",
+        "destination": "门店交货台",
+        "distance_m": 48,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_C-CHECK-017",
+      "source_id": "route_in",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "中心仓",
+        "destination": "区域缓冲仓",
+        "distance_m": 48,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_C-CHECK-018",
+      "source_id": "trip_outbound",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "outbound",
+        "route": "out",
+        "carrier": "T_OUT",
+        "origin": "区域缓冲仓",
+        "destination": "门店交货台",
+        "depart_s": 12,
+        "arrive_s": 20,
+        "cargo": {
+          "弯管": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_C-CHECK-019",
+      "source_id": "trip_inbound",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "inbound",
+        "route": "in",
+        "carrier": "T_IN",
+        "origin": "中心仓",
+        "destination": "区域缓冲仓",
+        "depart_s": 12,
+        "arrive_s": 20,
+        "cargo": {
+          "弯管": 6
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_C-CHECK-020",
+      "source_id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "subject": null,
+      "expected": [
+        {
+          "time_s": 12,
+          "location": "区域缓冲仓",
+          "sku": "弯管",
+          "change": -4,
+          "cause": "outbound"
+        },
+        {
+          "time_s": 12,
+          "location": "中心仓",
+          "sku": "弯管",
+          "change": -6,
+          "cause": "inbound"
+        },
+        {
+          "time_s": 20,
+          "location": "区域缓冲仓",
+          "sku": "弯管",
+          "change": 6,
+          "cause": "inbound"
+        }
+      ],
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "path": "stop_time_s",
+      "expected": 20,
+      "mandatory": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "path": "orders",
+      "expected": {
+        "R": "stocked",
+        "D": "delivered"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "path": "ending_inventory",
+      "expected": {
+        "区域缓冲仓": {
+          "弯管": 10
+        },
+        "中心仓": {
+          "弯管": 0
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "path": "loaded_trips",
+      "expected": 2,
+      "mandatory": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "path": "empty_trips",
+      "expected": 0,
+      "mandatory": true
+    },
+    {
+      "id": "fact_max_inventory_and_reserved",
+      "kind": "fact",
+      "path": "max_inventory_and_reserved",
+      "expected": 10,
+      "mandatory": true
+    },
+    {
+      "id": "fact_reserve_at_s",
+      "kind": "fact",
+      "path": "reserve_at_s",
+      "expected": 12,
+      "mandatory": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 0,
+        "event": "upstream_release_deferred",
+        "entity": "R",
+        "request": 6,
+        "available_slots": 2
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 12,
+        "event": "departed",
+        "entity": "outbound",
+        "carrier": "T_OUT",
+        "location": "区域缓冲仓",
+        "cargo": {
+          "弯管": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 12,
+        "event": "upstream_release_authorized",
+        "entity": "R",
+        "reserved_slots": 6
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 12,
+        "event": "departed",
+        "entity": "inbound",
+        "carrier": "T_IN",
+        "location": "中心仓",
+        "cargo": {
+          "弯管": 6
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 20,
+        "event": "arrived",
+        "entity": "outbound",
+        "carrier": "T_OUT",
+        "location": "门店交货台",
+        "cargo": {
+          "弯管": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 20,
+        "event": "arrived",
+        "entity": "inbound",
+        "carrier": "T_IN",
+        "location": "区域缓冲仓",
+        "cargo": {
+          "弯管": 6
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_07",
+      "kind": "event",
+      "expected": {
+        "time_s": 20,
+        "event": "store_delivery_completed",
+        "entity": "D"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_08",
+      "kind": "event",
+      "expected": {
+        "time_s": 20,
+        "event": "replenishment_stocked",
+        "entity": "R",
+        "quantity": 6
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_out",
+      "kind": "route",
+      "path": "out",
+      "expected": {
+        "origin": "区域缓冲仓",
+        "destination": "门店交货台",
+        "distance_m": 48,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_in",
+      "kind": "route",
+      "path": "in",
+      "expected": {
+        "origin": "中心仓",
+        "destination": "区域缓冲仓",
+        "distance_m": 48,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_outbound",
+      "kind": "trip",
+      "expected": {
+        "id": "outbound",
+        "route": "out",
+        "carrier": "T_OUT",
+        "origin": "区域缓冲仓",
+        "destination": "门店交货台",
+        "depart_s": 12,
+        "arrive_s": 20,
+        "cargo": {
+          "弯管": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_inbound",
+      "kind": "trip",
+      "expected": {
+        "id": "inbound",
+        "route": "in",
+        "carrier": "T_IN",
+        "origin": "中心仓",
+        "destination": "区域缓冲仓",
+        "depart_s": 12,
+        "arrive_s": 20,
+        "cargo": {
+          "弯管": 6
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 12,
+          "location": "区域缓冲仓",
+          "sku": "弯管",
+          "change": -4,
+          "cause": "outbound"
+        },
+        {
+          "time_s": 12,
+          "location": "中心仓",
+          "sku": "弯管",
+          "change": -6,
+          "cause": "inbound"
+        },
+        {
+          "time_s": 20,
+          "location": "区域缓冲仓",
+          "sku": "弯管",
+          "change": 6,
+          "cause": "inbound"
+        }
+      ],
+      "mandatory": true
+    }
+  ]
+}

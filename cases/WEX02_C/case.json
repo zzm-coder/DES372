@@ -1,0 +1,282 @@
+{
+  "id": "WEX02_C",
+  "parent_id": "WEX02",
+  "variant_id": "C",
+  "title": "按批跨位召回 · 密封圈",
+  "level": "integrated",
+  "primary_domain": "W",
+  "domains": [
+    "W",
+    "H"
+  ],
+  "workflow": "库存完整性与异常处理",
+  "mechanisms": [
+    "召回批号追溯",
+    "跨货位定向拣取",
+    "载货移送及库存状态"
+  ],
+  "prompt": "库内收到密封圈批次L8的召回通知，只锁定该批实物。货位P从左到右有d1（L8）、d2（L9）、d3（L8），货位Q有d4（L6）。拣货员与空推车从P在0秒开始，依次扫描P、Q两个货位，沿架面顺序逐箱拣出召回批次，每拣一箱用3秒，其他箱留在原位。推车一趟能装齐所有召回箱；P到Q、Q到隔离区I分别沿4米、8米的直通道推行，速度2米/秒。扫描、卸车不另计时，即使一个货位没有召回箱也须巡视。把箱子送入I后，核对隔离箱号、留在正常货位的箱号及交接时间。",
+  "inputs": {
+    "recalled_lot": "L8",
+    "stock": {
+      "P": [
+        [
+          "d1",
+          "L8"
+        ],
+        [
+          "d2",
+          "L9"
+        ],
+        [
+          "d3",
+          "L8"
+        ]
+      ],
+      "Q": [
+        [
+          "d4",
+          "L6"
+        ]
+      ]
+    },
+    "stops": [
+      "P",
+      "Q",
+      "I"
+    ],
+    "lengths_m": [
+      4,
+      8
+    ],
+    "speed_mps": 2,
+    "pick_s": 3,
+    "unload_s": 0
+  },
+  "gold": {
+    "assertions": [
+      {
+        "id": "WEX02_C-A01",
+        "kind": "picked_order",
+        "expected": [
+          "d1",
+          "d3"
+        ]
+      },
+      {
+        "id": "WEX02_C-A02",
+        "kind": "quarantined_items",
+        "expected": [
+          "d1",
+          "d3"
+        ]
+      },
+      {
+        "id": "WEX02_C-A03",
+        "kind": "remaining_normal",
+        "expected": [
+          "d2",
+          "d4"
+        ]
+      },
+      {
+        "id": "WEX02_C-A04",
+        "kind": "normal_qty",
+        "expected": 2
+      },
+      {
+        "id": "WEX02_C-A05",
+        "kind": "quarantine_qty",
+        "expected": 2
+      },
+      {
+        "id": "WEX02_C-A06",
+        "kind": "route",
+        "expected": [
+          "P",
+          "Q",
+          "I"
+        ]
+      },
+      {
+        "id": "WEX02_C-A07",
+        "kind": "quarantine_end_s",
+        "expected": 12
+      }
+    ]
+  },
+  "assets": [
+    "货位P",
+    "货位Q",
+    "隔离区I",
+    "人工推车"
+  ],
+  "variant_relation": "第二货位只巡视、无目标箱",
+  "native_verified": true,
+  "level_reason": "从召回通知经跨位置搬运到被召箱的隔离名册，且验证正常箱保留，完成该业务的收束。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG103",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "W5",
+  "source_workflow": "按召回批次锁定在库箱 → 顺序扫拣两个货位 → 推车运至隔离区 → 核对箱号和库存",
+  "primary_mechanism": "召回批号追溯",
+  "primary_mechanism_id": "WEX02",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "normal_qty",
+      "picked_order",
+      "quarantine_end_s",
+      "quarantine_qty",
+      "quarantined_items",
+      "remaining_normal",
+      "route"
+    ],
+    "assertion_count": 7
+  },
+  "domain_reason": "题目主要验收目标属于仓库作业。",
+  "assertions": [
+    {
+      "id": "WEX02_C-A01",
+      "kind": "picked_order",
+      "expected": [
+        "d1",
+        "d3"
+      ]
+    },
+    {
+      "id": "WEX02_C-A02",
+      "kind": "quarantined_items",
+      "expected": [
+        "d1",
+        "d3"
+      ]
+    },
+    {
+      "id": "WEX02_C-A03",
+      "kind": "remaining_normal",
+      "expected": [
+        "d2",
+        "d4"
+      ]
+    },
+    {
+      "id": "WEX02_C-A04",
+      "kind": "normal_qty",
+      "expected": 2
+    },
+    {
+      "id": "WEX02_C-A05",
+      "kind": "quarantine_qty",
+      "expected": 2
+    },
+    {
+      "id": "WEX02_C-A06",
+      "kind": "route",
+      "expected": [
+        "P",
+        "Q",
+        "I"
+      ]
+    },
+    {
+      "id": "WEX02_C-A07",
+      "kind": "quarantine_end_s",
+      "expected": 12
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "WEX02_C",
+    "reference_case_id": "WEX02_C",
+    "demo_alp": "cases/WEX02_C/WEX02_C.alp",
+    "demo_sha256": "197ab164b7ead218287f747d25a6c42d6622c8fec622d29c67930b79d0120895",
+    "windows_tested_sha256": "197ab164b7ead218287f747d25a6c42d6622c8fec622d29c67930b79d0120895",
+    "windows_run_id": "unit-29e3a2b20aa449f68a1200eacd5d8d2e",
+    "mandatory_assertions": 7,
+    "passed_assertions": 7,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "WEX02_C-CHECK-001",
+      "source_id": "WEX02_C-A01",
+      "kind": "picked_order",
+      "subject": null,
+      "expected": [
+        "d1",
+        "d3"
+      ],
+      "required": true
+    },
+    {
+      "id": "WEX02_C-CHECK-002",
+      "source_id": "WEX02_C-A02",
+      "kind": "quarantined_items",
+      "subject": null,
+      "expected": [
+        "d1",
+        "d3"
+      ],
+      "required": true
+    },
+    {
+      "id": "WEX02_C-CHECK-003",
+      "source_id": "WEX02_C-A03",
+      "kind": "remaining_normal",
+      "subject": null,
+      "expected": [
+        "d2",
+        "d4"
+      ],
+      "required": true
+    },
+    {
+      "id": "WEX02_C-CHECK-004",
+      "source_id": "WEX02_C-A04",
+      "kind": "normal_qty",
+      "subject": null,
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "WEX02_C-CHECK-005",
+      "source_id": "WEX02_C-A05",
+      "kind": "quarantine_qty",
+      "subject": null,
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "WEX02_C-CHECK-006",
+      "source_id": "WEX02_C-A06",
+      "kind": "route",
+      "subject": null,
+      "expected": [
+        "P",
+        "Q",
+        "I"
+      ],
+      "required": true
+    },
+    {
+      "id": "WEX02_C-CHECK-007",
+      "source_id": "WEX02_C-A07",
+      "kind": "quarantine_end_s",
+      "subject": null,
+      "expected": 12,
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "WEX02_C",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/WEX02_C/WEX02_C.alp",
+    "reference_demo_sha256": "197ab164b7ead218287f747d25a6c42d6622c8fec622d29c67930b79d0120895",
+    "reference_windows_run_id": "unit-29e3a2b20aa449f68a1200eacd5d8d2e",
+    "status": "strict_pass"
+  },
+  "composition_basis": "business_state"
+}

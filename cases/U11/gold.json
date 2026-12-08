@@ -1,0 +1,76 @@
+{
+  "id": "U11",
+  "gold": {
+    "events": [
+      {
+        "time_s": 3,
+        "event": "down",
+        "item": "M1"
+      },
+      {
+        "time_s": 8,
+        "event": "up",
+        "item": "M1"
+      },
+      {
+        "time_s": 15,
+        "event": "service_end",
+        "item": "J"
+      }
+    ],
+    "facts": {
+      "productive_s": 10,
+      "downtime_s": 5
+    }
+  },
+  "checks": [
+    {
+      "id": "U11-CHECK-001",
+      "kind": "final_fact",
+      "subject": "productive_s",
+      "expected": 10,
+      "required": true
+    },
+    {
+      "id": "U11-CHECK-002",
+      "kind": "final_fact",
+      "subject": "downtime_s",
+      "expected": 5,
+      "required": true
+    },
+    {
+      "id": "U11-CHECK-003",
+      "kind": "event_checkpoint",
+      "subject": "M1",
+      "expected": {
+        "time_s": 3,
+        "event": "down",
+        "item": "M1"
+      },
+      "required": true
+    },
+    {
+      "id": "U11-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "M1",
+      "expected": {
+        "time_s": 8,
+        "event": "up",
+        "item": "M1"
+      },
+      "required": true
+    },
+    {
+      "id": "U11-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "J",
+      "expected": {
+        "time_s": 15,
+        "event": "service_end",
+        "item": "J"
+      },
+      "required": true
+    }
+  ],
+  "assertions": null
+}

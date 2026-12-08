@@ -1,0 +1,34 @@
+{
+  "case_id": "I02_B",
+  "prompt_sha256": "4d11a1ad1b25a52834bedc61ea86ba547571693c80a1fc97f251760562c1ad0c",
+  "project_sha256": "81099bc7e8316b7bfa1425cb4b300a31b1f3bd402909e166f330ab8d1fcd2e29",
+  "tested_project_sha256": "81099bc7e8316b7bfa1425cb4b300a31b1f3bd402909e166f330ab8d1fcd2e29",
+  "run_id": "unit-ecb44bd881c343b5985e30269f78e2d4",
+  "receipt": "unit-ecb44bd881c343b5985e30269f78e2d4.zip",
+  "receipt_sha256": "bb315450bebcb1c6010691f454130bc5f37f50211463de0f9c94cbb141c0b3cd",
+  "task_id": "456d3cff845505b124ee",
+  "finished_utc": "2026-11-27T15:35:55.528553+00:00",
+  "checked": 17,
+  "passed": 17,
+  "status": "passed",
+  "proof_binding": "same_hash_alp",
+  "evidence_sha256": {
+    "native_manifest.json": "b0d4d5486f012224f4d6817d17e3f57abd842e77ff47d3b2c87ca703e35ed4ce",
+    "result.json": "81be85c6f4d793bf3d4117886afed59c9123e5d7d623877a1e97622cfb9f66c5",
+    "trace.jsonl": "3565ad7721594c78074ffca12f6bcb63c592a330a564aed3adfa35481f416a33",
+    "runtime.log": "d25bd128ef8580d8a15889a0d3e77c614d97575ab17db0dbf998231c5b5142e4",
+    "export.log": "f24849e20526c317edf4b28b23a53adff0f010f4d902384b3879a83f3395b67a"
+  },
+  "gold_verdict": {
+    "id": "I02_B",
+    "level": "integrated",
+    "title": "两客户订单拣选与专车交付",
+    "status": "pass",
+    "facts_passed": 7,
+    "facts_expected": 7,
+    "events_passed": 10,
+    "events_expected": 10,
+    "simulation_time_s": 16.0,
+    "issues": []
+  }
+}

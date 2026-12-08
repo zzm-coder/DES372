@@ -1,0 +1,1 @@
+{"case_id":"SNEW07_A","status":"completed","simulation_time":11.0,"facts":{"stop_time_s":11.0,"ending_inventory":{"常规供货点":{"驱动器":4},"备援供货点":{"驱动器":0}},"loaded_trips":1,"empty_trips":0,"orders":{"O":"delivered"},"selected_supplier":"备援供货点","on_time":true},"event_count":22}

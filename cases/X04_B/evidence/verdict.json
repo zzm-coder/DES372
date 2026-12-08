@@ -1,0 +1,34 @@
+{
+  "case_id": "X04_B",
+  "prompt_sha256": "1f313b3eb1a64ea3daad4d312cf607c6506f4312b098d4d2d8b4c5b0e7c17807",
+  "project_sha256": "296741fe2f211c6750242e48ce52df165e38c0cae78c4077be5371e27afc8dde",
+  "tested_project_sha256": "296741fe2f211c6750242e48ce52df165e38c0cae78c4077be5371e27afc8dde",
+  "run_id": "unit-ea1798bbdb654f6c9b030e4229214665",
+  "receipt": "unit-ea1798bbdb654f6c9b030e4229214665.zip",
+  "receipt_sha256": "5d121cbbe263939335d10f4f2ca7df2719fd12a8d5dc1135760ca610c82e671d",
+  "task_id": "a1ad7dd1df4f59db171a",
+  "finished_utc": "2026-11-27T15:45:14.122596+00:00",
+  "checked": 5,
+  "passed": 5,
+  "status": "passed",
+  "proof_binding": "same_hash_alp",
+  "evidence_sha256": {
+    "native_manifest.json": "b4bb7c60ee0787de1d3d561cee7b295883f57de8decb3ca2ebba9735a14e7939",
+    "result.json": "eae53258b34442d92982d83f719f45608251697c1177c2a0c1d9493b1c7c0a98",
+    "trace.jsonl": "c352a5d05701d8b7ae74f372dc7d474ac802890cf39a81986915fd89535979a7",
+    "runtime.log": "241fd2ba16d046cfa9764395eebc6bb7d5674ef7b11abfe7a664c41ab53006d1",
+    "export.log": "f24849e20526c317edf4b28b23a53adff0f010f4d902384b3879a83f3395b67a"
+  },
+  "gold_verdict": {
+    "id": "X04_B",
+    "level": "composed",
+    "title": "带谱系的成品检验",
+    "status": "pass",
+    "facts_passed": 3,
+    "facts_expected": 3,
+    "events_passed": 2,
+    "events_expected": 2,
+    "simulation_time_s": 5.0,
+    "issues": []
+  }
+}

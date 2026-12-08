@@ -1,0 +1,264 @@
+{
+  "id": "I03_C",
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "order_accepted",
+        "item": "O"
+      },
+      {
+        "time_s": 0,
+        "event": "reserved",
+        "item": "O"
+      },
+      {
+        "time_s": 1,
+        "event": "pick_end",
+        "item": "A"
+      },
+      {
+        "time_s": 2,
+        "event": "pick_end",
+        "item": "B"
+      },
+      {
+        "time_s": 6,
+        "event": "transport_unloaded",
+        "item": "A"
+      },
+      {
+        "time_s": 6,
+        "event": "transport_unloaded",
+        "item": "B"
+      },
+      {
+        "time_s": 10,
+        "event": "assembled",
+        "item": "AB"
+      },
+      {
+        "time_s": 11,
+        "event": "inspection_pass",
+        "item": "AB"
+      },
+      {
+        "time_s": 14,
+        "event": "conveyor_exit",
+        "item": "AB"
+      },
+      {
+        "time_s": 18,
+        "event": "order_closed",
+        "item": "O"
+      }
+    ],
+    "facts": {
+      "parents": {
+        "AB": [
+          "A",
+          "B"
+        ]
+      },
+      "shipments": {
+        "O": [
+          "AB"
+        ]
+      },
+      "closed_orders": [
+        "O"
+      ],
+      "consumed": [
+        "A",
+        "B"
+      ],
+      "remaining_stock": [],
+      "on_hand": 0,
+      "reserved_qty": 0,
+      "delivered_qty": 1
+    }
+  },
+  "checks": [
+    {
+      "id": "I03_C-CHECK-001",
+      "kind": "final_fact",
+      "subject": "parents",
+      "expected": {
+        "AB": [
+          "A",
+          "B"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "I03_C-CHECK-002",
+      "kind": "final_fact",
+      "subject": "shipments",
+      "expected": {
+        "O": [
+          "AB"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "I03_C-CHECK-003",
+      "kind": "final_fact",
+      "subject": "closed_orders",
+      "expected": [
+        "O"
+      ],
+      "required": true
+    },
+    {
+      "id": "I03_C-CHECK-004",
+      "kind": "final_fact",
+      "subject": "consumed",
+      "expected": [
+        "A",
+        "B"
+      ],
+      "required": true
+    },
+    {
+      "id": "I03_C-CHECK-005",
+      "kind": "final_fact",
+      "subject": "remaining_stock",
+      "expected": [],
+      "required": true
+    },
+    {
+      "id": "I03_C-CHECK-006",
+      "kind": "final_fact",
+      "subject": "on_hand",
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "I03_C-CHECK-007",
+      "kind": "final_fact",
+      "subject": "reserved_qty",
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "I03_C-CHECK-008",
+      "kind": "final_fact",
+      "subject": "delivered_qty",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "I03_C-CHECK-009",
+      "kind": "event_checkpoint",
+      "subject": "O",
+      "expected": {
+        "time_s": 0,
+        "event": "order_accepted",
+        "item": "O"
+      },
+      "required": true
+    },
+    {
+      "id": "I03_C-CHECK-010",
+      "kind": "event_checkpoint",
+      "subject": "O",
+      "expected": {
+        "time_s": 0,
+        "event": "reserved",
+        "item": "O"
+      },
+      "required": true
+    },
+    {
+      "id": "I03_C-CHECK-011",
+      "kind": "event_checkpoint",
+      "subject": "A",
+      "expected": {
+        "time_s": 1,
+        "event": "pick_end",
+        "item": "A"
+      },
+      "required": true
+    },
+    {
+      "id": "I03_C-CHECK-012",
+      "kind": "event_checkpoint",
+      "subject": "B",
+      "expected": {
+        "time_s": 2,
+        "event": "pick_end",
+        "item": "B"
+      },
+      "required": true
+    },
+    {
+      "id": "I03_C-CHECK-013",
+      "kind": "event_checkpoint",
+      "subject": "A",
+      "expected": {
+        "time_s": 6,
+        "event": "transport_unloaded",
+        "item": "A"
+      },
+      "required": true
+    },
+    {
+      "id": "I03_C-CHECK-014",
+      "kind": "event_checkpoint",
+      "subject": "B",
+      "expected": {
+        "time_s": 6,
+        "event": "transport_unloaded",
+        "item": "B"
+      },
+      "required": true
+    },
+    {
+      "id": "I03_C-CHECK-015",
+      "kind": "event_checkpoint",
+      "subject": "AB",
+      "expected": {
+        "time_s": 10,
+        "event": "assembled",
+        "item": "AB"
+      },
+      "required": true
+    },
+    {
+      "id": "I03_C-CHECK-016",
+      "kind": "event_checkpoint",
+      "subject": "AB",
+      "expected": {
+        "time_s": 11,
+        "event": "inspection_pass",
+        "item": "AB"
+      },
+      "required": true
+    },
+    {
+      "id": "I03_C-CHECK-017",
+      "kind": "event_checkpoint",
+      "subject": "AB",
+      "expected": {
+        "time_s": 14,
+        "event": "conveyor_exit",
+        "item": "AB"
+      },
+      "required": true
+    },
+    {
+      "id": "I03_C-CHECK-018",
+      "kind": "event_checkpoint",
+      "subject": "O",
+      "expected": {
+        "time_s": 18,
+        "event": "order_closed",
+        "item": "O"
+      },
+      "required": true
+    }
+  ],
+  "assertions": null
+}

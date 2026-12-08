@@ -1,0 +1,397 @@
+{
+  "case_id": "SNEW05_B",
+  "receipt": "unit-b14efccd0eb04d5d820331c2ba04d89a.zip",
+  "task_id": "653ee84ac157dbc71b03",
+  "finished_utc": "2026-11-27T04:33:04.956511+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 19,
+  "assertions_total": 19,
+  "motions": 2,
+  "simulation_time": 20.0,
+  "checks": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "expected": 20,
+      "observed": 20.0,
+      "passed": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "expected": {
+        "O": "partially_fulfilled"
+      },
+      "observed": {
+        "O": "partially_fulfilled"
+      },
+      "passed": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "expected": {
+        "东仓": {
+          "轴承箱": 7
+        },
+        "西仓": {
+          "轴承箱": 0
+        }
+      },
+      "observed": {
+        "东仓": {
+          "轴承箱": 7
+        },
+        "西仓": {
+          "轴承箱": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "id": "fact_transfer_qty",
+      "kind": "fact",
+      "expected": 7,
+      "observed": 7,
+      "passed": true
+    },
+    {
+      "id": "fact_fulfilled_qty",
+      "kind": "fact",
+      "expected": 9,
+      "observed": 9,
+      "passed": true
+    },
+    {
+      "id": "fact_shortfall_qty",
+      "kind": "fact",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 5,
+        "event": "transfer_authorized",
+        "entity": "X",
+        "quantity": 7,
+        "donor_floor": 7
+      },
+      "observed": {
+        "time_s": 5.0,
+        "event": "transfer_authorized",
+        "entity": "X",
+        "quantity": 7,
+        "donor_floor": 7
+      },
+      "passed": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 5,
+        "event": "departed",
+        "entity": "lateral",
+        "carrier": "T",
+        "location": "东仓",
+        "cargo": {
+          "轴承箱": 7
+        }
+      },
+      "observed": {
+        "time_s": 5.0,
+        "event": "departed",
+        "entity": "lateral",
+        "carrier": "T",
+        "location": "东仓",
+        "cargo": {
+          "轴承箱": 7
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 14,
+        "event": "arrived",
+        "entity": "lateral",
+        "carrier": "T",
+        "location": "西仓",
+        "cargo": {
+          "轴承箱": 7
+        }
+      },
+      "observed": {
+        "time_s": 14.0,
+        "event": "arrived",
+        "entity": "lateral",
+        "carrier": "T",
+        "location": "西仓",
+        "cargo": {
+          "轴承箱": 7
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 14,
+        "event": "departed",
+        "entity": "west_dispatch",
+        "carrier": "D",
+        "location": "西仓",
+        "cargo": {
+          "轴承箱": 9
+        }
+      },
+      "observed": {
+        "time_s": 14.0,
+        "event": "departed",
+        "entity": "west_dispatch",
+        "carrier": "D",
+        "location": "西仓",
+        "cargo": {
+          "轴承箱": 9
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 20,
+        "event": "arrived",
+        "entity": "west_dispatch",
+        "carrier": "D",
+        "location": "客户收货区",
+        "cargo": {
+          "轴承箱": 9
+        }
+      },
+      "observed": {
+        "time_s": 20.0,
+        "event": "arrived",
+        "entity": "west_dispatch",
+        "carrier": "D",
+        "location": "客户收货区",
+        "cargo": {
+          "轴承箱": 9
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 20,
+        "event": "delivery_and_shortfall_recorded",
+        "entity": "O",
+        "delivered": 9,
+        "unfilled": 2
+      },
+      "observed": {
+        "time_s": 20.0,
+        "event": "delivery_and_shortfall_recorded",
+        "entity": "O",
+        "delivered": 9,
+        "unfilled": 2
+      },
+      "passed": true
+    },
+    {
+      "id": "route_transfer",
+      "kind": "route",
+      "expected": {
+        "origin": "东仓",
+        "destination": "西仓",
+        "distance_m": 45,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 9
+      },
+      "observed": {
+        "origin": "东仓",
+        "destination": "西仓",
+        "geometry": "straight",
+        "distance_m": 45.000000000038156,
+        "speed_mps": 5.0,
+        "duration_s": 9.000000000007631
+      },
+      "passed": true
+    },
+    {
+      "id": "route_outbound",
+      "kind": "route",
+      "expected": {
+        "origin": "西仓",
+        "destination": "客户收货区",
+        "distance_m": 30,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "observed": {
+        "origin": "西仓",
+        "destination": "客户收货区",
+        "geometry": "straight",
+        "distance_m": 29.999999999976556,
+        "speed_mps": 5.0,
+        "duration_s": 5.999999999995311
+      },
+      "passed": true
+    },
+    {
+      "id": "trip_lateral",
+      "kind": "trip",
+      "expected": {
+        "id": "lateral",
+        "route": "transfer",
+        "carrier": "T",
+        "origin": "东仓",
+        "destination": "西仓",
+        "depart_s": 5,
+        "arrive_s": 14,
+        "cargo": {
+          "轴承箱": 7
+        }
+      },
+      "observed": {
+        "id": "lateral",
+        "route": "transfer",
+        "carrier": "T",
+        "origin": "东仓",
+        "destination": "西仓",
+        "depart_s": 5,
+        "arrive_s": 14,
+        "cargo": {
+          "轴承箱": 7
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "trip_west_dispatch",
+      "kind": "trip",
+      "expected": {
+        "id": "west_dispatch",
+        "route": "outbound",
+        "carrier": "D",
+        "origin": "西仓",
+        "destination": "客户收货区",
+        "depart_s": 14,
+        "arrive_s": 20,
+        "cargo": {
+          "轴承箱": 9
+        }
+      },
+      "observed": {
+        "id": "west_dispatch",
+        "route": "outbound",
+        "carrier": "D",
+        "origin": "西仓",
+        "destination": "客户收货区",
+        "depart_s": 14,
+        "arrive_s": 20,
+        "cargo": {
+          "轴承箱": 9
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 5,
+          "location": "东仓",
+          "sku": "轴承箱",
+          "change": -7,
+          "cause": "lateral"
+        },
+        {
+          "time_s": 14,
+          "location": "西仓",
+          "sku": "轴承箱",
+          "change": 7,
+          "cause": "lateral"
+        },
+        {
+          "time_s": 14,
+          "location": "西仓",
+          "sku": "轴承箱",
+          "change": -9,
+          "cause": "west_dispatch"
+        }
+      ],
+      "observed": [
+        {
+          "time_s": 5.0,
+          "location": "东仓",
+          "sku": "轴承箱",
+          "change": -7,
+          "cause": "lateral"
+        },
+        {
+          "time_s": 14.0,
+          "location": "西仓",
+          "sku": "轴承箱",
+          "change": 7,
+          "cause": "lateral"
+        },
+        {
+          "time_s": 14.0,
+          "location": "西仓",
+          "sku": "轴承箱",
+          "change": -9,
+          "cause": "west_dispatch"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "level": "composed",
+  "domain": "S",
+  "attempts": [
+    {
+      "case_id": "SNEW05_B",
+      "receipt": "unit-b14efccd0eb04d5d820331c2ba04d89a.zip",
+      "task_id": "653ee84ac157dbc71b03",
+      "finished_utc": "2026-11-27T04:33:04.956511+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 19,
+      "assertions_total": 19,
+      "motions": 2,
+      "simulation_time": 20.0
+    }
+  ]
+}

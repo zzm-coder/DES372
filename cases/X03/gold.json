@@ -1,0 +1,110 @@
+{
+  "id": "X03",
+  "gold": {
+    "events": [
+      {
+        "time_s": 1,
+        "event": "reserved",
+        "item": "O1"
+      },
+      {
+        "time_s": 4,
+        "event": "pick_end",
+        "item": "F2"
+      },
+      {
+        "time_s": 4,
+        "event": "reservation_consumed",
+        "item": "O1"
+      }
+    ],
+    "facts": {
+      "picked": [
+        "F2"
+      ],
+      "remaining_stock": [
+        "F1",
+        "F3"
+      ],
+      "on_hand": 2,
+      "reserved_qty": 0,
+      "available": 2
+    }
+  },
+  "checks": [
+    {
+      "id": "X03-CHECK-001",
+      "kind": "final_fact",
+      "subject": "picked",
+      "expected": [
+        "F2"
+      ],
+      "required": true
+    },
+    {
+      "id": "X03-CHECK-002",
+      "kind": "final_fact",
+      "subject": "remaining_stock",
+      "expected": [
+        "F1",
+        "F3"
+      ],
+      "required": true
+    },
+    {
+      "id": "X03-CHECK-003",
+      "kind": "final_fact",
+      "subject": "on_hand",
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "X03-CHECK-004",
+      "kind": "final_fact",
+      "subject": "reserved_qty",
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "X03-CHECK-005",
+      "kind": "final_fact",
+      "subject": "available",
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "X03-CHECK-006",
+      "kind": "event_checkpoint",
+      "subject": "O1",
+      "expected": {
+        "time_s": 1,
+        "event": "reserved",
+        "item": "O1"
+      },
+      "required": true
+    },
+    {
+      "id": "X03-CHECK-007",
+      "kind": "event_checkpoint",
+      "subject": "F2",
+      "expected": {
+        "time_s": 4,
+        "event": "pick_end",
+        "item": "F2"
+      },
+      "required": true
+    },
+    {
+      "id": "X03-CHECK-008",
+      "kind": "event_checkpoint",
+      "subject": "O1",
+      "expected": {
+        "time_s": 4,
+        "event": "reservation_consumed",
+        "item": "O1"
+      },
+      "required": true
+    }
+  ],
+  "assertions": null
+}

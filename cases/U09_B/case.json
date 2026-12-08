@@ -1,0 +1,218 @@
+{
+  "id": "U09_B",
+  "title": "优先队列调度",
+  "parent_id": "U09",
+  "variant_id": "B",
+  "variant_type": "自然语言改写",
+  "source_suite": "unit24",
+  "original_level": "unit",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG097",
+  "level": "basic",
+  "level_reason": "验收重点为同一队列的优先派工，固定时长服务是派工的上下文。",
+  "primary_domain": "M",
+  "domains": [
+    "M"
+  ],
+  "domain_reason": "该题给一个主要业务域，见题面及逐项金标。",
+  "workflow_id": "M5",
+  "workflow": "资源派工与停复机",
+  "source_workflow": null,
+  "journey_or_checkpoints": "0s B/queue_dispatch → 1s B/service_end → 1s A/queue_dispatch → 2s A/service_end → 2s C/queue_dispatch → 3s C/service_end",
+  "primary_mechanism_id": "U09",
+  "primary_mechanism": "优先队列调度",
+  "mechanisms": [
+    "优先队列调度",
+    "队列派工"
+  ],
+  "unit_ids": [
+    "U09"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 1,
+    "constraints": [],
+    "required_event_types": [
+      "queue_dispatch",
+      "service_end"
+    ],
+    "fact_keys": [
+      "completion_order"
+    ],
+    "required_event_count": 6,
+    "required_fact_count": 1
+  },
+  "prompt": "0秒让维修工位接收A、B、C三张工单，三单入队完毕再开始选单。三者优先值分别为2、1、3，数字小者先服务。每单用1秒，工位一次只能做一单，完工立即叫下一号。请给出叫号次序和各单完成时刻。",
+  "inputs": {
+    "station": "J",
+    "jobs": [
+      {
+        "id": "A",
+        "arrival_s": 0,
+        "priority": 2
+      },
+      {
+        "id": "B",
+        "arrival_s": 0,
+        "priority": 1
+      },
+      {
+        "id": "C",
+        "arrival_s": 0,
+        "priority": 3
+      }
+    ],
+    "policy": "lower_number_first",
+    "capacity": 1,
+    "service_s": 1
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "queue_dispatch",
+        "item": "B"
+      },
+      {
+        "time_s": 1,
+        "event": "service_end",
+        "item": "B"
+      },
+      {
+        "time_s": 1,
+        "event": "queue_dispatch",
+        "item": "A"
+      },
+      {
+        "time_s": 2,
+        "event": "service_end",
+        "item": "A"
+      },
+      {
+        "time_s": 2,
+        "event": "queue_dispatch",
+        "item": "C"
+      },
+      {
+        "time_s": 3,
+        "event": "service_end",
+        "item": "C"
+      }
+    ],
+    "facts": {
+      "completion_order": [
+        "B",
+        "A",
+        "C"
+      ]
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "U09_B",
+    "reference_case_id": "U09_B",
+    "demo_alp": "cases/U09_B/U09_B.alp",
+    "demo_sha256": "d108dc9d271c30c6ca7b4e6bcf726be0904c6b669bf57a5eaaaec561e0e725ee",
+    "windows_tested_sha256": "d108dc9d271c30c6ca7b4e6bcf726be0904c6b669bf57a5eaaaec561e0e725ee",
+    "windows_run_id": "unit-9f1069f794dd40e1b3c65aa7c901098a",
+    "mandatory_assertions": 7,
+    "passed_assertions": 7,
+    "proof_binding": "same_hash_alp"
+  },
+  "variant_of": "U09",
+  "checks": [
+    {
+      "id": "U09_B-CHECK-001",
+      "kind": "final_fact",
+      "subject": "completion_order",
+      "expected": [
+        "B",
+        "A",
+        "C"
+      ],
+      "required": true
+    },
+    {
+      "id": "U09_B-CHECK-002",
+      "kind": "event_checkpoint",
+      "subject": "B",
+      "expected": {
+        "time_s": 0,
+        "event": "queue_dispatch",
+        "item": "B"
+      },
+      "required": true
+    },
+    {
+      "id": "U09_B-CHECK-003",
+      "kind": "event_checkpoint",
+      "subject": "B",
+      "expected": {
+        "time_s": 1,
+        "event": "service_end",
+        "item": "B"
+      },
+      "required": true
+    },
+    {
+      "id": "U09_B-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "A",
+      "expected": {
+        "time_s": 1,
+        "event": "queue_dispatch",
+        "item": "A"
+      },
+      "required": true
+    },
+    {
+      "id": "U09_B-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "A",
+      "expected": {
+        "time_s": 2,
+        "event": "service_end",
+        "item": "A"
+      },
+      "required": true
+    },
+    {
+      "id": "U09_B-CHECK-006",
+      "kind": "event_checkpoint",
+      "subject": "C",
+      "expected": {
+        "time_s": 2,
+        "event": "queue_dispatch",
+        "item": "C"
+      },
+      "required": true
+    },
+    {
+      "id": "U09_B-CHECK-007",
+      "kind": "event_checkpoint",
+      "subject": "C",
+      "expected": {
+        "time_s": 3,
+        "event": "service_end",
+        "item": "C"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "per_case_372",
+    "reference_case_id": "U09_B",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/U09_B/U09_B.alp",
+    "reference_demo_sha256": "d108dc9d271c30c6ca7b4e6bcf726be0904c6b669bf57a5eaaaec561e0e725ee",
+    "reference_windows_run_id": "unit-9f1069f794dd40e1b3c65aa7c901098a",
+    "status": "strict_pass"
+  },
+  "composition_basis": "single_unit"
+}

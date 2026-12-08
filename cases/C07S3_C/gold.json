@@ -1,0 +1,591 @@
+{
+  "id": "C07S3_C",
+  "gold": {
+    "ordered_journeys": [
+      {
+        "material": "送料机壳体箱",
+        "count": 7,
+        "source": "待料口",
+        "sink": "收货口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "预送带"
+          },
+          {
+            "kind": "load",
+            "resource": "贴签员",
+            "duration_s": 7,
+            "location": "贴签位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "转角带"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "出站带"
+          }
+        ]
+      }
+    ],
+    "physical": {
+      "roads_undirected": [],
+      "exclusive_road_list": false,
+      "conveyors": [
+        {
+          "id": "预送带",
+          "from": "待料口",
+          "to": "贴签位",
+          "length_m": 12.0,
+          "speed_mps": 0.64,
+          "direction": "向左"
+        },
+        {
+          "id": "转角带",
+          "from": "贴签位",
+          "to": "接驳位",
+          "length_m": 7.5,
+          "speed_mps": 0.4,
+          "direction": "向上"
+        },
+        {
+          "id": "出站带",
+          "from": "接驳位",
+          "to": "收货口",
+          "length_m": 13.5,
+          "speed_mps": 0.72,
+          "direction": "向右"
+        }
+      ],
+      "relative_constraints": [],
+      "one_valid_layout_m": {
+        "待料口": [
+          0.0,
+          0.0
+        ],
+        "贴签位": [
+          -12.0,
+          0.0
+        ],
+        "接驳位": [
+          -12.0,
+          -7.5
+        ],
+        "收货口": [
+          1.5,
+          -7.5
+        ]
+      },
+      "layout_policy": "坐标仅为可行性见证，允许整体平移；保留原文明示方向、距离和连接，不强制坐标原点或画布像素。相对位置不自动生成道路。"
+    },
+    "resources": {
+      "贴签员": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "贴签位"
+      }
+    },
+    "racks": [],
+    "completion": {
+      "created": 7,
+      "completed": 7,
+      "each_item_completed_once": true,
+      "stop_when": "all_requested_items_delivered"
+    },
+    "initial_batches_at_zero": {
+      "送料机壳体箱": 7
+    },
+    "full_spatial_gold_required": true,
+    "public_conventions": {
+      "home_capacity": "enough_for_all_declared_vehicles",
+      "rack_pick_additional_time_s": 0,
+      "no_required_final_empty_return": true,
+      "stationary_services_release_immediately": true
+    }
+  },
+  "checks": [
+    {
+      "id": "C07S3_C-CHECK-001",
+      "source_id": "C07S3_C-A001",
+      "kind": "initial_inventory",
+      "subject": "system",
+      "expected": {
+        "送料机壳体箱": 7
+      },
+      "required": true,
+      "evidence": [
+        "initial_state"
+      ]
+    },
+    {
+      "id": "C07S3_C-CHECK-002",
+      "source_id": "C07S3_C-A002",
+      "kind": "completion_once",
+      "subject": "system",
+      "expected": {
+        "created": 7,
+        "completed": 7,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "required": true,
+      "evidence": [
+        "per_item_delivery_trace"
+      ]
+    },
+    {
+      "id": "C07S3_C-CHECK-003",
+      "source_id": "C07S3_C-A003",
+      "kind": "functional_inventory",
+      "subject": "system",
+      "expected": {
+        "resources": [
+          "贴签员"
+        ],
+        "belts": [
+          "出站带",
+          "转角带",
+          "预送带"
+        ],
+        "racks": []
+      },
+      "required": true,
+      "evidence": [
+        "native_business_component_inventory"
+      ]
+    },
+    {
+      "id": "C07S3_C-CHECK-004",
+      "source_id": "C07S3_C-A004",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "贴签员",
+      "expected": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "贴签位"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C07S3_C-CHECK-005",
+      "source_id": "C07S3_C-A005",
+      "kind": "resource_numeric_parameters",
+      "subject": "贴签员",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C07S3_C-CHECK-006",
+      "source_id": "C07S3_C-A006",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "送料机壳体箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "送料机壳体箱",
+        "count": 7,
+        "source": "待料口",
+        "sink": "收货口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "预送带"
+          },
+          {
+            "kind": "load",
+            "resource": "贴签员",
+            "duration_s": 7,
+            "location": "贴签位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "转角带"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "出站带"
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C07S3_C-CHECK-007",
+      "source_id": "C07S3_C-A007",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "送料机壳体箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "duration_s": 7
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C07S3_C-CHECK-008",
+      "source_id": "C07S3_C-A008",
+      "kind": "physical_belt_identity_geometry_speed",
+      "subject": "预送带",
+      "expected": {
+        "id": "预送带",
+        "from": "待料口",
+        "to": "贴签位",
+        "length_m": 12.0,
+        "speed_mps": 0.64,
+        "direction": "向左"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ]
+    },
+    {
+      "id": "C07S3_C-CHECK-009",
+      "source_id": "C07S3_C-A009",
+      "kind": "physical_belt_identity_geometry_speed",
+      "subject": "转角带",
+      "expected": {
+        "id": "转角带",
+        "from": "贴签位",
+        "to": "接驳位",
+        "length_m": 7.5,
+        "speed_mps": 0.4,
+        "direction": "向上"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ]
+    },
+    {
+      "id": "C07S3_C-CHECK-010",
+      "source_id": "C07S3_C-A010",
+      "kind": "physical_belt_identity_geometry_speed",
+      "subject": "出站带",
+      "expected": {
+        "id": "出站带",
+        "from": "接驳位",
+        "to": "收货口",
+        "length_m": 13.5,
+        "speed_mps": 0.72,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ]
+    },
+    {
+      "id": "C07S3_C-CHECK-011",
+      "source_id": "C07S3_C-A011",
+      "kind": "resource_occupancy_and_release",
+      "subject": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "required": true,
+      "evidence": [
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C07S3_C-CHECK-012",
+      "source_id": "C07S3_C-A012",
+      "kind": "material_transfer_continuity",
+      "subject": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "required": true,
+      "evidence": [
+        "movement_trace"
+      ]
+    }
+  ],
+  "assertions": [
+    {
+      "id": "C07S3_C-A001",
+      "category": "物料",
+      "predicate": "initial_inventory",
+      "target": "system",
+      "expected": {
+        "送料机壳体箱": 7
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C07S3_C-A002",
+      "category": "物料",
+      "predicate": "completion_once",
+      "target": "system",
+      "expected": {
+        "created": 7,
+        "completed": 7,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_delivery_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C07S3_C-A003",
+      "category": "流程",
+      "predicate": "functional_inventory",
+      "target": "system",
+      "expected": {
+        "resources": [
+          "贴签员"
+        ],
+        "belts": [
+          "出站带",
+          "转角带",
+          "预送带"
+        ],
+        "racks": []
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_business_component_inventory"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C07S3_C-A004",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "贴签员",
+      "expected": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "贴签位"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C07S3_C-A005",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "贴签员",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C07S3_C-A006",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "送料机壳体箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "送料机壳体箱",
+        "count": 7,
+        "source": "待料口",
+        "sink": "收货口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "预送带"
+          },
+          {
+            "kind": "load",
+            "resource": "贴签员",
+            "duration_s": 7,
+            "location": "贴签位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "转角带"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "出站带"
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C07S3_C-A007",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "送料机壳体箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "duration_s": 7
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C07S3_C-A008",
+      "category": "物理路径",
+      "predicate": "physical_belt_identity_geometry_speed",
+      "target": "预送带",
+      "expected": {
+        "id": "预送带",
+        "from": "待料口",
+        "to": "贴签位",
+        "length_m": 12.0,
+        "speed_mps": 0.64,
+        "direction": "向左"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C07S3_C-A009",
+      "category": "物理路径",
+      "predicate": "physical_belt_identity_geometry_speed",
+      "target": "转角带",
+      "expected": {
+        "id": "转角带",
+        "from": "贴签位",
+        "to": "接驳位",
+        "length_m": 7.5,
+        "speed_mps": 0.4,
+        "direction": "向上"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C07S3_C-A010",
+      "category": "物理路径",
+      "predicate": "physical_belt_identity_geometry_speed",
+      "target": "出站带",
+      "expected": {
+        "id": "出站带",
+        "from": "接驳位",
+        "to": "收货口",
+        "length_m": 13.5,
+        "speed_mps": 0.72,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C07S3_C-A011",
+      "category": "资源",
+      "predicate": "resource_occupancy_and_release",
+      "target": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C07S3_C-A012",
+      "category": "物理路径",
+      "predicate": "material_transfer_continuity",
+      "target": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "movement_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{"time_s":0.0,"event":"created","item":"盘点员1","location_m":[0.0,0.0]}
+{"time_s":0.0,"event":"created","item":"盘点员2","location_m":[0.0,0.0]}
+{"time_s":0.0,"event":"ledger_snapshot","item":"R","quantity":7,"locked":true}
+{"time_s":2.0,"event":"stock_counted","item":"R","counted_qty":9,"count_number":1}
+{"time_s":5.0,"event":"stock_counted","item":"R","counted_qty":9,"count_number":2}
+{"time_s":5.0,"event":"ledger_adjusted","item":"R","quantity":9}
+{"time_s":5.0,"event":"location_unlocked","item":"R"}

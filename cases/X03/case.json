@@ -1,0 +1,202 @@
+{
+  "id": "X03",
+  "title": "预留到指定拣选的核销",
+  "parent_id": "X03",
+  "variant_id": "A",
+  "variant_type": "原题",
+  "source_suite": "unit24",
+  "original_level": "combination",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG117",
+  "level": "composed",
+  "level_reason": "履约和仓储联结在预留与拣选这一局部环节。订单本身的签收或完成状态不在金标范围。",
+  "primary_domain": "W",
+  "domains": [
+    "W",
+    "S"
+  ],
+  "domain_reason": "金标跟踪实际在库箱件的拣选、预留核销或整单配送。",
+  "workflow_id": "W2",
+  "workflow": "拣选和出库",
+  "source_workflow": null,
+  "journey_or_checkpoints": "1s O1/reserved → 4s F2/pick_end → 4s O1/reservation_consumed",
+  "primary_mechanism_id": "X03",
+  "primary_mechanism": "预留到指定拣选的核销",
+  "mechanisms": [
+    "预留到指定拣选的核销",
+    "库存拣选",
+    "库存预留"
+  ],
+  "unit_ids": [
+    "U08",
+    "U13"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 2,
+    "constraints": [],
+    "required_event_types": [
+      "pick_end",
+      "reservation_consumed",
+      "reserved"
+    ],
+    "fact_keys": [
+      "available",
+      "on_hand",
+      "picked",
+      "remaining_stock",
+      "reserved_qty"
+    ],
+    "required_event_count": 3,
+    "required_fact_count": 5
+  },
+  "prompt": "货架R起初存有同货号但编号不同的F1、F2、F3。客户单O1在第1秒锁定指定件F2，锁定时仍在架。第2秒拣货员在货架面前开始拣F2，需2秒。F2离架时核销O1预留并扣减实物库存。请记录离架前后的库存状态。",
+  "inputs": {
+    "rack": "R",
+    "order": "O1",
+    "initial_stock": [
+      "F1",
+      "F2",
+      "F3"
+    ],
+    "reserve_item": "F2",
+    "reserve_s": 1,
+    "start_pick_s": 2,
+    "pick_s": 2,
+    "consume_reservation_on": "pick_end"
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 1,
+        "event": "reserved",
+        "item": "O1"
+      },
+      {
+        "time_s": 4,
+        "event": "pick_end",
+        "item": "F2"
+      },
+      {
+        "time_s": 4,
+        "event": "reservation_consumed",
+        "item": "O1"
+      }
+    ],
+    "facts": {
+      "picked": [
+        "F2"
+      ],
+      "remaining_stock": [
+        "F1",
+        "F3"
+      ],
+      "on_hand": 2,
+      "reserved_qty": 0,
+      "available": 2
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "X03",
+    "reference_case_id": "X03",
+    "demo_alp": "cases/X03/X03.alp",
+    "demo_sha256": "3f5a07bdf2474c074395daf667b331a3c87a1372b161af2e20b6811e8318e0ab",
+    "windows_tested_sha256": "3f5a07bdf2474c074395daf667b331a3c87a1372b161af2e20b6811e8318e0ab",
+    "windows_run_id": "unit-cf64d81642e642568f97c62ea5fe2b8b",
+    "mandatory_assertions": 8,
+    "passed_assertions": 8,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "X03-CHECK-001",
+      "kind": "final_fact",
+      "subject": "picked",
+      "expected": [
+        "F2"
+      ],
+      "required": true
+    },
+    {
+      "id": "X03-CHECK-002",
+      "kind": "final_fact",
+      "subject": "remaining_stock",
+      "expected": [
+        "F1",
+        "F3"
+      ],
+      "required": true
+    },
+    {
+      "id": "X03-CHECK-003",
+      "kind": "final_fact",
+      "subject": "on_hand",
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "X03-CHECK-004",
+      "kind": "final_fact",
+      "subject": "reserved_qty",
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "X03-CHECK-005",
+      "kind": "final_fact",
+      "subject": "available",
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "X03-CHECK-006",
+      "kind": "event_checkpoint",
+      "subject": "O1",
+      "expected": {
+        "time_s": 1,
+        "event": "reserved",
+        "item": "O1"
+      },
+      "required": true
+    },
+    {
+      "id": "X03-CHECK-007",
+      "kind": "event_checkpoint",
+      "subject": "F2",
+      "expected": {
+        "time_s": 4,
+        "event": "pick_end",
+        "item": "F2"
+      },
+      "required": true
+    },
+    {
+      "id": "X03-CHECK-008",
+      "kind": "event_checkpoint",
+      "subject": "O1",
+      "expected": {
+        "time_s": 4,
+        "event": "reservation_consumed",
+        "item": "O1"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "inherited_native_24",
+    "reference_case_id": "X03",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/X03/X03.alp",
+    "reference_demo_sha256": "3f5a07bdf2474c074395daf667b331a3c87a1372b161af2e20b6811e8318e0ab",
+    "reference_windows_run_id": "unit-cf64d81642e642568f97c62ea5fe2b8b",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

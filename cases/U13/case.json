@@ -1,0 +1,193 @@
+{
+  "id": "U13",
+  "title": "不超配的库存预留",
+  "parent_id": "U13",
+  "variant_id": "A",
+  "variant_type": "原题",
+  "source_suite": "unit24",
+  "original_level": "unit",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG101",
+  "level": "basic",
+  "level_reason": "预留、拒绝和释放是同一预留决策机制的结果。",
+  "primary_domain": "S",
+  "domains": [
+    "S"
+  ],
+  "domain_reason": "该题给一个主要业务域，见题面及逐项金标。",
+  "workflow_id": "S1",
+  "workflow": "接单与库存承诺",
+  "source_workflow": null,
+  "journey_or_checkpoints": "1s O1/reserved → 2s O2/reservation_refused → 4s O1/reservation_released",
+  "primary_mechanism_id": "U13",
+  "primary_mechanism": "不超配的库存预留",
+  "mechanisms": [
+    "不超配的库存预留",
+    "库存预留"
+  ],
+  "unit_ids": [
+    "U13"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 1,
+    "constraints": [],
+    "required_event_types": [
+      "reservation_refused",
+      "reservation_released",
+      "reserved"
+    ],
+    "fact_keys": [
+      "available",
+      "on_hand",
+      "rejected",
+      "reserved_qty"
+    ],
+    "required_event_count": 3,
+    "required_fact_count": 4
+  },
+  "prompt": "柜台账面现货5件，起初均可分配。O1在第1秒要求锁定4件，O2在第2秒要求锁定2件。每次必须全数可用才能预留，否则立即拒绝且不排队重试。第4秒O1解除预留。全程没有实物出入，请核对拒绝记录和期末现货、预留、可用数。",
+  "inputs": {
+    "stock_key": "K",
+    "initial_on_hand": 5,
+    "requests": [
+      {
+        "order": "O1",
+        "time_s": 1,
+        "qty": 4
+      },
+      {
+        "order": "O2",
+        "time_s": 2,
+        "qty": 2
+      }
+    ],
+    "releases": [
+      {
+        "order": "O1",
+        "time_s": 4
+      }
+    ],
+    "policy": "all_or_nothing_no_retry"
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 1,
+        "event": "reserved",
+        "item": "O1"
+      },
+      {
+        "time_s": 2,
+        "event": "reservation_refused",
+        "item": "O2"
+      },
+      {
+        "time_s": 4,
+        "event": "reservation_released",
+        "item": "O1"
+      }
+    ],
+    "facts": {
+      "rejected": [
+        "O2"
+      ],
+      "on_hand": 5,
+      "reserved_qty": 0,
+      "available": 5
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "U13",
+    "reference_case_id": "U13",
+    "demo_alp": "cases/U13/U13.alp",
+    "demo_sha256": "adae4fb5b0f2a47c56b958715d927d865113819528220b3967306166f7f5743a",
+    "windows_tested_sha256": "adae4fb5b0f2a47c56b958715d927d865113819528220b3967306166f7f5743a",
+    "windows_run_id": "unit-cf64d81642e642568f97c62ea5fe2b8b",
+    "mandatory_assertions": 7,
+    "passed_assertions": 7,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "U13-CHECK-001",
+      "kind": "final_fact",
+      "subject": "rejected",
+      "expected": [
+        "O2"
+      ],
+      "required": true
+    },
+    {
+      "id": "U13-CHECK-002",
+      "kind": "final_fact",
+      "subject": "on_hand",
+      "expected": 5,
+      "required": true
+    },
+    {
+      "id": "U13-CHECK-003",
+      "kind": "final_fact",
+      "subject": "reserved_qty",
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "U13-CHECK-004",
+      "kind": "final_fact",
+      "subject": "available",
+      "expected": 5,
+      "required": true
+    },
+    {
+      "id": "U13-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "O1",
+      "expected": {
+        "time_s": 1,
+        "event": "reserved",
+        "item": "O1"
+      },
+      "required": true
+    },
+    {
+      "id": "U13-CHECK-006",
+      "kind": "event_checkpoint",
+      "subject": "O2",
+      "expected": {
+        "time_s": 2,
+        "event": "reservation_refused",
+        "item": "O2"
+      },
+      "required": true
+    },
+    {
+      "id": "U13-CHECK-007",
+      "kind": "event_checkpoint",
+      "subject": "O1",
+      "expected": {
+        "time_s": 4,
+        "event": "reservation_released",
+        "item": "O1"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "inherited_native_24",
+    "reference_case_id": "U13",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/U13/U13.alp",
+    "reference_demo_sha256": "adae4fb5b0f2a47c56b958715d927d865113819528220b3967306166f7f5743a",
+    "reference_windows_run_id": "unit-cf64d81642e642568f97c62ea5fe2b8b",
+    "status": "strict_pass"
+  },
+  "composition_basis": "single_unit"
+}

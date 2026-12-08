@@ -1,0 +1,1 @@
+{"case_id":"U05_C","status":"completed","simulation_time":22.0,"facts":{"delivery_order":["P1","P2"],"final_vehicle_site":"B","loaded_trips":2,"empty_trips":1},"event_count":12}

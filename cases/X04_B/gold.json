@@ -1,0 +1,88 @@
+{
+  "id": "X04_B",
+  "gold": {
+    "events": [
+      {
+        "time_s": 4,
+        "event": "assembled",
+        "item": "HP"
+      },
+      {
+        "time_s": 5,
+        "event": "inspection_pass",
+        "item": "HP"
+      }
+    ],
+    "facts": {
+      "parents": {
+        "HP": [
+          "H",
+          "P"
+        ]
+      },
+      "passed": [
+        "HP"
+      ],
+      "consumed": [
+        "H",
+        "P"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "X04_B-CHECK-001",
+      "kind": "final_fact",
+      "subject": "parents",
+      "expected": {
+        "HP": [
+          "H",
+          "P"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "X04_B-CHECK-002",
+      "kind": "final_fact",
+      "subject": "passed",
+      "expected": [
+        "HP"
+      ],
+      "required": true
+    },
+    {
+      "id": "X04_B-CHECK-003",
+      "kind": "final_fact",
+      "subject": "consumed",
+      "expected": [
+        "H",
+        "P"
+      ],
+      "required": true
+    },
+    {
+      "id": "X04_B-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "HP",
+      "expected": {
+        "time_s": 4,
+        "event": "assembled",
+        "item": "HP"
+      },
+      "required": true
+    },
+    {
+      "id": "X04_B-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "HP",
+      "expected": {
+        "time_s": 5,
+        "event": "inspection_pass",
+        "item": "HP"
+      },
+      "required": true
+    }
+  ],
+  "assertions": null
+}

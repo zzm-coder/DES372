@@ -1,0 +1,131 @@
+{
+  "case_id": "WNEW01_A",
+  "receipt": "unit-f2151f80fffa46c888cec16446d1b03a.zip",
+  "task_id": "39cda6100db7226fbd6e",
+  "finished_utc": "2026-11-27T04:01:07.172542+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 6,
+  "assertions_total": 6,
+  "motions": 1,
+  "simulation_time": 9.0,
+  "checks": [
+    {
+      "id": "WNEW01_A-G01",
+      "kind": "slot_selection",
+      "expected": "R轻-1",
+      "observed": "R轻-1",
+      "passed": true
+    },
+    {
+      "id": "WNEW01_A-G02",
+      "kind": "event_sequence",
+      "expected": [
+        "slot_allocated",
+        "carry_start",
+        "carry_end",
+        "putaway_end"
+      ],
+      "observed": [
+        "slot_allocated",
+        "carry_start",
+        "carry_end",
+        "putaway_end"
+      ],
+      "passed": true
+    },
+    {
+      "id": "WNEW01_A-G03",
+      "kind": "loaded_route",
+      "expected": {
+        "origin": "P",
+        "destination": "R轻",
+        "distance_m": 6,
+        "actor_type": "worker",
+        "speed_m_s": 1
+      },
+      "observed": {
+        "origin": "P",
+        "destination": "R轻",
+        "distance_m": 6.0,
+        "actor_type": "worker",
+        "speed_m_s": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "WNEW01_A-G04",
+      "kind": "slot_capacity",
+      "expected": {
+        "maximum_kg": 12,
+        "maximum_items": 1,
+        "actual_load_kg": 9
+      },
+      "observed": {
+        "maximum_kg": 12,
+        "maximum_items": 1,
+        "actual_load_kg": 9
+      },
+      "passed": true
+    },
+    {
+      "id": "WNEW01_A-G05",
+      "kind": "final_stock",
+      "expected": {
+        "R轻": [
+          "A1"
+        ],
+        "R重": []
+      },
+      "observed": {
+        "R轻": [
+          "A1"
+        ],
+        "R重": []
+      },
+      "passed": true
+    },
+    {
+      "id": "WNEW01_A-G06",
+      "kind": "event_time_s",
+      "expected": 9.0,
+      "observed": 9.0,
+      "passed": true
+    }
+  ],
+  "level": "basic",
+  "domain": "W",
+  "attempts": [
+    {
+      "case_id": "WNEW01_A",
+      "receipt": "unit-805636acbe4d4f47a3869bf72ed28302.zip",
+      "task_id": "a583af12f035c75465f9",
+      "finished_utc": "2026-11-27T03:42:07.568209+00:00",
+      "hash_match": false,
+      "status": "executed",
+      "error": null,
+      "business_pass": false,
+      "assertions_passed": 4,
+      "assertions_total": 6,
+      "motions": 1,
+      "simulation_time": 9.0,
+      "failure_class": "金标断言未全部通过"
+    },
+    {
+      "case_id": "WNEW01_A",
+      "receipt": "unit-f2151f80fffa46c888cec16446d1b03a.zip",
+      "task_id": "39cda6100db7226fbd6e",
+      "finished_utc": "2026-11-27T04:01:07.172542+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 6,
+      "assertions_total": 6,
+      "motions": 1,
+      "simulation_time": 9.0
+    }
+  ]
+}

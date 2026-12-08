@@ -1,0 +1,1 @@
+{"case_id":"SADD01_A","status":"completed","simulation_time":16.0,"facts":{"stop_time_s":16.0,"ending_inventory":{"供货点A":{"A批齿轮":0},"供货点B":{"B批齿轮":0},"共享月台门区":{"A批齿轮":2,"B批齿轮":3}},"loaded_trips":2,"empty_trips":0,"orders":{"A":"received","B":"received"},"dock_service_order":["A","B"],"dock_capacity":1},"event_count":31}

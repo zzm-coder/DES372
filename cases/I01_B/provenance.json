@@ -1,0 +1,18 @@
+{
+  "case_id": "I01_B",
+  "project": "I01_B/I01_B.alp",
+  "project_sha256": "b5fc5c30742be3c4396d35921c7d418c916900ef82d4563451e46ce0e44935d2",
+  "model_name": "I01_B",
+  "prompt_sha256": "4060ddf7a5ffb8ecde787b916afc8eb2e4ddeeaaed478fe087c87f8271a82931",
+  "source_case_id": "I01",
+  "source_project_sha256": "1177867bb1c09bb0da3aa9f49a525fc01b0e955c356e31898141e88443ab109c",
+  "source_windows_tested_project_sha256": "1177867bb1c09bb0da3aa9f49a525fc01b0e955c356e31898141e88443ab109c",
+  "source_archive": "累计验证工程_03_综合_85题.zip",
+  "modification": "case_and_presentation_identity",
+  "native_status": "awaiting_case_specific_windows_evidence",
+  "assets": {
+    "3d/box_1_closed.dae": "e2481c113b536c54fbdb1f94817a302b2b1cab50cc2622a63ae05a6278ecd0b6",
+    "3d/cnc_vertical_machining_center_1_state_1.dae": "8e2f2e5d7a208a05738e6457f978959cfa5ab0fbfbd49d50c2f8fa99caca2799",
+    "3d/worker.dae": "0c3812f2b5e8087f3615d336af48264b738dc535e2dedf5542f8d16b2ed965b5"
+  }
+}

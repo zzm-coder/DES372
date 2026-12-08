@@ -1,0 +1,626 @@
+{
+  "id": "SNEW02_B",
+  "gold": {
+    "assertions": [
+      {
+        "id": "fact_stop_time_s",
+        "kind": "fact",
+        "path": "stop_time_s",
+        "expected": 24,
+        "mandatory": true
+      },
+      {
+        "id": "fact_orders",
+        "kind": "fact",
+        "path": "orders",
+        "expected": {
+          "O1": "delivered",
+          "O2": "rejected"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_ending_inventory",
+        "kind": "fact",
+        "path": "ending_inventory",
+        "expected": {
+          "配货仓": {
+            "密封垫": 5,
+            "螺母": 1
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_loaded_trips",
+        "kind": "fact",
+        "path": "loaded_trips",
+        "expected": 1,
+        "mandatory": true
+      },
+      {
+        "id": "fact_empty_trips",
+        "kind": "fact",
+        "path": "empty_trips",
+        "expected": 0,
+        "mandatory": true
+      },
+      {
+        "id": "event_01",
+        "kind": "event",
+        "expected": {
+          "time_s": 2,
+          "event": "all_lines_confirmed",
+          "entity": "O1",
+          "quantity": {
+            "密封垫": 3,
+            "螺母": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_02",
+        "kind": "event",
+        "expected": {
+          "time_s": 5,
+          "event": "order_rejected",
+          "entity": "O2",
+          "insufficient_sku": "螺母"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_03",
+        "kind": "event",
+        "expected": {
+          "time_s": 16,
+          "event": "departed",
+          "entity": "dispatch",
+          "carrier": "T",
+          "location": "配货仓",
+          "cargo": {
+            "密封垫": 3,
+            "螺母": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_04",
+        "kind": "event",
+        "expected": {
+          "time_s": 24,
+          "event": "arrived",
+          "entity": "dispatch",
+          "carrier": "T",
+          "location": "客户交付台",
+          "cargo": {
+            "密封垫": 3,
+            "螺母": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_05",
+        "kind": "event",
+        "expected": {
+          "time_s": 24,
+          "event": "order_delivered",
+          "entity": "O1",
+          "quantity": {
+            "密封垫": 3,
+            "螺母": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_main",
+        "kind": "route",
+        "path": "main",
+        "expected": {
+          "origin": "配货仓",
+          "destination": "客户交付台",
+          "distance_m": 56,
+          "speed_mps": 7,
+          "geometry": "straight",
+          "duration_s": 8
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_dispatch",
+        "kind": "trip",
+        "expected": {
+          "id": "dispatch",
+          "route": "main",
+          "carrier": "T",
+          "origin": "配货仓",
+          "destination": "客户交付台",
+          "depart_s": 16,
+          "arrive_s": 24,
+          "cargo": {
+            "密封垫": 3,
+            "螺母": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "stock_transactions",
+        "kind": "ordered_inventory_ledger",
+        "expected": [
+          {
+            "time_s": 16,
+            "location": "配货仓",
+            "sku": "密封垫",
+            "change": -3,
+            "cause": "dispatch"
+          },
+          {
+            "time_s": 16,
+            "location": "配货仓",
+            "sku": "螺母",
+            "change": -3,
+            "cause": "dispatch"
+          }
+        ],
+        "mandatory": true
+      }
+    ],
+    "facts": {
+      "stop_time_s": 24,
+      "orders": {
+        "O1": "delivered",
+        "O2": "rejected"
+      },
+      "ending_inventory": {
+        "配货仓": {
+          "密封垫": 5,
+          "螺母": 1
+        }
+      },
+      "loaded_trips": 1,
+      "empty_trips": 0
+    },
+    "events": [
+      {
+        "time_s": 2,
+        "event": "all_lines_confirmed",
+        "entity": "O1",
+        "quantity": {
+          "密封垫": 3,
+          "螺母": 3
+        }
+      },
+      {
+        "time_s": 5,
+        "event": "order_rejected",
+        "entity": "O2",
+        "insufficient_sku": "螺母"
+      },
+      {
+        "time_s": 16,
+        "event": "departed",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "配货仓",
+        "cargo": {
+          "密封垫": 3,
+          "螺母": 3
+        }
+      },
+      {
+        "time_s": 24,
+        "event": "arrived",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "客户交付台",
+        "cargo": {
+          "密封垫": 3,
+          "螺母": 3
+        }
+      },
+      {
+        "time_s": 24,
+        "event": "order_delivered",
+        "entity": "O1",
+        "quantity": {
+          "密封垫": 3,
+          "螺母": 3
+        }
+      }
+    ],
+    "trips": [
+      {
+        "id": "dispatch",
+        "route": "main",
+        "carrier": "T",
+        "origin": "配货仓",
+        "destination": "客户交付台",
+        "depart_s": 16,
+        "arrive_s": 24,
+        "cargo": {
+          "密封垫": 3,
+          "螺母": 3
+        }
+      }
+    ],
+    "inventory_ledger": [
+      {
+        "time_s": 16,
+        "location": "配货仓",
+        "sku": "密封垫",
+        "change": -3,
+        "cause": "dispatch"
+      },
+      {
+        "time_s": 16,
+        "location": "配货仓",
+        "sku": "螺母",
+        "change": -3,
+        "cause": "dispatch"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "SNEW02_B-CHECK-001",
+      "source_id": "fact_stop_time_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 24,
+      "required": true
+    },
+    {
+      "id": "SNEW02_B-CHECK-002",
+      "source_id": "fact_orders",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "O1": "delivered",
+        "O2": "rejected"
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_B-CHECK-003",
+      "source_id": "fact_ending_inventory",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "配货仓": {
+          "密封垫": 5,
+          "螺母": 1
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_B-CHECK-004",
+      "source_id": "fact_loaded_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "SNEW02_B-CHECK-005",
+      "source_id": "fact_empty_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "SNEW02_B-CHECK-006",
+      "source_id": "event_01",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 2,
+        "event": "all_lines_confirmed",
+        "entity": "O1",
+        "quantity": {
+          "密封垫": 3,
+          "螺母": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_B-CHECK-007",
+      "source_id": "event_02",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 5,
+        "event": "order_rejected",
+        "entity": "O2",
+        "insufficient_sku": "螺母"
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_B-CHECK-008",
+      "source_id": "event_03",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 16,
+        "event": "departed",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "配货仓",
+        "cargo": {
+          "密封垫": 3,
+          "螺母": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_B-CHECK-009",
+      "source_id": "event_04",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 24,
+        "event": "arrived",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "客户交付台",
+        "cargo": {
+          "密封垫": 3,
+          "螺母": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_B-CHECK-010",
+      "source_id": "event_05",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 24,
+        "event": "order_delivered",
+        "entity": "O1",
+        "quantity": {
+          "密封垫": 3,
+          "螺母": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_B-CHECK-011",
+      "source_id": "route_main",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "配货仓",
+        "destination": "客户交付台",
+        "distance_m": 56,
+        "speed_mps": 7,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_B-CHECK-012",
+      "source_id": "trip_dispatch",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "dispatch",
+        "route": "main",
+        "carrier": "T",
+        "origin": "配货仓",
+        "destination": "客户交付台",
+        "depart_s": 16,
+        "arrive_s": 24,
+        "cargo": {
+          "密封垫": 3,
+          "螺母": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_B-CHECK-013",
+      "source_id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "subject": null,
+      "expected": [
+        {
+          "time_s": 16,
+          "location": "配货仓",
+          "sku": "密封垫",
+          "change": -3,
+          "cause": "dispatch"
+        },
+        {
+          "time_s": 16,
+          "location": "配货仓",
+          "sku": "螺母",
+          "change": -3,
+          "cause": "dispatch"
+        }
+      ],
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "path": "stop_time_s",
+      "expected": 24,
+      "mandatory": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "path": "orders",
+      "expected": {
+        "O1": "delivered",
+        "O2": "rejected"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "path": "ending_inventory",
+      "expected": {
+        "配货仓": {
+          "密封垫": 5,
+          "螺母": 1
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "path": "loaded_trips",
+      "expected": 1,
+      "mandatory": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "path": "empty_trips",
+      "expected": 0,
+      "mandatory": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 2,
+        "event": "all_lines_confirmed",
+        "entity": "O1",
+        "quantity": {
+          "密封垫": 3,
+          "螺母": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 5,
+        "event": "order_rejected",
+        "entity": "O2",
+        "insufficient_sku": "螺母"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 16,
+        "event": "departed",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "配货仓",
+        "cargo": {
+          "密封垫": 3,
+          "螺母": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 24,
+        "event": "arrived",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "客户交付台",
+        "cargo": {
+          "密封垫": 3,
+          "螺母": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 24,
+        "event": "order_delivered",
+        "entity": "O1",
+        "quantity": {
+          "密封垫": 3,
+          "螺母": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_main",
+      "kind": "route",
+      "path": "main",
+      "expected": {
+        "origin": "配货仓",
+        "destination": "客户交付台",
+        "distance_m": 56,
+        "speed_mps": 7,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_dispatch",
+      "kind": "trip",
+      "expected": {
+        "id": "dispatch",
+        "route": "main",
+        "carrier": "T",
+        "origin": "配货仓",
+        "destination": "客户交付台",
+        "depart_s": 16,
+        "arrive_s": 24,
+        "cargo": {
+          "密封垫": 3,
+          "螺母": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 16,
+          "location": "配货仓",
+          "sku": "密封垫",
+          "change": -3,
+          "cause": "dispatch"
+        },
+        {
+          "time_s": 16,
+          "location": "配货仓",
+          "sku": "螺母",
+          "change": -3,
+          "cause": "dispatch"
+        }
+      ],
+      "mandatory": true
+    }
+  ]
+}

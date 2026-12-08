@@ -1,0 +1,935 @@
+{
+  "id": "SADD02_A",
+  "gold": {
+    "assertions": [
+      {
+        "id": "fact_stop_time_s",
+        "kind": "fact",
+        "path": "stop_time_s",
+        "expected": 15,
+        "mandatory": true
+      },
+      {
+        "id": "fact_orders",
+        "kind": "fact",
+        "path": "orders",
+        "expected": {
+          "R": "stocked",
+          "D": "delivered"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_ending_inventory",
+        "kind": "fact",
+        "path": "ending_inventory",
+        "expected": {
+          "区域缓冲仓": {
+            "罐装润滑脂": 6
+          },
+          "中心仓": {
+            "罐装润滑脂": 0
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_loaded_trips",
+        "kind": "fact",
+        "path": "loaded_trips",
+        "expected": 2,
+        "mandatory": true
+      },
+      {
+        "id": "fact_empty_trips",
+        "kind": "fact",
+        "path": "empty_trips",
+        "expected": 0,
+        "mandatory": true
+      },
+      {
+        "id": "fact_max_inventory_and_reserved",
+        "kind": "fact",
+        "path": "max_inventory_and_reserved",
+        "expected": 6,
+        "mandatory": true
+      },
+      {
+        "id": "fact_reserve_at_s",
+        "kind": "fact",
+        "path": "reserve_at_s",
+        "expected": 8,
+        "mandatory": true
+      },
+      {
+        "id": "event_01",
+        "kind": "event",
+        "expected": {
+          "time_s": 0,
+          "event": "upstream_release_deferred",
+          "entity": "R",
+          "request": 4,
+          "available_slots": 1
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_02",
+        "kind": "event",
+        "expected": {
+          "time_s": 8,
+          "event": "departed",
+          "entity": "outbound",
+          "carrier": "T_OUT",
+          "location": "区域缓冲仓",
+          "cargo": {
+            "罐装润滑脂": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_03",
+        "kind": "event",
+        "expected": {
+          "time_s": 8,
+          "event": "upstream_release_authorized",
+          "entity": "R",
+          "reserved_slots": 4
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_04",
+        "kind": "event",
+        "expected": {
+          "time_s": 8,
+          "event": "departed",
+          "entity": "inbound",
+          "carrier": "T_IN",
+          "location": "中心仓",
+          "cargo": {
+            "罐装润滑脂": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_05",
+        "kind": "event",
+        "expected": {
+          "time_s": 14,
+          "event": "arrived",
+          "entity": "outbound",
+          "carrier": "T_OUT",
+          "location": "门店交货台",
+          "cargo": {
+            "罐装润滑脂": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_06",
+        "kind": "event",
+        "expected": {
+          "time_s": 14,
+          "event": "store_delivery_completed",
+          "entity": "D"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_07",
+        "kind": "event",
+        "expected": {
+          "time_s": 15,
+          "event": "arrived",
+          "entity": "inbound",
+          "carrier": "T_IN",
+          "location": "区域缓冲仓",
+          "cargo": {
+            "罐装润滑脂": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_08",
+        "kind": "event",
+        "expected": {
+          "time_s": 15,
+          "event": "replenishment_stocked",
+          "entity": "R",
+          "quantity": 4
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_out",
+        "kind": "route",
+        "path": "out",
+        "expected": {
+          "origin": "区域缓冲仓",
+          "destination": "门店交货台",
+          "distance_m": 24,
+          "speed_mps": 4,
+          "geometry": "straight",
+          "duration_s": 6
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_in",
+        "kind": "route",
+        "path": "in",
+        "expected": {
+          "origin": "中心仓",
+          "destination": "区域缓冲仓",
+          "distance_m": 28,
+          "speed_mps": 4,
+          "geometry": "straight",
+          "duration_s": 7
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_outbound",
+        "kind": "trip",
+        "expected": {
+          "id": "outbound",
+          "route": "out",
+          "carrier": "T_OUT",
+          "origin": "区域缓冲仓",
+          "destination": "门店交货台",
+          "depart_s": 8,
+          "arrive_s": 14,
+          "cargo": {
+            "罐装润滑脂": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_inbound",
+        "kind": "trip",
+        "expected": {
+          "id": "inbound",
+          "route": "in",
+          "carrier": "T_IN",
+          "origin": "中心仓",
+          "destination": "区域缓冲仓",
+          "depart_s": 8,
+          "arrive_s": 15,
+          "cargo": {
+            "罐装润滑脂": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "stock_transactions",
+        "kind": "ordered_inventory_ledger",
+        "expected": [
+          {
+            "time_s": 8,
+            "location": "区域缓冲仓",
+            "sku": "罐装润滑脂",
+            "change": -3,
+            "cause": "outbound"
+          },
+          {
+            "time_s": 8,
+            "location": "中心仓",
+            "sku": "罐装润滑脂",
+            "change": -4,
+            "cause": "inbound"
+          },
+          {
+            "time_s": 15,
+            "location": "区域缓冲仓",
+            "sku": "罐装润滑脂",
+            "change": 4,
+            "cause": "inbound"
+          }
+        ],
+        "mandatory": true
+      }
+    ],
+    "facts": {
+      "stop_time_s": 15,
+      "orders": {
+        "R": "stocked",
+        "D": "delivered"
+      },
+      "ending_inventory": {
+        "区域缓冲仓": {
+          "罐装润滑脂": 6
+        },
+        "中心仓": {
+          "罐装润滑脂": 0
+        }
+      },
+      "loaded_trips": 2,
+      "empty_trips": 0,
+      "max_inventory_and_reserved": 6,
+      "reserve_at_s": 8
+    },
+    "events": [
+      {
+        "time_s": 0,
+        "event": "upstream_release_deferred",
+        "entity": "R",
+        "request": 4,
+        "available_slots": 1
+      },
+      {
+        "time_s": 8,
+        "event": "departed",
+        "entity": "outbound",
+        "carrier": "T_OUT",
+        "location": "区域缓冲仓",
+        "cargo": {
+          "罐装润滑脂": 3
+        }
+      },
+      {
+        "time_s": 8,
+        "event": "upstream_release_authorized",
+        "entity": "R",
+        "reserved_slots": 4
+      },
+      {
+        "time_s": 8,
+        "event": "departed",
+        "entity": "inbound",
+        "carrier": "T_IN",
+        "location": "中心仓",
+        "cargo": {
+          "罐装润滑脂": 4
+        }
+      },
+      {
+        "time_s": 14,
+        "event": "arrived",
+        "entity": "outbound",
+        "carrier": "T_OUT",
+        "location": "门店交货台",
+        "cargo": {
+          "罐装润滑脂": 3
+        }
+      },
+      {
+        "time_s": 14,
+        "event": "store_delivery_completed",
+        "entity": "D"
+      },
+      {
+        "time_s": 15,
+        "event": "arrived",
+        "entity": "inbound",
+        "carrier": "T_IN",
+        "location": "区域缓冲仓",
+        "cargo": {
+          "罐装润滑脂": 4
+        }
+      },
+      {
+        "time_s": 15,
+        "event": "replenishment_stocked",
+        "entity": "R",
+        "quantity": 4
+      }
+    ],
+    "trips": [
+      {
+        "id": "outbound",
+        "route": "out",
+        "carrier": "T_OUT",
+        "origin": "区域缓冲仓",
+        "destination": "门店交货台",
+        "depart_s": 8,
+        "arrive_s": 14,
+        "cargo": {
+          "罐装润滑脂": 3
+        }
+      },
+      {
+        "id": "inbound",
+        "route": "in",
+        "carrier": "T_IN",
+        "origin": "中心仓",
+        "destination": "区域缓冲仓",
+        "depart_s": 8,
+        "arrive_s": 15,
+        "cargo": {
+          "罐装润滑脂": 4
+        }
+      }
+    ],
+    "inventory_ledger": [
+      {
+        "time_s": 8,
+        "location": "区域缓冲仓",
+        "sku": "罐装润滑脂",
+        "change": -3,
+        "cause": "outbound"
+      },
+      {
+        "time_s": 8,
+        "location": "中心仓",
+        "sku": "罐装润滑脂",
+        "change": -4,
+        "cause": "inbound"
+      },
+      {
+        "time_s": 15,
+        "location": "区域缓冲仓",
+        "sku": "罐装润滑脂",
+        "change": 4,
+        "cause": "inbound"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "SADD02_A-CHECK-001",
+      "source_id": "fact_stop_time_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 15,
+      "required": true
+    },
+    {
+      "id": "SADD02_A-CHECK-002",
+      "source_id": "fact_orders",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "R": "stocked",
+        "D": "delivered"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_A-CHECK-003",
+      "source_id": "fact_ending_inventory",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "区域缓冲仓": {
+          "罐装润滑脂": 6
+        },
+        "中心仓": {
+          "罐装润滑脂": 0
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_A-CHECK-004",
+      "source_id": "fact_loaded_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "SADD02_A-CHECK-005",
+      "source_id": "fact_empty_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "SADD02_A-CHECK-006",
+      "source_id": "fact_max_inventory_and_reserved",
+      "kind": "fact",
+      "subject": null,
+      "expected": 6,
+      "required": true
+    },
+    {
+      "id": "SADD02_A-CHECK-007",
+      "source_id": "fact_reserve_at_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 8,
+      "required": true
+    },
+    {
+      "id": "SADD02_A-CHECK-008",
+      "source_id": "event_01",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 0,
+        "event": "upstream_release_deferred",
+        "entity": "R",
+        "request": 4,
+        "available_slots": 1
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_A-CHECK-009",
+      "source_id": "event_02",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 8,
+        "event": "departed",
+        "entity": "outbound",
+        "carrier": "T_OUT",
+        "location": "区域缓冲仓",
+        "cargo": {
+          "罐装润滑脂": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_A-CHECK-010",
+      "source_id": "event_03",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 8,
+        "event": "upstream_release_authorized",
+        "entity": "R",
+        "reserved_slots": 4
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_A-CHECK-011",
+      "source_id": "event_04",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 8,
+        "event": "departed",
+        "entity": "inbound",
+        "carrier": "T_IN",
+        "location": "中心仓",
+        "cargo": {
+          "罐装润滑脂": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_A-CHECK-012",
+      "source_id": "event_05",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 14,
+        "event": "arrived",
+        "entity": "outbound",
+        "carrier": "T_OUT",
+        "location": "门店交货台",
+        "cargo": {
+          "罐装润滑脂": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_A-CHECK-013",
+      "source_id": "event_06",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 14,
+        "event": "store_delivery_completed",
+        "entity": "D"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_A-CHECK-014",
+      "source_id": "event_07",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 15,
+        "event": "arrived",
+        "entity": "inbound",
+        "carrier": "T_IN",
+        "location": "区域缓冲仓",
+        "cargo": {
+          "罐装润滑脂": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_A-CHECK-015",
+      "source_id": "event_08",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 15,
+        "event": "replenishment_stocked",
+        "entity": "R",
+        "quantity": 4
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_A-CHECK-016",
+      "source_id": "route_out",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "区域缓冲仓",
+        "destination": "门店交货台",
+        "distance_m": 24,
+        "speed_mps": 4,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_A-CHECK-017",
+      "source_id": "route_in",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "中心仓",
+        "destination": "区域缓冲仓",
+        "distance_m": 28,
+        "speed_mps": 4,
+        "geometry": "straight",
+        "duration_s": 7
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_A-CHECK-018",
+      "source_id": "trip_outbound",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "outbound",
+        "route": "out",
+        "carrier": "T_OUT",
+        "origin": "区域缓冲仓",
+        "destination": "门店交货台",
+        "depart_s": 8,
+        "arrive_s": 14,
+        "cargo": {
+          "罐装润滑脂": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_A-CHECK-019",
+      "source_id": "trip_inbound",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "inbound",
+        "route": "in",
+        "carrier": "T_IN",
+        "origin": "中心仓",
+        "destination": "区域缓冲仓",
+        "depart_s": 8,
+        "arrive_s": 15,
+        "cargo": {
+          "罐装润滑脂": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD02_A-CHECK-020",
+      "source_id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "subject": null,
+      "expected": [
+        {
+          "time_s": 8,
+          "location": "区域缓冲仓",
+          "sku": "罐装润滑脂",
+          "change": -3,
+          "cause": "outbound"
+        },
+        {
+          "time_s": 8,
+          "location": "中心仓",
+          "sku": "罐装润滑脂",
+          "change": -4,
+          "cause": "inbound"
+        },
+        {
+          "time_s": 15,
+          "location": "区域缓冲仓",
+          "sku": "罐装润滑脂",
+          "change": 4,
+          "cause": "inbound"
+        }
+      ],
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "path": "stop_time_s",
+      "expected": 15,
+      "mandatory": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "path": "orders",
+      "expected": {
+        "R": "stocked",
+        "D": "delivered"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "path": "ending_inventory",
+      "expected": {
+        "区域缓冲仓": {
+          "罐装润滑脂": 6
+        },
+        "中心仓": {
+          "罐装润滑脂": 0
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "path": "loaded_trips",
+      "expected": 2,
+      "mandatory": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "path": "empty_trips",
+      "expected": 0,
+      "mandatory": true
+    },
+    {
+      "id": "fact_max_inventory_and_reserved",
+      "kind": "fact",
+      "path": "max_inventory_and_reserved",
+      "expected": 6,
+      "mandatory": true
+    },
+    {
+      "id": "fact_reserve_at_s",
+      "kind": "fact",
+      "path": "reserve_at_s",
+      "expected": 8,
+      "mandatory": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 0,
+        "event": "upstream_release_deferred",
+        "entity": "R",
+        "request": 4,
+        "available_slots": 1
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 8,
+        "event": "departed",
+        "entity": "outbound",
+        "carrier": "T_OUT",
+        "location": "区域缓冲仓",
+        "cargo": {
+          "罐装润滑脂": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 8,
+        "event": "upstream_release_authorized",
+        "entity": "R",
+        "reserved_slots": 4
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 8,
+        "event": "departed",
+        "entity": "inbound",
+        "carrier": "T_IN",
+        "location": "中心仓",
+        "cargo": {
+          "罐装润滑脂": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 14,
+        "event": "arrived",
+        "entity": "outbound",
+        "carrier": "T_OUT",
+        "location": "门店交货台",
+        "cargo": {
+          "罐装润滑脂": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 14,
+        "event": "store_delivery_completed",
+        "entity": "D"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_07",
+      "kind": "event",
+      "expected": {
+        "time_s": 15,
+        "event": "arrived",
+        "entity": "inbound",
+        "carrier": "T_IN",
+        "location": "区域缓冲仓",
+        "cargo": {
+          "罐装润滑脂": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_08",
+      "kind": "event",
+      "expected": {
+        "time_s": 15,
+        "event": "replenishment_stocked",
+        "entity": "R",
+        "quantity": 4
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_out",
+      "kind": "route",
+      "path": "out",
+      "expected": {
+        "origin": "区域缓冲仓",
+        "destination": "门店交货台",
+        "distance_m": 24,
+        "speed_mps": 4,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_in",
+      "kind": "route",
+      "path": "in",
+      "expected": {
+        "origin": "中心仓",
+        "destination": "区域缓冲仓",
+        "distance_m": 28,
+        "speed_mps": 4,
+        "geometry": "straight",
+        "duration_s": 7
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_outbound",
+      "kind": "trip",
+      "expected": {
+        "id": "outbound",
+        "route": "out",
+        "carrier": "T_OUT",
+        "origin": "区域缓冲仓",
+        "destination": "门店交货台",
+        "depart_s": 8,
+        "arrive_s": 14,
+        "cargo": {
+          "罐装润滑脂": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_inbound",
+      "kind": "trip",
+      "expected": {
+        "id": "inbound",
+        "route": "in",
+        "carrier": "T_IN",
+        "origin": "中心仓",
+        "destination": "区域缓冲仓",
+        "depart_s": 8,
+        "arrive_s": 15,
+        "cargo": {
+          "罐装润滑脂": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 8,
+          "location": "区域缓冲仓",
+          "sku": "罐装润滑脂",
+          "change": -3,
+          "cause": "outbound"
+        },
+        {
+          "time_s": 8,
+          "location": "中心仓",
+          "sku": "罐装润滑脂",
+          "change": -4,
+          "cause": "inbound"
+        },
+        {
+          "time_s": 15,
+          "location": "区域缓冲仓",
+          "sku": "罐装润滑脂",
+          "change": 4,
+          "cause": "inbound"
+        }
+      ],
+      "mandatory": true
+    }
+  ]
+}

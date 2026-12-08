@@ -1,0 +1,39 @@
+{
+  "id": "WEX02_B",
+  "project": "WEX02_B/WEX02_B.alp",
+  "mesh_count": 4,
+  "moving_shapes": 7,
+  "window_count": 1,
+  "case_sha256": "e0b52907e1ef05a2a2c8d348952a78b47cc66eef3e17065b5ef9fcee548ae2bf",
+  "mode": "AnyLogic 事件中执行业务规则",
+  "paths": [
+    {
+      "kind": "walk",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": "walk",
+      "points": [
+        [
+          6,
+          0
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    }
+  ],
+  "level": "integrated",
+  "primary_domain": "W"
+}

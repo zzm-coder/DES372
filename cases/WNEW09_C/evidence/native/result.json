@@ -1,0 +1,1 @@
+{"case_id":"WNEW09_C","status":"completed","simulation_time":50.0,"facts":{"occupancy_s":{"FL1":[0.0,18.0],"W1":[21.0,50.0]},"final_stock":{"R":["A1"],"K":[]},"delivered":["B1"],"finish_s":50.0},"event_count":28}

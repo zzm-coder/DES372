@@ -1,0 +1,1 @@
+{"case_id":"X05_C","status":"completed","simulation_time":9.0,"facts":{"downtime_s":3.0,"completion_order":["B","A"]},"event_count":14}

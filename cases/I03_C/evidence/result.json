@@ -1,0 +1,1 @@
+{"case_id":"I03_C","status":"completed","simulation_time":18.0,"facts":{"parents":{"AB":["A","B"]},"shipments":{"O":["AB"]},"closed_orders":["O"],"consumed":["A","B"],"remaining_stock":[],"on_hand":0,"reserved_qty":0,"delivered_qty":1},"event_count":40}

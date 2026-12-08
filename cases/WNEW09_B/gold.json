@@ -1,0 +1,304 @@
+{
+  "id": "WNEW09_B",
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "aisle_enter",
+        "subject": "FL1",
+        "zone": "G",
+        "load": "A1"
+      },
+      {
+        "time_s": 10.0,
+        "event": "putaway_end",
+        "subject": "A1",
+        "at": "R"
+      },
+      {
+        "time_s": 16.0,
+        "event": "aisle_exit",
+        "subject": "FL1",
+        "zone": "G",
+        "load": null
+      },
+      {
+        "time_s": 20.0,
+        "event": "aisle_enter",
+        "subject": "W1",
+        "zone": "G",
+        "load": null
+      },
+      {
+        "time_s": 33.0,
+        "event": "pick_end",
+        "subject": "B1",
+        "at": "K"
+      },
+      {
+        "time_s": 43.0,
+        "event": "aisle_exit",
+        "subject": "W1",
+        "zone": "G",
+        "load": "B1"
+      },
+      {
+        "time_s": 43.0,
+        "event": "handoff",
+        "subject": "B1",
+        "at": "入口"
+      }
+    ],
+    "facts": {
+      "occupancy_s": {
+        "FL1": [
+          0,
+          16.0
+        ],
+        "W1": [
+          20.0,
+          43.0
+        ]
+      },
+      "final_stock": {
+        "R": [
+          "A1"
+        ],
+        "K": []
+      },
+      "delivered": [
+        "B1"
+      ],
+      "finish_s": 43.0
+    },
+    "assertions": [
+      {
+        "id": "WNEW09_B-G01",
+        "kind": "exclusive_occupancies_s",
+        "subject": "G",
+        "expected": {
+          "FL1": [
+            0,
+            16.0
+          ],
+          "W1": [
+            20.0,
+            43.0
+          ]
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW09_B-G02",
+        "kind": "delay_after_aisle_exit_s",
+        "subject": "G",
+        "expected": 4,
+        "required": true
+      },
+      {
+        "id": "WNEW09_B-G03",
+        "kind": "event_time_s",
+        "subject": "A1:putaway_end",
+        "expected": 10.0,
+        "required": true
+      },
+      {
+        "id": "WNEW09_B-G04",
+        "kind": "loaded_route",
+        "subject": "A1",
+        "expected": {
+          "origin": "入口",
+          "destination": "R",
+          "distance_m": 9,
+          "actor_type": "forklift",
+          "speed_m_s": 1.5
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW09_B-G05",
+        "kind": "loaded_route",
+        "subject": "B1",
+        "expected": {
+          "origin": "K",
+          "destination": "入口",
+          "distance_m": 15,
+          "actor_type": "worker",
+          "speed_m_s": 1.5
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW09_B-G06",
+        "kind": "delivered_items",
+        "subject": "入口",
+        "expected": [
+          "B1"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW09_B-G07",
+        "kind": "finish_time_s",
+        "subject": "case",
+        "expected": 43.0,
+        "required": true
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "WNEW09_B-CHECK-001",
+      "source_id": "WNEW09_B-G01",
+      "kind": "exclusive_occupancies_s",
+      "subject": "G",
+      "expected": {
+        "FL1": [
+          0,
+          16.0
+        ],
+        "W1": [
+          20.0,
+          43.0
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-CHECK-002",
+      "source_id": "WNEW09_B-G02",
+      "kind": "delay_after_aisle_exit_s",
+      "subject": "G",
+      "expected": 4,
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-CHECK-003",
+      "source_id": "WNEW09_B-G03",
+      "kind": "event_time_s",
+      "subject": "A1:putaway_end",
+      "expected": 10.0,
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-CHECK-004",
+      "source_id": "WNEW09_B-G04",
+      "kind": "loaded_route",
+      "subject": "A1",
+      "expected": {
+        "origin": "入口",
+        "destination": "R",
+        "distance_m": 9,
+        "actor_type": "forklift",
+        "speed_m_s": 1.5
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-CHECK-005",
+      "source_id": "WNEW09_B-G05",
+      "kind": "loaded_route",
+      "subject": "B1",
+      "expected": {
+        "origin": "K",
+        "destination": "入口",
+        "distance_m": 15,
+        "actor_type": "worker",
+        "speed_m_s": 1.5
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-CHECK-006",
+      "source_id": "WNEW09_B-G06",
+      "kind": "delivered_items",
+      "subject": "入口",
+      "expected": [
+        "B1"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-CHECK-007",
+      "source_id": "WNEW09_B-G07",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 43.0,
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "WNEW09_B-G01",
+      "kind": "exclusive_occupancies_s",
+      "subject": "G",
+      "expected": {
+        "FL1": [
+          0,
+          16.0
+        ],
+        "W1": [
+          20.0,
+          43.0
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-G02",
+      "kind": "delay_after_aisle_exit_s",
+      "subject": "G",
+      "expected": 4,
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-G03",
+      "kind": "event_time_s",
+      "subject": "A1:putaway_end",
+      "expected": 10.0,
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-G04",
+      "kind": "loaded_route",
+      "subject": "A1",
+      "expected": {
+        "origin": "入口",
+        "destination": "R",
+        "distance_m": 9,
+        "actor_type": "forklift",
+        "speed_m_s": 1.5
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-G05",
+      "kind": "loaded_route",
+      "subject": "B1",
+      "expected": {
+        "origin": "K",
+        "destination": "入口",
+        "distance_m": 15,
+        "actor_type": "worker",
+        "speed_m_s": 1.5
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-G06",
+      "kind": "delivered_items",
+      "subject": "入口",
+      "expected": [
+        "B1"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-G07",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 43.0,
+      "required": true
+    }
+  ]
+}

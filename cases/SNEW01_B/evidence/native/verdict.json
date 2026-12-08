@@ -1,0 +1,257 @@
+{
+  "case_id": "SNEW01_B",
+  "receipt": "unit-ea32df3269dd4871ab7eefc5a49b64cf.zip",
+  "task_id": "299eec08ef0f7389bf0b",
+  "finished_utc": "2026-11-27T04:20:56.744034+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 13,
+  "assertions_total": 13,
+  "motions": 1,
+  "simulation_time": 34.0,
+  "checks": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "expected": 34,
+      "observed": 34.0,
+      "passed": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "expected": {
+        "O1": "delivered",
+        "O2": "deferred"
+      },
+      "observed": {
+        "O1": "delivered",
+        "O2": "deferred"
+      },
+      "passed": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "expected": {
+        "直配站": {
+          "滤芯": 1
+        }
+      },
+      "observed": {
+        "直配站": {
+          "滤芯": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "expected": 1,
+      "observed": 1,
+      "passed": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 16,
+        "event": "accepted_for_dispatch",
+        "entity": "O1",
+        "quantity": 4
+      },
+      "observed": {
+        "time_s": 16.0,
+        "event": "accepted_for_dispatch",
+        "entity": "O1",
+        "quantity": 4
+      },
+      "passed": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 19,
+        "event": "deferred_to_next_dispatch",
+        "entity": "O2",
+        "quantity": 1
+      },
+      "observed": {
+        "time_s": 19.0,
+        "event": "deferred_to_next_dispatch",
+        "entity": "O2",
+        "quantity": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 26,
+        "event": "departed",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "直配站",
+        "cargo": {
+          "滤芯": 4
+        }
+      },
+      "observed": {
+        "time_s": 26.0,
+        "event": "departed",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "直配站",
+        "cargo": {
+          "滤芯": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 34,
+        "event": "arrived",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "客户交付台",
+        "cargo": {
+          "滤芯": 4
+        }
+      },
+      "observed": {
+        "time_s": 34.0,
+        "event": "arrived",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "客户交付台",
+        "cargo": {
+          "滤芯": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 34,
+        "event": "order_delivered",
+        "entity": "O1",
+        "quantity": 4
+      },
+      "observed": {
+        "time_s": 34.0,
+        "event": "order_delivered",
+        "entity": "O1",
+        "quantity": 4
+      },
+      "passed": true
+    },
+    {
+      "id": "route_main",
+      "kind": "route",
+      "expected": {
+        "origin": "直配站",
+        "destination": "客户交付台",
+        "distance_m": 40,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "observed": {
+        "origin": "直配站",
+        "destination": "客户交付台",
+        "geometry": "straight",
+        "distance_m": 39.999999999966164,
+        "speed_mps": 5.0,
+        "duration_s": 7.999999999993233
+      },
+      "passed": true
+    },
+    {
+      "id": "trip_dispatch",
+      "kind": "trip",
+      "expected": {
+        "id": "dispatch",
+        "route": "main",
+        "carrier": "T",
+        "origin": "直配站",
+        "destination": "客户交付台",
+        "depart_s": 26,
+        "arrive_s": 34,
+        "cargo": {
+          "滤芯": 4
+        }
+      },
+      "observed": {
+        "id": "dispatch",
+        "route": "main",
+        "carrier": "T",
+        "origin": "直配站",
+        "destination": "客户交付台",
+        "depart_s": 26,
+        "arrive_s": 34,
+        "cargo": {
+          "滤芯": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 26,
+          "location": "直配站",
+          "sku": "滤芯",
+          "change": -4,
+          "cause": "dispatch"
+        }
+      ],
+      "observed": [
+        {
+          "time_s": 26.0,
+          "location": "直配站",
+          "sku": "滤芯",
+          "change": -4,
+          "cause": "dispatch"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "level": "basic",
+  "domain": "S",
+  "attempts": [
+    {
+      "case_id": "SNEW01_B",
+      "receipt": "unit-ea32df3269dd4871ab7eefc5a49b64cf.zip",
+      "task_id": "299eec08ef0f7389bf0b",
+      "finished_utc": "2026-11-27T04:20:56.744034+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 13,
+      "assertions_total": 13,
+      "motions": 1,
+      "simulation_time": 34.0
+    }
+  ]
+}

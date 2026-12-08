@@ -1,0 +1,17 @@
+{
+  "case_id": "U10_C",
+  "project": "U10_C/U10_C.alp",
+  "project_sha256": "5b9cc9e7efb1cb27d105e88ef9b99ba4c55e515558e8729af407ce377365410e",
+  "model_name": "U10_C",
+  "prompt_sha256": "3ea7f39341e28a48927f6740a39b7b7a20c33f76c2112982029a6dcb278f6c48",
+  "source_case_id": "U10",
+  "source_project_sha256": "ef383b2f90aae7bd9e6f891b10a94aae9dfc17b40571be1e07cbb216b76c49a6",
+  "source_windows_tested_project_sha256": "ef383b2f90aae7bd9e6f891b10a94aae9dfc17b40571be1e07cbb216b76c49a6",
+  "source_archive": "累计验证工程_01_基础_44题.zip",
+  "modification": "case_and_presentation_identity",
+  "native_status": "awaiting_case_specific_windows_evidence",
+  "assets": {
+    "3d/box_1_closed.dae": "e2481c113b536c54fbdb1f94817a302b2b1cab50cc2622a63ae05a6278ecd0b6",
+    "3d/worker.dae": "0c3812f2b5e8087f3615d336af48264b738dc535e2dedf5542f8d16b2ed965b5"
+  }
+}

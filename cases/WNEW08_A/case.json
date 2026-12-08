@@ -1,0 +1,315 @@
+{
+  "id": "WNEW08_A",
+  "parent_id": "WNEW08",
+  "variant_id": "A",
+  "title": "双面流利货道先入先出",
+  "level": "composed",
+  "primary_domain": "W",
+  "domains": [
+    "W",
+    "H"
+  ],
+  "workflow": "拣选和出库",
+  "mechanisms": [
+    "双面货道先进先出"
+  ],
+  "prompt": "一条单深位流利货道有两个操作面，西面仅用于补货，东面仅用于取货。这批物料原先从西面依次放进货道：K2（入库时间-6 s）、K1（入库时间-4 s）、K3（入库时间-2 s）。货箱由西向东补进，东面的第一取料位即最早入库的一箱，取出后下一箱立即前移到同一取料位。0 s发起内部发料任务，要取2箱。一名拣选员起初在货道东面，逐箱拣出，每箱用2 s，徒手以1 m/s沿5 m的双向通道送到东面的出货台P。任务还有剩余时，空手沿原路回到东面接着拣。出货台收到最后一箱后结束，报告取料顺序、货道中剩余的箱号及领取的操作面。",
+  "inputs": {
+    "received_at_s": {
+      "K1": -4,
+      "K2": -6,
+      "K3": -2
+    },
+    "initial_front_to_back": [
+      "K2",
+      "K1",
+      "K3"
+    ],
+    "rack_sides": {
+      "inbound": "西面",
+      "outbound": "东面"
+    },
+    "requested_items": 2,
+    "pick_duration_s": 2,
+    "operator_start": "东面",
+    "routes": [
+      {
+        "origin": "东面",
+        "destination": "P",
+        "distance_m": 5,
+        "actor_type": "worker",
+        "speed_m_s": 1,
+        "bidirectional": true
+      }
+    ]
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 2,
+        "event": "pick_end",
+        "subject": "K2",
+        "at": "东面",
+        "actor": "W1",
+        "slot": 1
+      },
+      {
+        "time_s": 7.0,
+        "event": "station_delivered",
+        "subject": "K2",
+        "at": "P",
+        "actor": "W1"
+      },
+      {
+        "time_s": 12.0,
+        "event": "empty_return_end",
+        "subject": "W1",
+        "at": "东面"
+      },
+      {
+        "time_s": 14.0,
+        "event": "pick_end",
+        "subject": "K1",
+        "at": "东面",
+        "actor": "W1",
+        "slot": 1
+      },
+      {
+        "time_s": 19.0,
+        "event": "station_delivered",
+        "subject": "K1",
+        "at": "P",
+        "actor": "W1"
+      }
+    ],
+    "facts": {
+      "picked": [
+        "K2",
+        "K1"
+      ],
+      "remaining_front_to_back": [
+        "K3"
+      ],
+      "finish_s": 19.0
+    },
+    "assertions": [
+      {
+        "id": "WNEW08_A-G01",
+        "kind": "picked_order",
+        "subject": "东面",
+        "expected": [
+          "K2",
+          "K1"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW08_A-G02",
+        "kind": "pick_faces",
+        "subject": "all_picked",
+        "expected": [
+          "东面",
+          "东面"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW08_A-G03",
+        "kind": "remaining_rack_order",
+        "subject": "货道",
+        "expected": [
+          "K3"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW08_A-G04",
+        "kind": "loaded_route",
+        "subject": "all_picked",
+        "expected": {
+          "origin": "东面",
+          "destination": "P",
+          "distance_m": 5,
+          "actor_type": "worker",
+          "speed_m_s": 1
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW08_A-G05",
+        "kind": "finish_time_s",
+        "subject": "case",
+        "expected": 19.0,
+        "required": true
+      }
+    ]
+  },
+  "assets": [
+    {
+      "role": "worker",
+      "model": "worker.dae"
+    },
+    {
+      "role": "rack",
+      "model": "rack",
+      "visualization": "procedural_shelf",
+      "implementation": "out/des_unit_benchmark_20261126/build_alp.py:Scene.shelf"
+    },
+    {
+      "role": "material",
+      "model": "box_1_closed.dae"
+    }
+  ],
+  "native_verified": true,
+  "variant_relation": "parametric_same_mechanism",
+  "level_reason": "现货顺序与从货道交到出货台分别验证，接收端证据是局部点位到达。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG112",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "W2",
+  "source_workflow": "拣选与出库",
+  "primary_mechanism": "双面货道先进先出",
+  "primary_mechanism_id": "WNEW08",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "finish_time_s",
+      "loaded_route",
+      "pick_faces",
+      "picked_order",
+      "remaining_rack_order"
+    ],
+    "assertion_count": 5
+  },
+  "domain_reason": "题目主要验收目标属于仓库作业。",
+  "assertions": [
+    {
+      "id": "WNEW08_A-G01",
+      "kind": "picked_order",
+      "subject": "东面",
+      "expected": [
+        "K2",
+        "K1"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW08_A-G02",
+      "kind": "pick_faces",
+      "subject": "all_picked",
+      "expected": [
+        "东面",
+        "东面"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW08_A-G03",
+      "kind": "remaining_rack_order",
+      "subject": "货道",
+      "expected": [
+        "K3"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW08_A-G04",
+      "kind": "loaded_route",
+      "subject": "all_picked",
+      "expected": {
+        "origin": "东面",
+        "destination": "P",
+        "distance_m": 5,
+        "actor_type": "worker",
+        "speed_m_s": 1
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW08_A-G05",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 19.0,
+      "required": true
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "WNEW08_A",
+    "reference_case_id": "WNEW08_A",
+    "demo_alp": "cases/WNEW08_A/WNEW08_A.alp",
+    "demo_sha256": "2b5abce367f76c68936cf624fa0291f7e50ce68effcb041ad331b654479dfabe",
+    "windows_tested_sha256": "2b5abce367f76c68936cf624fa0291f7e50ce68effcb041ad331b654479dfabe",
+    "windows_run_id": "unit-bbce4d8ed85f4c7a9facbb75be973d34",
+    "mandatory_assertions": 5,
+    "passed_assertions": 5,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "WNEW08_A-CHECK-001",
+      "source_id": "WNEW08_A-G01",
+      "kind": "picked_order",
+      "subject": "东面",
+      "expected": [
+        "K2",
+        "K1"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW08_A-CHECK-002",
+      "source_id": "WNEW08_A-G02",
+      "kind": "pick_faces",
+      "subject": "all_picked",
+      "expected": [
+        "东面",
+        "东面"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW08_A-CHECK-003",
+      "source_id": "WNEW08_A-G03",
+      "kind": "remaining_rack_order",
+      "subject": "货道",
+      "expected": [
+        "K3"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW08_A-CHECK-004",
+      "source_id": "WNEW08_A-G04",
+      "kind": "loaded_route",
+      "subject": "all_picked",
+      "expected": {
+        "origin": "东面",
+        "destination": "P",
+        "distance_m": 5,
+        "actor_type": "worker",
+        "speed_m_s": 1
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW08_A-CHECK-005",
+      "source_id": "WNEW08_A-G05",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 19.0,
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "WNEW08_A",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/WNEW08_A/WNEW08_A.alp",
+    "reference_demo_sha256": "2b5abce367f76c68936cf624fa0291f7e50ce68effcb041ad331b654479dfabe",
+    "reference_windows_run_id": "unit-bbce4d8ed85f4c7a9facbb75be973d34",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

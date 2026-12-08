@@ -1,0 +1,179 @@
+{
+  "id": "U12_C",
+  "title": "柜台订单履约",
+  "parent_id": "U12",
+  "variant_id": "C",
+  "variant_type": "需求清单转写",
+  "source_suite": "unit24",
+  "original_level": "unit",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG100",
+  "level": "basic",
+  "level_reason": "单柜台服务一次履约，无独立库存调拨、拣选、运输或跨域交接。",
+  "primary_domain": "S",
+  "domains": [
+    "S"
+  ],
+  "domain_reason": "该题给一个主要业务域，见题面及逐项金标。",
+  "workflow_id": "S4",
+  "workflow": "正向交付与签收",
+  "source_workflow": null,
+  "journey_or_checkpoints": "0s O/order_registered → 2s O/order_accepted → 5s O/order_handover → 7s O/order_closed",
+  "primary_mechanism_id": "U12",
+  "primary_mechanism": "柜台订单履约",
+  "mechanisms": [
+    "柜台订单履约",
+    "订单履约"
+  ],
+  "unit_ids": [
+    "U12"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 1,
+    "constraints": [],
+    "required_event_types": [
+      "order_accepted",
+      "order_closed",
+      "order_handover",
+      "order_registered"
+    ],
+    "fact_keys": [
+      "closed_orders",
+      "delivered_qty"
+    ],
+    "required_event_count": 4,
+    "required_fact_count": 2
+  },
+  "prompt": "请按下面的现场记录搭建仿真并输出对应结果。\n\n- 客户在0秒提交柜台订单O，订购3份备好的试样。\n- 柜台在第2秒确认订单，第5秒当面交齐3份，客户在第7秒签收。\n- 系统在签收时关闭该单。\n- 请记录订单从登记到关闭的状态和交付数量。",
+  "inputs": {
+    "order": "O",
+    "quantity": 3,
+    "register_s": 0,
+    "accept_s": 2,
+    "handover_s": 5,
+    "sign_s": 7,
+    "delivery_mode": "counter_pickup"
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "order_registered",
+        "item": "O"
+      },
+      {
+        "time_s": 2,
+        "event": "order_accepted",
+        "item": "O"
+      },
+      {
+        "time_s": 5,
+        "event": "order_handover",
+        "item": "O"
+      },
+      {
+        "time_s": 7,
+        "event": "order_closed",
+        "item": "O"
+      }
+    ],
+    "facts": {
+      "closed_orders": [
+        "O"
+      ],
+      "delivered_qty": 3
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "U12_C",
+    "reference_case_id": "U12_C",
+    "demo_alp": "cases/U12_C/U12_C.alp",
+    "demo_sha256": "0ef83dc18167d9ce41130d49996ec7ab46c53d72272a263532d7eaba968b7386",
+    "windows_tested_sha256": "0ef83dc18167d9ce41130d49996ec7ab46c53d72272a263532d7eaba968b7386",
+    "windows_run_id": "unit-a2ac6dcee60944eb87dfb031ca3e2918",
+    "mandatory_assertions": 6,
+    "passed_assertions": 6,
+    "proof_binding": "same_hash_alp"
+  },
+  "variant_of": "U12",
+  "checks": [
+    {
+      "id": "U12_C-CHECK-001",
+      "kind": "final_fact",
+      "subject": "closed_orders",
+      "expected": [
+        "O"
+      ],
+      "required": true
+    },
+    {
+      "id": "U12_C-CHECK-002",
+      "kind": "final_fact",
+      "subject": "delivered_qty",
+      "expected": 3,
+      "required": true
+    },
+    {
+      "id": "U12_C-CHECK-003",
+      "kind": "event_checkpoint",
+      "subject": "O",
+      "expected": {
+        "time_s": 0,
+        "event": "order_registered",
+        "item": "O"
+      },
+      "required": true
+    },
+    {
+      "id": "U12_C-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "O",
+      "expected": {
+        "time_s": 2,
+        "event": "order_accepted",
+        "item": "O"
+      },
+      "required": true
+    },
+    {
+      "id": "U12_C-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "O",
+      "expected": {
+        "time_s": 5,
+        "event": "order_handover",
+        "item": "O"
+      },
+      "required": true
+    },
+    {
+      "id": "U12_C-CHECK-006",
+      "kind": "event_checkpoint",
+      "subject": "O",
+      "expected": {
+        "time_s": 7,
+        "event": "order_closed",
+        "item": "O"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "per_case_372",
+    "reference_case_id": "U12_C",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/U12_C/U12_C.alp",
+    "reference_demo_sha256": "0ef83dc18167d9ce41130d49996ec7ab46c53d72272a263532d7eaba968b7386",
+    "reference_windows_run_id": "unit-a2ac6dcee60944eb87dfb031ca3e2918",
+    "status": "strict_pass"
+  },
+  "composition_basis": "single_unit"
+}

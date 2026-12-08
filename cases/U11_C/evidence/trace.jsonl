@@ -1,0 +1,9 @@
+{"time_s":0.0,"event":"created","item":"J","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"queued","item":"J","resource":"M1","stage":"work","priority":0}
+{"time_s":0.0,"event":"queue_dispatch","item":"J","resource":"M1","stage":"work"}
+{"time_s":0.0,"event":"service_start","item":"J","resource":"M1","stage":"work"}
+{"time_s":3.0,"event":"down","item":"M1"}
+{"time_s":3.0,"event":"service_paused","item":"J","resource":"M1","remaining_s":7.0}
+{"time_s":8.0,"event":"up","item":"M1"}
+{"time_s":8.0,"event":"service_resumed","item":"J","resource":"M1","remaining_s":7.0}
+{"time_s":15.0,"event":"service_end","item":"J","resource":"M1","stage":"work"}

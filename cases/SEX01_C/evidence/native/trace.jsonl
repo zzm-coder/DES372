@@ -1,0 +1,10 @@
+{"time_s":0.0,"event":"created","item":"Clerk","location_m":[0.0,0.0]}
+{"time_s":0.0,"event":"created","item":"D3","location_m":[0.0,0.0]}
+{"time_s":0.0,"event":"created","item":"D1","location_m":[0.0,0.0]}
+{"time_s":0.0,"event":"created","item":"D2","location_m":[0.0,0.0]}
+{"time_s":0.0,"event":"created","item":"D4","location_m":[0.0,0.0]}
+{"time_s":1.0,"event":"return_refused","item":"D3","invoice":"INV9"}
+{"time_s":2.0,"event":"return_refused","item":"D1","invoice":"INV9"}
+{"time_s":3.0,"event":"return_approved","item":"D2","invoice":"INV9","credited_yuan":16}
+{"time_s":4.0,"event":"return_approved","item":"D4","invoice":"INV9","credited_yuan":10}
+{"time_s":4.0,"event":"credit_note","item":"INV9","credited_yuan":26}

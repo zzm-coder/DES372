@@ -1,0 +1,1 @@
+{"case_id":"SNEW04_A","status":"completed","simulation_time":20.0,"facts":{"stop_time_s":20.0,"ending_inventory":{"供货点A":{"零件箱（东区）":0,"零件箱（西区）":0},"供货点B":{"零件箱（东区）":0},"越库月台":{"零件箱（东区）":0,"零件箱（西区）":1}},"loaded_trips":3,"empty_trips":0,"orders":{"E":"delivered","W":"awaiting_dispatch"}},"event_count":40}

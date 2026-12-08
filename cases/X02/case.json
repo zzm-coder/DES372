@@ -1,0 +1,169 @@
+{
+  "id": "X02",
+  "title": "叉车与出货带同点交接",
+  "parent_id": "X02",
+  "variant_id": "A",
+  "variant_type": "原题",
+  "source_suite": "unit24",
+  "original_level": "combination",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG116",
+  "level": "composed",
+  "level_reason": "搬运域内有两种运输单元，需求焦点是同一箱在B处的交接。",
+  "primary_domain": "H",
+  "domains": [
+    "H"
+  ],
+  "domain_reason": "该题给一个主要业务域，见题面及逐项金标。",
+  "workflow_id": "H3",
+  "workflow": "换载与多式交接",
+  "source_workflow": null,
+  "journey_or_checkpoints": "6s Y1/transport_unloaded → 6s Y1/conveyor_enter → 10s Y1/conveyor_exit",
+  "primary_mechanism_id": "X02",
+  "primary_mechanism": "叉车与出货带同点交接",
+  "mechanisms": [
+    "叉车与出货带同点交接",
+    "移动载运",
+    "带式输送"
+  ],
+  "unit_ids": [
+    "U05",
+    "U06"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 2,
+    "constraints": [],
+    "required_event_types": [
+      "conveyor_enter",
+      "conveyor_exit",
+      "transport_unloaded"
+    ],
+    "fact_keys": [
+      "delivered",
+      "handoff_site"
+    ],
+    "required_event_count": 3,
+    "required_fact_count": 2
+  },
+  "prompt": "箱Y1在A，叉车F从A于0秒开始装箱，装、卸各1秒。F沿8米直路以2米/秒把箱送到交接点B。卸完后原箱立即进入B处的带首，沿12米直带以3米/秒到达C交付。请追踪同一个箱在两种设备之间的交接时刻。",
+  "inputs": {
+    "item": "Y1",
+    "fleet": "F",
+    "belt": "Belt1",
+    "origin": "A",
+    "handoff": "B",
+    "destination": "C",
+    "start_s": 0,
+    "road_m": 8,
+    "vehicle_mps": 2,
+    "load_s": 1,
+    "unload_s": 1,
+    "belt_m": 12,
+    "belt_mps": 3
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 6,
+        "event": "transport_unloaded",
+        "item": "Y1"
+      },
+      {
+        "time_s": 6,
+        "event": "conveyor_enter",
+        "item": "Y1"
+      },
+      {
+        "time_s": 10,
+        "event": "conveyor_exit",
+        "item": "Y1"
+      }
+    ],
+    "facts": {
+      "delivered": [
+        "Y1"
+      ],
+      "handoff_site": "B"
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "X02",
+    "reference_case_id": "X02",
+    "demo_alp": "cases/X02/X02.alp",
+    "demo_sha256": "47957098b08cf9031ee63782825654aedd8fc3e01d32f680fa47462d651310e2",
+    "windows_tested_sha256": "47957098b08cf9031ee63782825654aedd8fc3e01d32f680fa47462d651310e2",
+    "windows_run_id": "unit-cf64d81642e642568f97c62ea5fe2b8b",
+    "mandatory_assertions": 5,
+    "passed_assertions": 5,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "X02-CHECK-001",
+      "kind": "final_fact",
+      "subject": "delivered",
+      "expected": [
+        "Y1"
+      ],
+      "required": true
+    },
+    {
+      "id": "X02-CHECK-002",
+      "kind": "final_fact",
+      "subject": "handoff_site",
+      "expected": "B",
+      "required": true
+    },
+    {
+      "id": "X02-CHECK-003",
+      "kind": "event_checkpoint",
+      "subject": "Y1",
+      "expected": {
+        "time_s": 6,
+        "event": "transport_unloaded",
+        "item": "Y1"
+      },
+      "required": true
+    },
+    {
+      "id": "X02-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "Y1",
+      "expected": {
+        "time_s": 6,
+        "event": "conveyor_enter",
+        "item": "Y1"
+      },
+      "required": true
+    },
+    {
+      "id": "X02-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "Y1",
+      "expected": {
+        "time_s": 10,
+        "event": "conveyor_exit",
+        "item": "Y1"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "inherited_native_24",
+    "reference_case_id": "X02",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/X02/X02.alp",
+    "reference_demo_sha256": "47957098b08cf9031ee63782825654aedd8fc3e01d32f680fa47462d651310e2",
+    "reference_windows_run_id": "unit-cf64d81642e642568f97c62ea5fe2b8b",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

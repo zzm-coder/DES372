@@ -1,0 +1,568 @@
+{
+  "case_id": "SNEW03_C",
+  "receipt": "unit-0fd7fbb57e69483585dc852c5ae19804.zip",
+  "task_id": "5f216f96ecdc32d7697d",
+  "finished_utc": "2026-11-27T04:29:24.851103+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 24,
+  "assertions_total": 24,
+  "motions": 4,
+  "simulation_time": 21.0,
+  "checks": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "expected": 21,
+      "observed": 21.0,
+      "passed": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "expected": {
+        "O": "fulfilled"
+      },
+      "observed": {
+        "O": "fulfilled"
+      },
+      "passed": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "expected": {
+        "供货点": {
+          "紧固件箱": 0
+        },
+        "配送站": {
+          "紧固件箱": 0
+        }
+      },
+      "observed": {
+        "供货点": {
+          "紧固件箱": 0
+        },
+        "配送站": {
+          "紧固件箱": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "expected": 3,
+      "observed": 3,
+      "passed": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "expected": 1,
+      "observed": 1,
+      "passed": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 0,
+        "event": "order_received",
+        "entity": "O",
+        "quantity": 6
+      },
+      "observed": {
+        "time_s": 0.0,
+        "event": "order_received",
+        "entity": "O",
+        "quantity": 6
+      },
+      "passed": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 0,
+        "event": "backorder_created",
+        "entity": "O",
+        "quantity": 2
+      },
+      "observed": {
+        "time_s": 0.0,
+        "event": "backorder_created",
+        "entity": "O",
+        "quantity": 2
+      },
+      "passed": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 0,
+        "event": "departed",
+        "entity": "first",
+        "carrier": "OUT",
+        "location": "配送站",
+        "cargo": {
+          "紧固件箱": 4
+        }
+      },
+      "observed": {
+        "time_s": 0.0,
+        "event": "departed",
+        "entity": "first",
+        "carrier": "OUT",
+        "location": "配送站",
+        "cargo": {
+          "紧固件箱": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 4,
+        "event": "departed",
+        "entity": "replenishment",
+        "carrier": "IN",
+        "location": "供货点",
+        "cargo": {
+          "紧固件箱": 2
+        }
+      },
+      "observed": {
+        "time_s": 4.0,
+        "event": "departed",
+        "entity": "replenishment",
+        "carrier": "IN",
+        "location": "供货点",
+        "cargo": {
+          "紧固件箱": 2
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 7,
+        "event": "arrived",
+        "entity": "first",
+        "carrier": "OUT",
+        "location": "客户卸货区",
+        "cargo": {
+          "紧固件箱": 4
+        }
+      },
+      "observed": {
+        "time_s": 7.0,
+        "event": "arrived",
+        "entity": "first",
+        "carrier": "OUT",
+        "location": "客户卸货区",
+        "cargo": {
+          "紧固件箱": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 7,
+        "event": "partial_delivery",
+        "entity": "O",
+        "delivered": 4,
+        "outstanding": 2
+      },
+      "observed": {
+        "time_s": 7.0,
+        "event": "partial_delivery",
+        "entity": "O",
+        "delivered": 4,
+        "outstanding": 2
+      },
+      "passed": true
+    },
+    {
+      "id": "event_07",
+      "kind": "event",
+      "expected": {
+        "time_s": 7,
+        "event": "departed",
+        "entity": "return",
+        "carrier": "OUT",
+        "location": "客户卸货区",
+        "cargo": {}
+      },
+      "observed": {
+        "time_s": 7.0,
+        "event": "departed",
+        "entity": "return",
+        "carrier": "OUT",
+        "location": "客户卸货区",
+        "cargo": {}
+      },
+      "passed": true
+    },
+    {
+      "id": "event_08",
+      "kind": "event",
+      "expected": {
+        "time_s": 12,
+        "event": "arrived",
+        "entity": "replenishment",
+        "carrier": "IN",
+        "location": "配送站",
+        "cargo": {
+          "紧固件箱": 2
+        }
+      },
+      "observed": {
+        "time_s": 12.0,
+        "event": "arrived",
+        "entity": "replenishment",
+        "carrier": "IN",
+        "location": "配送站",
+        "cargo": {
+          "紧固件箱": 2
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_09",
+      "kind": "event",
+      "expected": {
+        "time_s": 14,
+        "event": "arrived",
+        "entity": "return",
+        "carrier": "OUT",
+        "location": "配送站",
+        "cargo": {}
+      },
+      "observed": {
+        "time_s": 14.0,
+        "event": "arrived",
+        "entity": "return",
+        "carrier": "OUT",
+        "location": "配送站",
+        "cargo": {}
+      },
+      "passed": true
+    },
+    {
+      "id": "event_10",
+      "kind": "event",
+      "expected": {
+        "time_s": 14,
+        "event": "departed",
+        "entity": "balance",
+        "carrier": "OUT",
+        "location": "配送站",
+        "cargo": {
+          "紧固件箱": 2
+        }
+      },
+      "observed": {
+        "time_s": 14.0,
+        "event": "departed",
+        "entity": "balance",
+        "carrier": "OUT",
+        "location": "配送站",
+        "cargo": {
+          "紧固件箱": 2
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_11",
+      "kind": "event",
+      "expected": {
+        "time_s": 21,
+        "event": "arrived",
+        "entity": "balance",
+        "carrier": "OUT",
+        "location": "客户卸货区",
+        "cargo": {
+          "紧固件箱": 2
+        }
+      },
+      "observed": {
+        "time_s": 21.0,
+        "event": "arrived",
+        "entity": "balance",
+        "carrier": "OUT",
+        "location": "客户卸货区",
+        "cargo": {
+          "紧固件箱": 2
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_12",
+      "kind": "event",
+      "expected": {
+        "time_s": 21,
+        "event": "order_closed",
+        "entity": "O",
+        "delivered_total": 6
+      },
+      "observed": {
+        "time_s": 21.0,
+        "event": "order_closed",
+        "entity": "O",
+        "delivered_total": 6
+      },
+      "passed": true
+    },
+    {
+      "id": "route_inbound",
+      "kind": "route",
+      "expected": {
+        "origin": "供货点",
+        "destination": "配送站",
+        "distance_m": 48,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "observed": {
+        "origin": "供货点",
+        "destination": "配送站",
+        "geometry": "straight",
+        "distance_m": 48.00000000000869,
+        "speed_mps": 6.0,
+        "duration_s": 8.000000000001448
+      },
+      "passed": true
+    },
+    {
+      "id": "route_outbound",
+      "kind": "route",
+      "expected": {
+        "origin": "配送站",
+        "destination": "客户卸货区",
+        "distance_m": 35,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 7
+      },
+      "observed": {
+        "origin": "配送站",
+        "destination": "客户卸货区",
+        "geometry": "straight",
+        "distance_m": 34.999999999994664,
+        "speed_mps": 5.0,
+        "duration_s": 6.999999999998932
+      },
+      "passed": true
+    },
+    {
+      "id": "trip_first",
+      "kind": "trip",
+      "expected": {
+        "id": "first",
+        "route": "outbound",
+        "carrier": "OUT",
+        "origin": "配送站",
+        "destination": "客户卸货区",
+        "depart_s": 0,
+        "arrive_s": 7,
+        "cargo": {
+          "紧固件箱": 4
+        }
+      },
+      "observed": {
+        "id": "first",
+        "route": "outbound",
+        "carrier": "OUT",
+        "origin": "配送站",
+        "destination": "客户卸货区",
+        "depart_s": 0,
+        "arrive_s": 7,
+        "cargo": {
+          "紧固件箱": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "trip_replenishment",
+      "kind": "trip",
+      "expected": {
+        "id": "replenishment",
+        "route": "inbound",
+        "carrier": "IN",
+        "origin": "供货点",
+        "destination": "配送站",
+        "depart_s": 4,
+        "arrive_s": 12,
+        "cargo": {
+          "紧固件箱": 2
+        }
+      },
+      "observed": {
+        "id": "replenishment",
+        "route": "inbound",
+        "carrier": "IN",
+        "origin": "供货点",
+        "destination": "配送站",
+        "depart_s": 4,
+        "arrive_s": 12,
+        "cargo": {
+          "紧固件箱": 2
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "trip_return",
+      "kind": "trip",
+      "expected": {
+        "id": "return",
+        "route": "outbound",
+        "carrier": "OUT",
+        "origin": "客户卸货区",
+        "destination": "配送站",
+        "depart_s": 7,
+        "arrive_s": 14,
+        "cargo": {}
+      },
+      "observed": {
+        "id": "return",
+        "route": "outbound",
+        "carrier": "OUT",
+        "origin": "客户卸货区",
+        "destination": "配送站",
+        "depart_s": 7,
+        "arrive_s": 14,
+        "cargo": {}
+      },
+      "passed": true
+    },
+    {
+      "id": "trip_balance",
+      "kind": "trip",
+      "expected": {
+        "id": "balance",
+        "route": "outbound",
+        "carrier": "OUT",
+        "origin": "配送站",
+        "destination": "客户卸货区",
+        "depart_s": 14,
+        "arrive_s": 21,
+        "cargo": {
+          "紧固件箱": 2
+        }
+      },
+      "observed": {
+        "id": "balance",
+        "route": "outbound",
+        "carrier": "OUT",
+        "origin": "配送站",
+        "destination": "客户卸货区",
+        "depart_s": 14,
+        "arrive_s": 21,
+        "cargo": {
+          "紧固件箱": 2
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 0,
+          "location": "配送站",
+          "sku": "紧固件箱",
+          "change": -4,
+          "cause": "first"
+        },
+        {
+          "time_s": 4,
+          "location": "供货点",
+          "sku": "紧固件箱",
+          "change": -2,
+          "cause": "replenishment"
+        },
+        {
+          "time_s": 12,
+          "location": "配送站",
+          "sku": "紧固件箱",
+          "change": 2,
+          "cause": "replenishment"
+        },
+        {
+          "time_s": 14,
+          "location": "配送站",
+          "sku": "紧固件箱",
+          "change": -2,
+          "cause": "balance"
+        }
+      ],
+      "observed": [
+        {
+          "time_s": 0.0,
+          "location": "配送站",
+          "sku": "紧固件箱",
+          "change": -4,
+          "cause": "first"
+        },
+        {
+          "time_s": 4.0,
+          "location": "供货点",
+          "sku": "紧固件箱",
+          "change": -2,
+          "cause": "replenishment"
+        },
+        {
+          "time_s": 12.0,
+          "location": "配送站",
+          "sku": "紧固件箱",
+          "change": 2,
+          "cause": "replenishment"
+        },
+        {
+          "time_s": 14.0,
+          "location": "配送站",
+          "sku": "紧固件箱",
+          "change": -2,
+          "cause": "balance"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "level": "composed",
+  "domain": "S",
+  "attempts": [
+    {
+      "case_id": "SNEW03_C",
+      "receipt": "unit-0fd7fbb57e69483585dc852c5ae19804.zip",
+      "task_id": "5f216f96ecdc32d7697d",
+      "finished_utc": "2026-11-27T04:29:24.851103+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 24,
+      "assertions_total": 24,
+      "motions": 4,
+      "simulation_time": 21.0
+    }
+  ]
+}

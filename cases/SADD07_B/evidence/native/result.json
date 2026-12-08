@@ -1,0 +1,1 @@
+{"case_id":"SADD07_B","status":"completed","simulation_time":17.0,"facts":{"stop_time_s":17.0,"ending_inventory":{"重货发运点":{"工装托盘（订单1）":0,"工装托盘（订单2）":2,"工装托盘（订单3）":0}},"loaded_trips":1,"empty_trips":0,"orders":{"O1":"delivered","O3":"delivered","O2":"deferred"},"payload_kg":270,"remaining_payload_kg":30},"event_count":21}

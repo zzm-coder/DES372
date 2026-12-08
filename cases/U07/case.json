@@ -1,0 +1,139 @@
+{
+  "id": "U07",
+  "title": "货架上架记账",
+  "parent_id": "U07",
+  "variant_id": "A",
+  "variant_type": "原题",
+  "source_suite": "unit24",
+  "original_level": "unit",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG095",
+  "level": "basic",
+  "level_reason": "货位占用与记账是仓储上架单元的直接结果。",
+  "primary_domain": "W",
+  "domains": [
+    "W"
+  ],
+  "domain_reason": "该题给一个主要业务域，见题面及逐项金标。",
+  "workflow_id": "W1",
+  "workflow": "入库与货位分配",
+  "source_workflow": null,
+  "journey_or_checkpoints": "2s Q1/putaway_end",
+  "primary_mechanism_id": "U07",
+  "primary_mechanism": "货架上架记账",
+  "mechanisms": [
+    "货架上架记账",
+    "上架"
+  ],
+  "unit_ids": [
+    "U07"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 1,
+    "constraints": [],
+    "required_event_types": [
+      "putaway_end"
+    ],
+    "fact_keys": [
+      "free_slots",
+      "on_hand",
+      "remaining_stock"
+    ],
+    "required_event_count": 1,
+    "required_fact_count": 3
+  },
+  "prompt": "货架R有3个单件货位，起初只有Q0在架。Q1已在货架面前的上架位，0秒开始就地上架，2秒后存入一个空货位。请记录最终在架的编号、占用件数和空余货位数。",
+  "inputs": {
+    "rack": "R",
+    "capacity": 3,
+    "initial_stock": [
+      "Q0"
+    ],
+    "incoming": "Q1",
+    "start_s": 0,
+    "putaway_s": 2
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 2,
+        "event": "putaway_end",
+        "item": "Q1"
+      }
+    ],
+    "facts": {
+      "remaining_stock": [
+        "Q0",
+        "Q1"
+      ],
+      "on_hand": 2,
+      "free_slots": 1
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "U07",
+    "reference_case_id": "U07",
+    "demo_alp": "cases/U07/U07.alp",
+    "demo_sha256": "bb94e3636db88aa4853740a61241a6370ea13726d2bce30f899579d9ba880fb8",
+    "windows_tested_sha256": "bb94e3636db88aa4853740a61241a6370ea13726d2bce30f899579d9ba880fb8",
+    "windows_run_id": "unit-cf64d81642e642568f97c62ea5fe2b8b",
+    "mandatory_assertions": 4,
+    "passed_assertions": 4,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "U07-CHECK-001",
+      "kind": "final_fact",
+      "subject": "remaining_stock",
+      "expected": [
+        "Q0",
+        "Q1"
+      ],
+      "required": true
+    },
+    {
+      "id": "U07-CHECK-002",
+      "kind": "final_fact",
+      "subject": "on_hand",
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "U07-CHECK-003",
+      "kind": "final_fact",
+      "subject": "free_slots",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "U07-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "Q1",
+      "expected": {
+        "time_s": 2,
+        "event": "putaway_end",
+        "item": "Q1"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "inherited_native_24",
+    "reference_case_id": "U07",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/U07/U07.alp",
+    "reference_demo_sha256": "bb94e3636db88aa4853740a61241a6370ea13726d2bce30f899579d9ba880fb8",
+    "reference_windows_run_id": "unit-cf64d81642e642568f97c62ea5fe2b8b",
+    "status": "strict_pass"
+  },
+  "composition_basis": "single_unit"
+}

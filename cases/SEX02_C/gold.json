@@ -1,0 +1,155 @@
+{
+  "id": "SEX02_C",
+  "gold": {
+    "assertions": [
+      {
+        "id": "SEX02_C-A01",
+        "kind": "seal_and_depart_s",
+        "expected": 4
+      },
+      {
+        "id": "SEX02_C-A02",
+        "kind": "accepted_changes",
+        "expected": []
+      },
+      {
+        "id": "SEX02_C-A03",
+        "kind": "refused_changes",
+        "expected": [
+          "M1",
+          "M2"
+        ]
+      },
+      {
+        "id": "SEX02_C-A04",
+        "kind": "effective_destination",
+        "expected": "E"
+      },
+      {
+        "id": "SEX02_C-A05",
+        "kind": "loaded_route",
+        "expected": [
+          "D",
+          "E"
+        ]
+      },
+      {
+        "id": "SEX02_C-A06",
+        "kind": "signed_s",
+        "expected": 8
+      },
+      {
+        "id": "SEX02_C-A07",
+        "kind": "delivered_qty",
+        "expected": 2
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "SEX02_C-CHECK-001",
+      "source_id": "SEX02_C-A01",
+      "kind": "seal_and_depart_s",
+      "subject": null,
+      "expected": 4,
+      "required": true
+    },
+    {
+      "id": "SEX02_C-CHECK-002",
+      "source_id": "SEX02_C-A02",
+      "kind": "accepted_changes",
+      "subject": null,
+      "expected": [],
+      "required": true
+    },
+    {
+      "id": "SEX02_C-CHECK-003",
+      "source_id": "SEX02_C-A03",
+      "kind": "refused_changes",
+      "subject": null,
+      "expected": [
+        "M1",
+        "M2"
+      ],
+      "required": true
+    },
+    {
+      "id": "SEX02_C-CHECK-004",
+      "source_id": "SEX02_C-A04",
+      "kind": "effective_destination",
+      "subject": null,
+      "expected": "E",
+      "required": true
+    },
+    {
+      "id": "SEX02_C-CHECK-005",
+      "source_id": "SEX02_C-A05",
+      "kind": "loaded_route",
+      "subject": null,
+      "expected": [
+        "D",
+        "E"
+      ],
+      "required": true
+    },
+    {
+      "id": "SEX02_C-CHECK-006",
+      "source_id": "SEX02_C-A06",
+      "kind": "signed_s",
+      "subject": null,
+      "expected": 8,
+      "required": true
+    },
+    {
+      "id": "SEX02_C-CHECK-007",
+      "source_id": "SEX02_C-A07",
+      "kind": "delivered_qty",
+      "subject": null,
+      "expected": 2,
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "SEX02_C-A01",
+      "kind": "seal_and_depart_s",
+      "expected": 4
+    },
+    {
+      "id": "SEX02_C-A02",
+      "kind": "accepted_changes",
+      "expected": []
+    },
+    {
+      "id": "SEX02_C-A03",
+      "kind": "refused_changes",
+      "expected": [
+        "M1",
+        "M2"
+      ]
+    },
+    {
+      "id": "SEX02_C-A04",
+      "kind": "effective_destination",
+      "expected": "E"
+    },
+    {
+      "id": "SEX02_C-A05",
+      "kind": "loaded_route",
+      "expected": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "SEX02_C-A06",
+      "kind": "signed_s",
+      "expected": 8
+    },
+    {
+      "id": "SEX02_C-A07",
+      "kind": "delivered_qty",
+      "expected": 2
+    }
+  ]
+}

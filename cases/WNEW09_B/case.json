@@ -1,0 +1,420 @@
+{
+  "id": "WNEW09_B",
+  "parent_id": "WNEW09",
+  "variant_id": "B",
+  "title": "单巷道共用安全互锁",
+  "level": "composed",
+  "primary_domain": "W",
+  "domains": [
+    "W",
+    "H"
+  ],
+  "workflow": "月台暂存与分拨",
+  "mechanisms": [
+    "人车通道独占联锁",
+    "巷区工位双向移运"
+  ],
+  "prompt": "仓库窄巷G内两侧分别是上架位R与拣选位K，入口也是出口。入口到R是9 m，入口到K是15 m，这两条直线段都在同一个需要隔离的巷区内。0 s时叉车载A1在入口等待上架，库工同在入口，需去K拣出已有的B1。安全联锁让巷区一次只供一个搬运角色通行。先让叉车从入口以1.5 m/s去R，卸下并上架4 s后，空车按原路线退回入口。叉车出巷后再等4 s，才允许工人以1.5 m/s去K。工人就地拣B1用3 s，携原箱沿原巷到入口交接台后结束，记录两者的占用区间、A1上架和B1交接时刻。",
+  "inputs": {
+    "shared_aisle": "G",
+    "exclusive_access_count": 1,
+    "post_exit_s": 4,
+    "inbound_item": "A1",
+    "outbound_item": "B1",
+    "start_queues": {
+      "Forklift": "入口",
+      "Worker": "入口"
+    },
+    "priority": [
+      "Forklift",
+      "Worker"
+    ],
+    "putaway_duration_s": 4,
+    "pick_duration_s": 3,
+    "routes": [
+      {
+        "origin": "入口",
+        "destination": "R",
+        "distance_m": 9,
+        "actor_type": "forklift",
+        "speed_m_s": 1.5,
+        "bidirectional": true
+      },
+      {
+        "origin": "入口",
+        "destination": "K",
+        "distance_m": 15,
+        "actor_type": "worker",
+        "speed_m_s": 1.5,
+        "bidirectional": true
+      }
+    ]
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "aisle_enter",
+        "subject": "FL1",
+        "zone": "G",
+        "load": "A1"
+      },
+      {
+        "time_s": 10.0,
+        "event": "putaway_end",
+        "subject": "A1",
+        "at": "R"
+      },
+      {
+        "time_s": 16.0,
+        "event": "aisle_exit",
+        "subject": "FL1",
+        "zone": "G",
+        "load": null
+      },
+      {
+        "time_s": 20.0,
+        "event": "aisle_enter",
+        "subject": "W1",
+        "zone": "G",
+        "load": null
+      },
+      {
+        "time_s": 33.0,
+        "event": "pick_end",
+        "subject": "B1",
+        "at": "K"
+      },
+      {
+        "time_s": 43.0,
+        "event": "aisle_exit",
+        "subject": "W1",
+        "zone": "G",
+        "load": "B1"
+      },
+      {
+        "time_s": 43.0,
+        "event": "handoff",
+        "subject": "B1",
+        "at": "入口"
+      }
+    ],
+    "facts": {
+      "occupancy_s": {
+        "FL1": [
+          0,
+          16.0
+        ],
+        "W1": [
+          20.0,
+          43.0
+        ]
+      },
+      "final_stock": {
+        "R": [
+          "A1"
+        ],
+        "K": []
+      },
+      "delivered": [
+        "B1"
+      ],
+      "finish_s": 43.0
+    },
+    "assertions": [
+      {
+        "id": "WNEW09_B-G01",
+        "kind": "exclusive_occupancies_s",
+        "subject": "G",
+        "expected": {
+          "FL1": [
+            0,
+            16.0
+          ],
+          "W1": [
+            20.0,
+            43.0
+          ]
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW09_B-G02",
+        "kind": "delay_after_aisle_exit_s",
+        "subject": "G",
+        "expected": 4,
+        "required": true
+      },
+      {
+        "id": "WNEW09_B-G03",
+        "kind": "event_time_s",
+        "subject": "A1:putaway_end",
+        "expected": 10.0,
+        "required": true
+      },
+      {
+        "id": "WNEW09_B-G04",
+        "kind": "loaded_route",
+        "subject": "A1",
+        "expected": {
+          "origin": "入口",
+          "destination": "R",
+          "distance_m": 9,
+          "actor_type": "forklift",
+          "speed_m_s": 1.5
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW09_B-G05",
+        "kind": "loaded_route",
+        "subject": "B1",
+        "expected": {
+          "origin": "K",
+          "destination": "入口",
+          "distance_m": 15,
+          "actor_type": "worker",
+          "speed_m_s": 1.5
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW09_B-G06",
+        "kind": "delivered_items",
+        "subject": "入口",
+        "expected": [
+          "B1"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW09_B-G07",
+        "kind": "finish_time_s",
+        "subject": "case",
+        "expected": 43.0,
+        "required": true
+      }
+    ]
+  },
+  "assets": [
+    {
+      "role": "forklift",
+      "model": "forklift.dae"
+    },
+    {
+      "role": "worker",
+      "model": "worker.dae"
+    },
+    {
+      "role": "rack",
+      "model": "rack",
+      "visualization": "procedural_shelf",
+      "implementation": "out/des_unit_benchmark_20261126/build_alp.py:Scene.shelf"
+    },
+    {
+      "role": "material",
+      "model": "box_1_closed.dae"
+    }
+  ],
+  "native_verified": true,
+  "variant_relation": "parametric_same_mechanism",
+  "level_reason": "共享互锁约束不同对象A1、B1的局部作业，缺少承接两行为的一项完整业务对象。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG113",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "W4",
+  "source_workflow": "库内补货与交接",
+  "primary_mechanism": "人车通道独占联锁",
+  "primary_mechanism_id": "WNEW09",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "delay_after_aisle_exit_s",
+      "delivered_items",
+      "event_time_s",
+      "exclusive_occupancies_s",
+      "finish_time_s",
+      "loaded_route"
+    ],
+    "assertion_count": 7
+  },
+  "domain_reason": "题目主要验收目标属于仓库作业。",
+  "assertions": [
+    {
+      "id": "WNEW09_B-G01",
+      "kind": "exclusive_occupancies_s",
+      "subject": "G",
+      "expected": {
+        "FL1": [
+          0,
+          16.0
+        ],
+        "W1": [
+          20.0,
+          43.0
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-G02",
+      "kind": "delay_after_aisle_exit_s",
+      "subject": "G",
+      "expected": 4,
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-G03",
+      "kind": "event_time_s",
+      "subject": "A1:putaway_end",
+      "expected": 10.0,
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-G04",
+      "kind": "loaded_route",
+      "subject": "A1",
+      "expected": {
+        "origin": "入口",
+        "destination": "R",
+        "distance_m": 9,
+        "actor_type": "forklift",
+        "speed_m_s": 1.5
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-G05",
+      "kind": "loaded_route",
+      "subject": "B1",
+      "expected": {
+        "origin": "K",
+        "destination": "入口",
+        "distance_m": 15,
+        "actor_type": "worker",
+        "speed_m_s": 1.5
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-G06",
+      "kind": "delivered_items",
+      "subject": "入口",
+      "expected": [
+        "B1"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-G07",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 43.0,
+      "required": true
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "WNEW09_B",
+    "reference_case_id": "WNEW09_B",
+    "demo_alp": "cases/WNEW09_B/WNEW09_B.alp",
+    "demo_sha256": "52cc8c3a7a7e6f47c851c670776a008bbed0cbb56dc959d3712594a9a480e0c7",
+    "windows_tested_sha256": "52cc8c3a7a7e6f47c851c670776a008bbed0cbb56dc959d3712594a9a480e0c7",
+    "windows_run_id": "unit-5c7eadbc06334b31a3e49f387dc34add",
+    "mandatory_assertions": 7,
+    "passed_assertions": 7,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "WNEW09_B-CHECK-001",
+      "source_id": "WNEW09_B-G01",
+      "kind": "exclusive_occupancies_s",
+      "subject": "G",
+      "expected": {
+        "FL1": [
+          0,
+          16.0
+        ],
+        "W1": [
+          20.0,
+          43.0
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-CHECK-002",
+      "source_id": "WNEW09_B-G02",
+      "kind": "delay_after_aisle_exit_s",
+      "subject": "G",
+      "expected": 4,
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-CHECK-003",
+      "source_id": "WNEW09_B-G03",
+      "kind": "event_time_s",
+      "subject": "A1:putaway_end",
+      "expected": 10.0,
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-CHECK-004",
+      "source_id": "WNEW09_B-G04",
+      "kind": "loaded_route",
+      "subject": "A1",
+      "expected": {
+        "origin": "入口",
+        "destination": "R",
+        "distance_m": 9,
+        "actor_type": "forklift",
+        "speed_m_s": 1.5
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-CHECK-005",
+      "source_id": "WNEW09_B-G05",
+      "kind": "loaded_route",
+      "subject": "B1",
+      "expected": {
+        "origin": "K",
+        "destination": "入口",
+        "distance_m": 15,
+        "actor_type": "worker",
+        "speed_m_s": 1.5
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-CHECK-006",
+      "source_id": "WNEW09_B-G06",
+      "kind": "delivered_items",
+      "subject": "入口",
+      "expected": [
+        "B1"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW09_B-CHECK-007",
+      "source_id": "WNEW09_B-G07",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 43.0,
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "WNEW09_B",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/WNEW09_B/WNEW09_B.alp",
+    "reference_demo_sha256": "52cc8c3a7a7e6f47c851c670776a008bbed0cbb56dc959d3712594a9a480e0c7",
+    "reference_windows_run_id": "unit-5c7eadbc06334b31a3e49f387dc34add",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

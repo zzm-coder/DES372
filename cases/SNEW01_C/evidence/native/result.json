@@ -1,0 +1,1 @@
+{"case_id":"SNEW01_C","status":"completed","simulation_time":40.0,"facts":{"stop_time_s":40.0,"ending_inventory":{"直配站":{"密封环":4}},"loaded_trips":1,"empty_trips":0,"orders":{"O1":"delivered","O2":"deferred"}},"event_count":19}

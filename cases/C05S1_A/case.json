@@ -1,0 +1,553 @@
+{
+  "id": "C05S1_A",
+  "title": "驻点人员处理后入带",
+  "parent_id": "C05S1",
+  "variant_id": "A",
+  "variant_type": "原参数变体",
+  "source_suite": "legacy200",
+  "original_level": "基础",
+  "original_difficulty": "简单",
+  "original_split": "author_review_pending_not_frozen",
+  "prior_exposure": false,
+  "historical_or_related_exposure": true,
+  "source_lineage": {
+    "source_id": "BT024",
+    "source_family": "C05",
+    "source_group": "new60",
+    "historically_exposed": false,
+    "physical_rewrite": true,
+    "score_based_filtering": false
+  },
+  "split_group": "SG013",
+  "level": "composed",
+  "level_reason": "驻点整理服务结束后，配送带继续搬运同一物料。",
+  "primary_domain": "H",
+  "domains": [
+    "H"
+  ],
+  "domain_reason": "主家族“共享工人队列与带输送”以物料流动或交接为焦点，金标含实际移运。",
+  "workflow_id": "H5",
+  "workflow": "通道放行与作业约束",
+  "source_workflow": "共享资源与有限重入",
+  "journey_or_checkpoints": "冷却带支架箱 · 驻点人工服务(整理员池) → 带运(配送带)",
+  "primary_mechanism_id": "C05",
+  "primary_mechanism": "共享工人队列与带输送",
+  "mechanisms": [
+    "共享工人队列与带输送",
+    "驻点服务",
+    "带式输送"
+  ],
+  "unit_ids": [
+    "U01",
+    "U06"
+  ],
+  "classification_evidence": {
+    "raw_action_chains": [
+      [
+        "load",
+        "convey"
+      ]
+    ],
+    "unit_chains": [
+      [
+        "U01",
+        "U06"
+      ]
+    ],
+    "max_chain_units": 2,
+    "max_chain_steps": 2,
+    "journey_groups": 1,
+    "constraints": [],
+    "mandatory_assertions": 10,
+    "predicates": [
+      "completion_once",
+      "functional_inventory",
+      "initial_inventory",
+      "journey_timing_and_transport_distance",
+      "material_transfer_continuity",
+      "ordered_business_journey",
+      "physical_belt_identity_geometry_speed",
+      "resource_identity_capacity_and_site",
+      "resource_numeric_parameters",
+      "resource_occupancy_and_release"
+    ]
+  },
+  "prompt": "请建立驻点人员处理后入带的离散事件仿真模型。\n\n开始时，整理台已有10个冷却带支架箱。\n\n冷却带支架箱共10件依次在整理台由整理员池服务4秒，然后沿配送带输送，在交付口完成交付。\n\n整理员池为2名驻点人员，固定服务地点是整理台，每个资源单元一次服务1件。\n\n现场路线如下：配送带从整理台通到交付口，向右运行，长12米，速度0.75米/秒。\n\n等待区允许排队。服务完成即释放人员或设备。全部物料各完成一次交付后结束。",
+  "inputs": null,
+  "gold": {
+    "ordered_journeys": [
+      {
+        "material": "冷却带支架箱",
+        "count": 10,
+        "source": "整理台",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "load",
+            "resource": "整理员池",
+            "duration_s": 4,
+            "location": "整理台"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "配送带"
+          }
+        ]
+      }
+    ],
+    "physical": {
+      "roads_undirected": [],
+      "exclusive_road_list": false,
+      "conveyors": [
+        {
+          "id": "配送带",
+          "from": "整理台",
+          "to": "交付口",
+          "length_m": 12.0,
+          "speed_mps": 0.75,
+          "direction": "向右"
+        }
+      ],
+      "relative_constraints": [],
+      "one_valid_layout_m": {
+        "整理台": [
+          0.0,
+          0.0
+        ],
+        "交付口": [
+          12.0,
+          0.0
+        ]
+      },
+      "layout_policy": "坐标仅为可行性见证，允许整体平移；保留原文明示方向、距离和连接，不强制坐标原点或画布像素。相对位置不自动生成道路。"
+    },
+    "resources": {
+      "整理员池": {
+        "kind": "worker",
+        "capacity": 2,
+        "location": "整理台"
+      }
+    },
+    "racks": [],
+    "completion": {
+      "created": 10,
+      "completed": 10,
+      "each_item_completed_once": true,
+      "stop_when": "all_requested_items_delivered"
+    },
+    "initial_batches_at_zero": {
+      "冷却带支架箱": 10
+    },
+    "full_spatial_gold_required": true,
+    "public_conventions": {
+      "home_capacity": "enough_for_all_declared_vehicles",
+      "rack_pick_additional_time_s": 0,
+      "no_required_final_empty_return": true,
+      "stationary_services_release_immediately": true
+    }
+  },
+  "assertions": [
+    {
+      "id": "C05S1_A-A001",
+      "category": "物料",
+      "predicate": "initial_inventory",
+      "target": "system",
+      "expected": {
+        "冷却带支架箱": 10
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C05S1_A-A002",
+      "category": "物料",
+      "predicate": "completion_once",
+      "target": "system",
+      "expected": {
+        "created": 10,
+        "completed": 10,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_delivery_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C05S1_A-A003",
+      "category": "流程",
+      "predicate": "functional_inventory",
+      "target": "system",
+      "expected": {
+        "resources": [
+          "整理员池"
+        ],
+        "belts": [
+          "配送带"
+        ],
+        "racks": []
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_business_component_inventory"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C05S1_A-A004",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "整理员池",
+      "expected": {
+        "kind": "worker",
+        "capacity": 2,
+        "location": "整理台"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C05S1_A-A005",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "整理员池",
+      "expected": {
+        "capacity": 2
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C05S1_A-A006",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "冷却带支架箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "冷却带支架箱",
+        "count": 10,
+        "source": "整理台",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "load",
+            "resource": "整理员池",
+            "duration_s": 4,
+            "location": "整理台"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "配送带"
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C05S1_A-A007",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "冷却带支架箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "duration_s": 4
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C05S1_A-A008",
+      "category": "物理路径",
+      "predicate": "physical_belt_identity_geometry_speed",
+      "target": "配送带",
+      "expected": {
+        "id": "配送带",
+        "from": "整理台",
+        "to": "交付口",
+        "length_m": 12.0,
+        "speed_mps": 0.75,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C05S1_A-A009",
+      "category": "资源",
+      "predicate": "resource_occupancy_and_release",
+      "target": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C05S1_A-A010",
+      "category": "物理路径",
+      "predicate": "material_transfer_continuity",
+      "target": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "movement_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "C05S1_A",
+    "reference_case_id": "C05S1_A",
+    "demo_alp": "cases/C05S1_A/des_10_80372c.alp",
+    "demo_sha256": "20fd528e6ac857403ad5041da40f25362346352b60ed4a29b44cb607271bcd32",
+    "windows_tested_sha256": "27f9481caba44be697ddcd5c55c59f43387a30b02612930ee317a6a865f130a6",
+    "windows_run_id": "run-1795239262397-dc17ab9a-f04f-4ef5-9db3-d2f41a18177a",
+    "mandatory_assertions": 10,
+    "passed_assertions": 10,
+    "proof_binding": "same_lineage_instrumented_alp"
+  },
+  "checks": [
+    {
+      "id": "C05S1_A-CHECK-001",
+      "source_id": "C05S1_A-A001",
+      "kind": "initial_inventory",
+      "subject": "system",
+      "expected": {
+        "冷却带支架箱": 10
+      },
+      "required": true,
+      "evidence": [
+        "initial_state"
+      ]
+    },
+    {
+      "id": "C05S1_A-CHECK-002",
+      "source_id": "C05S1_A-A002",
+      "kind": "completion_once",
+      "subject": "system",
+      "expected": {
+        "created": 10,
+        "completed": 10,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "required": true,
+      "evidence": [
+        "per_item_delivery_trace"
+      ]
+    },
+    {
+      "id": "C05S1_A-CHECK-003",
+      "source_id": "C05S1_A-A003",
+      "kind": "functional_inventory",
+      "subject": "system",
+      "expected": {
+        "resources": [
+          "整理员池"
+        ],
+        "belts": [
+          "配送带"
+        ],
+        "racks": []
+      },
+      "required": true,
+      "evidence": [
+        "native_business_component_inventory"
+      ]
+    },
+    {
+      "id": "C05S1_A-CHECK-004",
+      "source_id": "C05S1_A-A004",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "整理员池",
+      "expected": {
+        "kind": "worker",
+        "capacity": 2,
+        "location": "整理台"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C05S1_A-CHECK-005",
+      "source_id": "C05S1_A-A005",
+      "kind": "resource_numeric_parameters",
+      "subject": "整理员池",
+      "expected": {
+        "capacity": 2
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C05S1_A-CHECK-006",
+      "source_id": "C05S1_A-A006",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "冷却带支架箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "冷却带支架箱",
+        "count": 10,
+        "source": "整理台",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "load",
+            "resource": "整理员池",
+            "duration_s": 4,
+            "location": "整理台"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "配送带"
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C05S1_A-CHECK-007",
+      "source_id": "C05S1_A-A007",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "冷却带支架箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "duration_s": 4
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C05S1_A-CHECK-008",
+      "source_id": "C05S1_A-A008",
+      "kind": "physical_belt_identity_geometry_speed",
+      "subject": "配送带",
+      "expected": {
+        "id": "配送带",
+        "from": "整理台",
+        "to": "交付口",
+        "length_m": 12.0,
+        "speed_mps": 0.75,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ]
+    },
+    {
+      "id": "C05S1_A-CHECK-009",
+      "source_id": "C05S1_A-A009",
+      "kind": "resource_occupancy_and_release",
+      "subject": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "required": true,
+      "evidence": [
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C05S1_A-CHECK-010",
+      "source_id": "C05S1_A-A010",
+      "kind": "material_transfer_continuity",
+      "subject": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "required": true,
+      "evidence": [
+        "movement_trace"
+      ]
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_lineage_instrumented_alp",
+    "evidence_generation": "inherited_native_200",
+    "reference_case_id": "C05S1_A",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/C05S1_A/des_10_80372c.alp",
+    "reference_demo_sha256": "20fd528e6ac857403ad5041da40f25362346352b60ed4a29b44cb607271bcd32",
+    "reference_windows_run_id": "run-1795239262397-dc17ab9a-f04f-4ef5-9db3-d2f41a18177a",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

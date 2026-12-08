@@ -1,0 +1,778 @@
+{
+  "id": "C11S2_A",
+  "title": "混流材料在同一机床加工不同时间",
+  "parent_id": "C11S2",
+  "variant_id": "A",
+  "variant_type": "原参数变体",
+  "source_suite": "legacy200",
+  "original_level": "组合",
+  "original_difficulty": "中等",
+  "original_split": "author_review_pending_not_frozen",
+  "prior_exposure": false,
+  "historical_or_related_exposure": false,
+  "source_lineage": {
+    "source_id": "BT028",
+    "source_family": "C11",
+    "source_group": "new60",
+    "historically_exposed": false,
+    "physical_rewrite": true,
+    "score_based_filtering": false
+  },
+  "split_group": "SG032",
+  "level": "composed",
+  "level_reason": "来料和离场输送连接共用检测机，对两类材料的检测时长分别赋值。",
+  "primary_domain": "M",
+  "domains": [
+    "M",
+    "H"
+  ],
+  "domain_reason": "主家族“多物料共享设备差异加工”的生产或工序资源由实际加工金标支撑。",
+  "workflow_id": "M4",
+  "workflow": "并行加工与分流",
+  "source_workflow": "并行与混流制造",
+  "journey_or_checkpoints": "叉车零配件箱 · 带运(来料带) → 加工(共用检测机) → 带运(离场带) / 冷却带支架箱 · 带运(来料带) → 加工(共用检测机) → 带运(离场带)",
+  "primary_mechanism_id": "C11",
+  "primary_mechanism": "多物料共享设备差异加工",
+  "mechanisms": [
+    "多物料共享设备差异加工",
+    "驻点服务",
+    "带式输送",
+    "2个已标注的物料旅程组"
+  ],
+  "unit_ids": [
+    "U01",
+    "U06"
+  ],
+  "classification_evidence": {
+    "raw_action_chains": [
+      [
+        "convey",
+        "process",
+        "convey"
+      ],
+      [
+        "convey",
+        "process",
+        "convey"
+      ]
+    ],
+    "unit_chains": [
+      [
+        "U06",
+        "U01",
+        "U06"
+      ],
+      [
+        "U06",
+        "U01",
+        "U06"
+      ]
+    ],
+    "max_chain_units": 2,
+    "max_chain_steps": 3,
+    "journey_groups": 2,
+    "constraints": [
+      "2个已标注的物料旅程组"
+    ],
+    "mandatory_assertions": 13,
+    "predicates": [
+      "completion_once",
+      "functional_inventory",
+      "initial_inventory",
+      "journey_timing_and_transport_distance",
+      "material_transfer_continuity",
+      "ordered_business_journey",
+      "physical_belt_identity_geometry_speed",
+      "resource_identity_capacity_and_site",
+      "resource_numeric_parameters",
+      "resource_occupancy_and_release"
+    ]
+  },
+  "prompt": "请帮车间搭建混流材料在同一机床加工不同时间的离散事件仿真模型。\n\n开始时，待料口已有5个叉车零配件箱，待料口已有4个冷却带支架箱。\n\n叉车零配件箱共5件依次沿来料带输送，然后在检测位由共用检测机加工4秒，然后沿离场带输送，在交付口完成交付。\n冷却带支架箱共4件依次沿来料带输送，然后在检测位由共用检测机加工9秒，然后沿离场带输送，在交付口完成交付。\n\n共用检测机为1台同型设备组成的资源池，固定服务地点是检测位，每个资源单元一次服务1件。\n\n现场路线如下：来料带从待料口通到检测位，向右运行，长9米，速度0.8米/秒；离场带从检测位通到交付口，向右运行，长9米，速度0.8米/秒。\n\n等待区允许排队。服务完成即释放人员或设备。全部物料各完成一次交付后结束。",
+  "inputs": null,
+  "gold": {
+    "ordered_journeys": [
+      {
+        "material": "叉车零配件箱",
+        "count": 5,
+        "source": "待料口",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "来料带"
+          },
+          {
+            "kind": "process",
+            "resource": "共用检测机",
+            "duration_s": 4,
+            "location": "检测位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "离场带"
+          }
+        ]
+      },
+      {
+        "material": "冷却带支架箱",
+        "count": 4,
+        "source": "待料口",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "来料带"
+          },
+          {
+            "kind": "process",
+            "resource": "共用检测机",
+            "duration_s": 9,
+            "location": "检测位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "离场带"
+          }
+        ]
+      }
+    ],
+    "physical": {
+      "roads_undirected": [],
+      "exclusive_road_list": false,
+      "conveyors": [
+        {
+          "id": "来料带",
+          "from": "待料口",
+          "to": "检测位",
+          "length_m": 9.0,
+          "speed_mps": 0.8,
+          "direction": "向右"
+        },
+        {
+          "id": "离场带",
+          "from": "检测位",
+          "to": "交付口",
+          "length_m": 9.0,
+          "speed_mps": 0.8,
+          "direction": "向右"
+        }
+      ],
+      "relative_constraints": [],
+      "one_valid_layout_m": {
+        "待料口": [
+          0.0,
+          0.0
+        ],
+        "检测位": [
+          9.0,
+          0.0
+        ],
+        "交付口": [
+          18.0,
+          0.0
+        ]
+      },
+      "layout_policy": "坐标仅为可行性见证，允许整体平移；保留原文明示方向、距离和连接，不强制坐标原点或画布像素。相对位置不自动生成道路。"
+    },
+    "resources": {
+      "共用检测机": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "检测位"
+      }
+    },
+    "racks": [],
+    "completion": {
+      "created": 9,
+      "completed": 9,
+      "each_item_completed_once": true,
+      "stop_when": "all_requested_items_delivered"
+    },
+    "initial_batches_at_zero": {
+      "叉车零配件箱": 5,
+      "冷却带支架箱": 4
+    },
+    "full_spatial_gold_required": true,
+    "public_conventions": {
+      "home_capacity": "enough_for_all_declared_vehicles",
+      "rack_pick_additional_time_s": 0,
+      "no_required_final_empty_return": true,
+      "stationary_services_release_immediately": true
+    }
+  },
+  "assertions": [
+    {
+      "id": "C11S2_A-A001",
+      "category": "物料",
+      "predicate": "initial_inventory",
+      "target": "system",
+      "expected": {
+        "叉车零配件箱": 5,
+        "冷却带支架箱": 4
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C11S2_A-A002",
+      "category": "物料",
+      "predicate": "completion_once",
+      "target": "system",
+      "expected": {
+        "created": 9,
+        "completed": 9,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_delivery_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C11S2_A-A003",
+      "category": "流程",
+      "predicate": "functional_inventory",
+      "target": "system",
+      "expected": {
+        "resources": [
+          "共用检测机"
+        ],
+        "belts": [
+          "来料带",
+          "离场带"
+        ],
+        "racks": []
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_business_component_inventory"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C11S2_A-A004",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "共用检测机",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "检测位"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C11S2_A-A005",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "共用检测机",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C11S2_A-A006",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "叉车零配件箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "叉车零配件箱",
+        "count": 5,
+        "source": "待料口",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "来料带"
+          },
+          {
+            "kind": "process",
+            "resource": "共用检测机",
+            "duration_s": 4,
+            "location": "检测位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "离场带"
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C11S2_A-A007",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "冷却带支架箱",
+        "item_ids": null,
+        "journey_index": 1
+      },
+      "expected": {
+        "material": "冷却带支架箱",
+        "count": 4,
+        "source": "待料口",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "来料带"
+          },
+          {
+            "kind": "process",
+            "resource": "共用检测机",
+            "duration_s": 9,
+            "location": "检测位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "离场带"
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C11S2_A-A008",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "叉车零配件箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "duration_s": 4
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C11S2_A-A009",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "冷却带支架箱",
+        "journey_index": 1
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "duration_s": 9
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C11S2_A-A010",
+      "category": "物理路径",
+      "predicate": "physical_belt_identity_geometry_speed",
+      "target": "来料带",
+      "expected": {
+        "id": "来料带",
+        "from": "待料口",
+        "to": "检测位",
+        "length_m": 9.0,
+        "speed_mps": 0.8,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C11S2_A-A011",
+      "category": "物理路径",
+      "predicate": "physical_belt_identity_geometry_speed",
+      "target": "离场带",
+      "expected": {
+        "id": "离场带",
+        "from": "检测位",
+        "to": "交付口",
+        "length_m": 9.0,
+        "speed_mps": 0.8,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C11S2_A-A012",
+      "category": "资源",
+      "predicate": "resource_occupancy_and_release",
+      "target": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C11S2_A-A013",
+      "category": "物理路径",
+      "predicate": "material_transfer_continuity",
+      "target": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "movement_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "C11S2_A",
+    "reference_case_id": "C11S2_A",
+    "demo_alp": "cases/C11S2_A/des_9_17a1ad.alp",
+    "demo_sha256": "1561eef8803ddfd9540a00f8340b027300ceb34600c89c8d84bd31c292b6212c",
+    "windows_tested_sha256": "6417a95976b253723c304deba1333ed7dd7b899ff0e1079b23dc766cbcc91cdb",
+    "windows_run_id": "run-1795242070316-cf54526b-21c6-4050-b529-2f37cea1df3f",
+    "mandatory_assertions": 13,
+    "passed_assertions": 13,
+    "proof_binding": "same_lineage_instrumented_alp"
+  },
+  "checks": [
+    {
+      "id": "C11S2_A-CHECK-001",
+      "source_id": "C11S2_A-A001",
+      "kind": "initial_inventory",
+      "subject": "system",
+      "expected": {
+        "叉车零配件箱": 5,
+        "冷却带支架箱": 4
+      },
+      "required": true,
+      "evidence": [
+        "initial_state"
+      ]
+    },
+    {
+      "id": "C11S2_A-CHECK-002",
+      "source_id": "C11S2_A-A002",
+      "kind": "completion_once",
+      "subject": "system",
+      "expected": {
+        "created": 9,
+        "completed": 9,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "required": true,
+      "evidence": [
+        "per_item_delivery_trace"
+      ]
+    },
+    {
+      "id": "C11S2_A-CHECK-003",
+      "source_id": "C11S2_A-A003",
+      "kind": "functional_inventory",
+      "subject": "system",
+      "expected": {
+        "resources": [
+          "共用检测机"
+        ],
+        "belts": [
+          "来料带",
+          "离场带"
+        ],
+        "racks": []
+      },
+      "required": true,
+      "evidence": [
+        "native_business_component_inventory"
+      ]
+    },
+    {
+      "id": "C11S2_A-CHECK-004",
+      "source_id": "C11S2_A-A004",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "共用检测机",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "检测位"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C11S2_A-CHECK-005",
+      "source_id": "C11S2_A-A005",
+      "kind": "resource_numeric_parameters",
+      "subject": "共用检测机",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C11S2_A-CHECK-006",
+      "source_id": "C11S2_A-A006",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "叉车零配件箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "叉车零配件箱",
+        "count": 5,
+        "source": "待料口",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "来料带"
+          },
+          {
+            "kind": "process",
+            "resource": "共用检测机",
+            "duration_s": 4,
+            "location": "检测位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "离场带"
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C11S2_A-CHECK-007",
+      "source_id": "C11S2_A-A007",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "冷却带支架箱",
+        "item_ids": null,
+        "journey_index": 1
+      },
+      "expected": {
+        "material": "冷却带支架箱",
+        "count": 4,
+        "source": "待料口",
+        "sink": "交付口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "来料带"
+          },
+          {
+            "kind": "process",
+            "resource": "共用检测机",
+            "duration_s": 9,
+            "location": "检测位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "离场带"
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C11S2_A-CHECK-008",
+      "source_id": "C11S2_A-A008",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "叉车零配件箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "duration_s": 4
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C11S2_A-CHECK-009",
+      "source_id": "C11S2_A-A009",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "冷却带支架箱",
+        "journey_index": 1
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "duration_s": 9
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C11S2_A-CHECK-010",
+      "source_id": "C11S2_A-A010",
+      "kind": "physical_belt_identity_geometry_speed",
+      "subject": "来料带",
+      "expected": {
+        "id": "来料带",
+        "from": "待料口",
+        "to": "检测位",
+        "length_m": 9.0,
+        "speed_mps": 0.8,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ]
+    },
+    {
+      "id": "C11S2_A-CHECK-011",
+      "source_id": "C11S2_A-A011",
+      "kind": "physical_belt_identity_geometry_speed",
+      "subject": "离场带",
+      "expected": {
+        "id": "离场带",
+        "from": "检测位",
+        "to": "交付口",
+        "length_m": 9.0,
+        "speed_mps": 0.8,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ]
+    },
+    {
+      "id": "C11S2_A-CHECK-012",
+      "source_id": "C11S2_A-A012",
+      "kind": "resource_occupancy_and_release",
+      "subject": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "required": true,
+      "evidence": [
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C11S2_A-CHECK-013",
+      "source_id": "C11S2_A-A013",
+      "kind": "material_transfer_continuity",
+      "subject": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "required": true,
+      "evidence": [
+        "movement_trace"
+      ]
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_lineage_instrumented_alp",
+    "evidence_generation": "inherited_native_200",
+    "reference_case_id": "C11S2_A",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/C11S2_A/des_9_17a1ad.alp",
+    "reference_demo_sha256": "1561eef8803ddfd9540a00f8340b027300ceb34600c89c8d84bd31c292b6212c",
+    "reference_windows_run_id": "run-1795242070316-cf54526b-21c6-4050-b529-2f37cea1df3f",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

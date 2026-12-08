@@ -1,0 +1,95 @@
+{
+  "case_id": "SEX02_C",
+  "receipt": "unit-7a96f4502bb54d248c84c741f22fc280.zip",
+  "task_id": "0f639ff02fac0ccd6a99",
+  "finished_utc": "2026-11-27T04:15:24.946250+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 7,
+  "assertions_total": 7,
+  "motions": 1,
+  "simulation_time": 8.0,
+  "checks": [
+    {
+      "id": "SEX02_C-A01",
+      "kind": "seal_and_depart_s",
+      "expected": 4,
+      "observed": 4.0,
+      "passed": true
+    },
+    {
+      "id": "SEX02_C-A02",
+      "kind": "accepted_changes",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "SEX02_C-A03",
+      "kind": "refused_changes",
+      "expected": [
+        "M1",
+        "M2"
+      ],
+      "observed": [
+        "M1",
+        "M2"
+      ],
+      "passed": true
+    },
+    {
+      "id": "SEX02_C-A04",
+      "kind": "effective_destination",
+      "expected": "E",
+      "observed": "E",
+      "passed": true
+    },
+    {
+      "id": "SEX02_C-A05",
+      "kind": "loaded_route",
+      "expected": [
+        "D",
+        "E"
+      ],
+      "observed": [
+        "D",
+        "E"
+      ],
+      "passed": true
+    },
+    {
+      "id": "SEX02_C-A06",
+      "kind": "signed_s",
+      "expected": 8,
+      "observed": 8.0,
+      "passed": true
+    },
+    {
+      "id": "SEX02_C-A07",
+      "kind": "delivered_qty",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    }
+  ],
+  "level": "integrated",
+  "domain": "S",
+  "attempts": [
+    {
+      "case_id": "SEX02_C",
+      "receipt": "unit-7a96f4502bb54d248c84c741f22fc280.zip",
+      "task_id": "0f639ff02fac0ccd6a99",
+      "finished_utc": "2026-11-27T04:15:24.946250+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 7,
+      "assertions_total": 7,
+      "motions": 1,
+      "simulation_time": 8.0
+    }
+  ]
+}

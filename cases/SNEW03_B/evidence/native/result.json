@@ -1,0 +1,1 @@
+{"case_id":"SNEW03_B","status":"completed","simulation_time":29.0,"facts":{"stop_time_s":29.0,"ending_inventory":{"供货点":{"电气柜":0},"配送站":{"电气柜":0}},"loaded_trips":3,"empty_trips":1,"orders":{"O":"fulfilled"}},"event_count":44}

@@ -1,0 +1,1 @@
+{"case_id":"SADD06_A","status":"completed","simulation_time":16.0,"facts":{"stop_time_s":16.0,"ending_inventory":{"周转包装站":{"装有泵配件的塑料周转箱":0,"空塑料周转箱":3},"装配用户点":{"空塑料周转箱":0,"装有泵配件的塑料周转箱":3}},"loaded_trips":2,"empty_trips":0,"orders":{"D":"delivered","C":"return_credited"},"total_packaging_units":6,"return_packaging_qty":2,"product_units_delivered":3},"event_count":27}

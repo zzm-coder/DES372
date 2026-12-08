@@ -1,0 +1,352 @@
+{
+  "id": "WNEW01_A",
+  "parent_id": "WNEW01",
+  "variant_id": "A",
+  "title": "承重货位选择与上架",
+  "level": "integrated",
+  "primary_domain": "W",
+  "domains": [
+    "W",
+    "H"
+  ],
+  "workflow": "入库与货位分配",
+  "mechanisms": [
+    "货位适配分配"
+  ],
+  "prompt": "请模拟仓库收货台P的一件封箱A1的上架。A1重9 kg，开始时在P。相邻轻货架R轻和高承重货架R重各有两个空位，每格承重分别为12 kg和22 kg。优先选择满足承重的R轻，装不下时才选R重，同一货架优先使用编号1的格位。一名库工起初在P，0 s立即徒手取货，每次携带一箱，速度1 m/s。P分别沿6 m和10 m的直巷到R轻和R重，搬到选择的货架后就地用3 s完成上架。到达货位就位、台账登记、释放搬运任务后结束。",
+  "inputs": {
+    "item_weight_kg": {
+      "A1": 9
+    },
+    "racks": {
+      "R轻": 12,
+      "R重": 22
+    },
+    "slots_per_rack": 2,
+    "initial_occupied_slots": [],
+    "slot_priority": [
+      "R轻",
+      "R重"
+    ],
+    "slot_selection_within_rack": "ascending_slot_number",
+    "operator_start": "P",
+    "operator": "W1",
+    "routes": [
+      {
+        "origin": "P",
+        "destination": "R轻",
+        "distance_m": 6,
+        "actor_type": "worker",
+        "speed_m_s": 1
+      },
+      {
+        "origin": "P",
+        "destination": "R重",
+        "distance_m": 10,
+        "actor_type": "worker",
+        "speed_m_s": 1
+      }
+    ],
+    "putaway_seconds": 3
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "slot_allocated",
+        "subject": "A1",
+        "slot": "R轻-1"
+      },
+      {
+        "time_s": 0,
+        "event": "carry_start",
+        "subject": "A1",
+        "actor": "W1",
+        "at": "P"
+      },
+      {
+        "time_s": 6.0,
+        "event": "carry_end",
+        "subject": "A1",
+        "actor": "W1",
+        "at": "R轻"
+      },
+      {
+        "time_s": 9.0,
+        "event": "putaway_end",
+        "subject": "A1",
+        "rack": "R轻",
+        "slot": 1
+      }
+    ],
+    "facts": {
+      "stock": {
+        "R轻": [
+          "A1"
+        ],
+        "R重": []
+      },
+      "finish_s": 9.0
+    },
+    "assertions": [
+      {
+        "id": "WNEW01_A-G01",
+        "kind": "slot_selection",
+        "subject": "A1",
+        "expected": "R轻-1",
+        "required": true
+      },
+      {
+        "id": "WNEW01_A-G02",
+        "kind": "event_sequence",
+        "subject": "A1",
+        "expected": [
+          "slot_allocated",
+          "carry_start",
+          "carry_end",
+          "putaway_end"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW01_A-G03",
+        "kind": "loaded_route",
+        "subject": "A1",
+        "expected": {
+          "origin": "P",
+          "destination": "R轻",
+          "distance_m": 6,
+          "actor_type": "worker",
+          "speed_m_s": 1
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW01_A-G04",
+        "kind": "slot_capacity",
+        "subject": "A1",
+        "expected": {
+          "maximum_kg": 12,
+          "maximum_items": 1,
+          "actual_load_kg": 9
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW01_A-G05",
+        "kind": "final_stock",
+        "subject": "racks",
+        "expected": {
+          "R轻": [
+            "A1"
+          ],
+          "R重": []
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW01_A-G06",
+        "kind": "event_time_s",
+        "subject": "A1:putaway_end",
+        "expected": 9.0,
+        "required": true
+      }
+    ]
+  },
+  "assets": [
+    {
+      "role": "worker",
+      "model": "worker.dae"
+    },
+    {
+      "role": "rack",
+      "model": "rack",
+      "visualization": "procedural_shelf",
+      "implementation": "out/des_unit_benchmark_20261126/build_alp.py:Scene.shelf"
+    },
+    {
+      "role": "material",
+      "model": "box_1_closed.dae"
+    }
+  ],
+  "native_verified": true,
+  "variant_relation": "parametric_same_mechanism",
+  "level_reason": "题面明确从收货台开始到上架登记结束，运动和目标库存各有可核验条件。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG105",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "W1",
+  "source_workflow": "入库与上架",
+  "primary_mechanism": "货位适配分配",
+  "primary_mechanism_id": "WNEW01",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "event_sequence",
+      "event_time_s",
+      "final_stock",
+      "loaded_route",
+      "slot_capacity",
+      "slot_selection"
+    ],
+    "assertion_count": 6
+  },
+  "domain_reason": "题目主要验收目标属于仓库作业。",
+  "assertions": [
+    {
+      "id": "WNEW01_A-G01",
+      "kind": "slot_selection",
+      "subject": "A1",
+      "expected": "R轻-1",
+      "required": true
+    },
+    {
+      "id": "WNEW01_A-G02",
+      "kind": "event_sequence",
+      "subject": "A1",
+      "expected": [
+        "slot_allocated",
+        "carry_start",
+        "carry_end",
+        "putaway_end"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW01_A-G03",
+      "kind": "loaded_route",
+      "subject": "A1",
+      "expected": {
+        "origin": "P",
+        "destination": "R轻",
+        "distance_m": 6,
+        "actor_type": "worker",
+        "speed_m_s": 1
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW01_A-G04",
+      "kind": "slot_capacity",
+      "subject": "A1",
+      "expected": {
+        "maximum_kg": 12,
+        "maximum_items": 1,
+        "actual_load_kg": 9
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW01_A-G05",
+      "kind": "final_stock",
+      "subject": "racks",
+      "expected": {
+        "R轻": [
+          "A1"
+        ],
+        "R重": []
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW01_A-G06",
+      "kind": "event_time_s",
+      "subject": "A1:putaway_end",
+      "expected": 9.0,
+      "required": true
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "WNEW01_A",
+    "reference_case_id": "WNEW01_A",
+    "demo_alp": "cases/WNEW01_A/WNEW01_A.alp",
+    "demo_sha256": "28ea64eb4bebf1d0693d817dca08f8d6d45ea3f966e56ec69c44c2181c5a8711",
+    "windows_tested_sha256": "28ea64eb4bebf1d0693d817dca08f8d6d45ea3f966e56ec69c44c2181c5a8711",
+    "windows_run_id": "unit-f2151f80fffa46c888cec16446d1b03a",
+    "mandatory_assertions": 6,
+    "passed_assertions": 6,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "WNEW01_A-CHECK-001",
+      "source_id": "WNEW01_A-G01",
+      "kind": "slot_selection",
+      "subject": "A1",
+      "expected": "R轻-1",
+      "required": true
+    },
+    {
+      "id": "WNEW01_A-CHECK-002",
+      "source_id": "WNEW01_A-G02",
+      "kind": "event_sequence",
+      "subject": "A1",
+      "expected": [
+        "slot_allocated",
+        "carry_start",
+        "carry_end",
+        "putaway_end"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW01_A-CHECK-003",
+      "source_id": "WNEW01_A-G03",
+      "kind": "loaded_route",
+      "subject": "A1",
+      "expected": {
+        "origin": "P",
+        "destination": "R轻",
+        "distance_m": 6,
+        "actor_type": "worker",
+        "speed_m_s": 1
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW01_A-CHECK-004",
+      "source_id": "WNEW01_A-G04",
+      "kind": "slot_capacity",
+      "subject": "A1",
+      "expected": {
+        "maximum_kg": 12,
+        "maximum_items": 1,
+        "actual_load_kg": 9
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW01_A-CHECK-005",
+      "source_id": "WNEW01_A-G05",
+      "kind": "final_stock",
+      "subject": "racks",
+      "expected": {
+        "R轻": [
+          "A1"
+        ],
+        "R重": []
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW01_A-CHECK-006",
+      "source_id": "WNEW01_A-G06",
+      "kind": "event_time_s",
+      "subject": "A1:putaway_end",
+      "expected": 9.0,
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "WNEW01_A",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/WNEW01_A/WNEW01_A.alp",
+    "reference_demo_sha256": "28ea64eb4bebf1d0693d817dca08f8d6d45ea3f966e56ec69c44c2181c5a8711",
+    "reference_windows_run_id": "unit-f2151f80fffa46c888cec16446d1b03a",
+    "status": "strict_pass"
+  },
+  "composition_basis": "business_state"
+}

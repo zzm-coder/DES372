@@ -1,0 +1,4 @@
+{"time_s":0.0,"event":"created","item":"Q1","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"created","item":"Q2","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"pick_start","item":"Q2","order":null,"rack":"R"}
+{"time_s":3.0,"event":"pick_end","item":"Q2","order":null,"rack":"R","stock":1}

@@ -1,0 +1,79 @@
+{
+  "case_id": "SEX01_B",
+  "receipt": "unit-7a96f4502bb54d248c84c741f22fc280.zip",
+  "task_id": "0f639ff02fac0ccd6a99",
+  "finished_utc": "2026-11-27T04:12:55.667064+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 5,
+  "assertions_total": 5,
+  "motions": 0,
+  "simulation_time": 9.0,
+  "checks": [
+    {
+      "id": "SEX01_B-A01",
+      "kind": "approved_in_order",
+      "expected": [
+        "V1",
+        "V2"
+      ],
+      "observed": [
+        "V1",
+        "V2"
+      ],
+      "passed": true
+    },
+    {
+      "id": "SEX01_B-A02",
+      "kind": "rejected_in_order",
+      "expected": [
+        "V1"
+      ],
+      "observed": [
+        "V1"
+      ],
+      "passed": true
+    },
+    {
+      "id": "SEX01_B-A03",
+      "kind": "credit_yuan",
+      "expected": 29,
+      "observed": 29,
+      "passed": true
+    },
+    {
+      "id": "SEX01_B-A04",
+      "kind": "credit_note_count",
+      "expected": 1,
+      "observed": 1,
+      "passed": true
+    },
+    {
+      "id": "SEX01_B-A05",
+      "kind": "posted_s",
+      "expected": 9,
+      "observed": 9.0,
+      "passed": true
+    }
+  ],
+  "level": "composed",
+  "domain": "S",
+  "attempts": [
+    {
+      "case_id": "SEX01_B",
+      "receipt": "unit-7a96f4502bb54d248c84c741f22fc280.zip",
+      "task_id": "0f639ff02fac0ccd6a99",
+      "finished_utc": "2026-11-27T04:12:55.667064+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 5,
+      "assertions_total": 5,
+      "motions": 0,
+      "simulation_time": 9.0
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{"time_s":0.0,"event":"route_config","item":"loop","origin":"周转包装站","destination":"装配用户点","geometry":"straight","distance_m":31.999999999972935,"speed_mps":4.0,"duration_s":7.999999999993234}
+{"time_s":0.0,"event":"created","item":"T","location_m":[11.496644308358428,29.86347551182477]}
+{"time_s":0.0,"event":"created","item":"物料001:装有仪表件的折叠料箱","location_m":[11.496644308358428,29.86347551182477]}
+{"time_s":0.0,"event":"created","item":"物料002:装有仪表件的折叠料箱","location_m":[11.496644308358428,29.86347551182477]}
+{"time_s":0.0,"event":"created","item":"物料003:装有仪表件的折叠料箱","location_m":[11.496644308358428,29.86347551182477]}
+{"time_s":0.0,"event":"created","item":"物料004:装有仪表件的折叠料箱","location_m":[11.496644308358428,29.86347551182477]}
+{"time_s":0.0,"event":"created","item":"物料005:空折叠料箱","location_m":[11.496644308358428,29.86347551182477]}
+{"time_s":0.0,"event":"created","item":"物料006:空折叠料箱","location_m":[11.496644308358428,29.86347551182477]}
+{"time_s":0.0,"event":"created","item":"物料007:空折叠料箱","location_m":[11.496644308358428,29.86347551182477]}
+{"time_s":0.0,"event":"created","item":"物料008:空折叠料箱","location_m":[0.0,0.0]}
+{"time_s":0.0,"event":"created","item":"物料009:空折叠料箱","location_m":[0.0,0.0]}
+{"time_s":0.0,"event":"created","item":"物料010:空折叠料箱","location_m":[0.0,0.0]}
+{"time_s":2.0,"event":"departed","item":"outbound_full","entity":"outbound_full","carrier":"T","location":"周转包装站","cargo":{"装有仪表件的折叠料箱":4}}
+{"time_s":2.0,"event":"inventory_transition","item":"ledger","location":"周转包装站","sku":"装有仪表件的折叠料箱","change":-4,"cause":"outbound"}
+{"time_s":2.0,"event":"trip_start","item":"T","origin":"周转包装站","destination":"装配用户点","distance_m":32,"speed_mps":4,"cargo":{"装有仪表件的折叠料箱":4},"cargo_ids":["物料001:装有仪表件的折叠料箱","物料002:装有仪表件的折叠料箱","物料003:装有仪表件的折叠料箱","物料004:装有仪表件的折叠料箱"],"id":"outbound_full","route":"loop","carrier":"T","depart_s":2,"arrive_s":10}
+{"time_s":2.0,"event":"motion_depart","item":"T","ids":["T","物料001:装有仪表件的折叠料箱","物料002:装有仪表件的折叠料箱","物料003:装有仪表件的折叠料箱","物料004:装有仪表件的折叠料箱"],"route_m":[[11.496644308358428,29.86347551182477],[0.0,0.0]],"distance_m":31.999999999972935,"speed_mps":4.0}
+{"time_s":10.0,"event":"arrived","item":"outbound_full","entity":"outbound_full","carrier":"T","location":"装配用户点","cargo":{"装有仪表件的折叠料箱":4}}
+{"time_s":10.0,"event":"motion_arrive","item":"T","ids":["T","物料001:装有仪表件的折叠料箱","物料002:装有仪表件的折叠料箱","物料003:装有仪表件的折叠料箱","物料004:装有仪表件的折叠料箱"],"route_m":[[11.496644308358428,29.86347551182477],[0.0,0.0]],"distance_m":31.999999999972935,"speed_mps":4.0}
+{"time_s":10.0,"event":"trip_end","item":"T","origin":"周转包装站","destination":"装配用户点","distance_m":32,"speed_mps":4,"cargo":{"装有仪表件的折叠料箱":4},"cargo_ids":["物料001:装有仪表件的折叠料箱","物料002:装有仪表件的折叠料箱","物料003:装有仪表件的折叠料箱","物料004:装有仪表件的折叠料箱"],"id":"outbound_full","route":"loop","carrier":"T","depart_s":2,"arrive_s":10}
+{"time_s":14.0,"event":"full_containers_accepted","item":"D","entity":"D","quantity":4}
+{"time_s":14.0,"event":"departed","item":"return_empties","entity":"return_empties","carrier":"T","location":"装配用户点","cargo":{"空折叠料箱":3}}
+{"time_s":14.0,"event":"inventory_transition","item":"ledger","location":"装配用户点","sku":"装有仪表件的折叠料箱","change":4,"cause":"deliver_full"}
+{"time_s":14.0,"event":"inventory_transition","item":"ledger","location":"装配用户点","sku":"空折叠料箱","change":-3,"cause":"take empties"}
+{"time_s":14.0,"event":"trip_start","item":"T","origin":"装配用户点","destination":"周转包装站","distance_m":32,"speed_mps":4,"cargo":{"空折叠料箱":3},"cargo_ids":["物料008:空折叠料箱","物料009:空折叠料箱","物料010:空折叠料箱"],"id":"return_empties","route":"loop","carrier":"T","depart_s":14,"arrive_s":22}
+{"time_s":14.0,"event":"motion_depart","item":"T","ids":["T","物料008:空折叠料箱","物料009:空折叠料箱","物料010:空折叠料箱"],"route_m":[[0.0,0.0],[11.496644308358428,29.86347551182477]],"distance_m":31.999999999972935,"speed_mps":4.0}
+{"time_s":22.0,"event":"arrived","item":"return_empties","entity":"return_empties","carrier":"T","location":"周转包装站","cargo":{"空折叠料箱":3}}
+{"time_s":22.0,"event":"empty_pool_credit_posted","item":"C","entity":"C","quantity":3}
+{"time_s":22.0,"event":"inventory_transition","item":"ledger","location":"周转包装站","sku":"空折叠料箱","change":3,"cause":"empty packaging return"}
+{"time_s":22.0,"event":"end_of_orders","item":"system"}
+{"time_s":22.0,"event":"motion_arrive","item":"T","ids":["T","物料008:空折叠料箱","物料009:空折叠料箱","物料010:空折叠料箱"],"route_m":[[0.0,0.0],[11.496644308358428,29.86347551182477]],"distance_m":31.999999999972935,"speed_mps":4.0}
+{"time_s":22.0,"event":"trip_end","item":"T","origin":"装配用户点","destination":"周转包装站","distance_m":32,"speed_mps":4,"cargo":{"空折叠料箱":3},"cargo_ids":["物料008:空折叠料箱","物料009:空折叠料箱","物料010:空折叠料箱"],"id":"return_empties","route":"loop","carrier":"T","depart_s":14,"arrive_s":22}

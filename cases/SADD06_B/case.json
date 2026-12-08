@@ -1,0 +1,968 @@
+{
+  "id": "SADD06_B",
+  "parent_id": "SADD06",
+  "variant_id": "B",
+  "variant_relation": "numerical_parameters_and_operational_context",
+  "title": "满箱交付与空箱回用",
+  "level": "integrated",
+  "primary_domain": "S",
+  "domains": [
+    "H",
+    "W",
+    "S"
+  ],
+  "workflow": "退回与闭环处理",
+  "mechanisms": [
+    "周转包装闭环交换",
+    "空包装可用池记账"
+  ],
+  "prompt": "模拟折叠料箱的闭环周转。包装站共持有7个包装，其中4个已经装好仪表件，其余是空包装。装配用户点开场备好3个已清空的同规格包装。货车T容量4个，第2秒在包装站装走全部满包装，周转包装站至装配用户点为32米直线通道，行驶速度4米/秒。在用户点交换共用时4秒，先接收全部满包装、再捎回开场已有的3个空包装。满包装中的货与箱在本轮不分离。同一车就地带空包装沿原路同速返站，空包装卸完才可计入包装站可用池。除交换外装卸时间为0，包装站完成这次入池登记时结束。",
+  "inputs": {
+    "parameters": {
+      "depart_s": 2,
+      "exchange_service_s": 4
+    },
+    "paths": {
+      "loop": {
+        "origin": "周转包装站",
+        "destination": "装配用户点",
+        "distance_m": 32,
+        "speed_mps": 4,
+        "geometry": "straight",
+        "duration_s": 8
+      }
+    },
+    "carriers": {
+      "T": {
+        "start": "周转包装站",
+        "capacity": 4,
+        "asset": "truck.dae"
+      }
+    },
+    "initial_inventory": {
+      "周转包装站": {
+        "装有仪表件的折叠料箱": 4,
+        "空折叠料箱": 3
+      },
+      "装配用户点": {
+        "空折叠料箱": 3
+      }
+    }
+  },
+  "gold": {
+    "assertions": [
+      {
+        "id": "fact_stop_time_s",
+        "kind": "fact",
+        "path": "stop_time_s",
+        "expected": 22,
+        "mandatory": true
+      },
+      {
+        "id": "fact_orders",
+        "kind": "fact",
+        "path": "orders",
+        "expected": {
+          "D": "delivered",
+          "C": "return_credited"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_ending_inventory",
+        "kind": "fact",
+        "path": "ending_inventory",
+        "expected": {
+          "周转包装站": {
+            "装有仪表件的折叠料箱": 0,
+            "空折叠料箱": 6
+          },
+          "装配用户点": {
+            "空折叠料箱": 0,
+            "装有仪表件的折叠料箱": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_loaded_trips",
+        "kind": "fact",
+        "path": "loaded_trips",
+        "expected": 2,
+        "mandatory": true
+      },
+      {
+        "id": "fact_empty_trips",
+        "kind": "fact",
+        "path": "empty_trips",
+        "expected": 0,
+        "mandatory": true
+      },
+      {
+        "id": "fact_total_packaging_units",
+        "kind": "fact",
+        "path": "total_packaging_units",
+        "expected": 10,
+        "mandatory": true
+      },
+      {
+        "id": "fact_return_packaging_qty",
+        "kind": "fact",
+        "path": "return_packaging_qty",
+        "expected": 3,
+        "mandatory": true
+      },
+      {
+        "id": "fact_product_units_delivered",
+        "kind": "fact",
+        "path": "product_units_delivered",
+        "expected": 4,
+        "mandatory": true
+      },
+      {
+        "id": "event_01",
+        "kind": "event",
+        "expected": {
+          "time_s": 2,
+          "event": "departed",
+          "entity": "outbound_full",
+          "carrier": "T",
+          "location": "周转包装站",
+          "cargo": {
+            "装有仪表件的折叠料箱": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_02",
+        "kind": "event",
+        "expected": {
+          "time_s": 10,
+          "event": "arrived",
+          "entity": "outbound_full",
+          "carrier": "T",
+          "location": "装配用户点",
+          "cargo": {
+            "装有仪表件的折叠料箱": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_03",
+        "kind": "event",
+        "expected": {
+          "time_s": 14,
+          "event": "full_containers_accepted",
+          "entity": "D",
+          "quantity": 4
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_04",
+        "kind": "event",
+        "expected": {
+          "time_s": 14,
+          "event": "departed",
+          "entity": "return_empties",
+          "carrier": "T",
+          "location": "装配用户点",
+          "cargo": {
+            "空折叠料箱": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_05",
+        "kind": "event",
+        "expected": {
+          "time_s": 22,
+          "event": "arrived",
+          "entity": "return_empties",
+          "carrier": "T",
+          "location": "周转包装站",
+          "cargo": {
+            "空折叠料箱": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_06",
+        "kind": "event",
+        "expected": {
+          "time_s": 22,
+          "event": "empty_pool_credit_posted",
+          "entity": "C",
+          "quantity": 3
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_loop",
+        "kind": "route",
+        "path": "loop",
+        "expected": {
+          "origin": "周转包装站",
+          "destination": "装配用户点",
+          "distance_m": 32,
+          "speed_mps": 4,
+          "geometry": "straight",
+          "duration_s": 8
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_outbound_full",
+        "kind": "trip",
+        "expected": {
+          "id": "outbound_full",
+          "route": "loop",
+          "carrier": "T",
+          "origin": "周转包装站",
+          "destination": "装配用户点",
+          "depart_s": 2,
+          "arrive_s": 10,
+          "cargo": {
+            "装有仪表件的折叠料箱": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_return_empties",
+        "kind": "trip",
+        "expected": {
+          "id": "return_empties",
+          "route": "loop",
+          "carrier": "T",
+          "origin": "装配用户点",
+          "destination": "周转包装站",
+          "depart_s": 14,
+          "arrive_s": 22,
+          "cargo": {
+            "空折叠料箱": 3
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "stock_transactions",
+        "kind": "ordered_inventory_ledger",
+        "expected": [
+          {
+            "time_s": 2,
+            "location": "周转包装站",
+            "sku": "装有仪表件的折叠料箱",
+            "change": -4,
+            "cause": "outbound"
+          },
+          {
+            "time_s": 14,
+            "location": "装配用户点",
+            "sku": "装有仪表件的折叠料箱",
+            "change": 4,
+            "cause": "deliver_full"
+          },
+          {
+            "time_s": 14,
+            "location": "装配用户点",
+            "sku": "空折叠料箱",
+            "change": -3,
+            "cause": "take empties"
+          },
+          {
+            "time_s": 22,
+            "location": "周转包装站",
+            "sku": "空折叠料箱",
+            "change": 3,
+            "cause": "empty packaging return"
+          }
+        ],
+        "mandatory": true
+      }
+    ],
+    "facts": {
+      "stop_time_s": 22,
+      "orders": {
+        "D": "delivered",
+        "C": "return_credited"
+      },
+      "ending_inventory": {
+        "周转包装站": {
+          "装有仪表件的折叠料箱": 0,
+          "空折叠料箱": 6
+        },
+        "装配用户点": {
+          "空折叠料箱": 0,
+          "装有仪表件的折叠料箱": 4
+        }
+      },
+      "loaded_trips": 2,
+      "empty_trips": 0,
+      "total_packaging_units": 10,
+      "return_packaging_qty": 3,
+      "product_units_delivered": 4
+    },
+    "events": [
+      {
+        "time_s": 2,
+        "event": "departed",
+        "entity": "outbound_full",
+        "carrier": "T",
+        "location": "周转包装站",
+        "cargo": {
+          "装有仪表件的折叠料箱": 4
+        }
+      },
+      {
+        "time_s": 10,
+        "event": "arrived",
+        "entity": "outbound_full",
+        "carrier": "T",
+        "location": "装配用户点",
+        "cargo": {
+          "装有仪表件的折叠料箱": 4
+        }
+      },
+      {
+        "time_s": 14,
+        "event": "full_containers_accepted",
+        "entity": "D",
+        "quantity": 4
+      },
+      {
+        "time_s": 14,
+        "event": "departed",
+        "entity": "return_empties",
+        "carrier": "T",
+        "location": "装配用户点",
+        "cargo": {
+          "空折叠料箱": 3
+        }
+      },
+      {
+        "time_s": 22,
+        "event": "arrived",
+        "entity": "return_empties",
+        "carrier": "T",
+        "location": "周转包装站",
+        "cargo": {
+          "空折叠料箱": 3
+        }
+      },
+      {
+        "time_s": 22,
+        "event": "empty_pool_credit_posted",
+        "entity": "C",
+        "quantity": 3
+      }
+    ],
+    "trips": [
+      {
+        "id": "outbound_full",
+        "route": "loop",
+        "carrier": "T",
+        "origin": "周转包装站",
+        "destination": "装配用户点",
+        "depart_s": 2,
+        "arrive_s": 10,
+        "cargo": {
+          "装有仪表件的折叠料箱": 4
+        }
+      },
+      {
+        "id": "return_empties",
+        "route": "loop",
+        "carrier": "T",
+        "origin": "装配用户点",
+        "destination": "周转包装站",
+        "depart_s": 14,
+        "arrive_s": 22,
+        "cargo": {
+          "空折叠料箱": 3
+        }
+      }
+    ],
+    "inventory_ledger": [
+      {
+        "time_s": 2,
+        "location": "周转包装站",
+        "sku": "装有仪表件的折叠料箱",
+        "change": -4,
+        "cause": "outbound"
+      },
+      {
+        "time_s": 14,
+        "location": "装配用户点",
+        "sku": "装有仪表件的折叠料箱",
+        "change": 4,
+        "cause": "deliver_full"
+      },
+      {
+        "time_s": 14,
+        "location": "装配用户点",
+        "sku": "空折叠料箱",
+        "change": -3,
+        "cause": "take empties"
+      },
+      {
+        "time_s": 22,
+        "location": "周转包装站",
+        "sku": "空折叠料箱",
+        "change": 3,
+        "cause": "empty packaging return"
+      }
+    ]
+  },
+  "assets": [
+    "box_1_closed.dae",
+    "truck.dae",
+    "warehouse.dae"
+  ],
+  "asset_library": "out/des_unit_benchmark_20261126/assets/3d",
+  "native_status": "executed",
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "SADD06_B",
+    "reference_case_id": "SADD06_B",
+    "demo_alp": "cases/SADD06_B/SADD06_B.alp",
+    "demo_sha256": "527d9a5ecda6db18dc1f4fbdb5afe41fd895a2c5f47eee5c0f954671e5762975",
+    "windows_tested_sha256": "527d9a5ecda6db18dc1f4fbdb5afe41fd895a2c5f47eee5c0f954671e5762975",
+    "windows_run_id": "unit-f2151f80fffa46c888cec16446d1b03a",
+    "mandatory_assertions": 18,
+    "passed_assertions": 18,
+    "proof_binding": "same_hash_alp"
+  },
+  "level_reason": "明确两条相互关联的正向交付和回收票，返站后核对可用包装池的独立入账状态。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG076",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "S5",
+  "source_workflow": "退货与逆向履约",
+  "primary_mechanism": "周转包装闭环交换",
+  "primary_mechanism_id": "SADD06",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "event",
+      "fact",
+      "ordered_inventory_ledger",
+      "route",
+      "trip"
+    ],
+    "assertion_count": 18
+  },
+  "domain_reason": "题目主要验收目标属于供应链与履约。",
+  "assertions": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "path": "stop_time_s",
+      "expected": 22,
+      "mandatory": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "path": "orders",
+      "expected": {
+        "D": "delivered",
+        "C": "return_credited"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "path": "ending_inventory",
+      "expected": {
+        "周转包装站": {
+          "装有仪表件的折叠料箱": 0,
+          "空折叠料箱": 6
+        },
+        "装配用户点": {
+          "空折叠料箱": 0,
+          "装有仪表件的折叠料箱": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "path": "loaded_trips",
+      "expected": 2,
+      "mandatory": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "path": "empty_trips",
+      "expected": 0,
+      "mandatory": true
+    },
+    {
+      "id": "fact_total_packaging_units",
+      "kind": "fact",
+      "path": "total_packaging_units",
+      "expected": 10,
+      "mandatory": true
+    },
+    {
+      "id": "fact_return_packaging_qty",
+      "kind": "fact",
+      "path": "return_packaging_qty",
+      "expected": 3,
+      "mandatory": true
+    },
+    {
+      "id": "fact_product_units_delivered",
+      "kind": "fact",
+      "path": "product_units_delivered",
+      "expected": 4,
+      "mandatory": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 2,
+        "event": "departed",
+        "entity": "outbound_full",
+        "carrier": "T",
+        "location": "周转包装站",
+        "cargo": {
+          "装有仪表件的折叠料箱": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 10,
+        "event": "arrived",
+        "entity": "outbound_full",
+        "carrier": "T",
+        "location": "装配用户点",
+        "cargo": {
+          "装有仪表件的折叠料箱": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 14,
+        "event": "full_containers_accepted",
+        "entity": "D",
+        "quantity": 4
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 14,
+        "event": "departed",
+        "entity": "return_empties",
+        "carrier": "T",
+        "location": "装配用户点",
+        "cargo": {
+          "空折叠料箱": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 22,
+        "event": "arrived",
+        "entity": "return_empties",
+        "carrier": "T",
+        "location": "周转包装站",
+        "cargo": {
+          "空折叠料箱": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 22,
+        "event": "empty_pool_credit_posted",
+        "entity": "C",
+        "quantity": 3
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_loop",
+      "kind": "route",
+      "path": "loop",
+      "expected": {
+        "origin": "周转包装站",
+        "destination": "装配用户点",
+        "distance_m": 32,
+        "speed_mps": 4,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_outbound_full",
+      "kind": "trip",
+      "expected": {
+        "id": "outbound_full",
+        "route": "loop",
+        "carrier": "T",
+        "origin": "周转包装站",
+        "destination": "装配用户点",
+        "depart_s": 2,
+        "arrive_s": 10,
+        "cargo": {
+          "装有仪表件的折叠料箱": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_return_empties",
+      "kind": "trip",
+      "expected": {
+        "id": "return_empties",
+        "route": "loop",
+        "carrier": "T",
+        "origin": "装配用户点",
+        "destination": "周转包装站",
+        "depart_s": 14,
+        "arrive_s": 22,
+        "cargo": {
+          "空折叠料箱": 3
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 2,
+          "location": "周转包装站",
+          "sku": "装有仪表件的折叠料箱",
+          "change": -4,
+          "cause": "outbound"
+        },
+        {
+          "time_s": 14,
+          "location": "装配用户点",
+          "sku": "装有仪表件的折叠料箱",
+          "change": 4,
+          "cause": "deliver_full"
+        },
+        {
+          "time_s": 14,
+          "location": "装配用户点",
+          "sku": "空折叠料箱",
+          "change": -3,
+          "cause": "take empties"
+        },
+        {
+          "time_s": 22,
+          "location": "周转包装站",
+          "sku": "空折叠料箱",
+          "change": 3,
+          "cause": "empty packaging return"
+        }
+      ],
+      "mandatory": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "SADD06_B-CHECK-001",
+      "source_id": "fact_stop_time_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 22,
+      "required": true
+    },
+    {
+      "id": "SADD06_B-CHECK-002",
+      "source_id": "fact_orders",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "D": "delivered",
+        "C": "return_credited"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_B-CHECK-003",
+      "source_id": "fact_ending_inventory",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "周转包装站": {
+          "装有仪表件的折叠料箱": 0,
+          "空折叠料箱": 6
+        },
+        "装配用户点": {
+          "空折叠料箱": 0,
+          "装有仪表件的折叠料箱": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_B-CHECK-004",
+      "source_id": "fact_loaded_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "SADD06_B-CHECK-005",
+      "source_id": "fact_empty_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "SADD06_B-CHECK-006",
+      "source_id": "fact_total_packaging_units",
+      "kind": "fact",
+      "subject": null,
+      "expected": 10,
+      "required": true
+    },
+    {
+      "id": "SADD06_B-CHECK-007",
+      "source_id": "fact_return_packaging_qty",
+      "kind": "fact",
+      "subject": null,
+      "expected": 3,
+      "required": true
+    },
+    {
+      "id": "SADD06_B-CHECK-008",
+      "source_id": "fact_product_units_delivered",
+      "kind": "fact",
+      "subject": null,
+      "expected": 4,
+      "required": true
+    },
+    {
+      "id": "SADD06_B-CHECK-009",
+      "source_id": "event_01",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 2,
+        "event": "departed",
+        "entity": "outbound_full",
+        "carrier": "T",
+        "location": "周转包装站",
+        "cargo": {
+          "装有仪表件的折叠料箱": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_B-CHECK-010",
+      "source_id": "event_02",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 10,
+        "event": "arrived",
+        "entity": "outbound_full",
+        "carrier": "T",
+        "location": "装配用户点",
+        "cargo": {
+          "装有仪表件的折叠料箱": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_B-CHECK-011",
+      "source_id": "event_03",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 14,
+        "event": "full_containers_accepted",
+        "entity": "D",
+        "quantity": 4
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_B-CHECK-012",
+      "source_id": "event_04",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 14,
+        "event": "departed",
+        "entity": "return_empties",
+        "carrier": "T",
+        "location": "装配用户点",
+        "cargo": {
+          "空折叠料箱": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_B-CHECK-013",
+      "source_id": "event_05",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 22,
+        "event": "arrived",
+        "entity": "return_empties",
+        "carrier": "T",
+        "location": "周转包装站",
+        "cargo": {
+          "空折叠料箱": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_B-CHECK-014",
+      "source_id": "event_06",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 22,
+        "event": "empty_pool_credit_posted",
+        "entity": "C",
+        "quantity": 3
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_B-CHECK-015",
+      "source_id": "route_loop",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "周转包装站",
+        "destination": "装配用户点",
+        "distance_m": 32,
+        "speed_mps": 4,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_B-CHECK-016",
+      "source_id": "trip_outbound_full",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "outbound_full",
+        "route": "loop",
+        "carrier": "T",
+        "origin": "周转包装站",
+        "destination": "装配用户点",
+        "depart_s": 2,
+        "arrive_s": 10,
+        "cargo": {
+          "装有仪表件的折叠料箱": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_B-CHECK-017",
+      "source_id": "trip_return_empties",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "return_empties",
+        "route": "loop",
+        "carrier": "T",
+        "origin": "装配用户点",
+        "destination": "周转包装站",
+        "depart_s": 14,
+        "arrive_s": 22,
+        "cargo": {
+          "空折叠料箱": 3
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD06_B-CHECK-018",
+      "source_id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "subject": null,
+      "expected": [
+        {
+          "time_s": 2,
+          "location": "周转包装站",
+          "sku": "装有仪表件的折叠料箱",
+          "change": -4,
+          "cause": "outbound"
+        },
+        {
+          "time_s": 14,
+          "location": "装配用户点",
+          "sku": "装有仪表件的折叠料箱",
+          "change": 4,
+          "cause": "deliver_full"
+        },
+        {
+          "time_s": 14,
+          "location": "装配用户点",
+          "sku": "空折叠料箱",
+          "change": -3,
+          "cause": "take empties"
+        },
+        {
+          "time_s": 22,
+          "location": "周转包装站",
+          "sku": "空折叠料箱",
+          "change": 3,
+          "cause": "empty packaging return"
+        }
+      ],
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "SADD06_B",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/SADD06_B/SADD06_B.alp",
+    "reference_demo_sha256": "527d9a5ecda6db18dc1f4fbdb5afe41fd895a2c5f47eee5c0f954671e5762975",
+    "reference_windows_run_id": "unit-f2151f80fffa46c888cec16446d1b03a",
+    "status": "strict_pass"
+  },
+  "composition_basis": "business_state"
+}

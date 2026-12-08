@@ -1,0 +1,333 @@
+{
+  "case_id": "SADD07_C",
+  "receipt": "unit-1199054bc1c84512a07b00e81ca5b6c4.zip",
+  "task_id": "e1b5d45e9c3d496584c2",
+  "finished_utc": "2026-11-27T04:08:11.510970+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 17,
+  "assertions_total": 17,
+  "motions": 1,
+  "simulation_time": 20.0,
+  "checks": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "expected": 20,
+      "observed": 20.0,
+      "passed": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "expected": {
+        "O1": "delivered",
+        "O2": "deferred",
+        "O3": "delivered"
+      },
+      "observed": {
+        "O1": "delivered",
+        "O3": "delivered",
+        "O2": "deferred"
+      },
+      "passed": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "expected": {
+        "重货发运点": {
+          "传动件托盘（订单1）": 0,
+          "传动件托盘（订单2）": 1,
+          "传动件托盘（订单3）": 0
+        }
+      },
+      "observed": {
+        "重货发运点": {
+          "传动件托盘（订单1）": 0,
+          "传动件托盘（订单2）": 1,
+          "传动件托盘（订单3）": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "expected": 1,
+      "observed": 1,
+      "passed": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "id": "fact_payload_kg",
+      "kind": "fact",
+      "expected": 320,
+      "observed": 320,
+      "passed": true
+    },
+    {
+      "id": "fact_remaining_payload_kg",
+      "kind": "fact",
+      "expected": 20,
+      "observed": 20,
+      "passed": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 12,
+        "event": "whole_order_loaded",
+        "entity": "O1",
+        "qty": 3,
+        "mass_kg": 240
+      },
+      "observed": {
+        "time_s": 12.0,
+        "event": "whole_order_loaded",
+        "entity": "O1",
+        "qty": 3,
+        "mass_kg": 240
+      },
+      "passed": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 12,
+        "event": "fit_test_rejected_for_current_vehicle",
+        "entity": "O2",
+        "qty": 1,
+        "mass_kg": 150
+      },
+      "observed": {
+        "time_s": 12.0,
+        "event": "fit_test_rejected_for_current_vehicle",
+        "entity": "O2",
+        "qty": 1,
+        "mass_kg": 150
+      },
+      "passed": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 12,
+        "event": "whole_order_loaded",
+        "entity": "O3",
+        "qty": 2,
+        "mass_kg": 80
+      },
+      "observed": {
+        "time_s": 12.0,
+        "event": "whole_order_loaded",
+        "entity": "O3",
+        "qty": 2,
+        "mass_kg": 80
+      },
+      "passed": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 12,
+        "event": "departed",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "重货发运点",
+        "cargo": {
+          "传动件托盘（订单1）": 3,
+          "传动件托盘（订单3）": 2
+        }
+      },
+      "observed": {
+        "time_s": 12.0,
+        "event": "departed",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "重货发运点",
+        "cargo": {
+          "传动件托盘（订单1）": 3,
+          "传动件托盘（订单3）": 2
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 20,
+        "event": "arrived",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "客户收货台",
+        "cargo": {
+          "传动件托盘（订单1）": 3,
+          "传动件托盘（订单3）": 2
+        }
+      },
+      "observed": {
+        "time_s": 20.0,
+        "event": "arrived",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "客户收货台",
+        "cargo": {
+          "传动件托盘（订单1）": 3,
+          "传动件托盘（订单3）": 2
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 20,
+        "event": "order_delivered",
+        "entity": "O1"
+      },
+      "observed": {
+        "time_s": 20.0,
+        "event": "order_delivered",
+        "entity": "O1"
+      },
+      "passed": true
+    },
+    {
+      "id": "event_07",
+      "kind": "event",
+      "expected": {
+        "time_s": 20,
+        "event": "order_delivered",
+        "entity": "O3"
+      },
+      "observed": {
+        "time_s": 20.0,
+        "event": "order_delivered",
+        "entity": "O3"
+      },
+      "passed": true
+    },
+    {
+      "id": "route_main",
+      "kind": "route",
+      "expected": {
+        "origin": "重货发运点",
+        "destination": "客户收货台",
+        "distance_m": 48,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "observed": {
+        "origin": "重货发运点",
+        "destination": "客户收货台",
+        "geometry": "straight",
+        "distance_m": 47.99999999995941,
+        "speed_mps": 6.0,
+        "duration_s": 7.999999999993235
+      },
+      "passed": true
+    },
+    {
+      "id": "trip_dispatch",
+      "kind": "trip",
+      "expected": {
+        "id": "dispatch",
+        "route": "main",
+        "carrier": "T",
+        "origin": "重货发运点",
+        "destination": "客户收货台",
+        "depart_s": 12,
+        "arrive_s": 20,
+        "cargo": {
+          "传动件托盘（订单1）": 3,
+          "传动件托盘（订单3）": 2
+        }
+      },
+      "observed": {
+        "id": "dispatch",
+        "route": "main",
+        "carrier": "T",
+        "origin": "重货发运点",
+        "destination": "客户收货台",
+        "depart_s": 12,
+        "arrive_s": 20,
+        "cargo": {
+          "传动件托盘（订单1）": 3,
+          "传动件托盘（订单3）": 2
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 12,
+          "location": "重货发运点",
+          "sku": "传动件托盘（订单1）",
+          "change": -3,
+          "cause": "load"
+        },
+        {
+          "time_s": 12,
+          "location": "重货发运点",
+          "sku": "传动件托盘（订单3）",
+          "change": -2,
+          "cause": "load"
+        }
+      ],
+      "observed": [
+        {
+          "time_s": 12.0,
+          "location": "重货发运点",
+          "sku": "传动件托盘（订单1）",
+          "change": -3,
+          "cause": "load"
+        },
+        {
+          "time_s": 12.0,
+          "location": "重货发运点",
+          "sku": "传动件托盘（订单3）",
+          "change": -2,
+          "cause": "load"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "level": "basic",
+  "domain": "S",
+  "attempts": [
+    {
+      "case_id": "SADD07_C",
+      "receipt": "unit-1199054bc1c84512a07b00e81ca5b6c4.zip",
+      "task_id": "e1b5d45e9c3d496584c2",
+      "finished_utc": "2026-11-27T04:08:11.510970+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 17,
+      "assertions_total": 17,
+      "motions": 1,
+      "simulation_time": 20.0
+    }
+  ]
+}

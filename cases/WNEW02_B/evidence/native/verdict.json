@@ -1,0 +1,114 @@
+{
+  "case_id": "WNEW02_B",
+  "receipt": "unit-1199054bc1c84512a07b00e81ca5b6c4.zip",
+  "task_id": "e1b5d45e9c3d496584c2",
+  "finished_utc": "2026-11-27T04:06:54.084861+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 6,
+  "assertions_total": 6,
+  "motions": 5,
+  "simulation_time": 46.0,
+  "checks": [
+    {
+      "id": "WNEW02_B-G01",
+      "kind": "pick_order",
+      "expected": [
+        "Q3",
+        "Q4",
+        "Q1"
+      ],
+      "observed": [
+        "Q3",
+        "Q4",
+        "Q1"
+      ],
+      "passed": true
+    },
+    {
+      "id": "WNEW02_B-G02",
+      "kind": "initial_stock",
+      "expected": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5"
+      ],
+      "observed": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5"
+      ],
+      "passed": true
+    },
+    {
+      "id": "WNEW02_B-G03",
+      "kind": "final_stock",
+      "expected": [
+        "Q2",
+        "Q5"
+      ],
+      "observed": [
+        "Q2",
+        "Q5"
+      ],
+      "passed": true
+    },
+    {
+      "id": "WNEW02_B-G04",
+      "kind": "loaded_route",
+      "expected": {
+        "origin": "R",
+        "destination": "P",
+        "distance_m": 8,
+        "actor_type": "worker",
+        "speed_m_s": 1
+      },
+      "observed": {
+        "origin": "R",
+        "destination": "P",
+        "distance_m": 8.0,
+        "actor_type": "worker",
+        "speed_m_s": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "WNEW02_B-G05",
+      "kind": "event_count",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    },
+    {
+      "id": "WNEW02_B-G06",
+      "kind": "finish_time_s",
+      "expected": 46.0,
+      "observed": 46.0,
+      "passed": true
+    }
+  ],
+  "level": "basic",
+  "domain": "W",
+  "attempts": [
+    {
+      "case_id": "WNEW02_B",
+      "receipt": "unit-1199054bc1c84512a07b00e81ca5b6c4.zip",
+      "task_id": "e1b5d45e9c3d496584c2",
+      "finished_utc": "2026-11-27T04:06:54.084861+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 6,
+      "assertions_total": 6,
+      "motions": 5,
+      "simulation_time": 46.0
+    }
+  ]
+}

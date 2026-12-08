@@ -1,0 +1,166 @@
+{
+  "case_id": "WNEW06_C",
+  "receipt": "unit-0fd7fbb57e69483585dc852c5ae19804.zip",
+  "task_id": "5f216f96ecdc32d7697d",
+  "finished_utc": "2026-11-27T04:28:25.235520+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 8,
+  "assertions_total": 8,
+  "motions": 5,
+  "simulation_time": 51.0,
+  "checks": [
+    {
+      "id": "WNEW06_C-G01",
+      "kind": "state_transition",
+      "expected": {
+        "from": "saleable",
+        "to": "unsaleable",
+        "time_s": 7
+      },
+      "observed": {
+        "from": "saleable",
+        "to": "unsaleable",
+        "time_s": 7.0
+      },
+      "passed": true
+    },
+    {
+      "id": "WNEW06_C-G02",
+      "kind": "loaded_route",
+      "expected": {
+        "origin": "C",
+        "destination": "Q",
+        "distance_m": 10,
+        "actor_type": "worker",
+        "speed_m_s": 2
+      },
+      "observed": {
+        "origin": "C",
+        "destination": "Q",
+        "distance_m": 10.0,
+        "actor_type": "worker",
+        "speed_m_s": 2
+      },
+      "passed": true
+    },
+    {
+      "id": "WNEW06_C-G03",
+      "kind": "loaded_route_sequence",
+      "expected": [
+        {
+          "origin": "R",
+          "destination": "C",
+          "distance_m": 14,
+          "actor_type": "worker",
+          "speed_m_s": 2
+        },
+        {
+          "origin": "C",
+          "destination": "D",
+          "distance_m": 16,
+          "actor_type": "forklift",
+          "speed_m_s": 2
+        }
+      ],
+      "observed": [
+        {
+          "origin": "R",
+          "destination": "C",
+          "distance_m": 14.0,
+          "actor_type": "worker",
+          "speed_m_s": 2
+        },
+        {
+          "origin": "C",
+          "destination": "D",
+          "distance_m": 16.0,
+          "actor_type": "forklift",
+          "speed_m_s": 2
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "WNEW06_C-G04",
+      "kind": "event_sequence",
+      "expected": [
+        "pick_end",
+        "handoff",
+        "load_start",
+        "dispatch_delivered"
+      ],
+      "observed": [
+        "pick_end",
+        "handoff",
+        "load_start",
+        "dispatch_delivered"
+      ],
+      "passed": true
+    },
+    {
+      "id": "WNEW06_C-G05",
+      "kind": "final_stock",
+      "expected": {
+        "C": [],
+        "R": [],
+        "Q": [
+          "P1"
+        ]
+      },
+      "observed": {
+        "C": [],
+        "R": [],
+        "Q": [
+          "P1"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "WNEW06_C-G06",
+      "kind": "delivered_items",
+      "expected": [
+        "P2"
+      ],
+      "observed": [
+        "P2"
+      ],
+      "passed": true
+    },
+    {
+      "id": "WNEW06_C-G07",
+      "kind": "event_time_s",
+      "expected": 12.0,
+      "observed": 12.0,
+      "passed": true
+    },
+    {
+      "id": "WNEW06_C-G08",
+      "kind": "finish_time_s",
+      "expected": 51.0,
+      "observed": 51.0,
+      "passed": true
+    }
+  ],
+  "level": "integrated",
+  "domain": "W",
+  "attempts": [
+    {
+      "case_id": "WNEW06_C",
+      "receipt": "unit-0fd7fbb57e69483585dc852c5ae19804.zip",
+      "task_id": "5f216f96ecdc32d7697d",
+      "finished_utc": "2026-11-27T04:28:25.235520+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 8,
+      "assertions_total": 8,
+      "motions": 5,
+      "simulation_time": 51.0
+    }
+  ]
+}

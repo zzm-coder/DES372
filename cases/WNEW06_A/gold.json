@@ -1,0 +1,374 @@
+{
+  "id": "WNEW06_A",
+  "gold": {
+    "events": [
+      {
+        "time_s": 4,
+        "event": "inspection_failed",
+        "subject": "P1",
+        "at": "C"
+      },
+      {
+        "time_s": 4,
+        "event": "stock_state_changed",
+        "subject": "P1",
+        "from_state": "saleable",
+        "to_state": "unsaleable"
+      },
+      {
+        "time_s": 10.0,
+        "event": "quarantined",
+        "subject": "P1",
+        "at": "Q"
+      },
+      {
+        "time_s": 16.0,
+        "event": "empty_return_end",
+        "subject": "W1",
+        "at": "C"
+      },
+      {
+        "time_s": 26.0,
+        "event": "pick_end",
+        "subject": "P2",
+        "at": "R",
+        "actor": "W1"
+      },
+      {
+        "time_s": 34.0,
+        "event": "handoff",
+        "subject": "P2",
+        "at": "C",
+        "actor": "W1"
+      },
+      {
+        "time_s": 34.0,
+        "event": "load_start",
+        "subject": "P2",
+        "at": "C",
+        "actor": "FL1"
+      },
+      {
+        "time_s": 44.0,
+        "event": "dispatch_delivered",
+        "subject": "P2",
+        "at": "D",
+        "actor": "FL1"
+      }
+    ],
+    "facts": {
+      "final_locations": {
+        "P1": "Q",
+        "P2": "D"
+      },
+      "final_usable_inventory": [],
+      "delivered_items": [
+        "P2"
+      ],
+      "final_stock": {
+        "C": [],
+        "R": [],
+        "Q": [
+          "P1"
+        ]
+      },
+      "finish_s": 44.0
+    },
+    "assertions": [
+      {
+        "id": "WNEW06_A-G01",
+        "kind": "state_transition",
+        "subject": "P1",
+        "expected": {
+          "from": "saleable",
+          "to": "unsaleable",
+          "time_s": 4
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW06_A-G02",
+        "kind": "loaded_route",
+        "subject": "P1",
+        "expected": {
+          "origin": "C",
+          "destination": "Q",
+          "distance_m": 6,
+          "actor_type": "worker",
+          "speed_m_s": 1
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW06_A-G03",
+        "kind": "loaded_route_sequence",
+        "subject": "P2",
+        "expected": [
+          {
+            "origin": "R",
+            "destination": "C",
+            "distance_m": 8,
+            "actor_type": "worker",
+            "speed_m_s": 1
+          },
+          {
+            "origin": "C",
+            "destination": "D",
+            "distance_m": 12,
+            "actor_type": "forklift",
+            "speed_m_s": 2
+          }
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW06_A-G04",
+        "kind": "event_sequence",
+        "subject": "P2",
+        "expected": [
+          "pick_end",
+          "handoff",
+          "load_start",
+          "dispatch_delivered"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW06_A-G05",
+        "kind": "final_stock",
+        "subject": "locations",
+        "expected": {
+          "C": [],
+          "R": [],
+          "Q": [
+            "P1"
+          ]
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW06_A-G06",
+        "kind": "delivered_items",
+        "subject": "D",
+        "expected": [
+          "P2"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW06_A-G07",
+        "kind": "event_time_s",
+        "subject": "P1:quarantined",
+        "expected": 10.0,
+        "required": true
+      },
+      {
+        "id": "WNEW06_A-G08",
+        "kind": "finish_time_s",
+        "subject": "case",
+        "expected": 44.0,
+        "required": true
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "WNEW06_A-CHECK-001",
+      "source_id": "WNEW06_A-G01",
+      "kind": "state_transition",
+      "subject": "P1",
+      "expected": {
+        "from": "saleable",
+        "to": "unsaleable",
+        "time_s": 4
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW06_A-CHECK-002",
+      "source_id": "WNEW06_A-G02",
+      "kind": "loaded_route",
+      "subject": "P1",
+      "expected": {
+        "origin": "C",
+        "destination": "Q",
+        "distance_m": 6,
+        "actor_type": "worker",
+        "speed_m_s": 1
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW06_A-CHECK-003",
+      "source_id": "WNEW06_A-G03",
+      "kind": "loaded_route_sequence",
+      "subject": "P2",
+      "expected": [
+        {
+          "origin": "R",
+          "destination": "C",
+          "distance_m": 8,
+          "actor_type": "worker",
+          "speed_m_s": 1
+        },
+        {
+          "origin": "C",
+          "destination": "D",
+          "distance_m": 12,
+          "actor_type": "forklift",
+          "speed_m_s": 2
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW06_A-CHECK-004",
+      "source_id": "WNEW06_A-G04",
+      "kind": "event_sequence",
+      "subject": "P2",
+      "expected": [
+        "pick_end",
+        "handoff",
+        "load_start",
+        "dispatch_delivered"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW06_A-CHECK-005",
+      "source_id": "WNEW06_A-G05",
+      "kind": "final_stock",
+      "subject": "locations",
+      "expected": {
+        "C": [],
+        "R": [],
+        "Q": [
+          "P1"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW06_A-CHECK-006",
+      "source_id": "WNEW06_A-G06",
+      "kind": "delivered_items",
+      "subject": "D",
+      "expected": [
+        "P2"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW06_A-CHECK-007",
+      "source_id": "WNEW06_A-G07",
+      "kind": "event_time_s",
+      "subject": "P1:quarantined",
+      "expected": 10.0,
+      "required": true
+    },
+    {
+      "id": "WNEW06_A-CHECK-008",
+      "source_id": "WNEW06_A-G08",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 44.0,
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "WNEW06_A-G01",
+      "kind": "state_transition",
+      "subject": "P1",
+      "expected": {
+        "from": "saleable",
+        "to": "unsaleable",
+        "time_s": 4
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW06_A-G02",
+      "kind": "loaded_route",
+      "subject": "P1",
+      "expected": {
+        "origin": "C",
+        "destination": "Q",
+        "distance_m": 6,
+        "actor_type": "worker",
+        "speed_m_s": 1
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW06_A-G03",
+      "kind": "loaded_route_sequence",
+      "subject": "P2",
+      "expected": [
+        {
+          "origin": "R",
+          "destination": "C",
+          "distance_m": 8,
+          "actor_type": "worker",
+          "speed_m_s": 1
+        },
+        {
+          "origin": "C",
+          "destination": "D",
+          "distance_m": 12,
+          "actor_type": "forklift",
+          "speed_m_s": 2
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW06_A-G04",
+      "kind": "event_sequence",
+      "subject": "P2",
+      "expected": [
+        "pick_end",
+        "handoff",
+        "load_start",
+        "dispatch_delivered"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW06_A-G05",
+      "kind": "final_stock",
+      "subject": "locations",
+      "expected": {
+        "C": [],
+        "R": [],
+        "Q": [
+          "P1"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW06_A-G06",
+      "kind": "delivered_items",
+      "subject": "D",
+      "expected": [
+        "P2"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW06_A-G07",
+      "kind": "event_time_s",
+      "subject": "P1:quarantined",
+      "expected": 10.0,
+      "required": true
+    },
+    {
+      "id": "WNEW06_A-G08",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 44.0,
+      "required": true
+    }
+  ]
+}

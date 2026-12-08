@@ -1,0 +1,278 @@
+{
+  "id": "WNEW03_A",
+  "gold": {
+    "events": [
+      {
+        "time_s": 3,
+        "event": "pick_end",
+        "subject": "F1",
+        "rack": "F"
+      },
+      {
+        "time_s": 3,
+        "event": "replenishment_requested",
+        "subject": "B1",
+        "at": "F"
+      },
+      {
+        "time_s": 3,
+        "event": "reserve_withdrawal_start",
+        "subject": "B1",
+        "rack": "B"
+      },
+      {
+        "time_s": 5,
+        "event": "forklift_loaded",
+        "subject": "B1",
+        "actor": "FL1",
+        "at": "B"
+      },
+      {
+        "time_s": 11.0,
+        "event": "unload_end",
+        "subject": "B1",
+        "actor": "FL1",
+        "at": "F"
+      },
+      {
+        "time_s": 15.0,
+        "event": "putaway_end",
+        "subject": "B1",
+        "rack": "F"
+      },
+      {
+        "time_s": 15.0,
+        "event": "pick_start",
+        "subject": "B1",
+        "rack": "F"
+      },
+      {
+        "time_s": 18.0,
+        "event": "pick_end",
+        "subject": "B1",
+        "rack": "F"
+      }
+    ],
+    "facts": {
+      "stock_after_first_pick": 1,
+      "picked": [
+        "F1",
+        "B1"
+      ],
+      "remaining_stock": {
+        "F": [
+          "F2"
+        ],
+        "B": [
+          "B2",
+          "B3"
+        ]
+      },
+      "finish_s": 18.0
+    },
+    "assertions": [
+      {
+        "id": "WNEW03_A-G01",
+        "kind": "stock_count",
+        "subject": "F:at_trigger",
+        "expected": 1,
+        "required": true
+      },
+      {
+        "id": "WNEW03_A-G02",
+        "kind": "event_count",
+        "subject": "F:replenishment_requested",
+        "expected": 1,
+        "required": true
+      },
+      {
+        "id": "WNEW03_A-G03",
+        "kind": "event_sequence",
+        "subject": "B1",
+        "expected": [
+          "replenishment_requested",
+          "reserve_withdrawal_start",
+          "forklift_loaded",
+          "unload_end",
+          "putaway_end",
+          "pick_start",
+          "pick_end"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW03_A-G04",
+        "kind": "loaded_route",
+        "subject": "B1",
+        "expected": {
+          "origin": "B",
+          "destination": "F",
+          "distance_m": 12,
+          "actor_type": "forklift",
+          "speed_m_s": 2
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW03_A-G05",
+        "kind": "final_stock",
+        "subject": "racks",
+        "expected": {
+          "F": [
+            "F2"
+          ],
+          "B": [
+            "B2",
+            "B3"
+          ]
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW03_A-G06",
+        "kind": "finish_time_s",
+        "subject": "case",
+        "expected": 18.0,
+        "required": true
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "WNEW03_A-CHECK-001",
+      "source_id": "WNEW03_A-G01",
+      "kind": "stock_count",
+      "subject": "F:at_trigger",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "WNEW03_A-CHECK-002",
+      "source_id": "WNEW03_A-G02",
+      "kind": "event_count",
+      "subject": "F:replenishment_requested",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "WNEW03_A-CHECK-003",
+      "source_id": "WNEW03_A-G03",
+      "kind": "event_sequence",
+      "subject": "B1",
+      "expected": [
+        "replenishment_requested",
+        "reserve_withdrawal_start",
+        "forklift_loaded",
+        "unload_end",
+        "putaway_end",
+        "pick_start",
+        "pick_end"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW03_A-CHECK-004",
+      "source_id": "WNEW03_A-G04",
+      "kind": "loaded_route",
+      "subject": "B1",
+      "expected": {
+        "origin": "B",
+        "destination": "F",
+        "distance_m": 12,
+        "actor_type": "forklift",
+        "speed_m_s": 2
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW03_A-CHECK-005",
+      "source_id": "WNEW03_A-G05",
+      "kind": "final_stock",
+      "subject": "racks",
+      "expected": {
+        "F": [
+          "F2"
+        ],
+        "B": [
+          "B2",
+          "B3"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW03_A-CHECK-006",
+      "source_id": "WNEW03_A-G06",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 18.0,
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "WNEW03_A-G01",
+      "kind": "stock_count",
+      "subject": "F:at_trigger",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "WNEW03_A-G02",
+      "kind": "event_count",
+      "subject": "F:replenishment_requested",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "WNEW03_A-G03",
+      "kind": "event_sequence",
+      "subject": "B1",
+      "expected": [
+        "replenishment_requested",
+        "reserve_withdrawal_start",
+        "forklift_loaded",
+        "unload_end",
+        "putaway_end",
+        "pick_start",
+        "pick_end"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW03_A-G04",
+      "kind": "loaded_route",
+      "subject": "B1",
+      "expected": {
+        "origin": "B",
+        "destination": "F",
+        "distance_m": 12,
+        "actor_type": "forklift",
+        "speed_m_s": 2
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW03_A-G05",
+      "kind": "final_stock",
+      "subject": "racks",
+      "expected": {
+        "F": [
+          "F2"
+        ],
+        "B": [
+          "B2",
+          "B3"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW03_A-G06",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 18.0,
+      "required": true
+    }
+  ]
+}

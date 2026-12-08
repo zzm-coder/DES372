@@ -1,0 +1,153 @@
+{
+  "id": "U02",
+  "title": "带组件谱系的装配",
+  "parent_id": "U02",
+  "variant_id": "A",
+  "variant_type": "原题",
+  "source_suite": "unit24",
+  "original_level": "unit",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG091",
+  "level": "basic",
+  "level_reason": "谱系与组件消耗是同一装配单元的结果。",
+  "primary_domain": "M",
+  "domains": [
+    "M"
+  ],
+  "domain_reason": "该题给一个主要业务域，见题面及逐项金标。",
+  "workflow_id": "M2",
+  "workflow": "装配与编拆组",
+  "source_workflow": null,
+  "journey_or_checkpoints": "3s AB/assembled",
+  "primary_mechanism_id": "U02",
+  "primary_mechanism": "带组件谱系的装配",
+  "mechanisms": [
+    "带组件谱系的装配",
+    "装配"
+  ],
+  "unit_ids": [
+    "U02"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 1,
+    "constraints": [],
+    "required_event_types": [
+      "assembled"
+    ],
+    "fact_keys": [
+      "consumed",
+      "parents",
+      "products"
+    ],
+    "required_event_count": 1,
+    "required_fact_count": 3
+  },
+  "prompt": "壳体A与盖板B各一件，0秒时都已在装配台J上。两件齐套即可装配，作业耗时3秒，生成成品AB。完工后原壳体和盖板都不再单独计作在制件。请保留两件组件与成品之间的对应关系。",
+  "inputs": {
+    "station": "J",
+    "components": [
+      "A",
+      "B"
+    ],
+    "product": "AB",
+    "available_s": 0,
+    "assembly_s": 3
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 3,
+        "event": "assembled",
+        "item": "AB"
+      }
+    ],
+    "facts": {
+      "parents": {
+        "AB": [
+          "A",
+          "B"
+        ]
+      },
+      "consumed": [
+        "A",
+        "B"
+      ],
+      "products": [
+        "AB"
+      ]
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "U02",
+    "reference_case_id": "U02",
+    "demo_alp": "cases/U02/U02.alp",
+    "demo_sha256": "e6d22817f55ea77bbf6d98a288bf5d13e21f51bdb5c6f42b9a4d93ea906fa294",
+    "windows_tested_sha256": "e6d22817f55ea77bbf6d98a288bf5d13e21f51bdb5c6f42b9a4d93ea906fa294",
+    "windows_run_id": "unit-cf64d81642e642568f97c62ea5fe2b8b",
+    "mandatory_assertions": 4,
+    "passed_assertions": 4,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "U02-CHECK-001",
+      "kind": "final_fact",
+      "subject": "parents",
+      "expected": {
+        "AB": [
+          "A",
+          "B"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "U02-CHECK-002",
+      "kind": "final_fact",
+      "subject": "consumed",
+      "expected": [
+        "A",
+        "B"
+      ],
+      "required": true
+    },
+    {
+      "id": "U02-CHECK-003",
+      "kind": "final_fact",
+      "subject": "products",
+      "expected": [
+        "AB"
+      ],
+      "required": true
+    },
+    {
+      "id": "U02-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "AB",
+      "expected": {
+        "time_s": 3,
+        "event": "assembled",
+        "item": "AB"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "inherited_native_24",
+    "reference_case_id": "U02",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/U02/U02.alp",
+    "reference_demo_sha256": "e6d22817f55ea77bbf6d98a288bf5d13e21f51bdb5c6f42b9a4d93ea906fa294",
+    "reference_windows_run_id": "unit-cf64d81642e642568f97c62ea5fe2b8b",
+    "status": "strict_pass"
+  },
+  "composition_basis": "single_unit"
+}

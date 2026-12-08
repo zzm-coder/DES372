@@ -1,0 +1,372 @@
+{
+  "cases": [
+    {
+      "id": "C02S4_B",
+      "prompt_sha256": "22e52feccf3d214d0fb54a96e65ece38bcc72485df6e4942b6273ce494883f73",
+      "generation_id": "C02S4_B-f2fbee098683d828d7e6",
+      "run_id": "run-1795794495914-dc03042d-5598-46f5-97d9-9d7f5c6dcaad",
+      "project_file": "project.alp",
+      "project_sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e",
+      "native_completed": true,
+      "native_evidence": {
+        "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121",
+        "run_id": "run-1795794495914-dc03042d-5598-46f5-97d9-9d7f5c6dcaad",
+        "project_sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e",
+        "evidence_files": [
+          {
+            "path": "observations.json",
+            "sha256": "ed8bead9fac129434bfd48daa68a57fa53c5fa360ab9937816460a40944557c0"
+          },
+          {
+            "path": "native_evidence.zip",
+            "sha256": "395dd73bb58579485bd6f5c1916ca15f5e17c54f299c8d2a1142bc5b592f3be3"
+          },
+          {
+            "path": "engineering_package.zip",
+            "sha256": "e091ca0fc580fdc417df7e46ba88e82245ebb0b583a762d15873a97e782c3792"
+          },
+          {
+            "path": "project.alp",
+            "sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e"
+          }
+        ],
+        "model_label_context": {
+          "path": "model_label_prompt.txt",
+          "sha256": "345ef061f9f851426cf9b0f570dfa0ce9ffa73ed27c424ac4054005c7ae43731"
+        }
+      },
+      "checks": [
+        {
+          "assertion_id": "C02S4_A-A001",
+          "predicate": "initial_inventory",
+          "category": "物料",
+          "status": "pass",
+          "reason": "",
+          "checker": "identity",
+          "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121",
+          "run_id": "run-1795794495914-dc03042d-5598-46f5-97d9-9d7f5c6dcaad",
+          "project_sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e",
+          "evidence_files": [
+            {
+              "path": "observations.json",
+              "sha256": "ed8bead9fac129434bfd48daa68a57fa53c5fa360ab9937816460a40944557c0"
+            },
+            {
+              "path": "native_evidence.zip",
+              "sha256": "395dd73bb58579485bd6f5c1916ca15f5e17c54f299c8d2a1142bc5b592f3be3"
+            },
+            {
+              "path": "engineering_package.zip",
+              "sha256": "e091ca0fc580fdc417df7e46ba88e82245ebb0b583a762d15873a97e782c3792"
+            },
+            {
+              "path": "project.alp",
+              "sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e"
+            }
+          ],
+          "model_label_context": {
+            "path": "model_label_prompt.txt",
+            "sha256": "345ef061f9f851426cf9b0f570dfa0ce9ffa73ed27c424ac4054005c7ae43731"
+          }
+        },
+        {
+          "assertion_id": "C02S4_A-A002",
+          "predicate": "completion_once",
+          "category": "物料",
+          "status": "pass",
+          "reason": "",
+          "checker": "complete",
+          "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121",
+          "run_id": "run-1795794495914-dc03042d-5598-46f5-97d9-9d7f5c6dcaad",
+          "project_sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e",
+          "evidence_files": [
+            {
+              "path": "observations.json",
+              "sha256": "ed8bead9fac129434bfd48daa68a57fa53c5fa360ab9937816460a40944557c0"
+            },
+            {
+              "path": "native_evidence.zip",
+              "sha256": "395dd73bb58579485bd6f5c1916ca15f5e17c54f299c8d2a1142bc5b592f3be3"
+            },
+            {
+              "path": "engineering_package.zip",
+              "sha256": "e091ca0fc580fdc417df7e46ba88e82245ebb0b583a762d15873a97e782c3792"
+            },
+            {
+              "path": "project.alp",
+              "sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e"
+            }
+          ],
+          "model_label_context": {
+            "path": "model_label_prompt.txt",
+            "sha256": "345ef061f9f851426cf9b0f570dfa0ce9ffa73ed27c424ac4054005c7ae43731"
+          }
+        },
+        {
+          "assertion_id": "C02S4_A-A003",
+          "predicate": "functional_inventory",
+          "category": "流程",
+          "status": "pass",
+          "reason": "",
+          "checker": "inventory",
+          "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121",
+          "run_id": "run-1795794495914-dc03042d-5598-46f5-97d9-9d7f5c6dcaad",
+          "project_sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e",
+          "evidence_files": [
+            {
+              "path": "observations.json",
+              "sha256": "ed8bead9fac129434bfd48daa68a57fa53c5fa360ab9937816460a40944557c0"
+            },
+            {
+              "path": "native_evidence.zip",
+              "sha256": "395dd73bb58579485bd6f5c1916ca15f5e17c54f299c8d2a1142bc5b592f3be3"
+            },
+            {
+              "path": "engineering_package.zip",
+              "sha256": "e091ca0fc580fdc417df7e46ba88e82245ebb0b583a762d15873a97e782c3792"
+            },
+            {
+              "path": "project.alp",
+              "sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e"
+            }
+          ],
+          "model_label_context": {
+            "path": "model_label_prompt.txt",
+            "sha256": "345ef061f9f851426cf9b0f570dfa0ce9ffa73ed27c424ac4054005c7ae43731"
+          }
+        },
+        {
+          "assertion_id": "C02S4_A-A004",
+          "predicate": "resource_identity_capacity_and_site",
+          "category": "资源",
+          "status": "pass",
+          "reason": "",
+          "checker": "resource",
+          "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121",
+          "run_id": "run-1795794495914-dc03042d-5598-46f5-97d9-9d7f5c6dcaad",
+          "project_sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e",
+          "evidence_files": [
+            {
+              "path": "observations.json",
+              "sha256": "ed8bead9fac129434bfd48daa68a57fa53c5fa360ab9937816460a40944557c0"
+            },
+            {
+              "path": "native_evidence.zip",
+              "sha256": "395dd73bb58579485bd6f5c1916ca15f5e17c54f299c8d2a1142bc5b592f3be3"
+            },
+            {
+              "path": "engineering_package.zip",
+              "sha256": "e091ca0fc580fdc417df7e46ba88e82245ebb0b583a762d15873a97e782c3792"
+            },
+            {
+              "path": "project.alp",
+              "sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e"
+            }
+          ],
+          "model_label_context": {
+            "path": "model_label_prompt.txt",
+            "sha256": "345ef061f9f851426cf9b0f570dfa0ce9ffa73ed27c424ac4054005c7ae43731"
+          }
+        },
+        {
+          "assertion_id": "C02S4_A-A005",
+          "predicate": "resource_numeric_parameters",
+          "category": "参数",
+          "status": "pass",
+          "reason": "",
+          "checker": "numeric",
+          "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121",
+          "run_id": "run-1795794495914-dc03042d-5598-46f5-97d9-9d7f5c6dcaad",
+          "project_sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e",
+          "evidence_files": [
+            {
+              "path": "observations.json",
+              "sha256": "ed8bead9fac129434bfd48daa68a57fa53c5fa360ab9937816460a40944557c0"
+            },
+            {
+              "path": "native_evidence.zip",
+              "sha256": "395dd73bb58579485bd6f5c1916ca15f5e17c54f299c8d2a1142bc5b592f3be3"
+            },
+            {
+              "path": "engineering_package.zip",
+              "sha256": "e091ca0fc580fdc417df7e46ba88e82245ebb0b583a762d15873a97e782c3792"
+            },
+            {
+              "path": "project.alp",
+              "sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e"
+            }
+          ],
+          "model_label_context": {
+            "path": "model_label_prompt.txt",
+            "sha256": "345ef061f9f851426cf9b0f570dfa0ce9ffa73ed27c424ac4054005c7ae43731"
+          }
+        },
+        {
+          "assertion_id": "C02S4_A-A006",
+          "predicate": "ordered_business_journey",
+          "category": "流程",
+          "status": "pass",
+          "reason": "",
+          "checker": "journey",
+          "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121",
+          "run_id": "run-1795794495914-dc03042d-5598-46f5-97d9-9d7f5c6dcaad",
+          "project_sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e",
+          "evidence_files": [
+            {
+              "path": "observations.json",
+              "sha256": "ed8bead9fac129434bfd48daa68a57fa53c5fa360ab9937816460a40944557c0"
+            },
+            {
+              "path": "native_evidence.zip",
+              "sha256": "395dd73bb58579485bd6f5c1916ca15f5e17c54f299c8d2a1142bc5b592f3be3"
+            },
+            {
+              "path": "engineering_package.zip",
+              "sha256": "e091ca0fc580fdc417df7e46ba88e82245ebb0b583a762d15873a97e782c3792"
+            },
+            {
+              "path": "project.alp",
+              "sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e"
+            }
+          ],
+          "model_label_context": {
+            "path": "model_label_prompt.txt",
+            "sha256": "345ef061f9f851426cf9b0f570dfa0ce9ffa73ed27c424ac4054005c7ae43731"
+          }
+        },
+        {
+          "assertion_id": "C02S4_A-A007",
+          "predicate": "journey_timing_and_transport_distance",
+          "category": "参数",
+          "status": "pass",
+          "reason": "",
+          "checker": "timing",
+          "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121",
+          "run_id": "run-1795794495914-dc03042d-5598-46f5-97d9-9d7f5c6dcaad",
+          "project_sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e",
+          "evidence_files": [
+            {
+              "path": "observations.json",
+              "sha256": "ed8bead9fac129434bfd48daa68a57fa53c5fa360ab9937816460a40944557c0"
+            },
+            {
+              "path": "native_evidence.zip",
+              "sha256": "395dd73bb58579485bd6f5c1916ca15f5e17c54f299c8d2a1142bc5b592f3be3"
+            },
+            {
+              "path": "engineering_package.zip",
+              "sha256": "e091ca0fc580fdc417df7e46ba88e82245ebb0b583a762d15873a97e782c3792"
+            },
+            {
+              "path": "project.alp",
+              "sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e"
+            }
+          ],
+          "model_label_context": {
+            "path": "model_label_prompt.txt",
+            "sha256": "345ef061f9f851426cf9b0f570dfa0ce9ffa73ed27c424ac4054005c7ae43731"
+          }
+        },
+        {
+          "assertion_id": "C02S4_A-A008",
+          "predicate": "road_geometry_connectivity",
+          "category": "物理路径",
+          "status": "pass",
+          "reason": "",
+          "checker": "road",
+          "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121",
+          "run_id": "run-1795794495914-dc03042d-5598-46f5-97d9-9d7f5c6dcaad",
+          "project_sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e",
+          "evidence_files": [
+            {
+              "path": "observations.json",
+              "sha256": "ed8bead9fac129434bfd48daa68a57fa53c5fa360ab9937816460a40944557c0"
+            },
+            {
+              "path": "native_evidence.zip",
+              "sha256": "395dd73bb58579485bd6f5c1916ca15f5e17c54f299c8d2a1142bc5b592f3be3"
+            },
+            {
+              "path": "engineering_package.zip",
+              "sha256": "e091ca0fc580fdc417df7e46ba88e82245ebb0b583a762d15873a97e782c3792"
+            },
+            {
+              "path": "project.alp",
+              "sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e"
+            }
+          ],
+          "model_label_context": {
+            "path": "model_label_prompt.txt",
+            "sha256": "345ef061f9f851426cf9b0f570dfa0ce9ffa73ed27c424ac4054005c7ae43731"
+          }
+        },
+        {
+          "assertion_id": "C02S4_A-A009",
+          "predicate": "resource_occupancy_and_release",
+          "category": "资源",
+          "status": "pass",
+          "reason": "",
+          "checker": "occupancy",
+          "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121",
+          "run_id": "run-1795794495914-dc03042d-5598-46f5-97d9-9d7f5c6dcaad",
+          "project_sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e",
+          "evidence_files": [
+            {
+              "path": "observations.json",
+              "sha256": "ed8bead9fac129434bfd48daa68a57fa53c5fa360ab9937816460a40944557c0"
+            },
+            {
+              "path": "native_evidence.zip",
+              "sha256": "395dd73bb58579485bd6f5c1916ca15f5e17c54f299c8d2a1142bc5b592f3be3"
+            },
+            {
+              "path": "engineering_package.zip",
+              "sha256": "e091ca0fc580fdc417df7e46ba88e82245ebb0b583a762d15873a97e782c3792"
+            },
+            {
+              "path": "project.alp",
+              "sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e"
+            }
+          ],
+          "model_label_context": {
+            "path": "model_label_prompt.txt",
+            "sha256": "345ef061f9f851426cf9b0f570dfa0ce9ffa73ed27c424ac4054005c7ae43731"
+          }
+        },
+        {
+          "assertion_id": "C02S4_A-A010",
+          "predicate": "material_transfer_continuity",
+          "category": "物理路径",
+          "status": "pass",
+          "reason": "",
+          "checker": "transfer",
+          "evaluator_version": "industrial_physical_assertions_v5_native_preload_20261121",
+          "run_id": "run-1795794495914-dc03042d-5598-46f5-97d9-9d7f5c6dcaad",
+          "project_sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e",
+          "evidence_files": [
+            {
+              "path": "observations.json",
+              "sha256": "ed8bead9fac129434bfd48daa68a57fa53c5fa360ab9937816460a40944557c0"
+            },
+            {
+              "path": "native_evidence.zip",
+              "sha256": "395dd73bb58579485bd6f5c1916ca15f5e17c54f299c8d2a1142bc5b592f3be3"
+            },
+            {
+              "path": "engineering_package.zip",
+              "sha256": "e091ca0fc580fdc417df7e46ba88e82245ebb0b583a762d15873a97e782c3792"
+            },
+            {
+              "path": "project.alp",
+              "sha256": "c6a79fe41fcf44ba301ea1b4268deebeff7b40ce6625883e3d503f4fd57ac15e"
+            }
+          ],
+          "model_label_context": {
+            "path": "model_label_prompt.txt",
+            "sha256": "345ef061f9f851426cf9b0f570dfa0ce9ffa73ed27c424ac4054005c7ae43731"
+          }
+        }
+      ]
+    }
+  ]
+}

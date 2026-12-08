@@ -1,0 +1,201 @@
+{
+  "id": "WEX01_A",
+  "parent_id": "WEX01",
+  "variant_id": "A",
+  "title": "盲盘复核与账面更正 · 可换刀片箱",
+  "level": "composed",
+  "primary_domain": "W",
+  "domains": [
+    "W"
+  ],
+  "workflow": "库存完整性与异常处理",
+  "mechanisms": [
+    "双人盲盘与差异复核",
+    "存量差额登记",
+    "库位解锁条件"
+  ],
+  "prompt": "库位R开始封账时账上有12件可换刀片箱，盘点期间所有实物留在原位。两名盘点员各自计数，分别在第3秒和第6秒提交10件、11件。两次数量一致就立即以此调整账面并解锁。若有分歧，第9秒才提交第三次独立复核结果，得到11件；三次中有两个相同数便以该数调整，三个都不同时保持封账和原账面数，转人工调查。请记录实际盘点次数、库存差额与库位解锁状态。",
+  "inputs": {
+    "location": "R",
+    "stock_before": 12,
+    "count_times_s": [
+      3,
+      6,
+      9
+    ],
+    "count_readings": [
+      10,
+      11,
+      11
+    ],
+    "majority_required": 2,
+    "locked_at_start": true
+  },
+  "gold": {
+    "assertions": [
+      {
+        "id": "WEX01_A-A01",
+        "kind": "executed_counts",
+        "expected": 3
+      },
+      {
+        "id": "WEX01_A-A02",
+        "kind": "final_ledger",
+        "expected": 11
+      },
+      {
+        "id": "WEX01_A-A03",
+        "kind": "posted_delta",
+        "expected": -1
+      },
+      {
+        "id": "WEX01_A-A04",
+        "kind": "released",
+        "expected": true
+      },
+      {
+        "id": "WEX01_A-A05",
+        "kind": "last_decision_s",
+        "expected": 9
+      },
+      {
+        "id": "WEX01_A-A06",
+        "kind": "reopen_s",
+        "expected": 9
+      }
+    ]
+  },
+  "assets": [
+    "库位R",
+    "复核台账",
+    "盘点员"
+  ],
+  "variant_relation": "前两次不一致、第三次形成多数",
+  "native_verified": true,
+  "level_reason": "同一仓储域内有盘点与过账决定两类核验，无跨域物料链。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG102",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "W5",
+  "source_workflow": "库位封账 → 两次独立盘点 → 按需第三次复核 → 调账或挂账",
+  "primary_mechanism": "双人盲盘与差异复核",
+  "primary_mechanism_id": "WEX01",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "executed_counts",
+      "final_ledger",
+      "last_decision_s",
+      "posted_delta",
+      "released",
+      "reopen_s"
+    ],
+    "assertion_count": 6
+  },
+  "domain_reason": "题目主要验收目标属于仓库作业。",
+  "assertions": [
+    {
+      "id": "WEX01_A-A01",
+      "kind": "executed_counts",
+      "expected": 3
+    },
+    {
+      "id": "WEX01_A-A02",
+      "kind": "final_ledger",
+      "expected": 11
+    },
+    {
+      "id": "WEX01_A-A03",
+      "kind": "posted_delta",
+      "expected": -1
+    },
+    {
+      "id": "WEX01_A-A04",
+      "kind": "released",
+      "expected": true
+    },
+    {
+      "id": "WEX01_A-A05",
+      "kind": "last_decision_s",
+      "expected": 9
+    },
+    {
+      "id": "WEX01_A-A06",
+      "kind": "reopen_s",
+      "expected": 9
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "WEX01_A",
+    "reference_case_id": "WEX01_A",
+    "demo_alp": "cases/WEX01_A/WEX01_A.alp",
+    "demo_sha256": "5806131f5214776aaf63e61c56edd3e36dd1a3e584a4727600914074e5670297",
+    "windows_tested_sha256": "5806131f5214776aaf63e61c56edd3e36dd1a3e584a4727600914074e5670297",
+    "windows_run_id": "unit-277c2da50bb74f2ba5e90c47298ad86b",
+    "mandatory_assertions": 6,
+    "passed_assertions": 6,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "WEX01_A-CHECK-001",
+      "source_id": "WEX01_A-A01",
+      "kind": "executed_counts",
+      "subject": null,
+      "expected": 3,
+      "required": true
+    },
+    {
+      "id": "WEX01_A-CHECK-002",
+      "source_id": "WEX01_A-A02",
+      "kind": "final_ledger",
+      "subject": null,
+      "expected": 11,
+      "required": true
+    },
+    {
+      "id": "WEX01_A-CHECK-003",
+      "source_id": "WEX01_A-A03",
+      "kind": "posted_delta",
+      "subject": null,
+      "expected": -1,
+      "required": true
+    },
+    {
+      "id": "WEX01_A-CHECK-004",
+      "source_id": "WEX01_A-A04",
+      "kind": "released",
+      "subject": null,
+      "expected": true,
+      "required": true
+    },
+    {
+      "id": "WEX01_A-CHECK-005",
+      "source_id": "WEX01_A-A05",
+      "kind": "last_decision_s",
+      "subject": null,
+      "expected": 9,
+      "required": true
+    },
+    {
+      "id": "WEX01_A-CHECK-006",
+      "source_id": "WEX01_A-A06",
+      "kind": "reopen_s",
+      "subject": null,
+      "expected": 9,
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "WEX01_A",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/WEX01_A/WEX01_A.alp",
+    "reference_demo_sha256": "5806131f5214776aaf63e61c56edd3e36dd1a3e584a4727600914074e5670297",
+    "reference_windows_run_id": "unit-277c2da50bb74f2ba5e90c47298ad86b",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

@@ -1,0 +1,101 @@
+{
+  "case_id": "WNEW08_B",
+  "receipt": "unit-bbce4d8ed85f4c7a9facbb75be973d34.zip",
+  "task_id": "081355ab7572c2ebea0f",
+  "finished_utc": "2026-11-27T04:35:26.590422+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 5,
+  "assertions_total": 5,
+  "motions": 5,
+  "simulation_time": 29.0,
+  "checks": [
+    {
+      "id": "WNEW08_B-G01",
+      "kind": "picked_order",
+      "expected": [
+        "K2",
+        "K4",
+        "K3"
+      ],
+      "observed": [
+        "K2",
+        "K4",
+        "K3"
+      ],
+      "passed": true
+    },
+    {
+      "id": "WNEW08_B-G02",
+      "kind": "pick_faces",
+      "expected": [
+        "东面",
+        "东面",
+        "东面"
+      ],
+      "observed": [
+        "东面",
+        "东面",
+        "东面"
+      ],
+      "passed": true
+    },
+    {
+      "id": "WNEW08_B-G03",
+      "kind": "remaining_rack_order",
+      "expected": [
+        "K1"
+      ],
+      "observed": [
+        "K1"
+      ],
+      "passed": true
+    },
+    {
+      "id": "WNEW08_B-G04",
+      "kind": "loaded_route",
+      "expected": {
+        "origin": "东面",
+        "destination": "P",
+        "distance_m": 6,
+        "actor_type": "worker",
+        "speed_m_s": 1.5
+      },
+      "observed": {
+        "origin": "东面",
+        "destination": "P",
+        "distance_m": 6.0,
+        "actor_type": "worker",
+        "speed_m_s": 1.5
+      },
+      "passed": true
+    },
+    {
+      "id": "WNEW08_B-G05",
+      "kind": "finish_time_s",
+      "expected": 29.0,
+      "observed": 29.0,
+      "passed": true
+    }
+  ],
+  "level": "basic",
+  "domain": "W",
+  "attempts": [
+    {
+      "case_id": "WNEW08_B",
+      "receipt": "unit-bbce4d8ed85f4c7a9facbb75be973d34.zip",
+      "task_id": "081355ab7572c2ebea0f",
+      "finished_utc": "2026-11-27T04:35:26.590422+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 5,
+      "assertions_total": 5,
+      "motions": 5,
+      "simulation_time": 29.0
+    }
+  ]
+}

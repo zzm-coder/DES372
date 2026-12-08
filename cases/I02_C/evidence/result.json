@@ -1,0 +1,1 @@
+{"case_id":"I02_C","status":"completed","simulation_time":16.0,"facts":{"shipments":{"O1":["T1","T2"],"O2":["T3"]},"closed_orders":["O1","O2"],"remaining_stock":[],"on_hand":0,"reserved_qty":0,"loaded_trips":2,"empty_trips":1},"event_count":37}

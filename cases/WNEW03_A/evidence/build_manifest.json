@@ -1,0 +1,26 @@
+{
+  "id": "WNEW03_A",
+  "project": "WNEW03_A/WNEW03_A.alp",
+  "mesh_count": 3,
+  "moving_shapes": 6,
+  "window_count": 1,
+  "case_sha256": "604d57b9ba9d0f312cce77f001764913a236a4060f9a0b8c189b9eb937f81f5f",
+  "mode": "AnyLogic 事件中执行业务规则",
+  "paths": [
+    {
+      "kind": "road",
+      "points": [
+        [
+          18.0,
+          30.0
+        ],
+        [
+          30.0,
+          30.0
+        ]
+      ]
+    }
+  ],
+  "level": "composed",
+  "primary_domain": "W"
+}

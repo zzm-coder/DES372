@@ -1,0 +1,305 @@
+{
+  "id": "I01_B",
+  "title": "热压垫片有限返修后下线",
+  "parent_id": "I01",
+  "variant_id": "B",
+  "variant_type": "自然语言改写",
+  "source_suite": "unit24",
+  "original_level": "integrated",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG068",
+  "level": "integrated",
+  "level_reason": "同一垫片的热压、检验判定、判退返修与出带交付均有逐件事件。",
+  "primary_domain": "M",
+  "domains": [
+    "M",
+    "H"
+  ],
+  "domain_reason": "产品的工序、检验或返修决定其交付资格。",
+  "workflow_id": "M3",
+  "workflow": "质量检验与返修",
+  "source_workflow": null,
+  "journey_or_checkpoints": "3s P1/service_end → 4s P1/inspection_pass → 6s P2/service_end → 7s P2/inspection_fail → 9s P2/rework_end → 10s P2/inspection_pass → 10s P1/conveyor_exit → 16s P2/conveyor_exit",
+  "primary_mechanism_id": "I01",
+  "primary_mechanism": "热压垫片有限返修后下线",
+  "mechanisms": [
+    "热压垫片有限返修后下线",
+    "驻点服务",
+    "阈值检验",
+    "带式输送"
+  ],
+  "unit_ids": [
+    "U01",
+    "U04",
+    "U06"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 3,
+    "constraints": [],
+    "required_event_types": [
+      "conveyor_exit",
+      "inspection_fail",
+      "inspection_pass",
+      "rework_end",
+      "service_end"
+    ],
+    "fact_keys": [
+      "delivered_qty",
+      "delivery_order",
+      "inspection_counts",
+      "reworked"
+    ],
+    "required_event_count": 8,
+    "required_fact_count": 4
+  },
+  "prompt": "A工位已经备好P1与P2两片垫片。压机从0秒按序各热压3秒，出机后同址的独立检测台各检测1秒，此时压机可加工下一件。偏差不超过10微米视为合格，P1首测8微米，P2首测12微米。超限原件返回同一压机返修且只返修一次，耗2秒，再回同一检测台复测1秒，P2复测9微米。任何合格件立即进A处的直带，带长12米、速度2米/秒、可同时送两件，末端D登记交付。保留每个原编号的检验和交付历史。",
+  "inputs": {
+    "items": [
+      "P1",
+      "P2"
+    ],
+    "station": "Press",
+    "qc": "QC",
+    "site": "A",
+    "outlet": "D",
+    "belt": "Out",
+    "start_s": 0,
+    "press_s": 3,
+    "inspection_s": 1,
+    "rework_s": 2,
+    "max_reworks": 1,
+    "measurements": {
+      "P1": [
+        8
+      ],
+      "P2": [
+        12,
+        9
+      ]
+    },
+    "unit": "um",
+    "pass_if": "le",
+    "threshold": 10,
+    "belt_m": 12,
+    "belt_mps": 2,
+    "belt_capacity": 2
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 3,
+        "event": "service_end",
+        "item": "P1",
+        "stage": "press"
+      },
+      {
+        "time_s": 4,
+        "event": "inspection_pass",
+        "item": "P1"
+      },
+      {
+        "time_s": 6,
+        "event": "service_end",
+        "item": "P2",
+        "stage": "press"
+      },
+      {
+        "time_s": 7,
+        "event": "inspection_fail",
+        "item": "P2"
+      },
+      {
+        "time_s": 9,
+        "event": "rework_end",
+        "item": "P2"
+      },
+      {
+        "time_s": 10,
+        "event": "inspection_pass",
+        "item": "P2"
+      },
+      {
+        "time_s": 10,
+        "event": "conveyor_exit",
+        "item": "P1"
+      },
+      {
+        "time_s": 16,
+        "event": "conveyor_exit",
+        "item": "P2"
+      }
+    ],
+    "facts": {
+      "delivery_order": [
+        "P1",
+        "P2"
+      ],
+      "reworked": [
+        "P2"
+      ],
+      "inspection_counts": {
+        "P1": 1,
+        "P2": 2
+      },
+      "delivered_qty": 2
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "I01_B",
+    "reference_case_id": "I01_B",
+    "demo_alp": "cases/I01_B/I01_B.alp",
+    "demo_sha256": "b5fc5c30742be3c4396d35921c7d418c916900ef82d4563451e46ce0e44935d2",
+    "windows_tested_sha256": "b5fc5c30742be3c4396d35921c7d418c916900ef82d4563451e46ce0e44935d2",
+    "windows_run_id": "unit-ecb44bd881c343b5985e30269f78e2d4",
+    "mandatory_assertions": 12,
+    "passed_assertions": 12,
+    "proof_binding": "same_hash_alp"
+  },
+  "variant_of": "I01",
+  "checks": [
+    {
+      "id": "I01_B-CHECK-001",
+      "kind": "final_fact",
+      "subject": "delivery_order",
+      "expected": [
+        "P1",
+        "P2"
+      ],
+      "required": true
+    },
+    {
+      "id": "I01_B-CHECK-002",
+      "kind": "final_fact",
+      "subject": "reworked",
+      "expected": [
+        "P2"
+      ],
+      "required": true
+    },
+    {
+      "id": "I01_B-CHECK-003",
+      "kind": "final_fact",
+      "subject": "inspection_counts",
+      "expected": {
+        "P1": 1,
+        "P2": 2
+      },
+      "required": true
+    },
+    {
+      "id": "I01_B-CHECK-004",
+      "kind": "final_fact",
+      "subject": "delivered_qty",
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "I01_B-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "P1",
+      "expected": {
+        "time_s": 3,
+        "event": "service_end",
+        "item": "P1",
+        "stage": "press"
+      },
+      "required": true
+    },
+    {
+      "id": "I01_B-CHECK-006",
+      "kind": "event_checkpoint",
+      "subject": "P1",
+      "expected": {
+        "time_s": 4,
+        "event": "inspection_pass",
+        "item": "P1"
+      },
+      "required": true
+    },
+    {
+      "id": "I01_B-CHECK-007",
+      "kind": "event_checkpoint",
+      "subject": "P2",
+      "expected": {
+        "time_s": 6,
+        "event": "service_end",
+        "item": "P2",
+        "stage": "press"
+      },
+      "required": true
+    },
+    {
+      "id": "I01_B-CHECK-008",
+      "kind": "event_checkpoint",
+      "subject": "P2",
+      "expected": {
+        "time_s": 7,
+        "event": "inspection_fail",
+        "item": "P2"
+      },
+      "required": true
+    },
+    {
+      "id": "I01_B-CHECK-009",
+      "kind": "event_checkpoint",
+      "subject": "P2",
+      "expected": {
+        "time_s": 9,
+        "event": "rework_end",
+        "item": "P2"
+      },
+      "required": true
+    },
+    {
+      "id": "I01_B-CHECK-010",
+      "kind": "event_checkpoint",
+      "subject": "P2",
+      "expected": {
+        "time_s": 10,
+        "event": "inspection_pass",
+        "item": "P2"
+      },
+      "required": true
+    },
+    {
+      "id": "I01_B-CHECK-011",
+      "kind": "event_checkpoint",
+      "subject": "P1",
+      "expected": {
+        "time_s": 10,
+        "event": "conveyor_exit",
+        "item": "P1"
+      },
+      "required": true
+    },
+    {
+      "id": "I01_B-CHECK-012",
+      "kind": "event_checkpoint",
+      "subject": "P2",
+      "expected": {
+        "time_s": 16,
+        "event": "conveyor_exit",
+        "item": "P2"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "per_case_372",
+    "reference_case_id": "I01_B",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/I01_B/I01_B.alp",
+    "reference_demo_sha256": "b5fc5c30742be3c4396d35921c7d418c916900ef82d4563451e46ce0e44935d2",
+    "reference_windows_run_id": "unit-ecb44bd881c343b5985e30269f78e2d4",
+    "status": "strict_pass"
+  },
+  "composition_basis": "ordered_workflow"
+}

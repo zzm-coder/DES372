@@ -1,0 +1,1 @@
+{"case_id":"SADD05_B","status":"completed","simulation_time":29.0,"facts":{"stop_time_s":29.0,"ending_inventory":{"采购供应点":{"齿条箱":0,"错齿箱":0},"替补供货点":{"齿条箱":0},"中转仓验收区":{"齿条箱":0,"错齿箱":1}},"loaded_trips":3,"empty_trips":0,"orders":{"O":"delivered","P":"reconciled"},"accepted_main_shipment_qty":3,"replacement_qty":1,"quarantined_sku":"错齿箱","quarantined_qty":1},"event_count":42}

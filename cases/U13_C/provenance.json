@@ -1,0 +1,16 @@
+{
+  "case_id": "U13_C",
+  "project": "U13_C/U13_C.alp",
+  "project_sha256": "272f790ffe61ed633cde20ea7a0d53956e858cc9b901f7e8ddb8815dd431c6c3",
+  "model_name": "U13_C",
+  "prompt_sha256": "5c0fae42a3f35ae0bd6de8624989529bba2b68a4cb3baf970c3bad311d569f2f",
+  "source_case_id": "U13",
+  "source_project_sha256": "adae4fb5b0f2a47c56b958715d927d865113819528220b3967306166f7f5743a",
+  "source_windows_tested_project_sha256": "adae4fb5b0f2a47c56b958715d927d865113819528220b3967306166f7f5743a",
+  "source_archive": "累计验证工程_01_基础_44题.zip",
+  "modification": "case_and_presentation_identity",
+  "native_status": "awaiting_case_specific_windows_evidence",
+  "assets": {
+    "3d/box_1_closed.dae": "e2481c113b536c54fbdb1f94817a302b2b1cab50cc2622a63ae05a6278ecd0b6"
+  }
+}

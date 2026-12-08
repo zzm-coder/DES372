@@ -1,0 +1,269 @@
+{
+  "id": "SEX03_A",
+  "parent_id": "SEX03",
+  "variant_id": "A",
+  "title": "一单分运与两张签收回执",
+  "level": "integrated",
+  "primary_domain": "S",
+  "domains": [
+    "H",
+    "S"
+  ],
+  "workflow": "正向交付与签收",
+  "mechanisms": [
+    "分批交货与回执齐备关单",
+    "签收与凭证入账分离",
+    "实收数量核对"
+  ],
+  "prompt": "订单O16共5件，允许用两张运单分批交付，必须收齐两张签收回执才能关单。0秒两张运单都已放行，发货点A、B各有专车和已装好的货，均直接送到同一客户。运单S1有2件，第2秒从A出发，沿12米直路以3米/秒送达；运单S2有3件，第4秒从B出发，沿15米直路以3米/秒送达。每车到场立即卸完签收，S1、S2的电子回执分别在签收后2秒和1秒传至订单台账。收到第一张时订单状态为部分回执，收到第二张且件数凑齐时立即关单。请区分各运单的签收时刻、回执入账时刻以及最终关单时刻。",
+  "inputs": {
+    "order": "O16",
+    "quantity": 5,
+    "shipments": [
+      {
+        "id": "S1",
+        "origin": "A",
+        "qty": 2,
+        "depart_s": 2,
+        "distance_m": 12,
+        "speed_mps": 3,
+        "proof_delay_s": 2
+      },
+      {
+        "id": "S2",
+        "origin": "B",
+        "qty": 3,
+        "depart_s": 4,
+        "distance_m": 15,
+        "speed_mps": 3,
+        "proof_delay_s": 1
+      }
+    ],
+    "destination": "C",
+    "close_policy": "all_proofs_and_full_qty"
+  },
+  "gold": {
+    "assertions": [
+      {
+        "id": "SEX03_A-A01",
+        "kind": "signed_s",
+        "expected": {
+          "S1": 6,
+          "S2": 9
+        }
+      },
+      {
+        "id": "SEX03_A-A02",
+        "kind": "proof_recorded_s",
+        "expected": {
+          "S1": 8,
+          "S2": 10
+        }
+      },
+      {
+        "id": "SEX03_A-A03",
+        "kind": "first_proof",
+        "expected": "S1"
+      },
+      {
+        "id": "SEX03_A-A04",
+        "kind": "state_after_first_proof",
+        "expected": "partial_proofs"
+      },
+      {
+        "id": "SEX03_A-A05",
+        "kind": "credited_qty_after_first",
+        "expected": 2
+      },
+      {
+        "id": "SEX03_A-A06",
+        "kind": "total_signed_qty",
+        "expected": 5
+      },
+      {
+        "id": "SEX03_A-A07",
+        "kind": "closed_s",
+        "expected": 10
+      },
+      {
+        "id": "SEX03_A-A08",
+        "kind": "close_count",
+        "expected": 1
+      }
+    ]
+  },
+  "assets": [
+    "两个发货点",
+    "客户收货点",
+    "两辆货车",
+    "订单回执台账"
+  ],
+  "variant_relation": "签收与回执按同一顺序",
+  "native_verified": true,
+  "level_reason": "有两票到货与回执过账两层分离的证据，终态明确是同一订单完成关单。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG081",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "S4",
+  "source_workflow": "一单拆分两次发车 → 各运单到场签收 → 两张回执异步入账 → 尾批齐证关单",
+  "primary_mechanism": "分批交货与回执齐备关单",
+  "primary_mechanism_id": "SEX03",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "close_count",
+      "closed_s",
+      "credited_qty_after_first",
+      "first_proof",
+      "proof_recorded_s",
+      "signed_s",
+      "state_after_first_proof",
+      "total_signed_qty"
+    ],
+    "assertion_count": 8
+  },
+  "domain_reason": "题目主要验收目标属于供应链与履约。",
+  "assertions": [
+    {
+      "id": "SEX03_A-A01",
+      "kind": "signed_s",
+      "expected": {
+        "S1": 6,
+        "S2": 9
+      }
+    },
+    {
+      "id": "SEX03_A-A02",
+      "kind": "proof_recorded_s",
+      "expected": {
+        "S1": 8,
+        "S2": 10
+      }
+    },
+    {
+      "id": "SEX03_A-A03",
+      "kind": "first_proof",
+      "expected": "S1"
+    },
+    {
+      "id": "SEX03_A-A04",
+      "kind": "state_after_first_proof",
+      "expected": "partial_proofs"
+    },
+    {
+      "id": "SEX03_A-A05",
+      "kind": "credited_qty_after_first",
+      "expected": 2
+    },
+    {
+      "id": "SEX03_A-A06",
+      "kind": "total_signed_qty",
+      "expected": 5
+    },
+    {
+      "id": "SEX03_A-A07",
+      "kind": "closed_s",
+      "expected": 10
+    },
+    {
+      "id": "SEX03_A-A08",
+      "kind": "close_count",
+      "expected": 1
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "SEX03_A",
+    "reference_case_id": "SEX03_A",
+    "demo_alp": "cases/SEX03_A/SEX03_A.alp",
+    "demo_sha256": "95851d4d3513d10f32c5d7bce2c46b5d84bf13ec8fbca9b29d0d2e28ae451747",
+    "windows_tested_sha256": "95851d4d3513d10f32c5d7bce2c46b5d84bf13ec8fbca9b29d0d2e28ae451747",
+    "windows_run_id": "unit-ea32df3269dd4871ab7eefc5a49b64cf",
+    "mandatory_assertions": 8,
+    "passed_assertions": 8,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "SEX03_A-CHECK-001",
+      "source_id": "SEX03_A-A01",
+      "kind": "signed_s",
+      "subject": null,
+      "expected": {
+        "S1": 6,
+        "S2": 9
+      },
+      "required": true
+    },
+    {
+      "id": "SEX03_A-CHECK-002",
+      "source_id": "SEX03_A-A02",
+      "kind": "proof_recorded_s",
+      "subject": null,
+      "expected": {
+        "S1": 8,
+        "S2": 10
+      },
+      "required": true
+    },
+    {
+      "id": "SEX03_A-CHECK-003",
+      "source_id": "SEX03_A-A03",
+      "kind": "first_proof",
+      "subject": null,
+      "expected": "S1",
+      "required": true
+    },
+    {
+      "id": "SEX03_A-CHECK-004",
+      "source_id": "SEX03_A-A04",
+      "kind": "state_after_first_proof",
+      "subject": null,
+      "expected": "partial_proofs",
+      "required": true
+    },
+    {
+      "id": "SEX03_A-CHECK-005",
+      "source_id": "SEX03_A-A05",
+      "kind": "credited_qty_after_first",
+      "subject": null,
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "SEX03_A-CHECK-006",
+      "source_id": "SEX03_A-A06",
+      "kind": "total_signed_qty",
+      "subject": null,
+      "expected": 5,
+      "required": true
+    },
+    {
+      "id": "SEX03_A-CHECK-007",
+      "source_id": "SEX03_A-A07",
+      "kind": "closed_s",
+      "subject": null,
+      "expected": 10,
+      "required": true
+    },
+    {
+      "id": "SEX03_A-CHECK-008",
+      "source_id": "SEX03_A-A08",
+      "kind": "close_count",
+      "subject": null,
+      "expected": 1,
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "SEX03_A",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/SEX03_A/SEX03_A.alp",
+    "reference_demo_sha256": "95851d4d3513d10f32c5d7bce2c46b5d84bf13ec8fbca9b29d0d2e28ae451747",
+    "reference_windows_run_id": "unit-ea32df3269dd4871ab7eefc5a49b64cf",
+    "status": "strict_pass"
+  },
+  "composition_basis": "business_state"
+}

@@ -1,0 +1,156 @@
+{
+  "id": "U04_B",
+  "title": "阈值检验与处置",
+  "parent_id": "U04",
+  "variant_id": "B",
+  "variant_type": "自然语言改写",
+  "source_suite": "unit24",
+  "original_level": "unit",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG093",
+  "level": "basic",
+  "level_reason": "阈值及原位标记是独立检验单元的判定和结果。",
+  "primary_domain": "M",
+  "domains": [
+    "M"
+  ],
+  "domain_reason": "该题给一个主要业务域，见题面及逐项金标。",
+  "workflow_id": "M3",
+  "workflow": "质量检验与返修",
+  "source_workflow": null,
+  "journey_or_checkpoints": "2s S1/inspection_pass → 4s S2/inspection_fail",
+  "primary_mechanism_id": "U04",
+  "primary_mechanism": "阈值检验与处置",
+  "mechanisms": [
+    "阈值检验与处置",
+    "阈值检验"
+  ],
+  "unit_ids": [
+    "U04"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 1,
+    "constraints": [],
+    "required_event_types": [
+      "inspection_fail",
+      "inspection_pass"
+    ],
+    "fact_keys": [
+      "passed",
+      "quarantined"
+    ],
+    "required_event_count": 2,
+    "required_fact_count": 2
+  },
+  "prompt": "用检测台从0秒依次检验密封件S1、S2，二者已经在台上。台上一次只处理一件，每次测量耗时2秒。S1偏差为9微米，S2为11微米。偏差至多10微米时计入合格，其余在检测台标为隔离。",
+  "inputs": {
+    "station": "QC",
+    "items": [
+      "S1",
+      "S2"
+    ],
+    "measurements": {
+      "S1": 9,
+      "S2": 11
+    },
+    "unit": "um",
+    "pass_if": "le",
+    "threshold": 10,
+    "start_s": 0,
+    "inspection_s": 2
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 2,
+        "event": "inspection_pass",
+        "item": "S1"
+      },
+      {
+        "time_s": 4,
+        "event": "inspection_fail",
+        "item": "S2"
+      }
+    ],
+    "facts": {
+      "passed": [
+        "S1"
+      ],
+      "quarantined": [
+        "S2"
+      ]
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "U04_B",
+    "reference_case_id": "U04_B",
+    "demo_alp": "cases/U04_B/U04_B.alp",
+    "demo_sha256": "218c71ff0e36a8d96710ecf44d00a868b5d997a83c92c3e865a8ec60251958a9",
+    "windows_tested_sha256": "218c71ff0e36a8d96710ecf44d00a868b5d997a83c92c3e865a8ec60251958a9",
+    "windows_run_id": "unit-348101f6938d432dab899aeb05b7984a",
+    "mandatory_assertions": 4,
+    "passed_assertions": 4,
+    "proof_binding": "same_hash_alp"
+  },
+  "variant_of": "U04",
+  "checks": [
+    {
+      "id": "U04_B-CHECK-001",
+      "kind": "final_fact",
+      "subject": "passed",
+      "expected": [
+        "S1"
+      ],
+      "required": true
+    },
+    {
+      "id": "U04_B-CHECK-002",
+      "kind": "final_fact",
+      "subject": "quarantined",
+      "expected": [
+        "S2"
+      ],
+      "required": true
+    },
+    {
+      "id": "U04_B-CHECK-003",
+      "kind": "event_checkpoint",
+      "subject": "S1",
+      "expected": {
+        "time_s": 2,
+        "event": "inspection_pass",
+        "item": "S1"
+      },
+      "required": true
+    },
+    {
+      "id": "U04_B-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "S2",
+      "expected": {
+        "time_s": 4,
+        "event": "inspection_fail",
+        "item": "S2"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "per_case_372",
+    "reference_case_id": "U04_B",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/U04_B/U04_B.alp",
+    "reference_demo_sha256": "218c71ff0e36a8d96710ecf44d00a868b5d997a83c92c3e865a8ec60251958a9",
+    "reference_windows_run_id": "unit-348101f6938d432dab899aeb05b7984a",
+    "status": "strict_pass"
+  },
+  "composition_basis": "single_unit"
+}

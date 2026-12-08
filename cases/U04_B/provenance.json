@@ -1,0 +1,17 @@
+{
+  "case_id": "U04_B",
+  "project": "U04_B/U04_B.alp",
+  "project_sha256": "218c71ff0e36a8d96710ecf44d00a868b5d997a83c92c3e865a8ec60251958a9",
+  "model_name": "U04_B",
+  "prompt_sha256": "b783f715ce28d77a9db1170707e29d7698f503eb5bfa740dc93f2c9c7ce92b1c",
+  "source_case_id": "U04",
+  "source_project_sha256": "64b87339178d615b9bd5a86b1260f7b88fb2035868a6da2abc3d78d1de054ce1",
+  "source_windows_tested_project_sha256": "64b87339178d615b9bd5a86b1260f7b88fb2035868a6da2abc3d78d1de054ce1",
+  "source_archive": "累计验证工程_01_基础_44题.zip",
+  "modification": "case_and_presentation_identity",
+  "native_status": "awaiting_case_specific_windows_evidence",
+  "assets": {
+    "3d/box_1_closed.dae": "e2481c113b536c54fbdb1f94817a302b2b1cab50cc2622a63ae05a6278ecd0b6",
+    "3d/worker.dae": "0c3812f2b5e8087f3615d336af48264b738dc535e2dedf5542f8d16b2ed965b5"
+  }
+}

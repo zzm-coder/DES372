@@ -1,0 +1,7 @@
+{"time_s":0.0,"event":"created","item":"F1","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"created","item":"F2","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"created","item":"F3","location_m":[8.0,15.0]}
+{"time_s":1.0,"event":"reserved","item":"O1","items":["F2"],"rack":"R"}
+{"time_s":2.0,"event":"pick_start","item":"F2","order":"O1","rack":"R"}
+{"time_s":4.0,"event":"pick_end","item":"F2","order":"O1","rack":"R","stock":2}
+{"time_s":4.0,"event":"reservation_consumed","item":"O1","stock_item":"F2"}

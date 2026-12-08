@@ -1,0 +1,1 @@
+{"case_id":"WNEW05_A","status":"completed","simulation_time":37.0,"facts":{"item_arrival_at_sort_s":{"A1":7.0,"B1":9.0,"A2":19.0,"B2":25.0},"bundle_members":{"T1":["A1","B1"],"T2":["A2","B2"]},"verification_complete_s":{"T1":13.0,"T2":29.0},"dispatch_delivered_s":{"T1":21.0,"T2":37.0},"finish_s":37.0},"event_count":82}

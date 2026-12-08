@@ -1,0 +1,10 @@
+{"time_s":0.0,"event":"created","item":"A1","location_m":[18.0,30.0]}
+{"time_s":0.0,"event":"created","item":"W1","location_m":[18.0,30.0]}
+{"time_s":0.0,"event":"slot_allocated","item":"A1","slot":"R重-1","max_kg":25,"max_items":1,"actual_load_kg":17}
+{"time_s":0.0,"event":"carry_start","item":"A1","actor":"W1","at":"P"}
+{"time_s":0.0,"event":"route_started","item":"W1","cargo":["A1"],"points":["P","R重"],"speed_m_s":1,"actor":"W1","actor_type":"worker","origin":"P","destination":"R重","distance_m":12.0}
+{"time_s":0.0,"event":"motion_depart","item":"A1","ids":["A1","W1"],"route_m":[[18.0,30.0],[18.0,42.0]],"distance_m":12.0,"speed_mps":1.0}
+{"time_s":12.0,"event":"motion_arrive","item":"A1","ids":["A1","W1"],"route_m":[[18.0,30.0],[18.0,42.0]],"distance_m":12.0,"speed_mps":1.0}
+{"time_s":12.0,"event":"route_finished","item":"W1","cargo":["A1"],"points":["P","R重"],"speed_m_s":1,"actor":"W1","actor_type":"worker","origin":"P","destination":"R重","distance_m":12.0}
+{"time_s":12.0,"event":"carry_end","item":"A1","actor":"W1","at":"R重"}
+{"time_s":16.0,"event":"putaway_end","item":"A1","rack":"R重","slot":1}

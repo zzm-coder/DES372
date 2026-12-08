@@ -1,0 +1,12 @@
+{
+  "id": "SEX01_A",
+  "project": "SEX01_A/SEX01_A.alp",
+  "mesh_count": 3,
+  "moving_shapes": 4,
+  "window_count": 1,
+  "case_sha256": "e43c844795cd695219cb86d4d067d0e757bb10cdd01dc2431129fcab0115d105",
+  "mode": "AnyLogic 事件中执行业务规则",
+  "paths": [],
+  "level": "composed",
+  "primary_domain": "S"
+}

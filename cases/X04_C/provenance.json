@@ -1,0 +1,18 @@
+{
+  "case_id": "X04_C",
+  "project": "X04_C/X04_C.alp",
+  "project_sha256": "bd3aa4db7c565b8f97c8a67959045df46c04a3879386fdc3a5350b4aaba63d41",
+  "model_name": "X04_C",
+  "prompt_sha256": "972931a5baf93abf665144504037d32e6a21aafc5404fbc1fda7eade1fa53d7d",
+  "source_case_id": "X04",
+  "source_project_sha256": "33d12d6a133cbce7a808ef4f5ac7568096035e28d3f396d268024bca68610f62",
+  "source_windows_tested_project_sha256": "33d12d6a133cbce7a808ef4f5ac7568096035e28d3f396d268024bca68610f62",
+  "source_archive": "累计验证工程_02_组合_191题.zip",
+  "modification": "case_and_presentation_identity",
+  "native_status": "awaiting_case_specific_windows_evidence",
+  "assets": {
+    "3d/box_1_closed.dae": "e2481c113b536c54fbdb1f94817a302b2b1cab50cc2622a63ae05a6278ecd0b6",
+    "3d/cnc_vertical_machining_center_1_state_1.dae": "8e2f2e5d7a208a05738e6457f978959cfa5ab0fbfbd49d50c2f8fa99caca2799",
+    "3d/worker.dae": "0c3812f2b5e8087f3615d336af48264b738dc535e2dedf5542f8d16b2ed965b5"
+  }
+}

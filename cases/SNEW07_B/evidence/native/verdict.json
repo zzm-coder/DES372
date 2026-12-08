@@ -1,0 +1,302 @@
+{
+  "case_id": "SNEW07_B",
+  "receipt": "unit-bbce4d8ed85f4c7a9facbb75be973d34.zip",
+  "task_id": "081355ab7572c2ebea0f",
+  "finished_utc": "2026-11-27T04:37:07.808306+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 16,
+  "assertions_total": 16,
+  "motions": 1,
+  "simulation_time": 12.0,
+  "checks": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "expected": 12,
+      "observed": 12.0,
+      "passed": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "expected": {
+        "O": "delivered"
+      },
+      "observed": {
+        "O": "delivered"
+      },
+      "passed": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "expected": {
+        "常规供货点": {
+          "皮带箱": 5
+        },
+        "备援供货点": {
+          "皮带箱": 0
+        }
+      },
+      "observed": {
+        "常规供货点": {
+          "皮带箱": 5
+        },
+        "备援供货点": {
+          "皮带箱": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "expected": 1,
+      "observed": 1,
+      "passed": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "id": "fact_selected_supplier",
+      "kind": "fact",
+      "expected": "备援供货点",
+      "observed": "备援供货点",
+      "passed": true
+    },
+    {
+      "id": "fact_on_time",
+      "kind": "fact",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 0,
+        "event": "promised_arrivals_compared",
+        "entity": "O",
+        "primary_eta_s": 24,
+        "backup_eta_s": 12,
+        "deadline_s": 21
+      },
+      "observed": {
+        "time_s": 0.0,
+        "event": "promised_arrivals_compared",
+        "entity": "O",
+        "primary_eta_s": 24,
+        "backup_eta_s": 12,
+        "deadline_s": 21
+      },
+      "passed": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 0,
+        "event": "supplier_selected",
+        "entity": "O",
+        "supplier": "备援供货点"
+      },
+      "observed": {
+        "time_s": 0.0,
+        "event": "supplier_selected",
+        "entity": "O",
+        "supplier": "备援供货点"
+      },
+      "passed": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 3,
+        "event": "departed",
+        "entity": "selected_dispatch",
+        "carrier": "T2",
+        "location": "备援供货点",
+        "cargo": {
+          "皮带箱": 4
+        }
+      },
+      "observed": {
+        "time_s": 3.0,
+        "event": "departed",
+        "entity": "selected_dispatch",
+        "carrier": "T2",
+        "location": "备援供货点",
+        "cargo": {
+          "皮带箱": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 12,
+        "event": "arrived",
+        "entity": "selected_dispatch",
+        "carrier": "T2",
+        "location": "客户卸货台",
+        "cargo": {
+          "皮带箱": 4
+        }
+      },
+      "observed": {
+        "time_s": 12.0,
+        "event": "arrived",
+        "entity": "selected_dispatch",
+        "carrier": "T2",
+        "location": "客户卸货台",
+        "cargo": {
+          "皮带箱": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 12,
+        "event": "order_delivered",
+        "entity": "O",
+        "quantity": 4,
+        "on_time": true
+      },
+      "observed": {
+        "time_s": 12.0,
+        "event": "order_delivered",
+        "entity": "O",
+        "quantity": 4,
+        "on_time": true
+      },
+      "passed": true
+    },
+    {
+      "id": "route_main",
+      "kind": "route",
+      "expected": {
+        "origin": "常规供货点",
+        "destination": "客户卸货台",
+        "distance_m": 36,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "observed": {
+        "origin": "常规供货点",
+        "destination": "客户卸货台",
+        "geometry": "straight",
+        "distance_m": 36.000000000016925,
+        "speed_mps": 6.0,
+        "duration_s": 6.000000000002821
+      },
+      "passed": true
+    },
+    {
+      "id": "route_backup",
+      "kind": "route",
+      "expected": {
+        "origin": "备援供货点",
+        "destination": "客户卸货台",
+        "distance_m": 45,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 9
+      },
+      "observed": {
+        "origin": "备援供货点",
+        "destination": "客户卸货台",
+        "geometry": "straight",
+        "distance_m": 44.99999999997242,
+        "speed_mps": 5.0,
+        "duration_s": 8.999999999994483
+      },
+      "passed": true
+    },
+    {
+      "id": "trip_selected_dispatch",
+      "kind": "trip",
+      "expected": {
+        "id": "selected_dispatch",
+        "route": "backup",
+        "carrier": "T2",
+        "origin": "备援供货点",
+        "destination": "客户卸货台",
+        "depart_s": 3,
+        "arrive_s": 12,
+        "cargo": {
+          "皮带箱": 4
+        }
+      },
+      "observed": {
+        "id": "selected_dispatch",
+        "route": "backup",
+        "carrier": "T2",
+        "origin": "备援供货点",
+        "destination": "客户卸货台",
+        "depart_s": 3,
+        "arrive_s": 12,
+        "cargo": {
+          "皮带箱": 4
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 3,
+          "location": "备援供货点",
+          "sku": "皮带箱",
+          "change": -4,
+          "cause": "selected_dispatch"
+        }
+      ],
+      "observed": [
+        {
+          "time_s": 3.0,
+          "location": "备援供货点",
+          "sku": "皮带箱",
+          "change": -4,
+          "cause": "selected_dispatch"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "level": "composed",
+  "domain": "S",
+  "attempts": [
+    {
+      "case_id": "SNEW07_B",
+      "receipt": "unit-bbce4d8ed85f4c7a9facbb75be973d34.zip",
+      "task_id": "081355ab7572c2ebea0f",
+      "finished_utc": "2026-11-27T04:37:07.808306+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 16,
+      "assertions_total": 16,
+      "motions": 1,
+      "simulation_time": 12.0
+    }
+  ]
+}

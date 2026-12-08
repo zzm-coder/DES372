@@ -1,0 +1,142 @@
+{
+  "id": "U08_B",
+  "title": "从库存中拣选指定件",
+  "parent_id": "U08",
+  "variant_id": "B",
+  "variant_type": "自然语言改写",
+  "source_suite": "unit24",
+  "original_level": "unit",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG096",
+  "level": "basic",
+  "level_reason": "离架及扣账同属指定件拣选。",
+  "primary_domain": "W",
+  "domains": [
+    "W"
+  ],
+  "domain_reason": "该题给一个主要业务域，见题面及逐项金标。",
+  "workflow_id": "W2",
+  "workflow": "拣选和出库",
+  "source_workflow": null,
+  "journey_or_checkpoints": "3s Q2/pick_end",
+  "primary_mechanism_id": "U08",
+  "primary_mechanism": "从库存中拣选指定件",
+  "mechanisms": [
+    "从库存中拣选指定件",
+    "库存拣选"
+  ],
+  "unit_ids": [
+    "U08"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 1,
+    "constraints": [],
+    "required_event_types": [
+      "pick_end"
+    ],
+    "fact_keys": [
+      "on_hand",
+      "picked",
+      "remaining_stock"
+    ],
+    "required_event_count": 1,
+    "required_fact_count": 3
+  },
+  "prompt": "货架R上已有两件，分别编号Q1和Q2。按拣货单只取Q2，0秒在货架面前开始，三秒后让它离架并在原处的拣出位交接。记录拣出的编号及仍在货架中的货品。",
+  "inputs": {
+    "rack": "R",
+    "initial_stock": [
+      "Q1",
+      "Q2"
+    ],
+    "target": "Q2",
+    "start_s": 0,
+    "pick_s": 3
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 3,
+        "event": "pick_end",
+        "item": "Q2"
+      }
+    ],
+    "facts": {
+      "picked": [
+        "Q2"
+      ],
+      "remaining_stock": [
+        "Q1"
+      ],
+      "on_hand": 1
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "U08_B",
+    "reference_case_id": "U08_B",
+    "demo_alp": "cases/U08_B/U08_B.alp",
+    "demo_sha256": "9b1e08738b99823974f168013b2894f9ee49d681bf4a02b3e0f99e107c78160f",
+    "windows_tested_sha256": "9b1e08738b99823974f168013b2894f9ee49d681bf4a02b3e0f99e107c78160f",
+    "windows_run_id": "unit-9f1069f794dd40e1b3c65aa7c901098a",
+    "mandatory_assertions": 4,
+    "passed_assertions": 4,
+    "proof_binding": "same_hash_alp"
+  },
+  "variant_of": "U08",
+  "checks": [
+    {
+      "id": "U08_B-CHECK-001",
+      "kind": "final_fact",
+      "subject": "picked",
+      "expected": [
+        "Q2"
+      ],
+      "required": true
+    },
+    {
+      "id": "U08_B-CHECK-002",
+      "kind": "final_fact",
+      "subject": "remaining_stock",
+      "expected": [
+        "Q1"
+      ],
+      "required": true
+    },
+    {
+      "id": "U08_B-CHECK-003",
+      "kind": "final_fact",
+      "subject": "on_hand",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "U08_B-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "Q2",
+      "expected": {
+        "time_s": 3,
+        "event": "pick_end",
+        "item": "Q2"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "per_case_372",
+    "reference_case_id": "U08_B",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/U08_B/U08_B.alp",
+    "reference_demo_sha256": "9b1e08738b99823974f168013b2894f9ee49d681bf4a02b3e0f99e107c78160f",
+    "reference_windows_run_id": "unit-9f1069f794dd40e1b3c65aa7c901098a",
+    "status": "strict_pass"
+  },
+  "composition_basis": "single_unit"
+}

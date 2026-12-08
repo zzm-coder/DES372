@@ -1,0 +1,25 @@
+{
+  "case_id": "SNEW04_A",
+  "group": "composed",
+  "native_status": "executed",
+  "started_utc": "2026-11-27T04:29:24.856955+00:00",
+  "reference_project_sha256": "2da5b539259f8dceabe1919cfb8ef09c01b0e84f61dfa1545d5d1b39d660113d",
+  "install": {
+    "launcher_sha256": "07a2d8fd15fa01291cda13726e659886dd6a3745e85340974040d8e2eaa372a3",
+    "engine_plugin": [
+      "com.anylogic.engine.editorapi_8.9.2.202410172123"
+    ],
+    "java_version": "openjdk version \"17.0.9\" 2023-10-17\r\nOpenJDK Runtime Environment Temurin-17.0.9+9 (build 17.0.9+9)\r\nOpenJDK 64-Bit Server VM Temurin-17.0.9+9 (build 17.0.9+9, mixed mode, sharing)"
+  },
+  "runner_sha256": "8c0e52704b9275a00ac82a716579542e400c4e41eaa903ce3be527420b70fd85",
+  "model_jar_sha256": "1caf6d9f5b02c97e1f5f04a49d85b7bdc4383b4b4d1333f48b85a661dc868b9a",
+  "engine_jar_sha256": "5f60c8fb5b1a3ad56264074835fc2d6c767ec990e0fb312ef7a839f9f823f415",
+  "batch_sha256": "c6d997b802123efe6ec6887df967b21b3e1e485b7d9a1a9321029b841084a7db",
+  "export_launcher_pid": 79496,
+  "runtime_exit_code": 0,
+  "trace_events": 40,
+  "simulation_time": 20.0,
+  "result_sha256": "f355b92306e8f3145da3ef5dfc95453ae38ff56331268c2ce181cc47764e9c78",
+  "trace_sha256": "6a4a7752739a7903ffae4a79dbd36a1dcc1cb002bf1681deefd880eb0ab2ec0f",
+  "finished_utc": "2026-11-27T04:29:51.630479+00:00"
+}

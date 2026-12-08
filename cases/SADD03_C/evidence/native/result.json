@@ -1,0 +1,1 @@
+{"case_id":"SADD03_C","status":"completed","simulation_time":33.0,"facts":{"stop_time_s":33.0,"ending_inventory":{"承运站":{"除尘阀":0}},"loaded_trips":3,"empty_trips":0,"orders":{"O":"delivered"},"attempts":2,"unsuccessful_attempts":1,"delivery_count":1,"final_delivered_qty":4,"returned_to_stock_qty":0},"event_count":29}

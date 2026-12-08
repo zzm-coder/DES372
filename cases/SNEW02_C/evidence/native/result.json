@@ -1,0 +1,1 @@
+{"case_id":"SNEW02_C","status":"completed","simulation_time":28.0,"facts":{"stop_time_s":28.0,"ending_inventory":{"配货仓":{"法兰":4,"销轴":1}},"loaded_trips":1,"empty_trips":0,"orders":{"O1":"delivered","O2":"rejected"}},"event_count":26}

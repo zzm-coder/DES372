@@ -1,0 +1,728 @@
+{
+  "id": "C16S1_C",
+  "title": "两车队在交接台落地换运",
+  "parent_id": "C16S1",
+  "variant_id": "C",
+  "variant_type": "原参数变体",
+  "source_suite": "legacy200",
+  "original_level": "组合",
+  "original_difficulty": "简单",
+  "original_split": "author_review_pending_not_frozen",
+  "prior_exposure": false,
+  "historical_or_related_exposure": false,
+  "source_lineage": {
+    "source_id": "BT016",
+    "source_family": "C16",
+    "source_group": "new60",
+    "historically_exposed": false,
+    "physical_rewrite": true,
+    "score_based_filtering": false
+  },
+  "split_group": "SG046",
+  "level": "composed",
+  "level_reason": "前段叉车卸至交接台，后段AGV接续同一物料，两段搬运分别验收。业务验收边界是题设工序与物料逐件到达；按单元组合归类。",
+  "primary_domain": "H",
+  "domains": [
+    "H"
+  ],
+  "domain_reason": "主家族“工段专属车队与交接”以物料流动或交接为焦点，金标含实际移运。",
+  "workflow_id": "H3",
+  "workflow": "换载与多式交接",
+  "source_workflow": "厂内车辆配送",
+  "journey_or_checkpoints": "成品包装盒 · 车辆载运(前段叉车) → 车辆载运(后段AGV)",
+  "primary_mechanism_id": "C16",
+  "primary_mechanism": "工段专属车队与交接",
+  "mechanisms": [
+    "工段专属车队与交接",
+    "移动载运"
+  ],
+  "unit_ids": [
+    "U05"
+  ],
+  "classification_evidence": {
+    "raw_action_chains": [
+      [
+        "transport",
+        "transport"
+      ]
+    ],
+    "unit_chains": [
+      [
+        "U05",
+        "U05"
+      ]
+    ],
+    "max_chain_units": 1,
+    "max_chain_steps": 2,
+    "journey_groups": 1,
+    "constraints": [],
+    "mandatory_assertions": 13,
+    "predicates": [
+      "completion_once",
+      "functional_inventory",
+      "initial_inventory",
+      "journey_timing_and_transport_distance",
+      "material_transfer_continuity",
+      "ordered_business_journey",
+      "resource_identity_capacity_and_site",
+      "resource_numeric_parameters",
+      "resource_occupancy_and_release",
+      "road_geometry_connectivity"
+    ]
+  },
+  "prompt": "请模拟两车队在交接台落地换运的离散事件仿真模型。\n\n先说明现场布置：从原料台向右延伸13.5米到交接台，这一段是双向直路；从交接台向下延伸15米到成品台，这一段是双向直路。\n\n前段叉车配置了1台叉车，开始停在原料台，运行速度1.2米/秒，每台每次运1件；后段AGV配置了1台AGV，开始停在成品台，运行速度1.2米/秒，每台每次运1件。\n\n作业开始时，原料台已有8个成品包装盒。\n\n成品包装盒共8件依次由前段叉车从原料台送到交接台，车辆自身装载3秒、卸载3秒，然后由后段AGV从交接台送到成品台，车辆自身装载4秒、卸载4秒，在成品台完成交付。\n\n车辆按上述路网行驶，空载接货也使用同一路网。每个归属点有足够停车位容纳所列车辆。\n\n等待区允许排队。车辆卸货后释放并可接下一项属于自己的任务。全部物料各完成一次交付后结束。最后交付后无需再空载返回。",
+  "inputs": null,
+  "gold": {
+    "ordered_journeys": [
+      {
+        "material": "成品包装盒",
+        "count": 8,
+        "source": "原料台",
+        "sink": "成品台",
+        "steps": [
+          {
+            "kind": "transport",
+            "resource": "前段叉车",
+            "origin": "原料台",
+            "destination": "交接台",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "loaded_shortest_distance_m": 13.5
+          },
+          {
+            "kind": "transport",
+            "resource": "后段AGV",
+            "origin": "交接台",
+            "destination": "成品台",
+            "loading_s": 4,
+            "unloading_s": 4,
+            "loaded_shortest_distance_m": 15.0
+          }
+        ]
+      }
+    ],
+    "physical": {
+      "roads_undirected": [
+        {
+          "from": "原料台",
+          "to": "交接台",
+          "length_m": 13.5,
+          "direction": "向右"
+        },
+        {
+          "from": "交接台",
+          "to": "成品台",
+          "length_m": 15.0,
+          "direction": "向下"
+        }
+      ],
+      "exclusive_road_list": true,
+      "conveyors": [],
+      "relative_constraints": [],
+      "one_valid_layout_m": {
+        "原料台": [
+          0.0,
+          0.0
+        ],
+        "交接台": [
+          13.5,
+          0.0
+        ],
+        "成品台": [
+          13.5,
+          15.0
+        ]
+      },
+      "layout_policy": "坐标仅为可行性见证，允许整体平移；保留原文明示方向、距离和连接，不强制坐标原点或画布像素。相对位置不自动生成道路。"
+    },
+    "resources": {
+      "前段叉车": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "原料台",
+        "speed_mps": 1.2,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "后段AGV": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "成品台",
+        "speed_mps": 1.2,
+        "cargo_capacity": 1,
+        "subtype": "agv"
+      }
+    },
+    "racks": [],
+    "completion": {
+      "created": 8,
+      "completed": 8,
+      "each_item_completed_once": true,
+      "stop_when": "all_requested_items_delivered"
+    },
+    "initial_batches_at_zero": {
+      "成品包装盒": 8
+    },
+    "full_spatial_gold_required": true,
+    "public_conventions": {
+      "home_capacity": "enough_for_all_declared_vehicles",
+      "rack_pick_additional_time_s": 0,
+      "no_required_final_empty_return": true,
+      "stationary_services_release_immediately": true
+    }
+  },
+  "assertions": [
+    {
+      "id": "C16S1_C-A001",
+      "category": "物料",
+      "predicate": "initial_inventory",
+      "target": "system",
+      "expected": {
+        "成品包装盒": 8
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C16S1_C-A002",
+      "category": "物料",
+      "predicate": "completion_once",
+      "target": "system",
+      "expected": {
+        "created": 8,
+        "completed": 8,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_delivery_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C16S1_C-A003",
+      "category": "流程",
+      "predicate": "functional_inventory",
+      "target": "system",
+      "expected": {
+        "resources": [
+          "前段叉车",
+          "后段AGV"
+        ],
+        "belts": [],
+        "racks": []
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_business_component_inventory"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C16S1_C-A004",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "前段叉车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "原料台",
+        "speed_mps": 1.2,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C16S1_C-A005",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "后段AGV",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "成品台",
+        "speed_mps": 1.2,
+        "cargo_capacity": 1,
+        "subtype": "agv"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C16S1_C-A006",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "前段叉车",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 1.2,
+        "cargo_capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C16S1_C-A007",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "后段AGV",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 1.2,
+        "cargo_capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C16S1_C-A008",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "成品包装盒",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "成品包装盒",
+        "count": 8,
+        "source": "原料台",
+        "sink": "成品台",
+        "steps": [
+          {
+            "kind": "transport",
+            "resource": "前段叉车",
+            "origin": "原料台",
+            "destination": "交接台",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "loaded_shortest_distance_m": 13.5
+          },
+          {
+            "kind": "transport",
+            "resource": "后段AGV",
+            "origin": "交接台",
+            "destination": "成品台",
+            "loading_s": 4,
+            "unloading_s": 4,
+            "loaded_shortest_distance_m": 15.0
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C16S1_C-A009",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "成品包装盒",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "loading_s": 3,
+          "unloading_s": 3,
+          "loaded_shortest_distance_m": 13.5
+        },
+        {
+          "step_index": 1,
+          "loading_s": 4,
+          "unloading_s": 4,
+          "loaded_shortest_distance_m": 15.0
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C16S1_C-A010",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "原料台",
+        "交接台"
+      ],
+      "expected": {
+        "from": "原料台",
+        "to": "交接台",
+        "length_m": 13.5,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C16S1_C-A011",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "交接台",
+        "成品台"
+      ],
+      "expected": {
+        "from": "交接台",
+        "to": "成品台",
+        "length_m": 15.0,
+        "direction": "向下"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C16S1_C-A012",
+      "category": "资源",
+      "predicate": "resource_occupancy_and_release",
+      "target": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C16S1_C-A013",
+      "category": "物理路径",
+      "predicate": "material_transfer_continuity",
+      "target": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "movement_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "C16S1_C",
+    "reference_case_id": "C16S1_C",
+    "demo_alp": "cases/C16S1_C/des_8_2fb9da.alp",
+    "demo_sha256": "f8e5d204d19bdc12699884e5bbec18b3d1f6c9918f9a95a097a91d4c0c4e09a4",
+    "windows_tested_sha256": "af8ab4df2c93e40d183ad26fa6bf8235cedc228efe1bea07f2cffe5704203b15",
+    "windows_run_id": "run-1795244673083-72b9f41d-498b-496e-9742-c5684851a1a3",
+    "mandatory_assertions": 13,
+    "passed_assertions": 13,
+    "proof_binding": "same_lineage_instrumented_alp"
+  },
+  "checks": [
+    {
+      "id": "C16S1_C-CHECK-001",
+      "source_id": "C16S1_C-A001",
+      "kind": "initial_inventory",
+      "subject": "system",
+      "expected": {
+        "成品包装盒": 8
+      },
+      "required": true,
+      "evidence": [
+        "initial_state"
+      ]
+    },
+    {
+      "id": "C16S1_C-CHECK-002",
+      "source_id": "C16S1_C-A002",
+      "kind": "completion_once",
+      "subject": "system",
+      "expected": {
+        "created": 8,
+        "completed": 8,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "required": true,
+      "evidence": [
+        "per_item_delivery_trace"
+      ]
+    },
+    {
+      "id": "C16S1_C-CHECK-003",
+      "source_id": "C16S1_C-A003",
+      "kind": "functional_inventory",
+      "subject": "system",
+      "expected": {
+        "resources": [
+          "前段叉车",
+          "后段AGV"
+        ],
+        "belts": [],
+        "racks": []
+      },
+      "required": true,
+      "evidence": [
+        "native_business_component_inventory"
+      ]
+    },
+    {
+      "id": "C16S1_C-CHECK-004",
+      "source_id": "C16S1_C-A004",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "前段叉车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "原料台",
+        "speed_mps": 1.2,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C16S1_C-CHECK-005",
+      "source_id": "C16S1_C-A005",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "后段AGV",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "成品台",
+        "speed_mps": 1.2,
+        "cargo_capacity": 1,
+        "subtype": "agv"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C16S1_C-CHECK-006",
+      "source_id": "C16S1_C-A006",
+      "kind": "resource_numeric_parameters",
+      "subject": "前段叉车",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 1.2,
+        "cargo_capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C16S1_C-CHECK-007",
+      "source_id": "C16S1_C-A007",
+      "kind": "resource_numeric_parameters",
+      "subject": "后段AGV",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 1.2,
+        "cargo_capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C16S1_C-CHECK-008",
+      "source_id": "C16S1_C-A008",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "成品包装盒",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "成品包装盒",
+        "count": 8,
+        "source": "原料台",
+        "sink": "成品台",
+        "steps": [
+          {
+            "kind": "transport",
+            "resource": "前段叉车",
+            "origin": "原料台",
+            "destination": "交接台",
+            "loading_s": 3,
+            "unloading_s": 3,
+            "loaded_shortest_distance_m": 13.5
+          },
+          {
+            "kind": "transport",
+            "resource": "后段AGV",
+            "origin": "交接台",
+            "destination": "成品台",
+            "loading_s": 4,
+            "unloading_s": 4,
+            "loaded_shortest_distance_m": 15.0
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C16S1_C-CHECK-009",
+      "source_id": "C16S1_C-A009",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "成品包装盒",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "loading_s": 3,
+          "unloading_s": 3,
+          "loaded_shortest_distance_m": 13.5
+        },
+        {
+          "step_index": 1,
+          "loading_s": 4,
+          "unloading_s": 4,
+          "loaded_shortest_distance_m": 15.0
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C16S1_C-CHECK-010",
+      "source_id": "C16S1_C-A010",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "原料台",
+        "交接台"
+      ],
+      "expected": {
+        "from": "原料台",
+        "to": "交接台",
+        "length_m": 13.5,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C16S1_C-CHECK-011",
+      "source_id": "C16S1_C-A011",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "交接台",
+        "成品台"
+      ],
+      "expected": {
+        "from": "交接台",
+        "to": "成品台",
+        "length_m": 15.0,
+        "direction": "向下"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C16S1_C-CHECK-012",
+      "source_id": "C16S1_C-A012",
+      "kind": "resource_occupancy_and_release",
+      "subject": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "required": true,
+      "evidence": [
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C16S1_C-CHECK-013",
+      "source_id": "C16S1_C-A013",
+      "kind": "material_transfer_continuity",
+      "subject": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "required": true,
+      "evidence": [
+        "movement_trace"
+      ]
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_lineage_instrumented_alp",
+    "evidence_generation": "inherited_native_200",
+    "reference_case_id": "C16S1_C",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/C16S1_C/des_8_2fb9da.alp",
+    "reference_demo_sha256": "f8e5d204d19bdc12699884e5bbec18b3d1f6c9918f9a95a097a91d4c0c4e09a4",
+    "reference_windows_run_id": "run-1795244673083-72b9f41d-498b-496e-9742-c5684851a1a3",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

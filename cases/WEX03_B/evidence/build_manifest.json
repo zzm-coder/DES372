@@ -1,0 +1,39 @@
+{
+  "id": "WEX03_B",
+  "project": "WEX03_B/WEX03_B.alp",
+  "mesh_count": 5,
+  "moving_shapes": 13,
+  "window_count": 1,
+  "case_sha256": "8723592eb6b490bd33c86023f92da4b94dd8010d017b920b8777b506a77c5346",
+  "mode": "AnyLogic 事件中执行业务规则",
+  "paths": [
+    {
+      "kind": "walk",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": "walk",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          8
+        ]
+      ]
+    }
+  ],
+  "level": "integrated",
+  "primary_domain": "W"
+}

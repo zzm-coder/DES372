@@ -1,0 +1,667 @@
+{
+  "id": "SNEW07_C",
+  "gold": {
+    "assertions": [
+      {
+        "id": "fact_stop_time_s",
+        "kind": "fact",
+        "path": "stop_time_s",
+        "expected": 25,
+        "mandatory": true
+      },
+      {
+        "id": "fact_orders",
+        "kind": "fact",
+        "path": "orders",
+        "expected": {
+          "O": "delivered"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_ending_inventory",
+        "kind": "fact",
+        "path": "ending_inventory",
+        "expected": {
+          "常规供货点": {
+            "电线卷": 1
+          },
+          "备援供货点": {
+            "电线卷": 5
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_loaded_trips",
+        "kind": "fact",
+        "path": "loaded_trips",
+        "expected": 1,
+        "mandatory": true
+      },
+      {
+        "id": "fact_empty_trips",
+        "kind": "fact",
+        "path": "empty_trips",
+        "expected": 0,
+        "mandatory": true
+      },
+      {
+        "id": "fact_selected_supplier",
+        "kind": "fact",
+        "path": "selected_supplier",
+        "expected": "常规供货点",
+        "mandatory": true
+      },
+      {
+        "id": "fact_on_time",
+        "kind": "fact",
+        "path": "on_time",
+        "expected": true,
+        "mandatory": true
+      },
+      {
+        "id": "event_01",
+        "kind": "event",
+        "expected": {
+          "time_s": 0,
+          "event": "promised_arrivals_compared",
+          "entity": "O",
+          "primary_eta_s": 25,
+          "backup_eta_s": 13,
+          "deadline_s": 25
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_02",
+        "kind": "event",
+        "expected": {
+          "time_s": 0,
+          "event": "supplier_selected",
+          "entity": "O",
+          "supplier": "常规供货点"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_03",
+        "kind": "event",
+        "expected": {
+          "time_s": 17,
+          "event": "departed",
+          "entity": "selected_dispatch",
+          "carrier": "T1",
+          "location": "常规供货点",
+          "cargo": {
+            "电线卷": 5
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_04",
+        "kind": "event",
+        "expected": {
+          "time_s": 25,
+          "event": "arrived",
+          "entity": "selected_dispatch",
+          "carrier": "T1",
+          "location": "客户卸货台",
+          "cargo": {
+            "电线卷": 5
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_05",
+        "kind": "event",
+        "expected": {
+          "time_s": 25,
+          "event": "order_delivered",
+          "entity": "O",
+          "quantity": 5,
+          "on_time": true
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_main",
+        "kind": "route",
+        "path": "main",
+        "expected": {
+          "origin": "常规供货点",
+          "destination": "客户卸货台",
+          "distance_m": 48,
+          "speed_mps": 6,
+          "geometry": "straight",
+          "duration_s": 8
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_backup",
+        "kind": "route",
+        "path": "backup",
+        "expected": {
+          "origin": "备援供货点",
+          "destination": "客户卸货台",
+          "distance_m": 42,
+          "speed_mps": 6,
+          "geometry": "straight",
+          "duration_s": 7
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_selected_dispatch",
+        "kind": "trip",
+        "expected": {
+          "id": "selected_dispatch",
+          "route": "main",
+          "carrier": "T1",
+          "origin": "常规供货点",
+          "destination": "客户卸货台",
+          "depart_s": 17,
+          "arrive_s": 25,
+          "cargo": {
+            "电线卷": 5
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "stock_transactions",
+        "kind": "ordered_inventory_ledger",
+        "expected": [
+          {
+            "time_s": 17,
+            "location": "常规供货点",
+            "sku": "电线卷",
+            "change": -5,
+            "cause": "selected_dispatch"
+          }
+        ],
+        "mandatory": true
+      }
+    ],
+    "facts": {
+      "stop_time_s": 25,
+      "orders": {
+        "O": "delivered"
+      },
+      "ending_inventory": {
+        "常规供货点": {
+          "电线卷": 1
+        },
+        "备援供货点": {
+          "电线卷": 5
+        }
+      },
+      "loaded_trips": 1,
+      "empty_trips": 0,
+      "selected_supplier": "常规供货点",
+      "on_time": true
+    },
+    "events": [
+      {
+        "time_s": 0,
+        "event": "promised_arrivals_compared",
+        "entity": "O",
+        "primary_eta_s": 25,
+        "backup_eta_s": 13,
+        "deadline_s": 25
+      },
+      {
+        "time_s": 0,
+        "event": "supplier_selected",
+        "entity": "O",
+        "supplier": "常规供货点"
+      },
+      {
+        "time_s": 17,
+        "event": "departed",
+        "entity": "selected_dispatch",
+        "carrier": "T1",
+        "location": "常规供货点",
+        "cargo": {
+          "电线卷": 5
+        }
+      },
+      {
+        "time_s": 25,
+        "event": "arrived",
+        "entity": "selected_dispatch",
+        "carrier": "T1",
+        "location": "客户卸货台",
+        "cargo": {
+          "电线卷": 5
+        }
+      },
+      {
+        "time_s": 25,
+        "event": "order_delivered",
+        "entity": "O",
+        "quantity": 5,
+        "on_time": true
+      }
+    ],
+    "trips": [
+      {
+        "id": "selected_dispatch",
+        "route": "main",
+        "carrier": "T1",
+        "origin": "常规供货点",
+        "destination": "客户卸货台",
+        "depart_s": 17,
+        "arrive_s": 25,
+        "cargo": {
+          "电线卷": 5
+        }
+      }
+    ],
+    "inventory_ledger": [
+      {
+        "time_s": 17,
+        "location": "常规供货点",
+        "sku": "电线卷",
+        "change": -5,
+        "cause": "selected_dispatch"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "SNEW07_C-CHECK-001",
+      "source_id": "fact_stop_time_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 25,
+      "required": true
+    },
+    {
+      "id": "SNEW07_C-CHECK-002",
+      "source_id": "fact_orders",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "O": "delivered"
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW07_C-CHECK-003",
+      "source_id": "fact_ending_inventory",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "常规供货点": {
+          "电线卷": 1
+        },
+        "备援供货点": {
+          "电线卷": 5
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW07_C-CHECK-004",
+      "source_id": "fact_loaded_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "SNEW07_C-CHECK-005",
+      "source_id": "fact_empty_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "SNEW07_C-CHECK-006",
+      "source_id": "fact_selected_supplier",
+      "kind": "fact",
+      "subject": null,
+      "expected": "常规供货点",
+      "required": true
+    },
+    {
+      "id": "SNEW07_C-CHECK-007",
+      "source_id": "fact_on_time",
+      "kind": "fact",
+      "subject": null,
+      "expected": true,
+      "required": true
+    },
+    {
+      "id": "SNEW07_C-CHECK-008",
+      "source_id": "event_01",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 0,
+        "event": "promised_arrivals_compared",
+        "entity": "O",
+        "primary_eta_s": 25,
+        "backup_eta_s": 13,
+        "deadline_s": 25
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW07_C-CHECK-009",
+      "source_id": "event_02",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 0,
+        "event": "supplier_selected",
+        "entity": "O",
+        "supplier": "常规供货点"
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW07_C-CHECK-010",
+      "source_id": "event_03",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 17,
+        "event": "departed",
+        "entity": "selected_dispatch",
+        "carrier": "T1",
+        "location": "常规供货点",
+        "cargo": {
+          "电线卷": 5
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW07_C-CHECK-011",
+      "source_id": "event_04",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 25,
+        "event": "arrived",
+        "entity": "selected_dispatch",
+        "carrier": "T1",
+        "location": "客户卸货台",
+        "cargo": {
+          "电线卷": 5
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW07_C-CHECK-012",
+      "source_id": "event_05",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 25,
+        "event": "order_delivered",
+        "entity": "O",
+        "quantity": 5,
+        "on_time": true
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW07_C-CHECK-013",
+      "source_id": "route_main",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "常规供货点",
+        "destination": "客户卸货台",
+        "distance_m": 48,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW07_C-CHECK-014",
+      "source_id": "route_backup",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "备援供货点",
+        "destination": "客户卸货台",
+        "distance_m": 42,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 7
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW07_C-CHECK-015",
+      "source_id": "trip_selected_dispatch",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "selected_dispatch",
+        "route": "main",
+        "carrier": "T1",
+        "origin": "常规供货点",
+        "destination": "客户卸货台",
+        "depart_s": 17,
+        "arrive_s": 25,
+        "cargo": {
+          "电线卷": 5
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW07_C-CHECK-016",
+      "source_id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "subject": null,
+      "expected": [
+        {
+          "time_s": 17,
+          "location": "常规供货点",
+          "sku": "电线卷",
+          "change": -5,
+          "cause": "selected_dispatch"
+        }
+      ],
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "path": "stop_time_s",
+      "expected": 25,
+      "mandatory": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "path": "orders",
+      "expected": {
+        "O": "delivered"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "path": "ending_inventory",
+      "expected": {
+        "常规供货点": {
+          "电线卷": 1
+        },
+        "备援供货点": {
+          "电线卷": 5
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "path": "loaded_trips",
+      "expected": 1,
+      "mandatory": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "path": "empty_trips",
+      "expected": 0,
+      "mandatory": true
+    },
+    {
+      "id": "fact_selected_supplier",
+      "kind": "fact",
+      "path": "selected_supplier",
+      "expected": "常规供货点",
+      "mandatory": true
+    },
+    {
+      "id": "fact_on_time",
+      "kind": "fact",
+      "path": "on_time",
+      "expected": true,
+      "mandatory": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 0,
+        "event": "promised_arrivals_compared",
+        "entity": "O",
+        "primary_eta_s": 25,
+        "backup_eta_s": 13,
+        "deadline_s": 25
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 0,
+        "event": "supplier_selected",
+        "entity": "O",
+        "supplier": "常规供货点"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 17,
+        "event": "departed",
+        "entity": "selected_dispatch",
+        "carrier": "T1",
+        "location": "常规供货点",
+        "cargo": {
+          "电线卷": 5
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 25,
+        "event": "arrived",
+        "entity": "selected_dispatch",
+        "carrier": "T1",
+        "location": "客户卸货台",
+        "cargo": {
+          "电线卷": 5
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 25,
+        "event": "order_delivered",
+        "entity": "O",
+        "quantity": 5,
+        "on_time": true
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_main",
+      "kind": "route",
+      "path": "main",
+      "expected": {
+        "origin": "常规供货点",
+        "destination": "客户卸货台",
+        "distance_m": 48,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_backup",
+      "kind": "route",
+      "path": "backup",
+      "expected": {
+        "origin": "备援供货点",
+        "destination": "客户卸货台",
+        "distance_m": 42,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 7
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_selected_dispatch",
+      "kind": "trip",
+      "expected": {
+        "id": "selected_dispatch",
+        "route": "main",
+        "carrier": "T1",
+        "origin": "常规供货点",
+        "destination": "客户卸货台",
+        "depart_s": 17,
+        "arrive_s": 25,
+        "cargo": {
+          "电线卷": 5
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 17,
+          "location": "常规供货点",
+          "sku": "电线卷",
+          "change": -5,
+          "cause": "selected_dispatch"
+        }
+      ],
+      "mandatory": true
+    }
+  ]
+}

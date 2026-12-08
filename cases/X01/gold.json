@@ -1,0 +1,104 @@
+{
+  "id": "X01",
+  "gold": {
+    "events": [
+      {
+        "time_s": 3,
+        "event": "service_end",
+        "item": "K1",
+        "stage": "drill"
+      },
+      {
+        "time_s": 4,
+        "event": "inspection_pass",
+        "item": "K1"
+      },
+      {
+        "time_s": 6,
+        "event": "service_end",
+        "item": "K2",
+        "stage": "drill"
+      },
+      {
+        "time_s": 7,
+        "event": "inspection_fail",
+        "item": "K2"
+      }
+    ],
+    "facts": {
+      "passed": [
+        "K1"
+      ],
+      "quarantined": [
+        "K2"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "X01-CHECK-001",
+      "kind": "final_fact",
+      "subject": "passed",
+      "expected": [
+        "K1"
+      ],
+      "required": true
+    },
+    {
+      "id": "X01-CHECK-002",
+      "kind": "final_fact",
+      "subject": "quarantined",
+      "expected": [
+        "K2"
+      ],
+      "required": true
+    },
+    {
+      "id": "X01-CHECK-003",
+      "kind": "event_checkpoint",
+      "subject": "K1",
+      "expected": {
+        "time_s": 3,
+        "event": "service_end",
+        "item": "K1",
+        "stage": "drill"
+      },
+      "required": true
+    },
+    {
+      "id": "X01-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "K1",
+      "expected": {
+        "time_s": 4,
+        "event": "inspection_pass",
+        "item": "K1"
+      },
+      "required": true
+    },
+    {
+      "id": "X01-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "K2",
+      "expected": {
+        "time_s": 6,
+        "event": "service_end",
+        "item": "K2",
+        "stage": "drill"
+      },
+      "required": true
+    },
+    {
+      "id": "X01-CHECK-006",
+      "kind": "event_checkpoint",
+      "subject": "K2",
+      "expected": {
+        "time_s": 7,
+        "event": "inspection_fail",
+        "item": "K2"
+      },
+      "required": true
+    }
+  ],
+  "assertions": null
+}

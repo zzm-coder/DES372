@@ -1,0 +1,146 @@
+{
+  "id": "U10_C",
+  "title": "定时闸门放行",
+  "parent_id": "U10",
+  "variant_id": "C",
+  "variant_type": "需求清单转写",
+  "source_suite": "unit24",
+  "original_level": "unit",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG098",
+  "level": "basic",
+  "level_reason": "到件与等待由一个定时放行决策管理。",
+  "primary_domain": "H",
+  "domains": [
+    "H"
+  ],
+  "domain_reason": "该题给一个主要业务域，见题面及逐项金标。",
+  "workflow_id": "H5",
+  "workflow": "通道放行与作业约束",
+  "source_workflow": null,
+  "journey_or_checkpoints": "5s G1/gate_release → 5s G2/gate_release",
+  "primary_mechanism_id": "U10",
+  "primary_mechanism": "定时闸门放行",
+  "mechanisms": [
+    "定时闸门放行",
+    "定时闸门"
+  ],
+  "unit_ids": [
+    "U10"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 1,
+    "constraints": [],
+    "required_event_types": [
+      "gate_release"
+    ],
+    "fact_keys": [
+      "released_items",
+      "waiting"
+    ],
+    "required_event_count": 2,
+    "required_fact_count": 2
+  },
+  "prompt": "请按下面的现场记录搭建仿真并输出对应结果。\n\n- 卸货口的放行闸起初关闭。\n- 箱G1在1秒到达闸前，箱G2在4秒到达。\n- 5秒时管理员开闸一次，已经等在闸前的所有箱子同时获准通过。\n- 放行本身不占时间，以两个箱子都通过为止。",
+  "inputs": {
+    "gate": "Gate",
+    "arrivals_s": {
+      "G1": 1,
+      "G2": 4
+    },
+    "open_at_s": 5,
+    "release_policy": "all_waiting"
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 5,
+        "event": "gate_release",
+        "item": "G1"
+      },
+      {
+        "time_s": 5,
+        "event": "gate_release",
+        "item": "G2"
+      }
+    ],
+    "facts": {
+      "released_items": [
+        "G1",
+        "G2"
+      ],
+      "waiting": 0
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "U10_C",
+    "reference_case_id": "U10_C",
+    "demo_alp": "cases/U10_C/U10_C.alp",
+    "demo_sha256": "5b9cc9e7efb1cb27d105e88ef9b99ba4c55e515558e8729af407ce377365410e",
+    "windows_tested_sha256": "5b9cc9e7efb1cb27d105e88ef9b99ba4c55e515558e8729af407ce377365410e",
+    "windows_run_id": "unit-a2ac6dcee60944eb87dfb031ca3e2918",
+    "mandatory_assertions": 4,
+    "passed_assertions": 4,
+    "proof_binding": "same_hash_alp"
+  },
+  "variant_of": "U10",
+  "checks": [
+    {
+      "id": "U10_C-CHECK-001",
+      "kind": "final_fact",
+      "subject": "released_items",
+      "expected": [
+        "G1",
+        "G2"
+      ],
+      "required": true
+    },
+    {
+      "id": "U10_C-CHECK-002",
+      "kind": "final_fact",
+      "subject": "waiting",
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "U10_C-CHECK-003",
+      "kind": "event_checkpoint",
+      "subject": "G1",
+      "expected": {
+        "time_s": 5,
+        "event": "gate_release",
+        "item": "G1"
+      },
+      "required": true
+    },
+    {
+      "id": "U10_C-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "G2",
+      "expected": {
+        "time_s": 5,
+        "event": "gate_release",
+        "item": "G2"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "per_case_372",
+    "reference_case_id": "U10_C",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/U10_C/U10_C.alp",
+    "reference_demo_sha256": "5b9cc9e7efb1cb27d105e88ef9b99ba4c55e515558e8729af407ce377365410e",
+    "reference_windows_run_id": "unit-a2ac6dcee60944eb87dfb031ca3e2918",
+    "status": "strict_pass"
+  },
+  "composition_basis": "single_unit"
+}

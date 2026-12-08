@@ -1,0 +1,111 @@
+{
+  "case_id": "WEX02_A",
+  "receipt": "unit-29e3a2b20aa449f68a1200eacd5d8d2e.zip",
+  "task_id": "8c4cd2edbd8eb1304241",
+  "finished_utc": "2026-11-27T03:50:56.460316+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 7,
+  "assertions_total": 7,
+  "motions": 2,
+  "simulation_time": 13.0,
+  "checks": [
+    {
+      "id": "WEX02_A-A01",
+      "kind": "picked_order",
+      "expected": [
+        "b1",
+        "b3",
+        "b4"
+      ],
+      "observed": [
+        "b1",
+        "b3",
+        "b4"
+      ],
+      "passed": true
+    },
+    {
+      "id": "WEX02_A-A02",
+      "kind": "quarantined_items",
+      "expected": [
+        "b1",
+        "b3",
+        "b4"
+      ],
+      "observed": [
+        "b1",
+        "b3",
+        "b4"
+      ],
+      "passed": true
+    },
+    {
+      "id": "WEX02_A-A03",
+      "kind": "remaining_normal",
+      "expected": [
+        "b2"
+      ],
+      "observed": [
+        "b2"
+      ],
+      "passed": true
+    },
+    {
+      "id": "WEX02_A-A04",
+      "kind": "normal_qty",
+      "expected": 1,
+      "observed": 1,
+      "passed": true
+    },
+    {
+      "id": "WEX02_A-A05",
+      "kind": "quarantine_qty",
+      "expected": 3,
+      "observed": 3,
+      "passed": true
+    },
+    {
+      "id": "WEX02_A-A06",
+      "kind": "route",
+      "expected": [
+        "P",
+        "Q",
+        "I"
+      ],
+      "observed": [
+        "P",
+        "Q",
+        "I"
+      ],
+      "passed": true
+    },
+    {
+      "id": "WEX02_A-A07",
+      "kind": "quarantine_end_s",
+      "expected": 13,
+      "observed": 13.0,
+      "passed": true
+    }
+  ],
+  "level": "integrated",
+  "domain": "W",
+  "attempts": [
+    {
+      "case_id": "WEX02_A",
+      "receipt": "unit-29e3a2b20aa449f68a1200eacd5d8d2e.zip",
+      "task_id": "8c4cd2edbd8eb1304241",
+      "finished_utc": "2026-11-27T03:50:56.460316+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 7,
+      "assertions_total": 7,
+      "motions": 2,
+      "simulation_time": 13.0
+    }
+  ]
+}

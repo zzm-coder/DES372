@@ -1,0 +1,12 @@
+{
+  "id": "WEX01_B",
+  "project": "WEX01_B/WEX01_B.alp",
+  "mesh_count": 1,
+  "moving_shapes": 2,
+  "window_count": 1,
+  "case_sha256": "503954b5644ec684854254b99c5f93937b5de639948c8e3621c34b8d0cb7e6cd",
+  "mode": "AnyLogic 事件中执行业务规则",
+  "paths": [],
+  "level": "composed",
+  "primary_domain": "W"
+}

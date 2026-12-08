@@ -1,0 +1,34 @@
+{
+  "case_id": "I03_C",
+  "prompt_sha256": "1960cddd30bb08c17c94128331f88ee91485b1e75bac8e8e4076a65b813e7220",
+  "project_sha256": "e4aa5bf64aea4714a965e4d9290ded1ddd6aed4e010fe6059fbdfc2bf1d43704",
+  "tested_project_sha256": "e4aa5bf64aea4714a965e4d9290ded1ddd6aed4e010fe6059fbdfc2bf1d43704",
+  "run_id": "unit-ecb44bd881c343b5985e30269f78e2d4",
+  "receipt": "unit-ecb44bd881c343b5985e30269f78e2d4.zip",
+  "receipt_sha256": "bb315450bebcb1c6010691f454130bc5f37f50211463de0f9c94cbb141c0b3cd",
+  "task_id": "456d3cff845505b124ee",
+  "finished_utc": "2026-11-27T15:36:42.064810+00:00",
+  "checked": 18,
+  "passed": 18,
+  "status": "passed",
+  "proof_binding": "same_hash_alp",
+  "evidence_sha256": {
+    "native_manifest.json": "ae324d7653b2c9481b985f5950e857cce857ddab9d45d8cbd293c8cba9685279",
+    "result.json": "fa3048a9e7ccfc54edb31c05cd204987f6bbb2363cf46e9667c2a4748b4245f8",
+    "trace.jsonl": "f38abe73af84de1268b7bb587c82f3597b2db86f177aac3878e4350b8b201f37",
+    "runtime.log": "93a29dbe6efa4418e3a5340cad1b4044f4025509eda9b4586c19e0f6211358bf",
+    "export.log": "f24849e20526c317edf4b28b23a53adff0f010f4d902384b3879a83f3395b67a"
+  },
+  "gold_verdict": {
+    "id": "I03_C",
+    "level": "integrated",
+    "title": "按单配套装配与成品外送",
+    "status": "pass",
+    "facts_passed": 8,
+    "facts_expected": 8,
+    "events_passed": 10,
+    "events_expected": 10,
+    "simulation_time_s": 18.0,
+    "issues": []
+  }
+}

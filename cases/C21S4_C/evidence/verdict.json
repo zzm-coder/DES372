@@ -1,0 +1,21 @@
+{
+  "case_id": "C21S4_C",
+  "prompt_sha256": "a28901ef65980e3dd1aec696754625f1b4af38504329c5c892c8be6be6ddbd3b",
+  "project_sha256": "574aaf71ea94b96ff4dbd488226503fed8df1d6fb41c73719abd8ba39defb40f",
+  "tested_project_sha256": "b6abd03824c4c7416abb45093c4aa565d4094b60e844de1537efe9d8f823a0ae",
+  "run_id": "run-1795794593410-c5ba8623-5a0a-4aaa-add6-81072d0d9149",
+  "receipt": "C21S4_C-95e9e8223b52e4a7dbd7-attempt-1795794576260934500.zip",
+  "task_id": "C21S4_C-95e9e8223b52e4a7dbd7",
+  "checked": 19,
+  "passed": 19,
+  "status": "passed",
+  "proof_binding": "same_lineage_instrumented_alp",
+  "model_label_source_case_id": "C21S4_A",
+  "evidence_sha256": {
+    "observed.json": "d7a0804ed5172ddcffd812b6d9d8d23b492167b0e79b8213ad549dd182ba2dca",
+    "assertions.json": "87608a86340a33a15cc14ea55ec7af4a53841f20bd6cb8e8f4ae08e63321d8e2",
+    "native_evidence.zip": "0884c78a6e5c249c30f4ec57153909df1108997a06c36e72a4bfae76d3a81ca3",
+    "execution_binding.json": "912fdcd88615d1570574da9ac4265bb44ce0c794d0954d4b84ee01ced01caa75",
+    "model_label_prompt.txt": "4048bb47d7757bb80620905e22f4721b687795e01b6dd7f64d7bf87a101c467f"
+  }
+}

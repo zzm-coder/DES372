@@ -1,0 +1,34 @@
+{
+  "case_id": "X02_B",
+  "prompt_sha256": "4090c0e43f3bc9fea4d8b54c7a9a328586abacdef9e266247f14c024a8bc53b3",
+  "project_sha256": "88e7bb7bc56732714b8d484a6b584ca7d4817898df9d870e3b26dd71d588a2db",
+  "tested_project_sha256": "88e7bb7bc56732714b8d484a6b584ca7d4817898df9d870e3b26dd71d588a2db",
+  "run_id": "unit-ea1798bbdb654f6c9b030e4229214665",
+  "receipt": "unit-ea1798bbdb654f6c9b030e4229214665.zip",
+  "receipt_sha256": "5d121cbbe263939335d10f4f2ca7df2719fd12a8d5dc1135760ca610c82e671d",
+  "task_id": "a1ad7dd1df4f59db171a",
+  "finished_utc": "2026-11-27T15:44:15.182129+00:00",
+  "checked": 5,
+  "passed": 5,
+  "status": "passed",
+  "proof_binding": "same_hash_alp",
+  "evidence_sha256": {
+    "native_manifest.json": "bcca0812993acdd80f92092d8d27ab7905c6ba5199c3f84c2db5cafdd18b1b94",
+    "result.json": "0711991d2c216a750f77a656b384e169ce4b9b8cf630723a856a95dbbdff4011",
+    "trace.jsonl": "eff38445c36f47a039f779e8ad2f2cb98641e0cf9440e9f6430e6767d5051113",
+    "runtime.log": "0fb783b870b5573cf635a20c1f7c088488bbb03f278ef923db7a86d3485ac21a",
+    "export.log": "f24849e20526c317edf4b28b23a53adff0f010f4d902384b3879a83f3395b67a"
+  },
+  "gold_verdict": {
+    "id": "X02_B",
+    "level": "composed",
+    "title": "叉车与出货带同点交接",
+    "status": "pass",
+    "facts_passed": 2,
+    "facts_expected": 2,
+    "events_passed": 3,
+    "events_expected": 3,
+    "simulation_time_s": 10.0,
+    "issues": []
+  }
+}

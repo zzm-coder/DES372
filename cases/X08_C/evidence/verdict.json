@@ -1,0 +1,34 @@
+{
+  "case_id": "X08_C",
+  "prompt_sha256": "db0d7eee00ace1c2a88cd6a61cc6766be3525631267bdaa32edcb84ef7b11b25",
+  "project_sha256": "1ee07242eb9a79d6e85ac45e93ad990931d8e9e69c7de9eed6d83dcc1da1754e",
+  "tested_project_sha256": "1ee07242eb9a79d6e85ac45e93ad990931d8e9e69c7de9eed6d83dcc1da1754e",
+  "run_id": "unit-4e870274f06743549a41d46ce1ed8a54",
+  "receipt": "unit-4e870274f06743549a41d46ce1ed8a54.zip",
+  "receipt_sha256": "bdede0f3018f3bad3097eec092674bf930f2ea80ae2830c62a75672549a190aa",
+  "task_id": "20b9335aa6c61340fc03",
+  "finished_utc": "2026-11-27T15:47:34.407263+00:00",
+  "checked": 6,
+  "passed": 6,
+  "status": "passed",
+  "proof_binding": "same_hash_alp",
+  "evidence_sha256": {
+    "native_manifest.json": "29d02afe3482e3e12e85e211451d4706cd076ed0b652d55f7938cd362154b725",
+    "result.json": "358711f95da020db5c5201b2178c29ea28b82da422adacb00c2acb8b31edbca9",
+    "trace.jsonl": "f967d3326a611d111c138e10d42f1276a3bf836cdbd2f03647cdad19269b083b",
+    "runtime.log": "4838c23dbbf5f42bfa645bd3b6c73901e6b354a1650fcba3768bb4b7cd1b03d4",
+    "export.log": "712acb6b1903a4b524849c3a3ff270d65faa3aa4bd9ae4154d80566566b005dc"
+  },
+  "gold_verdict": {
+    "id": "X08_C",
+    "level": "composed",
+    "title": "人工载货必经点绕行",
+    "status": "pass",
+    "facts_passed": 3,
+    "facts_expected": 3,
+    "events_passed": 3,
+    "events_expected": 3,
+    "simulation_time_s": 18.0,
+    "issues": []
+  }
+}

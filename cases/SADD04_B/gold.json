@@ -1,0 +1,876 @@
+{
+  "id": "SADD04_B",
+  "gold": {
+    "assertions": [
+      {
+        "id": "fact_stop_time_s",
+        "kind": "fact",
+        "path": "stop_time_s",
+        "expected": 17,
+        "mandatory": true
+      },
+      {
+        "id": "fact_orders",
+        "kind": "fact",
+        "path": "orders",
+        "expected": {
+          "A": "delivered",
+          "B": "delivered"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_ending_inventory",
+        "kind": "fact",
+        "path": "ending_inventory",
+        "expected": {
+          "配送中心": {
+            "定位套（A票）": 0,
+            "定位套（B票）": 0
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_loaded_trips",
+        "kind": "fact",
+        "path": "loaded_trips",
+        "expected": 2,
+        "mandatory": true
+      },
+      {
+        "id": "fact_empty_trips",
+        "kind": "fact",
+        "path": "empty_trips",
+        "expected": 0,
+        "mandatory": true
+      },
+      {
+        "id": "fact_visit_order",
+        "kind": "fact",
+        "path": "visit_order",
+        "expected": [
+          "B",
+          "A"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "fact_distinct_vehicles_used",
+        "kind": "fact",
+        "path": "distinct_vehicles_used",
+        "expected": 1,
+        "mandatory": true
+      },
+      {
+        "id": "fact_delivered_qty",
+        "kind": "fact",
+        "path": "delivered_qty",
+        "expected": {
+          "A": 4,
+          "B": 2
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_01",
+        "kind": "event",
+        "expected": {
+          "time_s": 2,
+          "event": "departed",
+          "entity": "first_stop",
+          "carrier": "T",
+          "location": "配送中心",
+          "cargo": {
+            "定位套（A票）": 4,
+            "定位套（B票）": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_02",
+        "kind": "event",
+        "expected": {
+          "time_s": 8,
+          "event": "arrived",
+          "entity": "first_stop",
+          "carrier": "T",
+          "location": "网点B",
+          "cargo": {
+            "定位套（A票）": 4,
+            "定位套（B票）": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_03",
+        "kind": "event",
+        "expected": {
+          "time_s": 11,
+          "event": "order_delivered",
+          "entity": "B",
+          "quantity": 2
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_04",
+        "kind": "event",
+        "expected": {
+          "time_s": 11,
+          "event": "departed",
+          "entity": "second_stop",
+          "carrier": "T",
+          "location": "网点B",
+          "cargo": {
+            "定位套（A票）": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_05",
+        "kind": "event",
+        "expected": {
+          "time_s": 15,
+          "event": "arrived",
+          "entity": "second_stop",
+          "carrier": "T",
+          "location": "网点A",
+          "cargo": {
+            "定位套（A票）": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_06",
+        "kind": "event",
+        "expected": {
+          "time_s": 17,
+          "event": "order_delivered",
+          "entity": "A",
+          "quantity": 4
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_to_b",
+        "kind": "route",
+        "path": "to_b",
+        "expected": {
+          "origin": "配送中心",
+          "destination": "网点B",
+          "distance_m": 30,
+          "speed_mps": 5,
+          "geometry": "straight",
+          "duration_s": 6
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_b_to_a",
+        "kind": "route",
+        "path": "b_to_a",
+        "expected": {
+          "origin": "网点B",
+          "destination": "网点A",
+          "distance_m": 20,
+          "speed_mps": 5,
+          "geometry": "straight",
+          "duration_s": 4
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_first_stop",
+        "kind": "trip",
+        "expected": {
+          "id": "first_stop",
+          "route": "to_b",
+          "carrier": "T",
+          "origin": "配送中心",
+          "destination": "网点B",
+          "depart_s": 2,
+          "arrive_s": 8,
+          "cargo": {
+            "定位套（A票）": 4,
+            "定位套（B票）": 2
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_second_stop",
+        "kind": "trip",
+        "expected": {
+          "id": "second_stop",
+          "route": "b_to_a",
+          "carrier": "T",
+          "origin": "网点B",
+          "destination": "网点A",
+          "depart_s": 11,
+          "arrive_s": 15,
+          "cargo": {
+            "定位套（A票）": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "stock_transactions",
+        "kind": "ordered_inventory_ledger",
+        "expected": [
+          {
+            "time_s": 2,
+            "location": "配送中心",
+            "sku": "定位套（A票）",
+            "change": -4,
+            "cause": "milk_run"
+          },
+          {
+            "time_s": 2,
+            "location": "配送中心",
+            "sku": "定位套（B票）",
+            "change": -2,
+            "cause": "milk_run"
+          }
+        ],
+        "mandatory": true
+      }
+    ],
+    "facts": {
+      "stop_time_s": 17,
+      "orders": {
+        "A": "delivered",
+        "B": "delivered"
+      },
+      "ending_inventory": {
+        "配送中心": {
+          "定位套（A票）": 0,
+          "定位套（B票）": 0
+        }
+      },
+      "loaded_trips": 2,
+      "empty_trips": 0,
+      "visit_order": [
+        "B",
+        "A"
+      ],
+      "distinct_vehicles_used": 1,
+      "delivered_qty": {
+        "A": 4,
+        "B": 2
+      }
+    },
+    "events": [
+      {
+        "time_s": 2,
+        "event": "departed",
+        "entity": "first_stop",
+        "carrier": "T",
+        "location": "配送中心",
+        "cargo": {
+          "定位套（A票）": 4,
+          "定位套（B票）": 2
+        }
+      },
+      {
+        "time_s": 8,
+        "event": "arrived",
+        "entity": "first_stop",
+        "carrier": "T",
+        "location": "网点B",
+        "cargo": {
+          "定位套（A票）": 4,
+          "定位套（B票）": 2
+        }
+      },
+      {
+        "time_s": 11,
+        "event": "order_delivered",
+        "entity": "B",
+        "quantity": 2
+      },
+      {
+        "time_s": 11,
+        "event": "departed",
+        "entity": "second_stop",
+        "carrier": "T",
+        "location": "网点B",
+        "cargo": {
+          "定位套（A票）": 4
+        }
+      },
+      {
+        "time_s": 15,
+        "event": "arrived",
+        "entity": "second_stop",
+        "carrier": "T",
+        "location": "网点A",
+        "cargo": {
+          "定位套（A票）": 4
+        }
+      },
+      {
+        "time_s": 17,
+        "event": "order_delivered",
+        "entity": "A",
+        "quantity": 4
+      }
+    ],
+    "trips": [
+      {
+        "id": "first_stop",
+        "route": "to_b",
+        "carrier": "T",
+        "origin": "配送中心",
+        "destination": "网点B",
+        "depart_s": 2,
+        "arrive_s": 8,
+        "cargo": {
+          "定位套（A票）": 4,
+          "定位套（B票）": 2
+        }
+      },
+      {
+        "id": "second_stop",
+        "route": "b_to_a",
+        "carrier": "T",
+        "origin": "网点B",
+        "destination": "网点A",
+        "depart_s": 11,
+        "arrive_s": 15,
+        "cargo": {
+          "定位套（A票）": 4
+        }
+      }
+    ],
+    "inventory_ledger": [
+      {
+        "time_s": 2,
+        "location": "配送中心",
+        "sku": "定位套（A票）",
+        "change": -4,
+        "cause": "milk_run"
+      },
+      {
+        "time_s": 2,
+        "location": "配送中心",
+        "sku": "定位套（B票）",
+        "change": -2,
+        "cause": "milk_run"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "SADD04_B-CHECK-001",
+      "source_id": "fact_stop_time_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 17,
+      "required": true
+    },
+    {
+      "id": "SADD04_B-CHECK-002",
+      "source_id": "fact_orders",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "A": "delivered",
+        "B": "delivered"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_B-CHECK-003",
+      "source_id": "fact_ending_inventory",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "配送中心": {
+          "定位套（A票）": 0,
+          "定位套（B票）": 0
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_B-CHECK-004",
+      "source_id": "fact_loaded_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "SADD04_B-CHECK-005",
+      "source_id": "fact_empty_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "SADD04_B-CHECK-006",
+      "source_id": "fact_visit_order",
+      "kind": "fact",
+      "subject": null,
+      "expected": [
+        "B",
+        "A"
+      ],
+      "required": true
+    },
+    {
+      "id": "SADD04_B-CHECK-007",
+      "source_id": "fact_distinct_vehicles_used",
+      "kind": "fact",
+      "subject": null,
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "SADD04_B-CHECK-008",
+      "source_id": "fact_delivered_qty",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "A": 4,
+        "B": 2
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_B-CHECK-009",
+      "source_id": "event_01",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 2,
+        "event": "departed",
+        "entity": "first_stop",
+        "carrier": "T",
+        "location": "配送中心",
+        "cargo": {
+          "定位套（A票）": 4,
+          "定位套（B票）": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_B-CHECK-010",
+      "source_id": "event_02",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 8,
+        "event": "arrived",
+        "entity": "first_stop",
+        "carrier": "T",
+        "location": "网点B",
+        "cargo": {
+          "定位套（A票）": 4,
+          "定位套（B票）": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_B-CHECK-011",
+      "source_id": "event_03",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 11,
+        "event": "order_delivered",
+        "entity": "B",
+        "quantity": 2
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_B-CHECK-012",
+      "source_id": "event_04",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 11,
+        "event": "departed",
+        "entity": "second_stop",
+        "carrier": "T",
+        "location": "网点B",
+        "cargo": {
+          "定位套（A票）": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_B-CHECK-013",
+      "source_id": "event_05",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 15,
+        "event": "arrived",
+        "entity": "second_stop",
+        "carrier": "T",
+        "location": "网点A",
+        "cargo": {
+          "定位套（A票）": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_B-CHECK-014",
+      "source_id": "event_06",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 17,
+        "event": "order_delivered",
+        "entity": "A",
+        "quantity": 4
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_B-CHECK-015",
+      "source_id": "route_to_b",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "配送中心",
+        "destination": "网点B",
+        "distance_m": 30,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_B-CHECK-016",
+      "source_id": "route_b_to_a",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "网点B",
+        "destination": "网点A",
+        "distance_m": 20,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 4
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_B-CHECK-017",
+      "source_id": "trip_first_stop",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "first_stop",
+        "route": "to_b",
+        "carrier": "T",
+        "origin": "配送中心",
+        "destination": "网点B",
+        "depart_s": 2,
+        "arrive_s": 8,
+        "cargo": {
+          "定位套（A票）": 4,
+          "定位套（B票）": 2
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_B-CHECK-018",
+      "source_id": "trip_second_stop",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "second_stop",
+        "route": "b_to_a",
+        "carrier": "T",
+        "origin": "网点B",
+        "destination": "网点A",
+        "depart_s": 11,
+        "arrive_s": 15,
+        "cargo": {
+          "定位套（A票）": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD04_B-CHECK-019",
+      "source_id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "subject": null,
+      "expected": [
+        {
+          "time_s": 2,
+          "location": "配送中心",
+          "sku": "定位套（A票）",
+          "change": -4,
+          "cause": "milk_run"
+        },
+        {
+          "time_s": 2,
+          "location": "配送中心",
+          "sku": "定位套（B票）",
+          "change": -2,
+          "cause": "milk_run"
+        }
+      ],
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "path": "stop_time_s",
+      "expected": 17,
+      "mandatory": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "path": "orders",
+      "expected": {
+        "A": "delivered",
+        "B": "delivered"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "path": "ending_inventory",
+      "expected": {
+        "配送中心": {
+          "定位套（A票）": 0,
+          "定位套（B票）": 0
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "path": "loaded_trips",
+      "expected": 2,
+      "mandatory": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "path": "empty_trips",
+      "expected": 0,
+      "mandatory": true
+    },
+    {
+      "id": "fact_visit_order",
+      "kind": "fact",
+      "path": "visit_order",
+      "expected": [
+        "B",
+        "A"
+      ],
+      "mandatory": true
+    },
+    {
+      "id": "fact_distinct_vehicles_used",
+      "kind": "fact",
+      "path": "distinct_vehicles_used",
+      "expected": 1,
+      "mandatory": true
+    },
+    {
+      "id": "fact_delivered_qty",
+      "kind": "fact",
+      "path": "delivered_qty",
+      "expected": {
+        "A": 4,
+        "B": 2
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 2,
+        "event": "departed",
+        "entity": "first_stop",
+        "carrier": "T",
+        "location": "配送中心",
+        "cargo": {
+          "定位套（A票）": 4,
+          "定位套（B票）": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 8,
+        "event": "arrived",
+        "entity": "first_stop",
+        "carrier": "T",
+        "location": "网点B",
+        "cargo": {
+          "定位套（A票）": 4,
+          "定位套（B票）": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 11,
+        "event": "order_delivered",
+        "entity": "B",
+        "quantity": 2
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 11,
+        "event": "departed",
+        "entity": "second_stop",
+        "carrier": "T",
+        "location": "网点B",
+        "cargo": {
+          "定位套（A票）": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 15,
+        "event": "arrived",
+        "entity": "second_stop",
+        "carrier": "T",
+        "location": "网点A",
+        "cargo": {
+          "定位套（A票）": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 17,
+        "event": "order_delivered",
+        "entity": "A",
+        "quantity": 4
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_to_b",
+      "kind": "route",
+      "path": "to_b",
+      "expected": {
+        "origin": "配送中心",
+        "destination": "网点B",
+        "distance_m": 30,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_b_to_a",
+      "kind": "route",
+      "path": "b_to_a",
+      "expected": {
+        "origin": "网点B",
+        "destination": "网点A",
+        "distance_m": 20,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 4
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_first_stop",
+      "kind": "trip",
+      "expected": {
+        "id": "first_stop",
+        "route": "to_b",
+        "carrier": "T",
+        "origin": "配送中心",
+        "destination": "网点B",
+        "depart_s": 2,
+        "arrive_s": 8,
+        "cargo": {
+          "定位套（A票）": 4,
+          "定位套（B票）": 2
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_second_stop",
+      "kind": "trip",
+      "expected": {
+        "id": "second_stop",
+        "route": "b_to_a",
+        "carrier": "T",
+        "origin": "网点B",
+        "destination": "网点A",
+        "depart_s": 11,
+        "arrive_s": 15,
+        "cargo": {
+          "定位套（A票）": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 2,
+          "location": "配送中心",
+          "sku": "定位套（A票）",
+          "change": -4,
+          "cause": "milk_run"
+        },
+        {
+          "time_s": 2,
+          "location": "配送中心",
+          "sku": "定位套（B票）",
+          "change": -2,
+          "cause": "milk_run"
+        }
+      ],
+      "mandatory": true
+    }
+  ]
+}

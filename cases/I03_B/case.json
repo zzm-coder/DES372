@@ -1,0 +1,408 @@
+{
+  "id": "I03_B",
+  "title": "按单配套装配与成品外送",
+  "parent_id": "I03",
+  "variant_id": "B",
+  "variant_type": "自然语言改写",
+  "source_suite": "unit24",
+  "original_level": "integrated",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG070",
+  "level": "integrated",
+  "level_reason": "四领域的实物和订单依赖链完整，金标核验零件谱系、订单装运和闭单。",
+  "primary_domain": "S",
+  "domains": [
+    "M",
+    "H",
+    "W",
+    "S"
+  ],
+  "domain_reason": "原件依订单装配成新产品，客户签收关闭订单为业务终点。",
+  "workflow_id": "S4",
+  "workflow": "正向交付与签收",
+  "source_workflow": null,
+  "journey_or_checkpoints": "0s O/order_accepted → 0s O/reserved → 1s A/pick_end → 2s B/pick_end → 6s A/transport_unloaded → 6s B/transport_unloaded → 10s AB/assembled → 11s AB/inspection_pass → 14s AB/conveyor_exit → 18s O/order_closed",
+  "primary_mechanism_id": "I03",
+  "primary_mechanism": "按单配套装配与成品外送",
+  "mechanisms": [
+    "按单配套装配与成品外送",
+    "装配",
+    "阈值检验",
+    "移动载运",
+    "带式输送",
+    "库存拣选",
+    "订单履约",
+    "库存预留"
+  ],
+  "unit_ids": [
+    "U02",
+    "U04",
+    "U05",
+    "U06",
+    "U08",
+    "U12",
+    "U13"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 7,
+    "constraints": [],
+    "required_event_types": [
+      "assembled",
+      "conveyor_exit",
+      "inspection_pass",
+      "order_accepted",
+      "order_closed",
+      "pick_end",
+      "reserved",
+      "transport_unloaded"
+    ],
+    "fact_keys": [
+      "closed_orders",
+      "consumed",
+      "delivered_qty",
+      "on_hand",
+      "parents",
+      "remaining_stock",
+      "reserved_qty",
+      "shipments"
+    ],
+    "required_event_count": 10,
+    "required_fact_count": 8
+  },
+  "prompt": "请跟踪一份AB总成订单从零时受理到客户C收货。库W初始存放壳体A和盖板B各一件，订单先锁定它们。唯一的拣货员在库内按A再B就地拣，每件耗1秒，离架同时扣库存和该件的预留。叉车从货架面等齐两件，单趟同车载走，走8米直路以2米/秒抵达生产工位J。立即用4秒装配出唯一的AB并保留A、B的谱系。原地花1秒检测间隙，实测5微米，至多6微米的成品可上长6米、速度2米/秒的出货带去D。D等候的货车走12米直路以3米/秒将该成品送到C，当场签收关单。装卸、交接和签收都不再消耗时间。",
+  "inputs": {
+    "order": "O",
+    "customer": "C",
+    "product": "AB",
+    "components": [
+      "A",
+      "B"
+    ],
+    "warehouse": "W",
+    "station": "J",
+    "dispatch_site": "D",
+    "initial_stock": [
+      "A",
+      "B"
+    ],
+    "accept_s": 0,
+    "reserve_at_accept": true,
+    "consume_on_pick": true,
+    "pick_order": [
+      "A",
+      "B"
+    ],
+    "pick_s": 1,
+    "pick_capacity": 1,
+    "forklift": "F",
+    "forklift_capacity": 2,
+    "forklift_home": "W",
+    "forklift_road_m": 8,
+    "forklift_mps": 2,
+    "assembly_s": 4,
+    "inspection_s": 1,
+    "measured": 5,
+    "unit": "um",
+    "pass_if": "le",
+    "threshold": 6,
+    "belt": "Out",
+    "belt_m": 6,
+    "belt_mps": 2,
+    "truck": "V",
+    "truck_home": "D",
+    "delivery_road_m": 12,
+    "truck_mps": 3,
+    "load_s": 0,
+    "unload_s": 0
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "order_accepted",
+        "item": "O"
+      },
+      {
+        "time_s": 0,
+        "event": "reserved",
+        "item": "O"
+      },
+      {
+        "time_s": 1,
+        "event": "pick_end",
+        "item": "A"
+      },
+      {
+        "time_s": 2,
+        "event": "pick_end",
+        "item": "B"
+      },
+      {
+        "time_s": 6,
+        "event": "transport_unloaded",
+        "item": "A"
+      },
+      {
+        "time_s": 6,
+        "event": "transport_unloaded",
+        "item": "B"
+      },
+      {
+        "time_s": 10,
+        "event": "assembled",
+        "item": "AB"
+      },
+      {
+        "time_s": 11,
+        "event": "inspection_pass",
+        "item": "AB"
+      },
+      {
+        "time_s": 14,
+        "event": "conveyor_exit",
+        "item": "AB"
+      },
+      {
+        "time_s": 18,
+        "event": "order_closed",
+        "item": "O"
+      }
+    ],
+    "facts": {
+      "parents": {
+        "AB": [
+          "A",
+          "B"
+        ]
+      },
+      "shipments": {
+        "O": [
+          "AB"
+        ]
+      },
+      "closed_orders": [
+        "O"
+      ],
+      "consumed": [
+        "A",
+        "B"
+      ],
+      "remaining_stock": [],
+      "on_hand": 0,
+      "reserved_qty": 0,
+      "delivered_qty": 1
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "I03_B",
+    "reference_case_id": "I03_B",
+    "demo_alp": "cases/I03_B/I03_B.alp",
+    "demo_sha256": "39be4153eb66b721f97405d7f8b5f98c312af6bc298c83257bd1ed1ed8182341",
+    "windows_tested_sha256": "39be4153eb66b721f97405d7f8b5f98c312af6bc298c83257bd1ed1ed8182341",
+    "windows_run_id": "unit-ecb44bd881c343b5985e30269f78e2d4",
+    "mandatory_assertions": 18,
+    "passed_assertions": 18,
+    "proof_binding": "same_hash_alp"
+  },
+  "variant_of": "I03",
+  "checks": [
+    {
+      "id": "I03_B-CHECK-001",
+      "kind": "final_fact",
+      "subject": "parents",
+      "expected": {
+        "AB": [
+          "A",
+          "B"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "I03_B-CHECK-002",
+      "kind": "final_fact",
+      "subject": "shipments",
+      "expected": {
+        "O": [
+          "AB"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "I03_B-CHECK-003",
+      "kind": "final_fact",
+      "subject": "closed_orders",
+      "expected": [
+        "O"
+      ],
+      "required": true
+    },
+    {
+      "id": "I03_B-CHECK-004",
+      "kind": "final_fact",
+      "subject": "consumed",
+      "expected": [
+        "A",
+        "B"
+      ],
+      "required": true
+    },
+    {
+      "id": "I03_B-CHECK-005",
+      "kind": "final_fact",
+      "subject": "remaining_stock",
+      "expected": [],
+      "required": true
+    },
+    {
+      "id": "I03_B-CHECK-006",
+      "kind": "final_fact",
+      "subject": "on_hand",
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "I03_B-CHECK-007",
+      "kind": "final_fact",
+      "subject": "reserved_qty",
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "I03_B-CHECK-008",
+      "kind": "final_fact",
+      "subject": "delivered_qty",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "I03_B-CHECK-009",
+      "kind": "event_checkpoint",
+      "subject": "O",
+      "expected": {
+        "time_s": 0,
+        "event": "order_accepted",
+        "item": "O"
+      },
+      "required": true
+    },
+    {
+      "id": "I03_B-CHECK-010",
+      "kind": "event_checkpoint",
+      "subject": "O",
+      "expected": {
+        "time_s": 0,
+        "event": "reserved",
+        "item": "O"
+      },
+      "required": true
+    },
+    {
+      "id": "I03_B-CHECK-011",
+      "kind": "event_checkpoint",
+      "subject": "A",
+      "expected": {
+        "time_s": 1,
+        "event": "pick_end",
+        "item": "A"
+      },
+      "required": true
+    },
+    {
+      "id": "I03_B-CHECK-012",
+      "kind": "event_checkpoint",
+      "subject": "B",
+      "expected": {
+        "time_s": 2,
+        "event": "pick_end",
+        "item": "B"
+      },
+      "required": true
+    },
+    {
+      "id": "I03_B-CHECK-013",
+      "kind": "event_checkpoint",
+      "subject": "A",
+      "expected": {
+        "time_s": 6,
+        "event": "transport_unloaded",
+        "item": "A"
+      },
+      "required": true
+    },
+    {
+      "id": "I03_B-CHECK-014",
+      "kind": "event_checkpoint",
+      "subject": "B",
+      "expected": {
+        "time_s": 6,
+        "event": "transport_unloaded",
+        "item": "B"
+      },
+      "required": true
+    },
+    {
+      "id": "I03_B-CHECK-015",
+      "kind": "event_checkpoint",
+      "subject": "AB",
+      "expected": {
+        "time_s": 10,
+        "event": "assembled",
+        "item": "AB"
+      },
+      "required": true
+    },
+    {
+      "id": "I03_B-CHECK-016",
+      "kind": "event_checkpoint",
+      "subject": "AB",
+      "expected": {
+        "time_s": 11,
+        "event": "inspection_pass",
+        "item": "AB"
+      },
+      "required": true
+    },
+    {
+      "id": "I03_B-CHECK-017",
+      "kind": "event_checkpoint",
+      "subject": "AB",
+      "expected": {
+        "time_s": 14,
+        "event": "conveyor_exit",
+        "item": "AB"
+      },
+      "required": true
+    },
+    {
+      "id": "I03_B-CHECK-018",
+      "kind": "event_checkpoint",
+      "subject": "O",
+      "expected": {
+        "time_s": 18,
+        "event": "order_closed",
+        "item": "O"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "per_case_372",
+    "reference_case_id": "I03_B",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/I03_B/I03_B.alp",
+    "reference_demo_sha256": "39be4153eb66b721f97405d7f8b5f98c312af6bc298c83257bd1ed1ed8182341",
+    "reference_windows_run_id": "unit-ecb44bd881c343b5985e30269f78e2d4",
+    "status": "strict_pass"
+  },
+  "composition_basis": "business_state"
+}

@@ -1,0 +1,742 @@
+{
+  "id": "SADD07_A",
+  "gold": {
+    "assertions": [
+      {
+        "id": "fact_stop_time_s",
+        "kind": "fact",
+        "path": "stop_time_s",
+        "expected": 14,
+        "mandatory": true
+      },
+      {
+        "id": "fact_orders",
+        "kind": "fact",
+        "path": "orders",
+        "expected": {
+          "O1": "delivered",
+          "O2": "deferred",
+          "O3": "delivered"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_ending_inventory",
+        "kind": "fact",
+        "path": "ending_inventory",
+        "expected": {
+          "重货发运点": {
+            "钢件托盘（订单1）": 0,
+            "钢件托盘（订单2）": 1,
+            "钢件托盘（订单3）": 0
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_loaded_trips",
+        "kind": "fact",
+        "path": "loaded_trips",
+        "expected": 1,
+        "mandatory": true
+      },
+      {
+        "id": "fact_empty_trips",
+        "kind": "fact",
+        "path": "empty_trips",
+        "expected": 0,
+        "mandatory": true
+      },
+      {
+        "id": "fact_payload_kg",
+        "kind": "fact",
+        "path": "payload_kg",
+        "expected": 220,
+        "mandatory": true
+      },
+      {
+        "id": "fact_remaining_payload_kg",
+        "kind": "fact",
+        "path": "remaining_payload_kg",
+        "expected": 20,
+        "mandatory": true
+      },
+      {
+        "id": "event_01",
+        "kind": "event",
+        "expected": {
+          "time_s": 8,
+          "event": "whole_order_loaded",
+          "entity": "O1",
+          "qty": 2,
+          "mass_kg": 160
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_02",
+        "kind": "event",
+        "expected": {
+          "time_s": 8,
+          "event": "fit_test_rejected_for_current_vehicle",
+          "entity": "O2",
+          "qty": 1,
+          "mass_kg": 170
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_03",
+        "kind": "event",
+        "expected": {
+          "time_s": 8,
+          "event": "whole_order_loaded",
+          "entity": "O3",
+          "qty": 1,
+          "mass_kg": 60
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_04",
+        "kind": "event",
+        "expected": {
+          "time_s": 8,
+          "event": "departed",
+          "entity": "dispatch",
+          "carrier": "T",
+          "location": "重货发运点",
+          "cargo": {
+            "钢件托盘（订单1）": 2,
+            "钢件托盘（订单3）": 1
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_05",
+        "kind": "event",
+        "expected": {
+          "time_s": 14,
+          "event": "arrived",
+          "entity": "dispatch",
+          "carrier": "T",
+          "location": "客户收货台",
+          "cargo": {
+            "钢件托盘（订单1）": 2,
+            "钢件托盘（订单3）": 1
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_06",
+        "kind": "event",
+        "expected": {
+          "time_s": 14,
+          "event": "order_delivered",
+          "entity": "O1"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_07",
+        "kind": "event",
+        "expected": {
+          "time_s": 14,
+          "event": "order_delivered",
+          "entity": "O3"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_main",
+        "kind": "route",
+        "path": "main",
+        "expected": {
+          "origin": "重货发运点",
+          "destination": "客户收货台",
+          "distance_m": 30,
+          "speed_mps": 5,
+          "geometry": "straight",
+          "duration_s": 6
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_dispatch",
+        "kind": "trip",
+        "expected": {
+          "id": "dispatch",
+          "route": "main",
+          "carrier": "T",
+          "origin": "重货发运点",
+          "destination": "客户收货台",
+          "depart_s": 8,
+          "arrive_s": 14,
+          "cargo": {
+            "钢件托盘（订单1）": 2,
+            "钢件托盘（订单3）": 1
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "stock_transactions",
+        "kind": "ordered_inventory_ledger",
+        "expected": [
+          {
+            "time_s": 8,
+            "location": "重货发运点",
+            "sku": "钢件托盘（订单1）",
+            "change": -2,
+            "cause": "load"
+          },
+          {
+            "time_s": 8,
+            "location": "重货发运点",
+            "sku": "钢件托盘（订单3）",
+            "change": -1,
+            "cause": "load"
+          }
+        ],
+        "mandatory": true
+      }
+    ],
+    "facts": {
+      "stop_time_s": 14,
+      "orders": {
+        "O1": "delivered",
+        "O2": "deferred",
+        "O3": "delivered"
+      },
+      "ending_inventory": {
+        "重货发运点": {
+          "钢件托盘（订单1）": 0,
+          "钢件托盘（订单2）": 1,
+          "钢件托盘（订单3）": 0
+        }
+      },
+      "loaded_trips": 1,
+      "empty_trips": 0,
+      "payload_kg": 220,
+      "remaining_payload_kg": 20
+    },
+    "events": [
+      {
+        "time_s": 8,
+        "event": "whole_order_loaded",
+        "entity": "O1",
+        "qty": 2,
+        "mass_kg": 160
+      },
+      {
+        "time_s": 8,
+        "event": "fit_test_rejected_for_current_vehicle",
+        "entity": "O2",
+        "qty": 1,
+        "mass_kg": 170
+      },
+      {
+        "time_s": 8,
+        "event": "whole_order_loaded",
+        "entity": "O3",
+        "qty": 1,
+        "mass_kg": 60
+      },
+      {
+        "time_s": 8,
+        "event": "departed",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "重货发运点",
+        "cargo": {
+          "钢件托盘（订单1）": 2,
+          "钢件托盘（订单3）": 1
+        }
+      },
+      {
+        "time_s": 14,
+        "event": "arrived",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "客户收货台",
+        "cargo": {
+          "钢件托盘（订单1）": 2,
+          "钢件托盘（订单3）": 1
+        }
+      },
+      {
+        "time_s": 14,
+        "event": "order_delivered",
+        "entity": "O1"
+      },
+      {
+        "time_s": 14,
+        "event": "order_delivered",
+        "entity": "O3"
+      }
+    ],
+    "trips": [
+      {
+        "id": "dispatch",
+        "route": "main",
+        "carrier": "T",
+        "origin": "重货发运点",
+        "destination": "客户收货台",
+        "depart_s": 8,
+        "arrive_s": 14,
+        "cargo": {
+          "钢件托盘（订单1）": 2,
+          "钢件托盘（订单3）": 1
+        }
+      }
+    ],
+    "inventory_ledger": [
+      {
+        "time_s": 8,
+        "location": "重货发运点",
+        "sku": "钢件托盘（订单1）",
+        "change": -2,
+        "cause": "load"
+      },
+      {
+        "time_s": 8,
+        "location": "重货发运点",
+        "sku": "钢件托盘（订单3）",
+        "change": -1,
+        "cause": "load"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "SADD07_A-CHECK-001",
+      "source_id": "fact_stop_time_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 14,
+      "required": true
+    },
+    {
+      "id": "SADD07_A-CHECK-002",
+      "source_id": "fact_orders",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "O1": "delivered",
+        "O2": "deferred",
+        "O3": "delivered"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD07_A-CHECK-003",
+      "source_id": "fact_ending_inventory",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "重货发运点": {
+          "钢件托盘（订单1）": 0,
+          "钢件托盘（订单2）": 1,
+          "钢件托盘（订单3）": 0
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD07_A-CHECK-004",
+      "source_id": "fact_loaded_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "SADD07_A-CHECK-005",
+      "source_id": "fact_empty_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "SADD07_A-CHECK-006",
+      "source_id": "fact_payload_kg",
+      "kind": "fact",
+      "subject": null,
+      "expected": 220,
+      "required": true
+    },
+    {
+      "id": "SADD07_A-CHECK-007",
+      "source_id": "fact_remaining_payload_kg",
+      "kind": "fact",
+      "subject": null,
+      "expected": 20,
+      "required": true
+    },
+    {
+      "id": "SADD07_A-CHECK-008",
+      "source_id": "event_01",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 8,
+        "event": "whole_order_loaded",
+        "entity": "O1",
+        "qty": 2,
+        "mass_kg": 160
+      },
+      "required": true
+    },
+    {
+      "id": "SADD07_A-CHECK-009",
+      "source_id": "event_02",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 8,
+        "event": "fit_test_rejected_for_current_vehicle",
+        "entity": "O2",
+        "qty": 1,
+        "mass_kg": 170
+      },
+      "required": true
+    },
+    {
+      "id": "SADD07_A-CHECK-010",
+      "source_id": "event_03",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 8,
+        "event": "whole_order_loaded",
+        "entity": "O3",
+        "qty": 1,
+        "mass_kg": 60
+      },
+      "required": true
+    },
+    {
+      "id": "SADD07_A-CHECK-011",
+      "source_id": "event_04",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 8,
+        "event": "departed",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "重货发运点",
+        "cargo": {
+          "钢件托盘（订单1）": 2,
+          "钢件托盘（订单3）": 1
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD07_A-CHECK-012",
+      "source_id": "event_05",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 14,
+        "event": "arrived",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "客户收货台",
+        "cargo": {
+          "钢件托盘（订单1）": 2,
+          "钢件托盘（订单3）": 1
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD07_A-CHECK-013",
+      "source_id": "event_06",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 14,
+        "event": "order_delivered",
+        "entity": "O1"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD07_A-CHECK-014",
+      "source_id": "event_07",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 14,
+        "event": "order_delivered",
+        "entity": "O3"
+      },
+      "required": true
+    },
+    {
+      "id": "SADD07_A-CHECK-015",
+      "source_id": "route_main",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "重货发运点",
+        "destination": "客户收货台",
+        "distance_m": 30,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "required": true
+    },
+    {
+      "id": "SADD07_A-CHECK-016",
+      "source_id": "trip_dispatch",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "dispatch",
+        "route": "main",
+        "carrier": "T",
+        "origin": "重货发运点",
+        "destination": "客户收货台",
+        "depart_s": 8,
+        "arrive_s": 14,
+        "cargo": {
+          "钢件托盘（订单1）": 2,
+          "钢件托盘（订单3）": 1
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SADD07_A-CHECK-017",
+      "source_id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "subject": null,
+      "expected": [
+        {
+          "time_s": 8,
+          "location": "重货发运点",
+          "sku": "钢件托盘（订单1）",
+          "change": -2,
+          "cause": "load"
+        },
+        {
+          "time_s": 8,
+          "location": "重货发运点",
+          "sku": "钢件托盘（订单3）",
+          "change": -1,
+          "cause": "load"
+        }
+      ],
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "path": "stop_time_s",
+      "expected": 14,
+      "mandatory": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "path": "orders",
+      "expected": {
+        "O1": "delivered",
+        "O2": "deferred",
+        "O3": "delivered"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "path": "ending_inventory",
+      "expected": {
+        "重货发运点": {
+          "钢件托盘（订单1）": 0,
+          "钢件托盘（订单2）": 1,
+          "钢件托盘（订单3）": 0
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "path": "loaded_trips",
+      "expected": 1,
+      "mandatory": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "path": "empty_trips",
+      "expected": 0,
+      "mandatory": true
+    },
+    {
+      "id": "fact_payload_kg",
+      "kind": "fact",
+      "path": "payload_kg",
+      "expected": 220,
+      "mandatory": true
+    },
+    {
+      "id": "fact_remaining_payload_kg",
+      "kind": "fact",
+      "path": "remaining_payload_kg",
+      "expected": 20,
+      "mandatory": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 8,
+        "event": "whole_order_loaded",
+        "entity": "O1",
+        "qty": 2,
+        "mass_kg": 160
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 8,
+        "event": "fit_test_rejected_for_current_vehicle",
+        "entity": "O2",
+        "qty": 1,
+        "mass_kg": 170
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 8,
+        "event": "whole_order_loaded",
+        "entity": "O3",
+        "qty": 1,
+        "mass_kg": 60
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 8,
+        "event": "departed",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "重货发运点",
+        "cargo": {
+          "钢件托盘（订单1）": 2,
+          "钢件托盘（订单3）": 1
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 14,
+        "event": "arrived",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "客户收货台",
+        "cargo": {
+          "钢件托盘（订单1）": 2,
+          "钢件托盘（订单3）": 1
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 14,
+        "event": "order_delivered",
+        "entity": "O1"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_07",
+      "kind": "event",
+      "expected": {
+        "time_s": 14,
+        "event": "order_delivered",
+        "entity": "O3"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_main",
+      "kind": "route",
+      "path": "main",
+      "expected": {
+        "origin": "重货发运点",
+        "destination": "客户收货台",
+        "distance_m": 30,
+        "speed_mps": 5,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_dispatch",
+      "kind": "trip",
+      "expected": {
+        "id": "dispatch",
+        "route": "main",
+        "carrier": "T",
+        "origin": "重货发运点",
+        "destination": "客户收货台",
+        "depart_s": 8,
+        "arrive_s": 14,
+        "cargo": {
+          "钢件托盘（订单1）": 2,
+          "钢件托盘（订单3）": 1
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 8,
+          "location": "重货发运点",
+          "sku": "钢件托盘（订单1）",
+          "change": -2,
+          "cause": "load"
+        },
+        {
+          "time_s": 8,
+          "location": "重货发运点",
+          "sku": "钢件托盘（订单3）",
+          "change": -1,
+          "cause": "load"
+        }
+      ],
+      "mandatory": true
+    }
+  ]
+}

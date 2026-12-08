@@ -1,0 +1,130 @@
+{
+  "id": "X05",
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "queue_dispatch",
+        "item": "B"
+      },
+      {
+        "time_s": 2,
+        "event": "down",
+        "item": "M1"
+      },
+      {
+        "time_s": 5,
+        "event": "up",
+        "item": "M1"
+      },
+      {
+        "time_s": 6,
+        "event": "service_end",
+        "item": "B"
+      },
+      {
+        "time_s": 6,
+        "event": "queue_dispatch",
+        "item": "A"
+      },
+      {
+        "time_s": 9,
+        "event": "service_end",
+        "item": "A"
+      }
+    ],
+    "facts": {
+      "completion_order": [
+        "B",
+        "A"
+      ],
+      "downtime_s": 3
+    }
+  },
+  "checks": [
+    {
+      "id": "X05-CHECK-001",
+      "kind": "final_fact",
+      "subject": "completion_order",
+      "expected": [
+        "B",
+        "A"
+      ],
+      "required": true
+    },
+    {
+      "id": "X05-CHECK-002",
+      "kind": "final_fact",
+      "subject": "downtime_s",
+      "expected": 3,
+      "required": true
+    },
+    {
+      "id": "X05-CHECK-003",
+      "kind": "event_checkpoint",
+      "subject": "B",
+      "expected": {
+        "time_s": 0,
+        "event": "queue_dispatch",
+        "item": "B"
+      },
+      "required": true
+    },
+    {
+      "id": "X05-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "M1",
+      "expected": {
+        "time_s": 2,
+        "event": "down",
+        "item": "M1"
+      },
+      "required": true
+    },
+    {
+      "id": "X05-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "M1",
+      "expected": {
+        "time_s": 5,
+        "event": "up",
+        "item": "M1"
+      },
+      "required": true
+    },
+    {
+      "id": "X05-CHECK-006",
+      "kind": "event_checkpoint",
+      "subject": "B",
+      "expected": {
+        "time_s": 6,
+        "event": "service_end",
+        "item": "B"
+      },
+      "required": true
+    },
+    {
+      "id": "X05-CHECK-007",
+      "kind": "event_checkpoint",
+      "subject": "A",
+      "expected": {
+        "time_s": 6,
+        "event": "queue_dispatch",
+        "item": "A"
+      },
+      "required": true
+    },
+    {
+      "id": "X05-CHECK-008",
+      "kind": "event_checkpoint",
+      "subject": "A",
+      "expected": {
+        "time_s": 9,
+        "event": "service_end",
+        "item": "A"
+      },
+      "required": true
+    }
+  ],
+  "assertions": null
+}

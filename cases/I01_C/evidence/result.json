@@ -1,0 +1,1 @@
+{"case_id":"I01_C","status":"completed","simulation_time":16.0,"facts":{"delivery_order":["P1","P2"],"reworked":["P2"],"inspection_counts":{"P1":1,"P2":2},"delivered_qty":2},"event_count":34}

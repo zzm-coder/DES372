@@ -1,0 +1,1 @@
+{"case_id":"X06","status":"completed","simulation_time":5.0,"facts":{"closed_orders":["O1"],"unallocated_orders":["O2"],"on_hand":1,"reserved_qty":0,"available":1},"event_count":13}

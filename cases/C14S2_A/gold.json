@@ -1,0 +1,1082 @@
+{
+  "id": "C14S2_A",
+  "gold": {
+    "ordered_journeys": [
+      {
+        "material": "密封圈料盒",
+        "count": 5,
+        "source": "人工台",
+        "sink": "人工台",
+        "steps": [
+          {
+            "kind": "load",
+            "resource": "共用操作员",
+            "duration_s": 2,
+            "location": "人工台"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "人工台",
+            "destination": "甲机位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "process",
+            "resource": "甲机床",
+            "duration_s": 6,
+            "location": "甲机位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "甲机位",
+            "destination": "人工台",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "load",
+            "resource": "共用操作员",
+            "duration_s": 4,
+            "location": "人工台"
+          }
+        ]
+      },
+      {
+        "material": "装有泵壳的托盘",
+        "count": 4,
+        "source": "人工台",
+        "sink": "人工台",
+        "steps": [
+          {
+            "kind": "load",
+            "resource": "共用操作员",
+            "duration_s": 2,
+            "location": "人工台"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "人工台",
+            "destination": "乙机位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "process",
+            "resource": "乙机床",
+            "duration_s": 9,
+            "location": "乙机位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "乙机位",
+            "destination": "人工台",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "load",
+            "resource": "共用操作员",
+            "duration_s": 4,
+            "location": "人工台"
+          }
+        ]
+      }
+    ],
+    "physical": {
+      "roads_undirected": [
+        {
+          "from": "人工台",
+          "to": "甲机位",
+          "length_m": 8.0,
+          "direction": "向右"
+        },
+        {
+          "from": "人工台",
+          "to": "乙机位",
+          "length_m": 8.0,
+          "direction": "向下"
+        }
+      ],
+      "exclusive_road_list": true,
+      "conveyors": [],
+      "relative_constraints": [],
+      "one_valid_layout_m": {
+        "人工台": [
+          0.0,
+          0.0
+        ],
+        "甲机位": [
+          8.0,
+          0.0
+        ],
+        "乙机位": [
+          0.0,
+          8.0
+        ]
+      },
+      "layout_policy": "坐标仅为可行性见证，允许整体平移；保留原文明示方向、距离和连接，不强制坐标原点或画布像素。相对位置不自动生成道路。"
+    },
+    "resources": {
+      "配送叉车": {
+        "kind": "carrier",
+        "capacity": 2,
+        "home": "人工台",
+        "speed_mps": 1.5,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "共用操作员": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "人工台"
+      },
+      "甲机床": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "甲机位"
+      },
+      "乙机床": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "乙机位"
+      }
+    },
+    "racks": [],
+    "completion": {
+      "created": 9,
+      "completed": 9,
+      "each_item_completed_once": true,
+      "stop_when": "all_requested_items_delivered"
+    },
+    "initial_batches_at_zero": {
+      "密封圈料盒": 5,
+      "装有泵壳的托盘": 4
+    },
+    "full_spatial_gold_required": true,
+    "public_conventions": {
+      "home_capacity": "enough_for_all_declared_vehicles",
+      "rack_pick_additional_time_s": 0,
+      "no_required_final_empty_return": true,
+      "stationary_services_release_immediately": true
+    }
+  },
+  "checks": [
+    {
+      "id": "C14S2_A-CHECK-001",
+      "source_id": "C14S2_A-A001",
+      "kind": "initial_inventory",
+      "subject": "system",
+      "expected": {
+        "密封圈料盒": 5,
+        "装有泵壳的托盘": 4
+      },
+      "required": true,
+      "evidence": [
+        "initial_state"
+      ]
+    },
+    {
+      "id": "C14S2_A-CHECK-002",
+      "source_id": "C14S2_A-A002",
+      "kind": "completion_once",
+      "subject": "system",
+      "expected": {
+        "created": 9,
+        "completed": 9,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "required": true,
+      "evidence": [
+        "per_item_delivery_trace"
+      ]
+    },
+    {
+      "id": "C14S2_A-CHECK-003",
+      "source_id": "C14S2_A-A003",
+      "kind": "functional_inventory",
+      "subject": "system",
+      "expected": {
+        "resources": [
+          "乙机床",
+          "共用操作员",
+          "甲机床",
+          "配送叉车"
+        ],
+        "belts": [],
+        "racks": []
+      },
+      "required": true,
+      "evidence": [
+        "native_business_component_inventory"
+      ]
+    },
+    {
+      "id": "C14S2_A-CHECK-004",
+      "source_id": "C14S2_A-A004",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "配送叉车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 2,
+        "home": "人工台",
+        "speed_mps": 1.5,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C14S2_A-CHECK-005",
+      "source_id": "C14S2_A-A005",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "共用操作员",
+      "expected": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "人工台"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C14S2_A-CHECK-006",
+      "source_id": "C14S2_A-A006",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "甲机床",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "甲机位"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C14S2_A-CHECK-007",
+      "source_id": "C14S2_A-A007",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "乙机床",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "乙机位"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C14S2_A-CHECK-008",
+      "source_id": "C14S2_A-A008",
+      "kind": "resource_numeric_parameters",
+      "subject": "配送叉车",
+      "expected": {
+        "capacity": 2,
+        "speed_mps": 1.5,
+        "cargo_capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C14S2_A-CHECK-009",
+      "source_id": "C14S2_A-A009",
+      "kind": "resource_numeric_parameters",
+      "subject": "共用操作员",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C14S2_A-CHECK-010",
+      "source_id": "C14S2_A-A010",
+      "kind": "resource_numeric_parameters",
+      "subject": "甲机床",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C14S2_A-CHECK-011",
+      "source_id": "C14S2_A-A011",
+      "kind": "resource_numeric_parameters",
+      "subject": "乙机床",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C14S2_A-CHECK-012",
+      "source_id": "C14S2_A-A012",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "密封圈料盒",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "密封圈料盒",
+        "count": 5,
+        "source": "人工台",
+        "sink": "人工台",
+        "steps": [
+          {
+            "kind": "load",
+            "resource": "共用操作员",
+            "duration_s": 2,
+            "location": "人工台"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "人工台",
+            "destination": "甲机位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "process",
+            "resource": "甲机床",
+            "duration_s": 6,
+            "location": "甲机位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "甲机位",
+            "destination": "人工台",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "load",
+            "resource": "共用操作员",
+            "duration_s": 4,
+            "location": "人工台"
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C14S2_A-CHECK-013",
+      "source_id": "C14S2_A-A013",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "装有泵壳的托盘",
+        "item_ids": null,
+        "journey_index": 1
+      },
+      "expected": {
+        "material": "装有泵壳的托盘",
+        "count": 4,
+        "source": "人工台",
+        "sink": "人工台",
+        "steps": [
+          {
+            "kind": "load",
+            "resource": "共用操作员",
+            "duration_s": 2,
+            "location": "人工台"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "人工台",
+            "destination": "乙机位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "process",
+            "resource": "乙机床",
+            "duration_s": 9,
+            "location": "乙机位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "乙机位",
+            "destination": "人工台",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "load",
+            "resource": "共用操作员",
+            "duration_s": 4,
+            "location": "人工台"
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C14S2_A-CHECK-014",
+      "source_id": "C14S2_A-A014",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "密封圈料盒",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "duration_s": 2
+        },
+        {
+          "step_index": 1,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        },
+        {
+          "step_index": 2,
+          "duration_s": 6
+        },
+        {
+          "step_index": 3,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        },
+        {
+          "step_index": 4,
+          "duration_s": 4
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C14S2_A-CHECK-015",
+      "source_id": "C14S2_A-A015",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "装有泵壳的托盘",
+        "journey_index": 1
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "duration_s": 2
+        },
+        {
+          "step_index": 1,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        },
+        {
+          "step_index": 2,
+          "duration_s": 9
+        },
+        {
+          "step_index": 3,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        },
+        {
+          "step_index": 4,
+          "duration_s": 4
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C14S2_A-CHECK-016",
+      "source_id": "C14S2_A-A016",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "人工台",
+        "甲机位"
+      ],
+      "expected": {
+        "from": "人工台",
+        "to": "甲机位",
+        "length_m": 8.0,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C14S2_A-CHECK-017",
+      "source_id": "C14S2_A-A017",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "人工台",
+        "乙机位"
+      ],
+      "expected": {
+        "from": "人工台",
+        "to": "乙机位",
+        "length_m": 8.0,
+        "direction": "向下"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C14S2_A-CHECK-018",
+      "source_id": "C14S2_A-A018",
+      "kind": "resource_occupancy_and_release",
+      "subject": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "required": true,
+      "evidence": [
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C14S2_A-CHECK-019",
+      "source_id": "C14S2_A-A019",
+      "kind": "material_transfer_continuity",
+      "subject": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "required": true,
+      "evidence": [
+        "movement_trace"
+      ]
+    }
+  ],
+  "assertions": [
+    {
+      "id": "C14S2_A-A001",
+      "category": "物料",
+      "predicate": "initial_inventory",
+      "target": "system",
+      "expected": {
+        "密封圈料盒": 5,
+        "装有泵壳的托盘": 4
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C14S2_A-A002",
+      "category": "物料",
+      "predicate": "completion_once",
+      "target": "system",
+      "expected": {
+        "created": 9,
+        "completed": 9,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_delivery_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C14S2_A-A003",
+      "category": "流程",
+      "predicate": "functional_inventory",
+      "target": "system",
+      "expected": {
+        "resources": [
+          "乙机床",
+          "共用操作员",
+          "甲机床",
+          "配送叉车"
+        ],
+        "belts": [],
+        "racks": []
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_business_component_inventory"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C14S2_A-A004",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "配送叉车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 2,
+        "home": "人工台",
+        "speed_mps": 1.5,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C14S2_A-A005",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "共用操作员",
+      "expected": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "人工台"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C14S2_A-A006",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "甲机床",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "甲机位"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C14S2_A-A007",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "乙机床",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "乙机位"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C14S2_A-A008",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "配送叉车",
+      "expected": {
+        "capacity": 2,
+        "speed_mps": 1.5,
+        "cargo_capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C14S2_A-A009",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "共用操作员",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C14S2_A-A010",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "甲机床",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C14S2_A-A011",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "乙机床",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C14S2_A-A012",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "密封圈料盒",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "密封圈料盒",
+        "count": 5,
+        "source": "人工台",
+        "sink": "人工台",
+        "steps": [
+          {
+            "kind": "load",
+            "resource": "共用操作员",
+            "duration_s": 2,
+            "location": "人工台"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "人工台",
+            "destination": "甲机位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "process",
+            "resource": "甲机床",
+            "duration_s": 6,
+            "location": "甲机位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "甲机位",
+            "destination": "人工台",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "load",
+            "resource": "共用操作员",
+            "duration_s": 4,
+            "location": "人工台"
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C14S2_A-A013",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "装有泵壳的托盘",
+        "item_ids": null,
+        "journey_index": 1
+      },
+      "expected": {
+        "material": "装有泵壳的托盘",
+        "count": 4,
+        "source": "人工台",
+        "sink": "人工台",
+        "steps": [
+          {
+            "kind": "load",
+            "resource": "共用操作员",
+            "duration_s": 2,
+            "location": "人工台"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "人工台",
+            "destination": "乙机位",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "process",
+            "resource": "乙机床",
+            "duration_s": 9,
+            "location": "乙机位"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "乙机位",
+            "destination": "人工台",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 8.0
+          },
+          {
+            "kind": "load",
+            "resource": "共用操作员",
+            "duration_s": 4,
+            "location": "人工台"
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C14S2_A-A014",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "密封圈料盒",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "duration_s": 2
+        },
+        {
+          "step_index": 1,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        },
+        {
+          "step_index": 2,
+          "duration_s": 6
+        },
+        {
+          "step_index": 3,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        },
+        {
+          "step_index": 4,
+          "duration_s": 4
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C14S2_A-A015",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "装有泵壳的托盘",
+        "journey_index": 1
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "duration_s": 2
+        },
+        {
+          "step_index": 1,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        },
+        {
+          "step_index": 2,
+          "duration_s": 9
+        },
+        {
+          "step_index": 3,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 8.0
+        },
+        {
+          "step_index": 4,
+          "duration_s": 4
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C14S2_A-A016",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "人工台",
+        "甲机位"
+      ],
+      "expected": {
+        "from": "人工台",
+        "to": "甲机位",
+        "length_m": 8.0,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C14S2_A-A017",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "人工台",
+        "乙机位"
+      ],
+      "expected": {
+        "from": "人工台",
+        "to": "乙机位",
+        "length_m": 8.0,
+        "direction": "向下"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C14S2_A-A018",
+      "category": "资源",
+      "predicate": "resource_occupancy_and_release",
+      "target": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C14S2_A-A019",
+      "category": "物理路径",
+      "predicate": "material_transfer_continuity",
+      "target": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "movement_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    }
+  ]
+}

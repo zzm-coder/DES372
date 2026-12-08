@@ -1,0 +1,629 @@
+{
+  "id": "C19S1_B",
+  "title": "货架托盘直达发运口",
+  "parent_id": "C19S1",
+  "variant_id": "B",
+  "variant_type": "原参数变体",
+  "source_suite": "legacy200",
+  "original_level": "基础",
+  "original_difficulty": "简单",
+  "original_split": "author_review_pending_not_frozen",
+  "prior_exposure": false,
+  "historical_or_related_exposure": false,
+  "source_lineage": {
+    "source_id": "BT001",
+    "source_family": "C19",
+    "source_group": "new60",
+    "historically_exposed": false,
+    "physical_rewrite": true,
+    "score_based_filtering": false
+  },
+  "split_group": "SG055",
+  "level": "composed",
+  "level_reason": "题面和金标规定多个可分别验收的工序或移运任务及其衔接。业务验收边界是题设工序与物料逐件到达；按单元组合归类。",
+  "primary_domain": "W",
+  "domains": [
+    "H",
+    "W"
+  ],
+  "domain_reason": "实际货架拣选及在架库存属于验收范围。",
+  "workflow_id": "W2",
+  "workflow": "拣选和出库",
+  "source_workflow": "仓储存取与出库",
+  "journey_or_checkpoints": "装有泵壳的托盘 · 货架拣选(托盘货架) → 车辆载运(配送叉车)",
+  "primary_mechanism_id": "C19",
+  "primary_mechanism": "货架容量与实际初始库存",
+  "mechanisms": [
+    "货架容量与实际初始库存",
+    "移动载运",
+    "库存拣选"
+  ],
+  "unit_ids": [
+    "U05",
+    "U08"
+  ],
+  "classification_evidence": {
+    "raw_action_chains": [
+      [
+        "rack_pick",
+        "transport"
+      ]
+    ],
+    "unit_chains": [
+      [
+        "U08",
+        "U05"
+      ]
+    ],
+    "max_chain_units": 2,
+    "max_chain_steps": 2,
+    "journey_groups": 1,
+    "constraints": [],
+    "mandatory_assertions": 11,
+    "predicates": [
+      "completion_once",
+      "functional_inventory",
+      "initial_inventory",
+      "journey_timing_and_transport_distance",
+      "material_transfer_continuity",
+      "ordered_business_journey",
+      "rack_initial_inventory_and_capacity",
+      "resource_identity_capacity_and_site",
+      "resource_numeric_parameters",
+      "resource_occupancy_and_release",
+      "road_geometry_connectivity"
+    ]
+  },
+  "prompt": "我们需要一个货架托盘直达发运口的离散事件仿真模型。\n\n先说明现场情况是：从出架点向右延伸20米到发运口，这一段是双向直路。\n\n配送叉车共有1台叉车，开始停在出架点，行驶速度2.4米/秒，每台每次运1件；托盘货架位于出架点，容量16件，实际初始库存为7个装有泵壳的托盘，出架动作不另计作业时间。\n\n开班时，出架点已有7个装有泵壳的托盘。\n\n装有泵壳的托盘共7件依次从托盘货架取出，然后由配送叉车从出架点送到发运口，车辆自身装载1秒、卸载1秒，在发运口送达后完成该件任务。\n\n车辆按上述路网行驶，空载接货也使用同一路网。每个归属点有足够停车位容纳所列车辆。\n\n等待区允许排队。车辆卸货后释放并可接下一项属于自己的任务。全部物料各完成一次交付后结束。最后交付后无需再空载返回。",
+  "inputs": null,
+  "gold": {
+    "ordered_journeys": [
+      {
+        "material": "装有泵壳的托盘",
+        "count": 7,
+        "source": "出架点",
+        "sink": "发运口",
+        "steps": [
+          {
+            "kind": "rack_pick",
+            "rack": "托盘货架",
+            "location": "出架点"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "出架点",
+            "destination": "发运口",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 20.0
+          }
+        ]
+      }
+    ],
+    "physical": {
+      "roads_undirected": [
+        {
+          "from": "出架点",
+          "to": "发运口",
+          "length_m": 20.0,
+          "direction": "向右"
+        }
+      ],
+      "exclusive_road_list": true,
+      "conveyors": [],
+      "relative_constraints": [],
+      "one_valid_layout_m": {
+        "出架点": [
+          0.0,
+          0.0
+        ],
+        "发运口": [
+          20.0,
+          0.0
+        ]
+      },
+      "layout_policy": "坐标仅为可行性见证，允许整体平移；保留原文明示方向、距离和连接，不强制坐标原点或画布像素。相对位置不自动生成道路。"
+    },
+    "resources": {
+      "配送叉车": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "出架点",
+        "speed_mps": 2.4,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      }
+    },
+    "racks": [
+      {
+        "id": "托盘货架",
+        "capacity": 16,
+        "initial_inventory": {
+          "装有泵壳的托盘": 7
+        },
+        "location": "出架点"
+      }
+    ],
+    "completion": {
+      "created": 7,
+      "completed": 7,
+      "each_item_completed_once": true,
+      "stop_when": "all_requested_items_delivered"
+    },
+    "initial_batches_at_zero": {
+      "装有泵壳的托盘": 7
+    },
+    "full_spatial_gold_required": true,
+    "public_conventions": {
+      "home_capacity": "enough_for_all_declared_vehicles",
+      "rack_pick_additional_time_s": 0,
+      "no_required_final_empty_return": true,
+      "stationary_services_release_immediately": true
+    }
+  },
+  "assertions": [
+    {
+      "id": "C19S1_B-A001",
+      "category": "物料",
+      "predicate": "initial_inventory",
+      "target": "system",
+      "expected": {
+        "装有泵壳的托盘": 7
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C19S1_B-A002",
+      "category": "物料",
+      "predicate": "completion_once",
+      "target": "system",
+      "expected": {
+        "created": 7,
+        "completed": 7,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_delivery_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C19S1_B-A003",
+      "category": "流程",
+      "predicate": "functional_inventory",
+      "target": "system",
+      "expected": {
+        "resources": [
+          "配送叉车"
+        ],
+        "belts": [],
+        "racks": [
+          "托盘货架"
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_business_component_inventory"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C19S1_B-A004",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "配送叉车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "出架点",
+        "speed_mps": 2.4,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C19S1_B-A005",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "配送叉车",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 2.4,
+        "cargo_capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C19S1_B-A006",
+      "category": "物料",
+      "predicate": "rack_initial_inventory_and_capacity",
+      "target": "托盘货架",
+      "expected": {
+        "id": "托盘货架",
+        "capacity": 16,
+        "initial_inventory": {
+          "装有泵壳的托盘": 7
+        },
+        "location": "出架点"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state",
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C19S1_B-A007",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "装有泵壳的托盘",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "装有泵壳的托盘",
+        "count": 7,
+        "source": "出架点",
+        "sink": "发运口",
+        "steps": [
+          {
+            "kind": "rack_pick",
+            "rack": "托盘货架",
+            "location": "出架点"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "出架点",
+            "destination": "发运口",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 20.0
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C19S1_B-A008",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "装有泵壳的托盘",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 20.0
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C19S1_B-A009",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "出架点",
+        "发运口"
+      ],
+      "expected": {
+        "from": "出架点",
+        "to": "发运口",
+        "length_m": 20.0,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C19S1_B-A010",
+      "category": "资源",
+      "predicate": "resource_occupancy_and_release",
+      "target": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C19S1_B-A011",
+      "category": "物理路径",
+      "predicate": "material_transfer_continuity",
+      "target": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "movement_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "C19S1_B",
+    "reference_case_id": "C19S1_B",
+    "demo_alp": "cases/C19S1_B/des_7_d9f5db.alp",
+    "demo_sha256": "7ab4e3c7dcc47edbe5c201607014df07f9ac955e3a7c3657a44bbd4064169fe2",
+    "windows_tested_sha256": "7c926dc3a95485759be2d9ea4657a752ab56ca4a9bf7cfb49738d0177f2e649f",
+    "windows_run_id": "run-1795246378948-f7f5a72d-cad6-4ad6-b33b-79972666867c",
+    "mandatory_assertions": 11,
+    "passed_assertions": 11,
+    "proof_binding": "same_lineage_instrumented_alp"
+  },
+  "checks": [
+    {
+      "id": "C19S1_B-CHECK-001",
+      "source_id": "C19S1_B-A001",
+      "kind": "initial_inventory",
+      "subject": "system",
+      "expected": {
+        "装有泵壳的托盘": 7
+      },
+      "required": true,
+      "evidence": [
+        "initial_state"
+      ]
+    },
+    {
+      "id": "C19S1_B-CHECK-002",
+      "source_id": "C19S1_B-A002",
+      "kind": "completion_once",
+      "subject": "system",
+      "expected": {
+        "created": 7,
+        "completed": 7,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "required": true,
+      "evidence": [
+        "per_item_delivery_trace"
+      ]
+    },
+    {
+      "id": "C19S1_B-CHECK-003",
+      "source_id": "C19S1_B-A003",
+      "kind": "functional_inventory",
+      "subject": "system",
+      "expected": {
+        "resources": [
+          "配送叉车"
+        ],
+        "belts": [],
+        "racks": [
+          "托盘货架"
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "native_business_component_inventory"
+      ]
+    },
+    {
+      "id": "C19S1_B-CHECK-004",
+      "source_id": "C19S1_B-A004",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "配送叉车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "出架点",
+        "speed_mps": 2.4,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C19S1_B-CHECK-005",
+      "source_id": "C19S1_B-A005",
+      "kind": "resource_numeric_parameters",
+      "subject": "配送叉车",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 2.4,
+        "cargo_capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C19S1_B-CHECK-006",
+      "source_id": "C19S1_B-A006",
+      "kind": "rack_initial_inventory_and_capacity",
+      "subject": "托盘货架",
+      "expected": {
+        "id": "托盘货架",
+        "capacity": 16,
+        "initial_inventory": {
+          "装有泵壳的托盘": 7
+        },
+        "location": "出架点"
+      },
+      "required": true,
+      "evidence": [
+        "initial_state",
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C19S1_B-CHECK-007",
+      "source_id": "C19S1_B-A007",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "装有泵壳的托盘",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "装有泵壳的托盘",
+        "count": 7,
+        "source": "出架点",
+        "sink": "发运口",
+        "steps": [
+          {
+            "kind": "rack_pick",
+            "rack": "托盘货架",
+            "location": "出架点"
+          },
+          {
+            "kind": "transport",
+            "resource": "配送叉车",
+            "origin": "出架点",
+            "destination": "发运口",
+            "loading_s": 1,
+            "unloading_s": 1,
+            "loaded_shortest_distance_m": 20.0
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C19S1_B-CHECK-008",
+      "source_id": "C19S1_B-A008",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "装有泵壳的托盘",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "loading_s": 1,
+          "unloading_s": 1,
+          "loaded_shortest_distance_m": 20.0
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C19S1_B-CHECK-009",
+      "source_id": "C19S1_B-A009",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "出架点",
+        "发运口"
+      ],
+      "expected": {
+        "from": "出架点",
+        "to": "发运口",
+        "length_m": 20.0,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C19S1_B-CHECK-010",
+      "source_id": "C19S1_B-A010",
+      "kind": "resource_occupancy_and_release",
+      "subject": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "required": true,
+      "evidence": [
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C19S1_B-CHECK-011",
+      "source_id": "C19S1_B-A011",
+      "kind": "material_transfer_continuity",
+      "subject": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "required": true,
+      "evidence": [
+        "movement_trace"
+      ]
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_lineage_instrumented_alp",
+    "evidence_generation": "inherited_native_200",
+    "reference_case_id": "C19S1_B",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/C19S1_B/des_7_d9f5db.alp",
+    "reference_demo_sha256": "7ab4e3c7dcc47edbe5c201607014df07f9ac955e3a7c3657a44bbd4064169fe2",
+    "reference_windows_run_id": "run-1795246378948-f7f5a72d-cad6-4ad6-b33b-79972666867c",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

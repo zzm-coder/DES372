@@ -1,0 +1,34 @@
+{
+  "case_id": "X05_B",
+  "prompt_sha256": "326570c012f52ec6f29bd55ca320ad5466caf352a8eb893fcd4760fa64a36351",
+  "project_sha256": "9ebfae511c795eb2b43be07760dbee6660d92d7821b58f6bb4b5f91c33b175b8",
+  "tested_project_sha256": "9ebfae511c795eb2b43be07760dbee6660d92d7821b58f6bb4b5f91c33b175b8",
+  "run_id": "unit-4e870274f06743549a41d46ce1ed8a54",
+  "receipt": "unit-4e870274f06743549a41d46ce1ed8a54.zip",
+  "receipt_sha256": "bdede0f3018f3bad3097eec092674bf930f2ea80ae2830c62a75672549a190aa",
+  "task_id": "20b9335aa6c61340fc03",
+  "finished_utc": "2026-11-27T15:45:53.572207+00:00",
+  "checked": 8,
+  "passed": 8,
+  "status": "passed",
+  "proof_binding": "same_hash_alp",
+  "evidence_sha256": {
+    "native_manifest.json": "2ed8fee5e043f8ac5b3de1e6ed45f872b4999292d798139c424ee4bbe2dc480d",
+    "result.json": "c83efa9989f3da794c61943a01d579f519d64e3318d20fde6384b3b5441e2b3b",
+    "trace.jsonl": "1885f170ffaf4cd5ebf6a3d83e4b939e5f20d55320866249b2243e1e45fafa7e",
+    "runtime.log": "e56fc4a3fa7073d2fed71a4ef172330fbaa88a057f8279e9cdd2d1a43f8e3344",
+    "export.log": "f24849e20526c317edf4b28b23a53adff0f010f4d902384b3879a83f3395b67a"
+  },
+  "gold_verdict": {
+    "id": "X05_B",
+    "level": "composed",
+    "title": "优先叫号叠加计划停机",
+    "status": "pass",
+    "facts_passed": 2,
+    "facts_expected": 2,
+    "events_passed": 6,
+    "events_expected": 6,
+    "simulation_time_s": 9.0,
+    "issues": []
+  }
+}

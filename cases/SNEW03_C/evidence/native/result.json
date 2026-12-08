@@ -1,0 +1,1 @@
+{"case_id":"SNEW03_C","status":"completed","simulation_time":21.0,"facts":{"stop_time_s":21.0,"ending_inventory":{"供货点":{"紧固件箱":0},"配送站":{"紧固件箱":0}},"loaded_trips":3,"empty_trips":1,"orders":{"O":"fulfilled"}},"event_count":43}

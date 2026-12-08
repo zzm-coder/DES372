@@ -1,0 +1,979 @@
+{
+  "id": "C22S1_C",
+  "title": "同一物理带有限重复通过：仪器配件",
+  "parent_id": "C22S1",
+  "variant_id": "C",
+  "variant_type": "原参数变体",
+  "source_suite": "legacy200",
+  "original_level": "组合",
+  "original_difficulty": "困难",
+  "original_split": "author_review_pending_not_frozen",
+  "prior_exposure": true,
+  "historical_or_related_exposure": true,
+  "source_lineage": {
+    "source_id": "DV179",
+    "source_family": "C22",
+    "source_group": "requirement_exposed176",
+    "historically_exposed": true,
+    "physical_rewrite": true,
+    "score_based_filtering": false
+  },
+  "split_group": "SG065",
+  "level": "integrated",
+  "level_reason": "有序物料链 U06 → U01 → U05 → U06 → U01 → U05。金标核验逐件工序、交接及终点。",
+  "primary_domain": "H",
+  "domains": [
+    "M",
+    "H"
+  ],
+  "domain_reason": "主家族“同一物理带有限重复通过”以物料流动或交接为焦点，金标含实际移运。",
+  "workflow_id": "H2",
+  "workflow": "带式输送和带路复用",
+  "source_workflow": "共享资源与有限重入",
+  "journey_or_checkpoints": "装有泵壳的托盘 · 带运(循环使用的直带) → 加工(检验加工机) → 车辆载运(回送叉车) → 带运(循环使用的直带) → 加工(检验加工机) → 车辆载运(回送叉车)",
+  "primary_mechanism_id": "C22",
+  "primary_mechanism": "同一物理带有限重复通过",
+  "mechanisms": [
+    "同一物理带有限重复通过",
+    "驻点服务",
+    "移动载运",
+    "带式输送",
+    "规定有序必经点",
+    "有限重访",
+    "车辆与输送带交接"
+  ],
+  "unit_ids": [
+    "U01",
+    "U05",
+    "U06"
+  ],
+  "classification_evidence": {
+    "raw_action_chains": [
+      [
+        "convey",
+        "process",
+        "transport",
+        "convey",
+        "process",
+        "transport"
+      ]
+    ],
+    "unit_chains": [
+      [
+        "U06",
+        "U01",
+        "U05",
+        "U06",
+        "U01",
+        "U05"
+      ]
+    ],
+    "max_chain_units": 3,
+    "max_chain_steps": 6,
+    "journey_groups": 1,
+    "constraints": [
+      "规定有序必经点",
+      "有限重访",
+      "车辆与输送带交接"
+    ],
+    "mandatory_assertions": 16,
+    "predicates": [
+      "completion_once",
+      "functional_inventory",
+      "initial_inventory",
+      "journey_timing_and_transport_distance",
+      "material_transfer_continuity",
+      "ordered_business_journey",
+      "physical_belt_identity_geometry_speed",
+      "resource_identity_capacity_and_site",
+      "resource_numeric_parameters",
+      "resource_occupancy_and_release",
+      "road_geometry_connectivity"
+    ]
+  },
+  "prompt": "请帮车间搭建同一物理带有限重复通过：仪器配件的离散事件仿真模型。\n\n先说明现场布置：从带出口工位向下延伸7.5米到回送转角一，这一段是双向直路；从回送转角一向左延伸12米到回送转角二，这一段是双向直路；从回送转角二向上延伸7.5米到带入口，这一段是双向直路；从带出口工位向右延伸10.5米到成品位，这一段是双向直路；循环使用的直带从带入口通到带出口工位，向右运行，长12米，速度0.64米/秒。\n\n回送叉车配置了1台叉车，开始停在带出口工位，运行速度0.88米/秒，每台每次运1件；检验加工机为1台同型设备组成的资源池，固定服务地点是带出口工位，每个资源单元一次服务1件。\n\n作业开始时，带入口已有7个装有泵壳的托盘。\n\n装有泵壳的托盘共7件依次沿循环使用的直带输送，然后在带出口工位由检验加工机加工7秒，然后由回送叉车从带出口工位送到带入口，途中依次经过回送转角一、回送转角二，车辆自身装载2秒、卸载3秒，然后沿循环使用的直带输送，然后在带出口工位由检验加工机加工7秒，然后由回送叉车从带出口工位送到成品位，车辆自身装载2秒、卸载3秒，在成品位完成交付。\n\n车辆按上述路网行驶，空载接货也使用同一路网。列明的途经点只通行，只有每趟的装卸端点发生装卸。每个归属点有足够停车位容纳所列车辆。\n\n等待区允许排队。服务完成即释放人员或设备。车辆卸货后释放并可接下一项属于自己的任务。全部物料各完成一次交付后结束。最后交付后无需再空载返回。",
+  "inputs": null,
+  "gold": {
+    "ordered_journeys": [
+      {
+        "material": "装有泵壳的托盘",
+        "count": 7,
+        "source": "带入口",
+        "sink": "成品位",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "循环使用的直带"
+          },
+          {
+            "kind": "process",
+            "resource": "检验加工机",
+            "duration_s": 7,
+            "location": "带出口工位"
+          },
+          {
+            "kind": "transport",
+            "resource": "回送叉车",
+            "origin": "带出口工位",
+            "destination": "带入口",
+            "loading_s": 2,
+            "unloading_s": 3,
+            "via": [
+              "回送转角一",
+              "回送转角二"
+            ],
+            "loaded_shortest_distance_m": 27.0
+          },
+          {
+            "kind": "convey",
+            "conveyor": "循环使用的直带"
+          },
+          {
+            "kind": "process",
+            "resource": "检验加工机",
+            "duration_s": 7,
+            "location": "带出口工位"
+          },
+          {
+            "kind": "transport",
+            "resource": "回送叉车",
+            "origin": "带出口工位",
+            "destination": "成品位",
+            "loading_s": 2,
+            "unloading_s": 3,
+            "loaded_shortest_distance_m": 10.5
+          }
+        ]
+      }
+    ],
+    "physical": {
+      "roads_undirected": [
+        {
+          "from": "带出口工位",
+          "to": "回送转角一",
+          "length_m": 7.5,
+          "direction": "向下"
+        },
+        {
+          "from": "回送转角一",
+          "to": "回送转角二",
+          "length_m": 12.0,
+          "direction": "向左"
+        },
+        {
+          "from": "回送转角二",
+          "to": "带入口",
+          "length_m": 7.5,
+          "direction": "向上"
+        },
+        {
+          "from": "带出口工位",
+          "to": "成品位",
+          "length_m": 10.5,
+          "direction": "向右"
+        }
+      ],
+      "exclusive_road_list": true,
+      "conveyors": [
+        {
+          "id": "循环使用的直带",
+          "from": "带入口",
+          "to": "带出口工位",
+          "length_m": 12.0,
+          "speed_mps": 0.64,
+          "direction": "向右"
+        }
+      ],
+      "relative_constraints": [],
+      "one_valid_layout_m": {
+        "带入口": [
+          0.0,
+          0.0
+        ],
+        "带出口工位": [
+          12.0,
+          0.0
+        ],
+        "回送转角一": [
+          12.0,
+          7.5
+        ],
+        "回送转角二": [
+          0.0,
+          7.5
+        ],
+        "成品位": [
+          22.5,
+          0.0
+        ]
+      },
+      "layout_policy": "参考布局只证明连接/度量可满足；不强制坐标原点、平移或画布像素；不得通过旋转改变题面明确的上下左右。"
+    },
+    "resources": {
+      "回送叉车": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "带出口工位",
+        "speed_mps": 0.88,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "检验加工机": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "带出口工位"
+      }
+    },
+    "racks": [],
+    "completion": {
+      "created": 7,
+      "completed": 7,
+      "each_item_completed_once": true,
+      "stop_when": "all_requested_items_delivered"
+    },
+    "initial_batches_at_zero": {
+      "装有泵壳的托盘": 7
+    },
+    "full_spatial_gold_required": true,
+    "public_conventions": {
+      "home_capacity": "enough_for_all_declared_vehicles",
+      "rack_pick_additional_time_s": 0,
+      "no_required_final_empty_return": true,
+      "stationary_services_release_immediately": true
+    }
+  },
+  "assertions": [
+    {
+      "id": "C22S1_C-A001",
+      "category": "物料",
+      "predicate": "initial_inventory",
+      "target": "system",
+      "expected": {
+        "装有泵壳的托盘": 7
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S1_C-A002",
+      "category": "物料",
+      "predicate": "completion_once",
+      "target": "system",
+      "expected": {
+        "created": 7,
+        "completed": 7,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_delivery_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S1_C-A003",
+      "category": "流程",
+      "predicate": "functional_inventory",
+      "target": "system",
+      "expected": {
+        "resources": [
+          "回送叉车",
+          "检验加工机"
+        ],
+        "belts": [
+          "循环使用的直带"
+        ],
+        "racks": []
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_business_component_inventory"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S1_C-A004",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "回送叉车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "带出口工位",
+        "speed_mps": 0.88,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S1_C-A005",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "检验加工机",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "带出口工位"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S1_C-A006",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "回送叉车",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 0.88,
+        "cargo_capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S1_C-A007",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "检验加工机",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S1_C-A008",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "装有泵壳的托盘",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "装有泵壳的托盘",
+        "count": 7,
+        "source": "带入口",
+        "sink": "成品位",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "循环使用的直带"
+          },
+          {
+            "kind": "process",
+            "resource": "检验加工机",
+            "duration_s": 7,
+            "location": "带出口工位"
+          },
+          {
+            "kind": "transport",
+            "resource": "回送叉车",
+            "origin": "带出口工位",
+            "destination": "带入口",
+            "loading_s": 2,
+            "unloading_s": 3,
+            "via": [
+              "回送转角一",
+              "回送转角二"
+            ],
+            "loaded_shortest_distance_m": 27.0
+          },
+          {
+            "kind": "convey",
+            "conveyor": "循环使用的直带"
+          },
+          {
+            "kind": "process",
+            "resource": "检验加工机",
+            "duration_s": 7,
+            "location": "带出口工位"
+          },
+          {
+            "kind": "transport",
+            "resource": "回送叉车",
+            "origin": "带出口工位",
+            "destination": "成品位",
+            "loading_s": 2,
+            "unloading_s": 3,
+            "loaded_shortest_distance_m": 10.5
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S1_C-A009",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "装有泵壳的托盘",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "duration_s": 7
+        },
+        {
+          "step_index": 2,
+          "loading_s": 2,
+          "unloading_s": 3,
+          "loaded_shortest_distance_m": 27.0
+        },
+        {
+          "step_index": 4,
+          "duration_s": 7
+        },
+        {
+          "step_index": 5,
+          "loading_s": 2,
+          "unloading_s": 3,
+          "loaded_shortest_distance_m": 10.5
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S1_C-A010",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "带出口工位",
+        "回送转角一"
+      ],
+      "expected": {
+        "from": "带出口工位",
+        "to": "回送转角一",
+        "length_m": 7.5,
+        "direction": "向下"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S1_C-A011",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "回送转角一",
+        "回送转角二"
+      ],
+      "expected": {
+        "from": "回送转角一",
+        "to": "回送转角二",
+        "length_m": 12.0,
+        "direction": "向左"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S1_C-A012",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "回送转角二",
+        "带入口"
+      ],
+      "expected": {
+        "from": "回送转角二",
+        "to": "带入口",
+        "length_m": 7.5,
+        "direction": "向上"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S1_C-A013",
+      "category": "物理路径",
+      "predicate": "road_geometry_connectivity",
+      "target": [
+        "带出口工位",
+        "成品位"
+      ],
+      "expected": {
+        "from": "带出口工位",
+        "to": "成品位",
+        "length_m": 10.5,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_geometry"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S1_C-A014",
+      "category": "物理路径",
+      "predicate": "physical_belt_identity_geometry_speed",
+      "target": "循环使用的直带",
+      "expected": {
+        "id": "循环使用的直带",
+        "from": "带入口",
+        "to": "带出口工位",
+        "length_m": 12.0,
+        "speed_mps": 0.64,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S1_C-A015",
+      "category": "资源",
+      "predicate": "resource_occupancy_and_release",
+      "target": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C22S1_C-A016",
+      "category": "物理路径",
+      "predicate": "material_transfer_continuity",
+      "target": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "movement_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "C22S1_C",
+    "reference_case_id": "C22S1_C",
+    "demo_alp": "cases/C22S1_C/des_7_d03b9b.alp",
+    "demo_sha256": "1b347f5d5077b72e004cd72510e8d221688a18eef4097a614cb61121c98fd23e",
+    "windows_tested_sha256": "3922a3c104a7eec3ff2eeb47bcfcb5537c9af4402f324deff5469f72f2a34eda",
+    "windows_run_id": "run-1795247936208-66deb5f3-2cfa-44e8-b90f-e1617bd1010b",
+    "mandatory_assertions": 16,
+    "passed_assertions": 16,
+    "proof_binding": "same_lineage_instrumented_alp"
+  },
+  "checks": [
+    {
+      "id": "C22S1_C-CHECK-001",
+      "source_id": "C22S1_C-A001",
+      "kind": "initial_inventory",
+      "subject": "system",
+      "expected": {
+        "装有泵壳的托盘": 7
+      },
+      "required": true,
+      "evidence": [
+        "initial_state"
+      ]
+    },
+    {
+      "id": "C22S1_C-CHECK-002",
+      "source_id": "C22S1_C-A002",
+      "kind": "completion_once",
+      "subject": "system",
+      "expected": {
+        "created": 7,
+        "completed": 7,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "required": true,
+      "evidence": [
+        "per_item_delivery_trace"
+      ]
+    },
+    {
+      "id": "C22S1_C-CHECK-003",
+      "source_id": "C22S1_C-A003",
+      "kind": "functional_inventory",
+      "subject": "system",
+      "expected": {
+        "resources": [
+          "回送叉车",
+          "检验加工机"
+        ],
+        "belts": [
+          "循环使用的直带"
+        ],
+        "racks": []
+      },
+      "required": true,
+      "evidence": [
+        "native_business_component_inventory"
+      ]
+    },
+    {
+      "id": "C22S1_C-CHECK-004",
+      "source_id": "C22S1_C-A004",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "回送叉车",
+      "expected": {
+        "kind": "carrier",
+        "capacity": 1,
+        "home": "带出口工位",
+        "speed_mps": 0.88,
+        "cargo_capacity": 1,
+        "subtype": "forklift"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C22S1_C-CHECK-005",
+      "source_id": "C22S1_C-A005",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "检验加工机",
+      "expected": {
+        "kind": "machine",
+        "capacity": 1,
+        "location": "带出口工位"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C22S1_C-CHECK-006",
+      "source_id": "C22S1_C-A006",
+      "kind": "resource_numeric_parameters",
+      "subject": "回送叉车",
+      "expected": {
+        "capacity": 1,
+        "speed_mps": 0.88,
+        "cargo_capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C22S1_C-CHECK-007",
+      "source_id": "C22S1_C-A007",
+      "kind": "resource_numeric_parameters",
+      "subject": "检验加工机",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C22S1_C-CHECK-008",
+      "source_id": "C22S1_C-A008",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "装有泵壳的托盘",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "装有泵壳的托盘",
+        "count": 7,
+        "source": "带入口",
+        "sink": "成品位",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "循环使用的直带"
+          },
+          {
+            "kind": "process",
+            "resource": "检验加工机",
+            "duration_s": 7,
+            "location": "带出口工位"
+          },
+          {
+            "kind": "transport",
+            "resource": "回送叉车",
+            "origin": "带出口工位",
+            "destination": "带入口",
+            "loading_s": 2,
+            "unloading_s": 3,
+            "via": [
+              "回送转角一",
+              "回送转角二"
+            ],
+            "loaded_shortest_distance_m": 27.0
+          },
+          {
+            "kind": "convey",
+            "conveyor": "循环使用的直带"
+          },
+          {
+            "kind": "process",
+            "resource": "检验加工机",
+            "duration_s": 7,
+            "location": "带出口工位"
+          },
+          {
+            "kind": "transport",
+            "resource": "回送叉车",
+            "origin": "带出口工位",
+            "destination": "成品位",
+            "loading_s": 2,
+            "unloading_s": 3,
+            "loaded_shortest_distance_m": 10.5
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C22S1_C-CHECK-009",
+      "source_id": "C22S1_C-A009",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "装有泵壳的托盘",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 1,
+          "duration_s": 7
+        },
+        {
+          "step_index": 2,
+          "loading_s": 2,
+          "unloading_s": 3,
+          "loaded_shortest_distance_m": 27.0
+        },
+        {
+          "step_index": 4,
+          "duration_s": 7
+        },
+        {
+          "step_index": 5,
+          "loading_s": 2,
+          "unloading_s": 3,
+          "loaded_shortest_distance_m": 10.5
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C22S1_C-CHECK-010",
+      "source_id": "C22S1_C-A010",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "带出口工位",
+        "回送转角一"
+      ],
+      "expected": {
+        "from": "带出口工位",
+        "to": "回送转角一",
+        "length_m": 7.5,
+        "direction": "向下"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C22S1_C-CHECK-011",
+      "source_id": "C22S1_C-A011",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "回送转角一",
+        "回送转角二"
+      ],
+      "expected": {
+        "from": "回送转角一",
+        "to": "回送转角二",
+        "length_m": 12.0,
+        "direction": "向左"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C22S1_C-CHECK-012",
+      "source_id": "C22S1_C-A012",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "回送转角二",
+        "带入口"
+      ],
+      "expected": {
+        "from": "回送转角二",
+        "to": "带入口",
+        "length_m": 7.5,
+        "direction": "向上"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C22S1_C-CHECK-013",
+      "source_id": "C22S1_C-A013",
+      "kind": "road_geometry_connectivity",
+      "subject": [
+        "带出口工位",
+        "成品位"
+      ],
+      "expected": {
+        "from": "带出口工位",
+        "to": "成品位",
+        "length_m": 10.5,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_geometry"
+      ]
+    },
+    {
+      "id": "C22S1_C-CHECK-014",
+      "source_id": "C22S1_C-A014",
+      "kind": "physical_belt_identity_geometry_speed",
+      "subject": "循环使用的直带",
+      "expected": {
+        "id": "循环使用的直带",
+        "from": "带入口",
+        "to": "带出口工位",
+        "length_m": 12.0,
+        "speed_mps": 0.64,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ]
+    },
+    {
+      "id": "C22S1_C-CHECK-015",
+      "source_id": "C22S1_C-A015",
+      "kind": "resource_occupancy_and_release",
+      "subject": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "required": true,
+      "evidence": [
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C22S1_C-CHECK-016",
+      "source_id": "C22S1_C-A016",
+      "kind": "material_transfer_continuity",
+      "subject": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "required": true,
+      "evidence": [
+        "movement_trace"
+      ]
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_lineage_instrumented_alp",
+    "evidence_generation": "inherited_native_200",
+    "reference_case_id": "C22S1_C",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/C22S1_C/des_7_d03b9b.alp",
+    "reference_demo_sha256": "1b347f5d5077b72e004cd72510e8d221688a18eef4097a614cb61121c98fd23e",
+    "reference_windows_run_id": "run-1795247936208-66deb5f3-2cfa-44e8-b90f-e1617bd1010b",
+    "status": "strict_pass"
+  },
+  "composition_basis": "ordered_workflow"
+}

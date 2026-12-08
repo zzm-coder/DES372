@@ -1,0 +1,1 @@
+{"case_id":"X07_C","status":"completed","simulation_time":12.0,"facts":{"completion_order":["L1","L2","L3"],"peak_waiting":1,"blocked_items":["L3"]},"event_count":17}

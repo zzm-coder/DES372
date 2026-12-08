@@ -1,0 +1,34 @@
+{
+  "case_id": "U01_C",
+  "prompt_sha256": "d5f91bb13e3a62495c0b9ab99f611639431ec723daa36d1940c3947cf27fe9a9",
+  "project_sha256": "74378e4904b09b474b040485fefdc3051ed0daad30f584bbb30bdbbd4b235a93",
+  "tested_project_sha256": "74378e4904b09b474b040485fefdc3051ed0daad30f584bbb30bdbbd4b235a93",
+  "run_id": "unit-ecb44bd881c343b5985e30269f78e2d4",
+  "receipt": "unit-ecb44bd881c343b5985e30269f78e2d4.zip",
+  "receipt_sha256": "bb315450bebcb1c6010691f454130bc5f37f50211463de0f9c94cbb141c0b3cd",
+  "task_id": "456d3cff845505b124ee",
+  "finished_utc": "2026-11-27T15:37:11.672856+00:00",
+  "checked": 3,
+  "passed": 3,
+  "status": "passed",
+  "proof_binding": "same_hash_alp",
+  "evidence_sha256": {
+    "native_manifest.json": "731d2d575da3ded57cf7dca052b81765966c163510479298236c727be0ba0e80",
+    "result.json": "2b0e3e8650806d0c12270b143ee524c1cfd8a15d238c8fc0778c652625367a20",
+    "trace.jsonl": "70bddd69941649a8bc770561566d6e3d41a7a55d0c368bde023dade4cafb0b47",
+    "runtime.log": "912100abf740dce7175e2afc11ec1a6df7748f80291e7300902c1b4b5f23fc2e",
+    "export.log": "f24849e20526c317edf4b28b23a53adff0f010f4d902384b3879a83f3395b67a"
+  },
+  "gold_verdict": {
+    "id": "U01_C",
+    "level": "basic",
+    "title": "共址工位定时加工",
+    "status": "pass",
+    "facts_passed": 1,
+    "facts_expected": 1,
+    "events_passed": 2,
+    "events_expected": 2,
+    "simulation_time_s": 8.0,
+    "issues": []
+  }
+}

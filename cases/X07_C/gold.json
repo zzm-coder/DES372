@@ -1,0 +1,128 @@
+{
+  "id": "X07_C",
+  "gold": {
+    "events": [
+      {
+        "time_s": 2,
+        "event": "buffer_blocked",
+        "item": "L3"
+      },
+      {
+        "time_s": 4,
+        "event": "buffer_unblocked",
+        "item": "L3"
+      },
+      {
+        "time_s": 4,
+        "event": "service_end",
+        "item": "L1"
+      },
+      {
+        "time_s": 8,
+        "event": "service_end",
+        "item": "L2"
+      },
+      {
+        "time_s": 12,
+        "event": "service_end",
+        "item": "L3"
+      }
+    ],
+    "facts": {
+      "completion_order": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "peak_waiting": 1,
+      "blocked_items": [
+        "L3"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "X07_C-CHECK-001",
+      "kind": "final_fact",
+      "subject": "completion_order",
+      "expected": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "required": true
+    },
+    {
+      "id": "X07_C-CHECK-002",
+      "kind": "final_fact",
+      "subject": "peak_waiting",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "X07_C-CHECK-003",
+      "kind": "final_fact",
+      "subject": "blocked_items",
+      "expected": [
+        "L3"
+      ],
+      "required": true
+    },
+    {
+      "id": "X07_C-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "L3",
+      "expected": {
+        "time_s": 2,
+        "event": "buffer_blocked",
+        "item": "L3"
+      },
+      "required": true
+    },
+    {
+      "id": "X07_C-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "L3",
+      "expected": {
+        "time_s": 4,
+        "event": "buffer_unblocked",
+        "item": "L3"
+      },
+      "required": true
+    },
+    {
+      "id": "X07_C-CHECK-006",
+      "kind": "event_checkpoint",
+      "subject": "L1",
+      "expected": {
+        "time_s": 4,
+        "event": "service_end",
+        "item": "L1"
+      },
+      "required": true
+    },
+    {
+      "id": "X07_C-CHECK-007",
+      "kind": "event_checkpoint",
+      "subject": "L2",
+      "expected": {
+        "time_s": 8,
+        "event": "service_end",
+        "item": "L2"
+      },
+      "required": true
+    },
+    {
+      "id": "X07_C-CHECK-008",
+      "kind": "event_checkpoint",
+      "subject": "L3",
+      "expected": {
+        "time_s": 12,
+        "event": "service_end",
+        "item": "L3"
+      },
+      "required": true
+    }
+  ],
+  "assertions": null
+}

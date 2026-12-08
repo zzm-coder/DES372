@@ -1,0 +1,358 @@
+{
+  "id": "WNEW02_A",
+  "parent_id": "WNEW02",
+  "variant_id": "A",
+  "title": "先到期先拣与同效期平局处理",
+  "level": "composed",
+  "primary_domain": "W",
+  "domains": [
+    "W",
+    "H"
+  ],
+  "workflow": "拣选和出库",
+  "mechanisms": [
+    "效期优先拣选"
+  ],
+  "prompt": "冷藏库R的一排货位中有同种食材Q1（剩余5天）、Q2（剩余2天）、Q3（剩余2天）、Q4（剩余7天），外观箱号可区分。冷库门旁发货缓冲台P需补2箱。库工从R开始，按剩余保质期从短到长拣出，剩余天数相同先取编号数值较小的一箱。每箱就地拣出用3 s。从R到P是6 m直巷，工人速度1 m/s，每次只带一箱，到P随即放下。还有拣选任务时沿原巷空手返回，最后一次放下后结束，记录送达编号顺序和R的在架编号。",
+  "inputs": {
+    "remaining_life_days": {
+      "Q1": 5,
+      "Q2": 2,
+      "Q3": 2,
+      "Q4": 7
+    },
+    "pick_order": [
+      "remaining_life_days_ascending",
+      "numeric_id_ascending"
+    ],
+    "to_pick": 2,
+    "pick_duration_s": 3,
+    "worker_start": "R",
+    "worker_capacity": 1,
+    "routes": [
+      {
+        "origin": "R",
+        "destination": "P",
+        "distance_m": 6,
+        "actor_type": "worker",
+        "speed_m_s": 1,
+        "bidirectional": true
+      }
+    ],
+    "empty_return_policy": "as_needed"
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "pick_start",
+        "subject": "Q2",
+        "rack": "R",
+        "actor": "W1"
+      },
+      {
+        "time_s": 3,
+        "event": "pick_end",
+        "subject": "Q2",
+        "rack": "R",
+        "actor": "W1"
+      },
+      {
+        "time_s": 9.0,
+        "event": "buffer_delivered",
+        "subject": "Q2",
+        "at": "P",
+        "actor": "W1"
+      },
+      {
+        "time_s": 15.0,
+        "event": "empty_return_end",
+        "subject": "W1",
+        "at": "R"
+      },
+      {
+        "time_s": 15.0,
+        "event": "pick_start",
+        "subject": "Q3",
+        "rack": "R",
+        "actor": "W1"
+      },
+      {
+        "time_s": 18.0,
+        "event": "pick_end",
+        "subject": "Q3",
+        "rack": "R",
+        "actor": "W1"
+      },
+      {
+        "time_s": 24.0,
+        "event": "buffer_delivered",
+        "subject": "Q3",
+        "at": "P",
+        "actor": "W1"
+      }
+    ],
+    "facts": {
+      "pick_order": [
+        "Q2",
+        "Q3"
+      ],
+      "remaining_stock": [
+        "Q1",
+        "Q4"
+      ],
+      "finish_s": 24.0
+    },
+    "assertions": [
+      {
+        "id": "WNEW02_A-G01",
+        "kind": "pick_order",
+        "subject": "R",
+        "expected": [
+          "Q2",
+          "Q3"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW02_A-G02",
+        "kind": "initial_stock",
+        "subject": "R",
+        "expected": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW02_A-G03",
+        "kind": "final_stock",
+        "subject": "R",
+        "expected": [
+          "Q1",
+          "Q4"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW02_A-G04",
+        "kind": "loaded_route",
+        "subject": "all_picked_items",
+        "expected": {
+          "origin": "R",
+          "destination": "P",
+          "distance_m": 6,
+          "actor_type": "worker",
+          "speed_m_s": 1
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW02_A-G05",
+        "kind": "event_count",
+        "subject": "W1:empty_return_end",
+        "expected": 1,
+        "required": true
+      },
+      {
+        "id": "WNEW02_A-G06",
+        "kind": "finish_time_s",
+        "subject": "case",
+        "expected": 24.0,
+        "required": true
+      }
+    ]
+  },
+  "assets": [
+    {
+      "role": "worker",
+      "model": "worker.dae"
+    },
+    {
+      "role": "rack",
+      "model": "rack",
+      "visualization": "procedural_shelf",
+      "implementation": "out/des_unit_benchmark_20261126/build_alp.py:Scene.shelf"
+    },
+    {
+      "role": "material",
+      "model": "box_1_closed.dae"
+    }
+  ],
+  "native_verified": true,
+  "variant_relation": "parametric_same_mechanism",
+  "level_reason": "主要验收原库位拣序及缓冲交接；接收方业务状态只到本地缓存交付。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG106",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "W2",
+  "source_workflow": "拣选与出库",
+  "primary_mechanism": "效期优先拣选",
+  "primary_mechanism_id": "WNEW02",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "event_count",
+      "final_stock",
+      "finish_time_s",
+      "initial_stock",
+      "loaded_route",
+      "pick_order"
+    ],
+    "assertion_count": 6
+  },
+  "domain_reason": "题目主要验收目标属于仓库作业。",
+  "assertions": [
+    {
+      "id": "WNEW02_A-G01",
+      "kind": "pick_order",
+      "subject": "R",
+      "expected": [
+        "Q2",
+        "Q3"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW02_A-G02",
+      "kind": "initial_stock",
+      "subject": "R",
+      "expected": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW02_A-G03",
+      "kind": "final_stock",
+      "subject": "R",
+      "expected": [
+        "Q1",
+        "Q4"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW02_A-G04",
+      "kind": "loaded_route",
+      "subject": "all_picked_items",
+      "expected": {
+        "origin": "R",
+        "destination": "P",
+        "distance_m": 6,
+        "actor_type": "worker",
+        "speed_m_s": 1
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW02_A-G05",
+      "kind": "event_count",
+      "subject": "W1:empty_return_end",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "WNEW02_A-G06",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 24.0,
+      "required": true
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "WNEW02_A",
+    "reference_case_id": "WNEW02_A",
+    "demo_alp": "cases/WNEW02_A/WNEW02_A.alp",
+    "demo_sha256": "cab3a55cff415959f6ea3ea1bb4f532bc84bfb693f3dbb95bbbb38fdee21ab4e",
+    "windows_tested_sha256": "cab3a55cff415959f6ea3ea1bb4f532bc84bfb693f3dbb95bbbb38fdee21ab4e",
+    "windows_run_id": "unit-1199054bc1c84512a07b00e81ca5b6c4",
+    "mandatory_assertions": 6,
+    "passed_assertions": 6,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "WNEW02_A-CHECK-001",
+      "source_id": "WNEW02_A-G01",
+      "kind": "pick_order",
+      "subject": "R",
+      "expected": [
+        "Q2",
+        "Q3"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW02_A-CHECK-002",
+      "source_id": "WNEW02_A-G02",
+      "kind": "initial_stock",
+      "subject": "R",
+      "expected": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW02_A-CHECK-003",
+      "source_id": "WNEW02_A-G03",
+      "kind": "final_stock",
+      "subject": "R",
+      "expected": [
+        "Q1",
+        "Q4"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW02_A-CHECK-004",
+      "source_id": "WNEW02_A-G04",
+      "kind": "loaded_route",
+      "subject": "all_picked_items",
+      "expected": {
+        "origin": "R",
+        "destination": "P",
+        "distance_m": 6,
+        "actor_type": "worker",
+        "speed_m_s": 1
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW02_A-CHECK-005",
+      "source_id": "WNEW02_A-G05",
+      "kind": "event_count",
+      "subject": "W1:empty_return_end",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "WNEW02_A-CHECK-006",
+      "source_id": "WNEW02_A-G06",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 24.0,
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "WNEW02_A",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/WNEW02_A/WNEW02_A.alp",
+    "reference_demo_sha256": "cab3a55cff415959f6ea3ea1bb4f532bc84bfb693f3dbb95bbbb38fdee21ab4e",
+    "reference_windows_run_id": "unit-1199054bc1c84512a07b00e81ca5b6c4",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

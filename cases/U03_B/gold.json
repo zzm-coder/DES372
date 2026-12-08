@@ -1,0 +1,66 @@
+{
+  "id": "U03_B",
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "grouped",
+        "item": "G"
+      },
+      {
+        "time_s": 6,
+        "event": "ungrouped",
+        "item": "G"
+      }
+    ],
+    "facts": {
+      "released_items": [
+        "L1",
+        "L2"
+      ],
+      "active_groups": []
+    }
+  },
+  "checks": [
+    {
+      "id": "U03_B-CHECK-001",
+      "kind": "final_fact",
+      "subject": "released_items",
+      "expected": [
+        "L1",
+        "L2"
+      ],
+      "required": true
+    },
+    {
+      "id": "U03_B-CHECK-002",
+      "kind": "final_fact",
+      "subject": "active_groups",
+      "expected": [],
+      "required": true
+    },
+    {
+      "id": "U03_B-CHECK-003",
+      "kind": "event_checkpoint",
+      "subject": "G",
+      "expected": {
+        "time_s": 0,
+        "event": "grouped",
+        "item": "G"
+      },
+      "required": true
+    },
+    {
+      "id": "U03_B-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "G",
+      "expected": {
+        "time_s": 6,
+        "event": "ungrouped",
+        "item": "G"
+      },
+      "required": true
+    }
+  ],
+  "assertions": null
+}

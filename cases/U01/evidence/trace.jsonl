@@ -1,0 +1,10 @@
+{"time_s":0.0,"event":"created","item":"P1","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"created","item":"P2","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"queued","item":"P1","resource":"M1","stage":"work","priority":0}
+{"time_s":0.0,"event":"queued","item":"P2","resource":"M1","stage":"work","priority":0}
+{"time_s":0.0,"event":"queue_dispatch","item":"P1","resource":"M1","stage":"work"}
+{"time_s":0.0,"event":"service_start","item":"P1","resource":"M1","stage":"work"}
+{"time_s":4.0,"event":"service_end","item":"P1","resource":"M1","stage":"work"}
+{"time_s":4.0,"event":"queue_dispatch","item":"P2","resource":"M1","stage":"work"}
+{"time_s":4.0,"event":"service_start","item":"P2","resource":"M1","stage":"work"}
+{"time_s":8.0,"event":"service_end","item":"P2","resource":"M1","stage":"work"}

@@ -1,0 +1,289 @@
+{
+  "id": "WNEW02_B",
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "pick_start",
+        "subject": "Q3",
+        "rack": "R",
+        "actor": "W1"
+      },
+      {
+        "time_s": 2,
+        "event": "pick_end",
+        "subject": "Q3",
+        "rack": "R",
+        "actor": "W1"
+      },
+      {
+        "time_s": 10.0,
+        "event": "buffer_delivered",
+        "subject": "Q3",
+        "at": "P",
+        "actor": "W1"
+      },
+      {
+        "time_s": 18.0,
+        "event": "empty_return_end",
+        "subject": "W1",
+        "at": "R"
+      },
+      {
+        "time_s": 18.0,
+        "event": "pick_start",
+        "subject": "Q4",
+        "rack": "R",
+        "actor": "W1"
+      },
+      {
+        "time_s": 20.0,
+        "event": "pick_end",
+        "subject": "Q4",
+        "rack": "R",
+        "actor": "W1"
+      },
+      {
+        "time_s": 28.0,
+        "event": "buffer_delivered",
+        "subject": "Q4",
+        "at": "P",
+        "actor": "W1"
+      },
+      {
+        "time_s": 36.0,
+        "event": "empty_return_end",
+        "subject": "W1",
+        "at": "R"
+      },
+      {
+        "time_s": 36.0,
+        "event": "pick_start",
+        "subject": "Q1",
+        "rack": "R",
+        "actor": "W1"
+      },
+      {
+        "time_s": 38.0,
+        "event": "pick_end",
+        "subject": "Q1",
+        "rack": "R",
+        "actor": "W1"
+      },
+      {
+        "time_s": 46.0,
+        "event": "buffer_delivered",
+        "subject": "Q1",
+        "at": "P",
+        "actor": "W1"
+      }
+    ],
+    "facts": {
+      "pick_order": [
+        "Q3",
+        "Q4",
+        "Q1"
+      ],
+      "remaining_stock": [
+        "Q2",
+        "Q5"
+      ],
+      "finish_s": 46.0
+    },
+    "assertions": [
+      {
+        "id": "WNEW02_B-G01",
+        "kind": "pick_order",
+        "subject": "R",
+        "expected": [
+          "Q3",
+          "Q4",
+          "Q1"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW02_B-G02",
+        "kind": "initial_stock",
+        "subject": "R",
+        "expected": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW02_B-G03",
+        "kind": "final_stock",
+        "subject": "R",
+        "expected": [
+          "Q2",
+          "Q5"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW02_B-G04",
+        "kind": "loaded_route",
+        "subject": "all_picked_items",
+        "expected": {
+          "origin": "R",
+          "destination": "P",
+          "distance_m": 8,
+          "actor_type": "worker",
+          "speed_m_s": 1
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW02_B-G05",
+        "kind": "event_count",
+        "subject": "W1:empty_return_end",
+        "expected": 2,
+        "required": true
+      },
+      {
+        "id": "WNEW02_B-G06",
+        "kind": "finish_time_s",
+        "subject": "case",
+        "expected": 46.0,
+        "required": true
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "WNEW02_B-CHECK-001",
+      "source_id": "WNEW02_B-G01",
+      "kind": "pick_order",
+      "subject": "R",
+      "expected": [
+        "Q3",
+        "Q4",
+        "Q1"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW02_B-CHECK-002",
+      "source_id": "WNEW02_B-G02",
+      "kind": "initial_stock",
+      "subject": "R",
+      "expected": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW02_B-CHECK-003",
+      "source_id": "WNEW02_B-G03",
+      "kind": "final_stock",
+      "subject": "R",
+      "expected": [
+        "Q2",
+        "Q5"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW02_B-CHECK-004",
+      "source_id": "WNEW02_B-G04",
+      "kind": "loaded_route",
+      "subject": "all_picked_items",
+      "expected": {
+        "origin": "R",
+        "destination": "P",
+        "distance_m": 8,
+        "actor_type": "worker",
+        "speed_m_s": 1
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW02_B-CHECK-005",
+      "source_id": "WNEW02_B-G05",
+      "kind": "event_count",
+      "subject": "W1:empty_return_end",
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "WNEW02_B-CHECK-006",
+      "source_id": "WNEW02_B-G06",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 46.0,
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "WNEW02_B-G01",
+      "kind": "pick_order",
+      "subject": "R",
+      "expected": [
+        "Q3",
+        "Q4",
+        "Q1"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW02_B-G02",
+      "kind": "initial_stock",
+      "subject": "R",
+      "expected": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW02_B-G03",
+      "kind": "final_stock",
+      "subject": "R",
+      "expected": [
+        "Q2",
+        "Q5"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW02_B-G04",
+      "kind": "loaded_route",
+      "subject": "all_picked_items",
+      "expected": {
+        "origin": "R",
+        "destination": "P",
+        "distance_m": 8,
+        "actor_type": "worker",
+        "speed_m_s": 1
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW02_B-G05",
+      "kind": "event_count",
+      "subject": "W1:empty_return_end",
+      "expected": 2,
+      "required": true
+    },
+    {
+      "id": "WNEW02_B-G06",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 46.0,
+      "required": true
+    }
+  ]
+}

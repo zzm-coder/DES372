@@ -1,0 +1,1 @@
+{"case_id":"WNEW03_C","status":"completed","simulation_time":26.0,"facts":{"stock_after_first_pick":3,"picked":["F1","B1"],"remaining_stock":{"F":["F2","F3","F4"],"B":["B2","B3","B4","B5"]},"finish_s":26.0},"event_count":32}

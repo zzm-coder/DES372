@@ -1,0 +1,80 @@
+{
+  "id": "X02",
+  "gold": {
+    "events": [
+      {
+        "time_s": 6,
+        "event": "transport_unloaded",
+        "item": "Y1"
+      },
+      {
+        "time_s": 6,
+        "event": "conveyor_enter",
+        "item": "Y1"
+      },
+      {
+        "time_s": 10,
+        "event": "conveyor_exit",
+        "item": "Y1"
+      }
+    ],
+    "facts": {
+      "delivered": [
+        "Y1"
+      ],
+      "handoff_site": "B"
+    }
+  },
+  "checks": [
+    {
+      "id": "X02-CHECK-001",
+      "kind": "final_fact",
+      "subject": "delivered",
+      "expected": [
+        "Y1"
+      ],
+      "required": true
+    },
+    {
+      "id": "X02-CHECK-002",
+      "kind": "final_fact",
+      "subject": "handoff_site",
+      "expected": "B",
+      "required": true
+    },
+    {
+      "id": "X02-CHECK-003",
+      "kind": "event_checkpoint",
+      "subject": "Y1",
+      "expected": {
+        "time_s": 6,
+        "event": "transport_unloaded",
+        "item": "Y1"
+      },
+      "required": true
+    },
+    {
+      "id": "X02-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "Y1",
+      "expected": {
+        "time_s": 6,
+        "event": "conveyor_enter",
+        "item": "Y1"
+      },
+      "required": true
+    },
+    {
+      "id": "X02-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "Y1",
+      "expected": {
+        "time_s": 10,
+        "event": "conveyor_exit",
+        "item": "Y1"
+      },
+      "required": true
+    }
+  ],
+  "assertions": null
+}

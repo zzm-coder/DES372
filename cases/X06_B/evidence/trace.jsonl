@@ -1,0 +1,13 @@
+{"time_s":0.0,"event":"created","item":"K1","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"created","item":"K2","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"created","item":"K3","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"created","item":"K4","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"order_registered","item":"O1","quantity":3}
+{"time_s":0.0,"event":"order_accepted","item":"O1"}
+{"time_s":1.0,"event":"order_registered","item":"O2","quantity":2}
+{"time_s":1.0,"event":"order_accepted","item":"O2"}
+{"time_s":2.0,"event":"reserved","item":"O1","items":["K1","K2","K3"],"rack":"K"}
+{"time_s":3.0,"event":"reservation_refused","item":"O2","quantity":2,"rack":"K"}
+{"time_s":5.0,"event":"stock_issued","item":"O1","items":["K1","K2","K3"],"stock":1}
+{"time_s":5.0,"event":"order_handover","item":"O1","quantity":3}
+{"time_s":5.0,"event":"order_closed","item":"O1","quantity":3}

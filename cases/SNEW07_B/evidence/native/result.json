@@ -1,0 +1,1 @@
+{"case_id":"SNEW07_B","status":"completed","simulation_time":12.0,"facts":{"stop_time_s":12.0,"ending_inventory":{"常规供货点":{"皮带箱":5},"备援供货点":{"皮带箱":0}},"loaded_trips":1,"empty_trips":0,"orders":{"O":"delivered"},"selected_supplier":"备援供货点","on_time":true},"event_count":24}

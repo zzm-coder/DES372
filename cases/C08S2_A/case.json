@@ -1,0 +1,721 @@
+{
+  "id": "C08S2_A",
+  "title": "两个不同容量的机床池串联",
+  "parent_id": "C08S2",
+  "variant_id": "A",
+  "variant_type": "原参数变体",
+  "source_suite": "legacy200",
+  "original_level": "组合",
+  "original_difficulty": "简单",
+  "original_split": "author_review_pending_not_frozen",
+  "prior_exposure": true,
+  "historical_or_related_exposure": true,
+  "source_lineage": {
+    "source_id": "DV286",
+    "source_family": "C08",
+    "source_group": "latest30_exposed",
+    "historically_exposed": true,
+    "physical_rewrite": true,
+    "score_based_filtering": false
+  },
+  "split_group": "SG023",
+  "level": "composed",
+  "level_reason": "粗加工和精加工有各自的机池和时长，之间以中间带衔接并通过出料带交付。",
+  "primary_domain": "M",
+  "domains": [
+    "M",
+    "H"
+  ],
+  "domain_reason": "主家族“相同设备并行容量”的生产或工序资源由实际加工金标支撑。",
+  "workflow_id": "M4",
+  "workflow": "并行加工与分流",
+  "source_workflow": "并行与混流制造",
+  "journey_or_checkpoints": "散热片料箱 · 加工(粗加工池) → 带运(中间带) → 加工(精加工池) → 带运(出料带)",
+  "primary_mechanism_id": "C08",
+  "primary_mechanism": "相同设备并行容量",
+  "mechanisms": [
+    "相同设备并行容量",
+    "驻点服务",
+    "带式输送"
+  ],
+  "unit_ids": [
+    "U01",
+    "U06"
+  ],
+  "classification_evidence": {
+    "raw_action_chains": [
+      [
+        "process",
+        "convey",
+        "process",
+        "convey"
+      ]
+    ],
+    "unit_chains": [
+      [
+        "U01",
+        "U06",
+        "U01",
+        "U06"
+      ]
+    ],
+    "max_chain_units": 2,
+    "max_chain_steps": 4,
+    "journey_groups": 1,
+    "constraints": [],
+    "mandatory_assertions": 13,
+    "predicates": [
+      "completion_once",
+      "functional_inventory",
+      "initial_inventory",
+      "journey_timing_and_transport_distance",
+      "material_transfer_continuity",
+      "ordered_business_journey",
+      "physical_belt_identity_geometry_speed",
+      "resource_identity_capacity_and_site",
+      "resource_numeric_parameters",
+      "resource_occupancy_and_release"
+    ]
+  },
+  "prompt": "我们需要一个两个不同容量的机床池串联的离散事件仿真模型。\n\n开始时，粗加工位已有9个散热片料箱。\n\n散热片料箱共9件依次在粗加工位由粗加工池加工7秒，然后沿中间带输送，然后在精加工位由精加工池加工5秒，然后沿出料带输送，在完成位完成交付。\n\n粗加工池为2台同型设备组成的资源池，固定服务地点是粗加工位，每个资源单元一次服务1件；精加工池为3台同型设备组成的资源池，固定服务地点是精加工位，每个资源单元一次服务1件。\n\n现场路线如下：中间带从粗加工位通到精加工位，向下运行，长10米，速度0.7米/秒；出料带从精加工位通到完成位，向左运行，长9米，速度0.8米/秒。\n\n等待区允许排队。服务完成即释放人员或设备。全部物料各完成一次交付后结束。",
+  "inputs": null,
+  "gold": {
+    "ordered_journeys": [
+      {
+        "material": "散热片料箱",
+        "count": 9,
+        "source": "粗加工位",
+        "sink": "完成位",
+        "steps": [
+          {
+            "kind": "process",
+            "resource": "粗加工池",
+            "duration_s": 7,
+            "location": "粗加工位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "中间带"
+          },
+          {
+            "kind": "process",
+            "resource": "精加工池",
+            "duration_s": 5,
+            "location": "精加工位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "出料带"
+          }
+        ]
+      }
+    ],
+    "physical": {
+      "roads_undirected": [],
+      "exclusive_road_list": false,
+      "conveyors": [
+        {
+          "id": "中间带",
+          "from": "粗加工位",
+          "to": "精加工位",
+          "length_m": 10.0,
+          "speed_mps": 0.7,
+          "direction": "向下"
+        },
+        {
+          "id": "出料带",
+          "from": "精加工位",
+          "to": "完成位",
+          "length_m": 9.0,
+          "speed_mps": 0.8,
+          "direction": "向左"
+        }
+      ],
+      "relative_constraints": [],
+      "one_valid_layout_m": {
+        "粗加工位": [
+          0.0,
+          0.0
+        ],
+        "精加工位": [
+          0.0,
+          10.0
+        ],
+        "完成位": [
+          -9.0,
+          10.0
+        ]
+      },
+      "layout_policy": "坐标仅为可行性见证，允许整体平移；保留原文明示方向、距离和连接，不强制坐标原点或画布像素。相对位置不自动生成道路。"
+    },
+    "resources": {
+      "粗加工池": {
+        "kind": "machine",
+        "capacity": 2,
+        "location": "粗加工位"
+      },
+      "精加工池": {
+        "kind": "machine",
+        "capacity": 3,
+        "location": "精加工位"
+      }
+    },
+    "racks": [],
+    "completion": {
+      "created": 9,
+      "completed": 9,
+      "each_item_completed_once": true,
+      "stop_when": "all_requested_items_delivered"
+    },
+    "initial_batches_at_zero": {
+      "散热片料箱": 9
+    },
+    "full_spatial_gold_required": true,
+    "public_conventions": {
+      "home_capacity": "enough_for_all_declared_vehicles",
+      "rack_pick_additional_time_s": 0,
+      "no_required_final_empty_return": true,
+      "stationary_services_release_immediately": true
+    }
+  },
+  "assertions": [
+    {
+      "id": "C08S2_A-A001",
+      "category": "物料",
+      "predicate": "initial_inventory",
+      "target": "system",
+      "expected": {
+        "散热片料箱": 9
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C08S2_A-A002",
+      "category": "物料",
+      "predicate": "completion_once",
+      "target": "system",
+      "expected": {
+        "created": 9,
+        "completed": 9,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_delivery_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C08S2_A-A003",
+      "category": "流程",
+      "predicate": "functional_inventory",
+      "target": "system",
+      "expected": {
+        "resources": [
+          "粗加工池",
+          "精加工池"
+        ],
+        "belts": [
+          "中间带",
+          "出料带"
+        ],
+        "racks": []
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_business_component_inventory"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C08S2_A-A004",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "粗加工池",
+      "expected": {
+        "kind": "machine",
+        "capacity": 2,
+        "location": "粗加工位"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C08S2_A-A005",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "精加工池",
+      "expected": {
+        "kind": "machine",
+        "capacity": 3,
+        "location": "精加工位"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C08S2_A-A006",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "粗加工池",
+      "expected": {
+        "capacity": 2
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C08S2_A-A007",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "精加工池",
+      "expected": {
+        "capacity": 3
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C08S2_A-A008",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "散热片料箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "散热片料箱",
+        "count": 9,
+        "source": "粗加工位",
+        "sink": "完成位",
+        "steps": [
+          {
+            "kind": "process",
+            "resource": "粗加工池",
+            "duration_s": 7,
+            "location": "粗加工位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "中间带"
+          },
+          {
+            "kind": "process",
+            "resource": "精加工池",
+            "duration_s": 5,
+            "location": "精加工位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "出料带"
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C08S2_A-A009",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "散热片料箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "duration_s": 7
+        },
+        {
+          "step_index": 2,
+          "duration_s": 5
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C08S2_A-A010",
+      "category": "物理路径",
+      "predicate": "physical_belt_identity_geometry_speed",
+      "target": "中间带",
+      "expected": {
+        "id": "中间带",
+        "from": "粗加工位",
+        "to": "精加工位",
+        "length_m": 10.0,
+        "speed_mps": 0.7,
+        "direction": "向下"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C08S2_A-A011",
+      "category": "物理路径",
+      "predicate": "physical_belt_identity_geometry_speed",
+      "target": "出料带",
+      "expected": {
+        "id": "出料带",
+        "from": "精加工位",
+        "to": "完成位",
+        "length_m": 9.0,
+        "speed_mps": 0.8,
+        "direction": "向左"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C08S2_A-A012",
+      "category": "资源",
+      "predicate": "resource_occupancy_and_release",
+      "target": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C08S2_A-A013",
+      "category": "物理路径",
+      "predicate": "material_transfer_continuity",
+      "target": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "movement_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "C08S2_A",
+    "reference_case_id": "C08S2_A",
+    "demo_alp": "cases/C08S2_A/des_9_20aa47.alp",
+    "demo_sha256": "6d2e695908e60bd070dc354bea658865b96cc4d8d2f275343d76a54300f75c3d",
+    "windows_tested_sha256": "a9794b67e1e92c1cfec00c03492c8611a978fd3306e0e099c347d335e7d2b1c7",
+    "windows_run_id": "run-1795240686635-097db182-5ba8-488e-8a04-da444a462888",
+    "mandatory_assertions": 13,
+    "passed_assertions": 13,
+    "proof_binding": "same_lineage_instrumented_alp"
+  },
+  "checks": [
+    {
+      "id": "C08S2_A-CHECK-001",
+      "source_id": "C08S2_A-A001",
+      "kind": "initial_inventory",
+      "subject": "system",
+      "expected": {
+        "散热片料箱": 9
+      },
+      "required": true,
+      "evidence": [
+        "initial_state"
+      ]
+    },
+    {
+      "id": "C08S2_A-CHECK-002",
+      "source_id": "C08S2_A-A002",
+      "kind": "completion_once",
+      "subject": "system",
+      "expected": {
+        "created": 9,
+        "completed": 9,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "required": true,
+      "evidence": [
+        "per_item_delivery_trace"
+      ]
+    },
+    {
+      "id": "C08S2_A-CHECK-003",
+      "source_id": "C08S2_A-A003",
+      "kind": "functional_inventory",
+      "subject": "system",
+      "expected": {
+        "resources": [
+          "粗加工池",
+          "精加工池"
+        ],
+        "belts": [
+          "中间带",
+          "出料带"
+        ],
+        "racks": []
+      },
+      "required": true,
+      "evidence": [
+        "native_business_component_inventory"
+      ]
+    },
+    {
+      "id": "C08S2_A-CHECK-004",
+      "source_id": "C08S2_A-A004",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "粗加工池",
+      "expected": {
+        "kind": "machine",
+        "capacity": 2,
+        "location": "粗加工位"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C08S2_A-CHECK-005",
+      "source_id": "C08S2_A-A005",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "精加工池",
+      "expected": {
+        "kind": "machine",
+        "capacity": 3,
+        "location": "精加工位"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C08S2_A-CHECK-006",
+      "source_id": "C08S2_A-A006",
+      "kind": "resource_numeric_parameters",
+      "subject": "粗加工池",
+      "expected": {
+        "capacity": 2
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C08S2_A-CHECK-007",
+      "source_id": "C08S2_A-A007",
+      "kind": "resource_numeric_parameters",
+      "subject": "精加工池",
+      "expected": {
+        "capacity": 3
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C08S2_A-CHECK-008",
+      "source_id": "C08S2_A-A008",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "散热片料箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "散热片料箱",
+        "count": 9,
+        "source": "粗加工位",
+        "sink": "完成位",
+        "steps": [
+          {
+            "kind": "process",
+            "resource": "粗加工池",
+            "duration_s": 7,
+            "location": "粗加工位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "中间带"
+          },
+          {
+            "kind": "process",
+            "resource": "精加工池",
+            "duration_s": 5,
+            "location": "精加工位"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "出料带"
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C08S2_A-CHECK-009",
+      "source_id": "C08S2_A-A009",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "散热片料箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "duration_s": 7
+        },
+        {
+          "step_index": 2,
+          "duration_s": 5
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C08S2_A-CHECK-010",
+      "source_id": "C08S2_A-A010",
+      "kind": "physical_belt_identity_geometry_speed",
+      "subject": "中间带",
+      "expected": {
+        "id": "中间带",
+        "from": "粗加工位",
+        "to": "精加工位",
+        "length_m": 10.0,
+        "speed_mps": 0.7,
+        "direction": "向下"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ]
+    },
+    {
+      "id": "C08S2_A-CHECK-011",
+      "source_id": "C08S2_A-A011",
+      "kind": "physical_belt_identity_geometry_speed",
+      "subject": "出料带",
+      "expected": {
+        "id": "出料带",
+        "from": "精加工位",
+        "to": "完成位",
+        "length_m": 9.0,
+        "speed_mps": 0.8,
+        "direction": "向左"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ]
+    },
+    {
+      "id": "C08S2_A-CHECK-012",
+      "source_id": "C08S2_A-A012",
+      "kind": "resource_occupancy_and_release",
+      "subject": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "required": true,
+      "evidence": [
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C08S2_A-CHECK-013",
+      "source_id": "C08S2_A-A013",
+      "kind": "material_transfer_continuity",
+      "subject": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "required": true,
+      "evidence": [
+        "movement_trace"
+      ]
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_lineage_instrumented_alp",
+    "evidence_generation": "inherited_native_200",
+    "reference_case_id": "C08S2_A",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/C08S2_A/des_9_20aa47.alp",
+    "reference_demo_sha256": "6d2e695908e60bd070dc354bea658865b96cc4d8d2f275343d76a54300f75c3d",
+    "reference_windows_run_id": "run-1795240686635-097db182-5ba8-488e-8a04-da444a462888",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

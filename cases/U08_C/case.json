@@ -1,0 +1,142 @@
+{
+  "id": "U08_C",
+  "title": "从库存中拣选指定件",
+  "parent_id": "U08",
+  "variant_id": "C",
+  "variant_type": "需求清单转写",
+  "source_suite": "unit24",
+  "original_level": "unit",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG096",
+  "level": "basic",
+  "level_reason": "离架及扣账同属指定件拣选。",
+  "primary_domain": "W",
+  "domains": [
+    "W"
+  ],
+  "domain_reason": "该题给一个主要业务域，见题面及逐项金标。",
+  "workflow_id": "W2",
+  "workflow": "拣选和出库",
+  "source_workflow": null,
+  "journey_or_checkpoints": "3s Q2/pick_end",
+  "primary_mechanism_id": "U08",
+  "primary_mechanism": "从库存中拣选指定件",
+  "mechanisms": [
+    "从库存中拣选指定件",
+    "库存拣选"
+  ],
+  "unit_ids": [
+    "U08"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 1,
+    "constraints": [],
+    "required_event_types": [
+      "pick_end"
+    ],
+    "fact_keys": [
+      "on_hand",
+      "picked",
+      "remaining_stock"
+    ],
+    "required_event_count": 1,
+    "required_fact_count": 3
+  },
+  "prompt": "请按下面的现场记录搭建仿真并输出对应结果。\n\n- Q1和Q2各一件，均在货架R上。\n- 拣货单指定Q2，0秒起在货架面前操作，3秒后Q2离架并到达同处的拣出位。\n- 请核对拣出编号和剩余库存。",
+  "inputs": {
+    "rack": "R",
+    "initial_stock": [
+      "Q1",
+      "Q2"
+    ],
+    "target": "Q2",
+    "start_s": 0,
+    "pick_s": 3
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 3,
+        "event": "pick_end",
+        "item": "Q2"
+      }
+    ],
+    "facts": {
+      "picked": [
+        "Q2"
+      ],
+      "remaining_stock": [
+        "Q1"
+      ],
+      "on_hand": 1
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "U08_C",
+    "reference_case_id": "U08_C",
+    "demo_alp": "cases/U08_C/U08_C.alp",
+    "demo_sha256": "ab6225b6fb18b7c98dc036c038efc4c99095c7630da9093069d9583541629002",
+    "windows_tested_sha256": "ab6225b6fb18b7c98dc036c038efc4c99095c7630da9093069d9583541629002",
+    "windows_run_id": "unit-9f1069f794dd40e1b3c65aa7c901098a",
+    "mandatory_assertions": 4,
+    "passed_assertions": 4,
+    "proof_binding": "same_hash_alp"
+  },
+  "variant_of": "U08",
+  "checks": [
+    {
+      "id": "U08_C-CHECK-001",
+      "kind": "final_fact",
+      "subject": "picked",
+      "expected": [
+        "Q2"
+      ],
+      "required": true
+    },
+    {
+      "id": "U08_C-CHECK-002",
+      "kind": "final_fact",
+      "subject": "remaining_stock",
+      "expected": [
+        "Q1"
+      ],
+      "required": true
+    },
+    {
+      "id": "U08_C-CHECK-003",
+      "kind": "final_fact",
+      "subject": "on_hand",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "U08_C-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "Q2",
+      "expected": {
+        "time_s": 3,
+        "event": "pick_end",
+        "item": "Q2"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "per_case_372",
+    "reference_case_id": "U08_C",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/U08_C/U08_C.alp",
+    "reference_demo_sha256": "ab6225b6fb18b7c98dc036c038efc4c99095c7630da9093069d9583541629002",
+    "reference_windows_run_id": "unit-9f1069f794dd40e1b3c65aa7c901098a",
+    "status": "strict_pass"
+  },
+  "composition_basis": "single_unit"
+}

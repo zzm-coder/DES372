@@ -1,0 +1,377 @@
+{
+  "id": "WNEW07_A",
+  "parent_id": "WNEW07",
+  "variant_id": "A",
+  "title": "冷链温区货位准入",
+  "level": "integrated",
+  "primary_domain": "W",
+  "domains": [
+    "W",
+    "H"
+  ],
+  "workflow": "入库与货位分配",
+  "mechanisms": [
+    "冷链温区匹配入库"
+  ],
+  "prompt": "一箱冷链零件X1暂时放在装卸口P，标签要求存放在温度不高于6 °C的库位。L区现有一个6 °C的空格，R区现有一个4 °C的空格，两区温度在本班次内给定。选择合格的区，若都合格优先L。叉车0 s从P载X1出发，以2 m/s行驶。P到冷库门G长8 m，须经过G；G向左至L区长10 m，向右至R区长14 m。到达选定库位后用3s卸车并登记入库，X1上架后结束。",
+  "inputs": {
+    "storage_temperature_max_c": 6,
+    "zone_temperature_c": {
+      "L": 6,
+      "R": 4
+    },
+    "available_slots_by_zone": {
+      "L": 1,
+      "R": 1
+    },
+    "tie_priority": [
+      "L",
+      "R"
+    ],
+    "initial_location": "P",
+    "forklift_capacity": 1,
+    "putaway_duration_s": 3,
+    "routes": [
+      {
+        "origin": "P",
+        "destination": "G",
+        "distance_m": 8,
+        "actor_type": "forklift",
+        "speed_m_s": 2
+      },
+      {
+        "origin": "G",
+        "destination": "L",
+        "distance_m": 10,
+        "actor_type": "forklift",
+        "speed_m_s": 2
+      },
+      {
+        "origin": "G",
+        "destination": "R",
+        "distance_m": 14,
+        "actor_type": "forklift",
+        "speed_m_s": 2
+      }
+    ]
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "storage_zone_allocated",
+        "subject": "X1",
+        "zone": "L"
+      },
+      {
+        "time_s": 0,
+        "event": "loaded_departure",
+        "subject": "X1",
+        "at": "P"
+      },
+      {
+        "time_s": 4.0,
+        "event": "checkpoint_passed",
+        "subject": "X1",
+        "at": "G"
+      },
+      {
+        "time_s": 9.0,
+        "event": "loaded_arrival",
+        "subject": "X1",
+        "at": "L"
+      },
+      {
+        "time_s": 12.0,
+        "event": "putaway_end",
+        "subject": "X1",
+        "at": "L"
+      }
+    ],
+    "facts": {
+      "allocated_zone": "L",
+      "location": "X1:L",
+      "final_stock": {
+        "L": [
+          "X1"
+        ]
+      },
+      "finish_s": 12.0
+    },
+    "assertions": [
+      {
+        "id": "WNEW07_A-G01",
+        "kind": "selected_zone",
+        "subject": "X1",
+        "expected": "L",
+        "required": true
+      },
+      {
+        "id": "WNEW07_A-G02",
+        "kind": "zone_temperature_c",
+        "subject": "X1",
+        "expected": 6,
+        "required": true
+      },
+      {
+        "id": "WNEW07_A-G03",
+        "kind": "loaded_route_sequence",
+        "subject": "X1",
+        "expected": [
+          {
+            "origin": "P",
+            "destination": "G",
+            "distance_m": 8,
+            "actor_type": "forklift",
+            "speed_m_s": 2
+          },
+          {
+            "origin": "G",
+            "destination": "L",
+            "distance_m": 10,
+            "actor_type": "forklift",
+            "speed_m_s": 2
+          }
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW07_A-G04",
+        "kind": "event_sequence",
+        "subject": "X1",
+        "expected": [
+          "storage_zone_allocated",
+          "loaded_departure",
+          "checkpoint_passed",
+          "loaded_arrival",
+          "putaway_end"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW07_A-G05",
+        "kind": "final_stock",
+        "subject": "racks",
+        "expected": {
+          "L": [
+            "X1"
+          ]
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW07_A-G06",
+        "kind": "finish_time_s",
+        "subject": "case",
+        "expected": 12.0,
+        "required": true
+      }
+    ]
+  },
+  "assets": [
+    {
+      "role": "forklift",
+      "model": "forklift.dae"
+    },
+    {
+      "role": "rack",
+      "model": "rack",
+      "visualization": "procedural_shelf",
+      "implementation": "out/des_unit_benchmark_20261126/build_alp.py:Scene.shelf"
+    },
+    {
+      "role": "material",
+      "model": "box_1_closed.dae"
+    }
+  ],
+  "native_verified": true,
+  "variant_relation": "parametric_same_mechanism",
+  "level_reason": "从收货口待入库到实际合格储位记账，运输与落账分别有断言。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG111",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "W1",
+  "source_workflow": "入库与上架",
+  "primary_mechanism": "冷链温区匹配入库",
+  "primary_mechanism_id": "WNEW07",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "event_sequence",
+      "final_stock",
+      "finish_time_s",
+      "loaded_route_sequence",
+      "selected_zone",
+      "zone_temperature_c"
+    ],
+    "assertion_count": 6
+  },
+  "domain_reason": "题目主要验收目标属于仓库作业。",
+  "assertions": [
+    {
+      "id": "WNEW07_A-G01",
+      "kind": "selected_zone",
+      "subject": "X1",
+      "expected": "L",
+      "required": true
+    },
+    {
+      "id": "WNEW07_A-G02",
+      "kind": "zone_temperature_c",
+      "subject": "X1",
+      "expected": 6,
+      "required": true
+    },
+    {
+      "id": "WNEW07_A-G03",
+      "kind": "loaded_route_sequence",
+      "subject": "X1",
+      "expected": [
+        {
+          "origin": "P",
+          "destination": "G",
+          "distance_m": 8,
+          "actor_type": "forklift",
+          "speed_m_s": 2
+        },
+        {
+          "origin": "G",
+          "destination": "L",
+          "distance_m": 10,
+          "actor_type": "forklift",
+          "speed_m_s": 2
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW07_A-G04",
+      "kind": "event_sequence",
+      "subject": "X1",
+      "expected": [
+        "storage_zone_allocated",
+        "loaded_departure",
+        "checkpoint_passed",
+        "loaded_arrival",
+        "putaway_end"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW07_A-G05",
+      "kind": "final_stock",
+      "subject": "racks",
+      "expected": {
+        "L": [
+          "X1"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW07_A-G06",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 12.0,
+      "required": true
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "WNEW07_A",
+    "reference_case_id": "WNEW07_A",
+    "demo_alp": "cases/WNEW07_A/WNEW07_A.alp",
+    "demo_sha256": "4a4bb9acc6075cf976af9d07e0a61255fb9c2383d2d1d4e8f4f3f12cd2213648",
+    "windows_tested_sha256": "4a4bb9acc6075cf976af9d07e0a61255fb9c2383d2d1d4e8f4f3f12cd2213648",
+    "windows_run_id": "unit-b14efccd0eb04d5d820331c2ba04d89a",
+    "mandatory_assertions": 6,
+    "passed_assertions": 6,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "WNEW07_A-CHECK-001",
+      "source_id": "WNEW07_A-G01",
+      "kind": "selected_zone",
+      "subject": "X1",
+      "expected": "L",
+      "required": true
+    },
+    {
+      "id": "WNEW07_A-CHECK-002",
+      "source_id": "WNEW07_A-G02",
+      "kind": "zone_temperature_c",
+      "subject": "X1",
+      "expected": 6,
+      "required": true
+    },
+    {
+      "id": "WNEW07_A-CHECK-003",
+      "source_id": "WNEW07_A-G03",
+      "kind": "loaded_route_sequence",
+      "subject": "X1",
+      "expected": [
+        {
+          "origin": "P",
+          "destination": "G",
+          "distance_m": 8,
+          "actor_type": "forklift",
+          "speed_m_s": 2
+        },
+        {
+          "origin": "G",
+          "destination": "L",
+          "distance_m": 10,
+          "actor_type": "forklift",
+          "speed_m_s": 2
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW07_A-CHECK-004",
+      "source_id": "WNEW07_A-G04",
+      "kind": "event_sequence",
+      "subject": "X1",
+      "expected": [
+        "storage_zone_allocated",
+        "loaded_departure",
+        "checkpoint_passed",
+        "loaded_arrival",
+        "putaway_end"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW07_A-CHECK-005",
+      "source_id": "WNEW07_A-G05",
+      "kind": "final_stock",
+      "subject": "racks",
+      "expected": {
+        "L": [
+          "X1"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW07_A-CHECK-006",
+      "source_id": "WNEW07_A-G06",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 12.0,
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "WNEW07_A",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/WNEW07_A/WNEW07_A.alp",
+    "reference_demo_sha256": "4a4bb9acc6075cf976af9d07e0a61255fb9c2383d2d1d4e8f4f3f12cd2213648",
+    "reference_windows_run_id": "unit-b14efccd0eb04d5d820331c2ba04d89a",
+    "status": "strict_pass"
+  },
+  "composition_basis": "business_state"
+}

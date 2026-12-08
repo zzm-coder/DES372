@@ -1,0 +1,111 @@
+{
+  "case_id": "SEX02_A",
+  "receipt": "unit-7a96f4502bb54d248c84c741f22fc280.zip",
+  "task_id": "0f639ff02fac0ccd6a99",
+  "finished_utc": "2026-11-27T04:14:13.273947+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 7,
+  "assertions_total": 7,
+  "motions": 1,
+  "simulation_time": 11.0,
+  "checks": [
+    {
+      "id": "SEX02_A-A01",
+      "kind": "seal_and_depart_s",
+      "expected": 6,
+      "observed": 6.0,
+      "passed": true
+    },
+    {
+      "id": "SEX02_A-A02",
+      "kind": "accepted_changes",
+      "expected": [
+        "M1"
+      ],
+      "observed": [
+        "M1"
+      ],
+      "passed": true
+    },
+    {
+      "id": "SEX02_A-A03",
+      "kind": "refused_changes",
+      "expected": [
+        "M2"
+      ],
+      "observed": [
+        "M2"
+      ],
+      "passed": true
+    },
+    {
+      "id": "SEX02_A-A04",
+      "kind": "effective_destination",
+      "expected": "W",
+      "observed": "W",
+      "passed": true
+    },
+    {
+      "id": "SEX02_A-A05",
+      "kind": "loaded_route",
+      "expected": [
+        "D",
+        "W"
+      ],
+      "observed": [
+        "D",
+        "W"
+      ],
+      "passed": true
+    },
+    {
+      "id": "SEX02_A-A06",
+      "kind": "signed_s",
+      "expected": 11,
+      "observed": 11.0,
+      "passed": true
+    },
+    {
+      "id": "SEX02_A-A07",
+      "kind": "delivered_qty",
+      "expected": 3,
+      "observed": 3,
+      "passed": true
+    }
+  ],
+  "level": "integrated",
+  "domain": "S",
+  "attempts": [
+    {
+      "case_id": "SEX02_A",
+      "receipt": "unit-805636acbe4d4f47a3869bf72ed28302.zip",
+      "task_id": "a583af12f035c75465f9",
+      "finished_utc": "2026-11-27T03:42:44.414826+00:00",
+      "hash_match": false,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 7,
+      "assertions_total": 7,
+      "motions": 1,
+      "simulation_time": 11.0
+    },
+    {
+      "case_id": "SEX02_A",
+      "receipt": "unit-7a96f4502bb54d248c84c741f22fc280.zip",
+      "task_id": "0f639ff02fac0ccd6a99",
+      "finished_utc": "2026-11-27T04:14:13.273947+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 7,
+      "assertions_total": 7,
+      "motions": 1,
+      "simulation_time": 11.0
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "id": "X05_B",
+  "title": "优先叫号叠加计划停机",
+  "parent_id": "X05",
+  "variant_id": "B",
+  "variant_type": "自然语言改写",
+  "source_suite": "unit24",
+  "original_level": "combination",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG119",
+  "level": "composed",
+  "level_reason": "优先队列选择与计划停复机是两项独立验收的控制机制，通过在制工单交互。",
+  "primary_domain": "M",
+  "domains": [
+    "M"
+  ],
+  "domain_reason": "该题给一个主要业务域，见题面及逐项金标。",
+  "workflow_id": "M5",
+  "workflow": "资源派工与停复机",
+  "source_workflow": null,
+  "journey_or_checkpoints": "0s B/queue_dispatch → 2s M1/down → 5s M1/up → 6s B/service_end → 6s A/queue_dispatch → 9s A/service_end",
+  "primary_mechanism_id": "X05",
+  "primary_mechanism": "优先叫号叠加计划停机",
+  "mechanisms": [
+    "优先叫号叠加计划停机",
+    "队列派工",
+    "停机与恢复"
+  ],
+  "unit_ids": [
+    "U09",
+    "U11"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 2,
+    "constraints": [],
+    "required_event_types": [
+      "down",
+      "queue_dispatch",
+      "service_end",
+      "up"
+    ],
+    "fact_keys": [
+      "completion_order",
+      "downtime_s"
+    ],
+    "required_event_count": 6,
+    "required_fact_count": 2
+  },
+  "prompt": "A与B两单在0秒到齐后才调用同一台机床，优先值分别是2与1，取小值。每件实际需要加工3秒，机床一次服务一单。第2秒机器计划停用3秒，重新开机时先续做停机时正在加工的单，完工后再叫等待单。输出两单开始与结束的先后次序。",
+  "inputs": {
+    "resource": "M1",
+    "jobs": [
+      {
+        "id": "A",
+        "priority": 2,
+        "arrival_s": 0
+      },
+      {
+        "id": "B",
+        "priority": 1,
+        "arrival_s": 0
+      }
+    ],
+    "policy": "lower_number_first",
+    "capacity": 1,
+    "service_s": 3,
+    "down_at_s": 2,
+    "repair_s": 3,
+    "resume_policy": "resume_remaining"
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "queue_dispatch",
+        "item": "B"
+      },
+      {
+        "time_s": 2,
+        "event": "down",
+        "item": "M1"
+      },
+      {
+        "time_s": 5,
+        "event": "up",
+        "item": "M1"
+      },
+      {
+        "time_s": 6,
+        "event": "service_end",
+        "item": "B"
+      },
+      {
+        "time_s": 6,
+        "event": "queue_dispatch",
+        "item": "A"
+      },
+      {
+        "time_s": 9,
+        "event": "service_end",
+        "item": "A"
+      }
+    ],
+    "facts": {
+      "completion_order": [
+        "B",
+        "A"
+      ],
+      "downtime_s": 3
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "X05_B",
+    "reference_case_id": "X05_B",
+    "demo_alp": "cases/X05_B/X05_B.alp",
+    "demo_sha256": "9ebfae511c795eb2b43be07760dbee6660d92d7821b58f6bb4b5f91c33b175b8",
+    "windows_tested_sha256": "9ebfae511c795eb2b43be07760dbee6660d92d7821b58f6bb4b5f91c33b175b8",
+    "windows_run_id": "unit-4e870274f06743549a41d46ce1ed8a54",
+    "mandatory_assertions": 8,
+    "passed_assertions": 8,
+    "proof_binding": "same_hash_alp"
+  },
+  "variant_of": "X05",
+  "checks": [
+    {
+      "id": "X05_B-CHECK-001",
+      "kind": "final_fact",
+      "subject": "completion_order",
+      "expected": [
+        "B",
+        "A"
+      ],
+      "required": true
+    },
+    {
+      "id": "X05_B-CHECK-002",
+      "kind": "final_fact",
+      "subject": "downtime_s",
+      "expected": 3,
+      "required": true
+    },
+    {
+      "id": "X05_B-CHECK-003",
+      "kind": "event_checkpoint",
+      "subject": "B",
+      "expected": {
+        "time_s": 0,
+        "event": "queue_dispatch",
+        "item": "B"
+      },
+      "required": true
+    },
+    {
+      "id": "X05_B-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "M1",
+      "expected": {
+        "time_s": 2,
+        "event": "down",
+        "item": "M1"
+      },
+      "required": true
+    },
+    {
+      "id": "X05_B-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "M1",
+      "expected": {
+        "time_s": 5,
+        "event": "up",
+        "item": "M1"
+      },
+      "required": true
+    },
+    {
+      "id": "X05_B-CHECK-006",
+      "kind": "event_checkpoint",
+      "subject": "B",
+      "expected": {
+        "time_s": 6,
+        "event": "service_end",
+        "item": "B"
+      },
+      "required": true
+    },
+    {
+      "id": "X05_B-CHECK-007",
+      "kind": "event_checkpoint",
+      "subject": "A",
+      "expected": {
+        "time_s": 6,
+        "event": "queue_dispatch",
+        "item": "A"
+      },
+      "required": true
+    },
+    {
+      "id": "X05_B-CHECK-008",
+      "kind": "event_checkpoint",
+      "subject": "A",
+      "expected": {
+        "time_s": 9,
+        "event": "service_end",
+        "item": "A"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "per_case_372",
+    "reference_case_id": "X05_B",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/X05_B/X05_B.alp",
+    "reference_demo_sha256": "9ebfae511c795eb2b43be07760dbee6660d92d7821b58f6bb4b5f91c33b175b8",
+    "reference_windows_run_id": "unit-4e870274f06743549a41d46ce1ed8a54",
+    "status": "strict_pass"
+  },
+  "composition_basis": "linked_units"
+}

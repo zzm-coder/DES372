@@ -1,0 +1,34 @@
+{
+  "case_id": "X03_C",
+  "prompt_sha256": "d53e803b7b1cfd2d6e87d64252485627f54c575bd655686d4c24e528d842d4e8",
+  "project_sha256": "4637b29ec8139c6721e0d431d2287bb6a69f13d51be2f232359e6bf94a7bf7c5",
+  "tested_project_sha256": "4637b29ec8139c6721e0d431d2287bb6a69f13d51be2f232359e6bf94a7bf7c5",
+  "run_id": "unit-ea1798bbdb654f6c9b030e4229214665",
+  "receipt": "unit-ea1798bbdb654f6c9b030e4229214665.zip",
+  "receipt_sha256": "5d121cbbe263939335d10f4f2ca7df2719fd12a8d5dc1135760ca610c82e671d",
+  "task_id": "a1ad7dd1df4f59db171a",
+  "finished_utc": "2026-11-27T15:44:59.343493+00:00",
+  "checked": 8,
+  "passed": 8,
+  "status": "passed",
+  "proof_binding": "same_hash_alp",
+  "evidence_sha256": {
+    "native_manifest.json": "8f9361fcb687ebc749202bfeaa5db0109015e572f3ade6cdac983526344666a8",
+    "result.json": "394345d7974101e426e77eb0215141d2ef1e09387f93457409739a8e6dd79818",
+    "trace.jsonl": "90bc073b84960a20bd70bdf21e76abec60866abf52fb8022e8b3dbf3a1024694",
+    "runtime.log": "3b5b9e9b991286aae1348b8ae81e5fb54f353265efa75e6df2394a875938ce06",
+    "export.log": "f24849e20526c317edf4b28b23a53adff0f010f4d902384b3879a83f3395b67a"
+  },
+  "gold_verdict": {
+    "id": "X03_C",
+    "level": "composed",
+    "title": "预留到指定拣选的核销",
+    "status": "pass",
+    "facts_passed": 5,
+    "facts_expected": 5,
+    "events_passed": 3,
+    "events_expected": 3,
+    "simulation_time_s": 4.0,
+    "issues": []
+  }
+}

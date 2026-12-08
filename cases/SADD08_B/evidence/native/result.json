@@ -1,0 +1,1 @@
+{"case_id":"SADD08_B","status":"completed","simulation_time":19.0,"facts":{"stop_time_s":19.0,"ending_inventory":{"发车月台":{"密封件箱（O1）":0,"密封件箱（O2）":0},"发货仓货架":{"密封件箱（O2）":1}},"loaded_trips":2,"empty_trips":0,"orders":{"O1":"delivered","O2":"cancelled"},"delivered_qty":{"O1":5,"O2":0},"restored_sellable_qty":1,"stock_restored_at_s":10.0},"event_count":32}

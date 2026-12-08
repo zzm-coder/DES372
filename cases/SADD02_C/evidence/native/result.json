@@ -1,0 +1,1 @@
+{"case_id":"SADD02_C","status":"completed","simulation_time":20.0,"facts":{"stop_time_s":20.0,"ending_inventory":{"区域缓冲仓":{"弯管":10},"中心仓":{"弯管":0}},"loaded_trips":2,"empty_trips":0,"orders":{"D":"delivered","R":"stocked"},"max_inventory_and_reserved":10,"reserve_at_s":12.0},"event_count":38}

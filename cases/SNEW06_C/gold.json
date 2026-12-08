@@ -1,0 +1,1720 @@
+{
+  "id": "SNEW06_C",
+  "gold": {
+    "assertions": [
+      {
+        "id": "fact_stop_time_s",
+        "kind": "fact",
+        "path": "stop_time_s",
+        "expected": 38,
+        "mandatory": true
+      },
+      {
+        "id": "fact_orders",
+        "kind": "fact",
+        "path": "orders",
+        "expected": {
+          "R1": "restocked",
+          "R2": "quarantined",
+          "R3": "authorization_refused"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_ending_inventory",
+        "kind": "fact",
+        "path": "ending_inventory",
+        "expected": {
+          "客户退货台": {
+            "返仓电源1": 0,
+            "返仓电源2": 0,
+            "返仓电源3": 1
+          },
+          "可售库": {
+            "返仓电源1": 1
+          },
+          "隔离区": {
+            "返仓电源2": 1
+          },
+          "退货检验区": {
+            "返仓电源1": 0,
+            "返仓电源2": 0
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_loaded_trips",
+        "kind": "fact",
+        "path": "loaded_trips",
+        "expected": 3,
+        "mandatory": true
+      },
+      {
+        "id": "fact_empty_trips",
+        "kind": "fact",
+        "path": "empty_trips",
+        "expected": 1,
+        "mandatory": true
+      },
+      {
+        "id": "fact_restocked",
+        "kind": "fact",
+        "path": "restocked",
+        "expected": [
+          "返仓电源1"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "fact_quarantined",
+        "kind": "fact",
+        "path": "quarantined",
+        "expected": [
+          "返仓电源2"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "fact_unauthorized",
+        "kind": "fact",
+        "path": "unauthorized",
+        "expected": [
+          "返仓电源3"
+        ],
+        "mandatory": true
+      },
+      {
+        "id": "event_01",
+        "kind": "event",
+        "expected": {
+          "time_s": 5,
+          "event": "return_authorized",
+          "entity": "返仓电源1"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_02",
+        "kind": "event",
+        "expected": {
+          "time_s": 5,
+          "event": "return_authorized",
+          "entity": "返仓电源2"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_03",
+        "kind": "event",
+        "expected": {
+          "time_s": 5,
+          "event": "return_authorization_refused",
+          "entity": "返仓电源3"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_04",
+        "kind": "event",
+        "expected": {
+          "time_s": 5,
+          "event": "departed",
+          "entity": "return_load",
+          "carrier": "T",
+          "location": "客户退货台",
+          "cargo": {
+            "返仓电源1": 1,
+            "返仓电源2": 1
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_05",
+        "kind": "event",
+        "expected": {
+          "time_s": 13,
+          "event": "arrived",
+          "entity": "return_load",
+          "carrier": "T",
+          "location": "退货检验区",
+          "cargo": {
+            "返仓电源1": 1,
+            "返仓电源2": 1
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_06",
+        "kind": "event",
+        "expected": {
+          "time_s": 13,
+          "event": "inspection_started",
+          "entity": "返仓电源1"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_07",
+        "kind": "event",
+        "expected": {
+          "time_s": 18,
+          "event": "inspection_passed",
+          "entity": "返仓电源1"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_08",
+        "kind": "event",
+        "expected": {
+          "time_s": 18,
+          "event": "inspection_started",
+          "entity": "返仓电源2"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_09",
+        "kind": "event",
+        "expected": {
+          "time_s": 18,
+          "event": "departed",
+          "entity": "put_back",
+          "carrier": "F",
+          "location": "退货检验区",
+          "cargo": {
+            "返仓电源1": 1
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_10",
+        "kind": "event",
+        "expected": {
+          "time_s": 23,
+          "event": "inspection_failed",
+          "entity": "返仓电源2"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_11",
+        "kind": "event",
+        "expected": {
+          "time_s": 24,
+          "event": "arrived",
+          "entity": "put_back",
+          "carrier": "F",
+          "location": "可售库",
+          "cargo": {
+            "返仓电源1": 1
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_12",
+        "kind": "event",
+        "expected": {
+          "time_s": 24,
+          "event": "inventory_available",
+          "entity": "返仓电源1"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_13",
+        "kind": "event",
+        "expected": {
+          "time_s": 24,
+          "event": "departed",
+          "entity": "fork_return",
+          "carrier": "F",
+          "location": "可售库",
+          "cargo": {}
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_14",
+        "kind": "event",
+        "expected": {
+          "time_s": 30,
+          "event": "arrived",
+          "entity": "fork_return",
+          "carrier": "F",
+          "location": "退货检验区",
+          "cargo": {}
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_15",
+        "kind": "event",
+        "expected": {
+          "time_s": 30,
+          "event": "departed",
+          "entity": "quarantine_load",
+          "carrier": "F",
+          "location": "退货检验区",
+          "cargo": {
+            "返仓电源2": 1
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_16",
+        "kind": "event",
+        "expected": {
+          "time_s": 38,
+          "event": "arrived",
+          "entity": "quarantine_load",
+          "carrier": "F",
+          "location": "隔离区",
+          "cargo": {
+            "返仓电源2": 1
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_17",
+        "kind": "event",
+        "expected": {
+          "time_s": 38,
+          "event": "quarantine_recorded",
+          "entity": "返仓电源2"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_returns",
+        "kind": "route",
+        "path": "returns",
+        "expected": {
+          "origin": "客户退货台",
+          "destination": "退货检验区",
+          "distance_m": 48,
+          "speed_mps": 6,
+          "geometry": "straight",
+          "duration_s": 8
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_restock",
+        "kind": "route",
+        "path": "restock",
+        "expected": {
+          "origin": "退货检验区",
+          "destination": "可售库",
+          "distance_m": 12,
+          "speed_mps": 2,
+          "geometry": "straight",
+          "duration_s": 6
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_quarantine",
+        "kind": "route",
+        "path": "quarantine",
+        "expected": {
+          "origin": "退货检验区",
+          "destination": "隔离区",
+          "distance_m": 16,
+          "speed_mps": 2,
+          "geometry": "straight",
+          "duration_s": 8
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_return_load",
+        "kind": "trip",
+        "expected": {
+          "id": "return_load",
+          "route": "returns",
+          "carrier": "T",
+          "origin": "客户退货台",
+          "destination": "退货检验区",
+          "depart_s": 5,
+          "arrive_s": 13,
+          "cargo": {
+            "返仓电源1": 1,
+            "返仓电源2": 1
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_put_back",
+        "kind": "trip",
+        "expected": {
+          "id": "put_back",
+          "route": "restock",
+          "carrier": "F",
+          "origin": "退货检验区",
+          "destination": "可售库",
+          "depart_s": 18,
+          "arrive_s": 24,
+          "cargo": {
+            "返仓电源1": 1
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_fork_return",
+        "kind": "trip",
+        "expected": {
+          "id": "fork_return",
+          "route": "restock",
+          "carrier": "F",
+          "origin": "可售库",
+          "destination": "退货检验区",
+          "depart_s": 24,
+          "arrive_s": 30,
+          "cargo": {}
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_quarantine_load",
+        "kind": "trip",
+        "expected": {
+          "id": "quarantine_load",
+          "route": "quarantine",
+          "carrier": "F",
+          "origin": "退货检验区",
+          "destination": "隔离区",
+          "depart_s": 30,
+          "arrive_s": 38,
+          "cargo": {
+            "返仓电源2": 1
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "stock_transactions",
+        "kind": "ordered_inventory_ledger",
+        "expected": [
+          {
+            "time_s": 5,
+            "location": "客户退货台",
+            "sku": "返仓电源1",
+            "change": -1,
+            "cause": "return_load"
+          },
+          {
+            "time_s": 5,
+            "location": "客户退货台",
+            "sku": "返仓电源2",
+            "change": -1,
+            "cause": "return_load"
+          },
+          {
+            "time_s": 13,
+            "location": "退货检验区",
+            "sku": "返仓电源1",
+            "change": 1,
+            "cause": "return_load"
+          },
+          {
+            "time_s": 13,
+            "location": "退货检验区",
+            "sku": "返仓电源2",
+            "change": 1,
+            "cause": "return_load"
+          },
+          {
+            "time_s": 18,
+            "location": "退货检验区",
+            "sku": "返仓电源1",
+            "change": -1,
+            "cause": "put_back"
+          },
+          {
+            "time_s": 24,
+            "location": "可售库",
+            "sku": "返仓电源1",
+            "change": 1,
+            "cause": "put_back"
+          },
+          {
+            "time_s": 30,
+            "location": "退货检验区",
+            "sku": "返仓电源2",
+            "change": -1,
+            "cause": "quarantine_load"
+          },
+          {
+            "time_s": 38,
+            "location": "隔离区",
+            "sku": "返仓电源2",
+            "change": 1,
+            "cause": "quarantine_load"
+          }
+        ],
+        "mandatory": true
+      }
+    ],
+    "facts": {
+      "stop_time_s": 38,
+      "orders": {
+        "R1": "restocked",
+        "R2": "quarantined",
+        "R3": "authorization_refused"
+      },
+      "ending_inventory": {
+        "客户退货台": {
+          "返仓电源1": 0,
+          "返仓电源2": 0,
+          "返仓电源3": 1
+        },
+        "可售库": {
+          "返仓电源1": 1
+        },
+        "隔离区": {
+          "返仓电源2": 1
+        },
+        "退货检验区": {
+          "返仓电源1": 0,
+          "返仓电源2": 0
+        }
+      },
+      "loaded_trips": 3,
+      "empty_trips": 1,
+      "restocked": [
+        "返仓电源1"
+      ],
+      "quarantined": [
+        "返仓电源2"
+      ],
+      "unauthorized": [
+        "返仓电源3"
+      ]
+    },
+    "events": [
+      {
+        "time_s": 5,
+        "event": "return_authorized",
+        "entity": "返仓电源1"
+      },
+      {
+        "time_s": 5,
+        "event": "return_authorized",
+        "entity": "返仓电源2"
+      },
+      {
+        "time_s": 5,
+        "event": "return_authorization_refused",
+        "entity": "返仓电源3"
+      },
+      {
+        "time_s": 5,
+        "event": "departed",
+        "entity": "return_load",
+        "carrier": "T",
+        "location": "客户退货台",
+        "cargo": {
+          "返仓电源1": 1,
+          "返仓电源2": 1
+        }
+      },
+      {
+        "time_s": 13,
+        "event": "arrived",
+        "entity": "return_load",
+        "carrier": "T",
+        "location": "退货检验区",
+        "cargo": {
+          "返仓电源1": 1,
+          "返仓电源2": 1
+        }
+      },
+      {
+        "time_s": 13,
+        "event": "inspection_started",
+        "entity": "返仓电源1"
+      },
+      {
+        "time_s": 18,
+        "event": "inspection_passed",
+        "entity": "返仓电源1"
+      },
+      {
+        "time_s": 18,
+        "event": "inspection_started",
+        "entity": "返仓电源2"
+      },
+      {
+        "time_s": 18,
+        "event": "departed",
+        "entity": "put_back",
+        "carrier": "F",
+        "location": "退货检验区",
+        "cargo": {
+          "返仓电源1": 1
+        }
+      },
+      {
+        "time_s": 23,
+        "event": "inspection_failed",
+        "entity": "返仓电源2"
+      },
+      {
+        "time_s": 24,
+        "event": "arrived",
+        "entity": "put_back",
+        "carrier": "F",
+        "location": "可售库",
+        "cargo": {
+          "返仓电源1": 1
+        }
+      },
+      {
+        "time_s": 24,
+        "event": "inventory_available",
+        "entity": "返仓电源1"
+      },
+      {
+        "time_s": 24,
+        "event": "departed",
+        "entity": "fork_return",
+        "carrier": "F",
+        "location": "可售库",
+        "cargo": {}
+      },
+      {
+        "time_s": 30,
+        "event": "arrived",
+        "entity": "fork_return",
+        "carrier": "F",
+        "location": "退货检验区",
+        "cargo": {}
+      },
+      {
+        "time_s": 30,
+        "event": "departed",
+        "entity": "quarantine_load",
+        "carrier": "F",
+        "location": "退货检验区",
+        "cargo": {
+          "返仓电源2": 1
+        }
+      },
+      {
+        "time_s": 38,
+        "event": "arrived",
+        "entity": "quarantine_load",
+        "carrier": "F",
+        "location": "隔离区",
+        "cargo": {
+          "返仓电源2": 1
+        }
+      },
+      {
+        "time_s": 38,
+        "event": "quarantine_recorded",
+        "entity": "返仓电源2"
+      }
+    ],
+    "trips": [
+      {
+        "id": "return_load",
+        "route": "returns",
+        "carrier": "T",
+        "origin": "客户退货台",
+        "destination": "退货检验区",
+        "depart_s": 5,
+        "arrive_s": 13,
+        "cargo": {
+          "返仓电源1": 1,
+          "返仓电源2": 1
+        }
+      },
+      {
+        "id": "put_back",
+        "route": "restock",
+        "carrier": "F",
+        "origin": "退货检验区",
+        "destination": "可售库",
+        "depart_s": 18,
+        "arrive_s": 24,
+        "cargo": {
+          "返仓电源1": 1
+        }
+      },
+      {
+        "id": "fork_return",
+        "route": "restock",
+        "carrier": "F",
+        "origin": "可售库",
+        "destination": "退货检验区",
+        "depart_s": 24,
+        "arrive_s": 30,
+        "cargo": {}
+      },
+      {
+        "id": "quarantine_load",
+        "route": "quarantine",
+        "carrier": "F",
+        "origin": "退货检验区",
+        "destination": "隔离区",
+        "depart_s": 30,
+        "arrive_s": 38,
+        "cargo": {
+          "返仓电源2": 1
+        }
+      }
+    ],
+    "inventory_ledger": [
+      {
+        "time_s": 5,
+        "location": "客户退货台",
+        "sku": "返仓电源1",
+        "change": -1,
+        "cause": "return_load"
+      },
+      {
+        "time_s": 5,
+        "location": "客户退货台",
+        "sku": "返仓电源2",
+        "change": -1,
+        "cause": "return_load"
+      },
+      {
+        "time_s": 13,
+        "location": "退货检验区",
+        "sku": "返仓电源1",
+        "change": 1,
+        "cause": "return_load"
+      },
+      {
+        "time_s": 13,
+        "location": "退货检验区",
+        "sku": "返仓电源2",
+        "change": 1,
+        "cause": "return_load"
+      },
+      {
+        "time_s": 18,
+        "location": "退货检验区",
+        "sku": "返仓电源1",
+        "change": -1,
+        "cause": "put_back"
+      },
+      {
+        "time_s": 24,
+        "location": "可售库",
+        "sku": "返仓电源1",
+        "change": 1,
+        "cause": "put_back"
+      },
+      {
+        "time_s": 30,
+        "location": "退货检验区",
+        "sku": "返仓电源2",
+        "change": -1,
+        "cause": "quarantine_load"
+      },
+      {
+        "time_s": 38,
+        "location": "隔离区",
+        "sku": "返仓电源2",
+        "change": 1,
+        "cause": "quarantine_load"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "SNEW06_C-CHECK-001",
+      "source_id": "fact_stop_time_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 38,
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-002",
+      "source_id": "fact_orders",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "R1": "restocked",
+        "R2": "quarantined",
+        "R3": "authorization_refused"
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-003",
+      "source_id": "fact_ending_inventory",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "客户退货台": {
+          "返仓电源1": 0,
+          "返仓电源2": 0,
+          "返仓电源3": 1
+        },
+        "可售库": {
+          "返仓电源1": 1
+        },
+        "隔离区": {
+          "返仓电源2": 1
+        },
+        "退货检验区": {
+          "返仓电源1": 0,
+          "返仓电源2": 0
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-004",
+      "source_id": "fact_loaded_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 3,
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-005",
+      "source_id": "fact_empty_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-006",
+      "source_id": "fact_restocked",
+      "kind": "fact",
+      "subject": null,
+      "expected": [
+        "返仓电源1"
+      ],
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-007",
+      "source_id": "fact_quarantined",
+      "kind": "fact",
+      "subject": null,
+      "expected": [
+        "返仓电源2"
+      ],
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-008",
+      "source_id": "fact_unauthorized",
+      "kind": "fact",
+      "subject": null,
+      "expected": [
+        "返仓电源3"
+      ],
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-009",
+      "source_id": "event_01",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 5,
+        "event": "return_authorized",
+        "entity": "返仓电源1"
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-010",
+      "source_id": "event_02",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 5,
+        "event": "return_authorized",
+        "entity": "返仓电源2"
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-011",
+      "source_id": "event_03",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 5,
+        "event": "return_authorization_refused",
+        "entity": "返仓电源3"
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-012",
+      "source_id": "event_04",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 5,
+        "event": "departed",
+        "entity": "return_load",
+        "carrier": "T",
+        "location": "客户退货台",
+        "cargo": {
+          "返仓电源1": 1,
+          "返仓电源2": 1
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-013",
+      "source_id": "event_05",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 13,
+        "event": "arrived",
+        "entity": "return_load",
+        "carrier": "T",
+        "location": "退货检验区",
+        "cargo": {
+          "返仓电源1": 1,
+          "返仓电源2": 1
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-014",
+      "source_id": "event_06",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 13,
+        "event": "inspection_started",
+        "entity": "返仓电源1"
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-015",
+      "source_id": "event_07",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 18,
+        "event": "inspection_passed",
+        "entity": "返仓电源1"
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-016",
+      "source_id": "event_08",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 18,
+        "event": "inspection_started",
+        "entity": "返仓电源2"
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-017",
+      "source_id": "event_09",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 18,
+        "event": "departed",
+        "entity": "put_back",
+        "carrier": "F",
+        "location": "退货检验区",
+        "cargo": {
+          "返仓电源1": 1
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-018",
+      "source_id": "event_10",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 23,
+        "event": "inspection_failed",
+        "entity": "返仓电源2"
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-019",
+      "source_id": "event_11",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 24,
+        "event": "arrived",
+        "entity": "put_back",
+        "carrier": "F",
+        "location": "可售库",
+        "cargo": {
+          "返仓电源1": 1
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-020",
+      "source_id": "event_12",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 24,
+        "event": "inventory_available",
+        "entity": "返仓电源1"
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-021",
+      "source_id": "event_13",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 24,
+        "event": "departed",
+        "entity": "fork_return",
+        "carrier": "F",
+        "location": "可售库",
+        "cargo": {}
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-022",
+      "source_id": "event_14",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 30,
+        "event": "arrived",
+        "entity": "fork_return",
+        "carrier": "F",
+        "location": "退货检验区",
+        "cargo": {}
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-023",
+      "source_id": "event_15",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 30,
+        "event": "departed",
+        "entity": "quarantine_load",
+        "carrier": "F",
+        "location": "退货检验区",
+        "cargo": {
+          "返仓电源2": 1
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-024",
+      "source_id": "event_16",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 38,
+        "event": "arrived",
+        "entity": "quarantine_load",
+        "carrier": "F",
+        "location": "隔离区",
+        "cargo": {
+          "返仓电源2": 1
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-025",
+      "source_id": "event_17",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 38,
+        "event": "quarantine_recorded",
+        "entity": "返仓电源2"
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-026",
+      "source_id": "route_returns",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "客户退货台",
+        "destination": "退货检验区",
+        "distance_m": 48,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-027",
+      "source_id": "route_restock",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "退货检验区",
+        "destination": "可售库",
+        "distance_m": 12,
+        "speed_mps": 2,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-028",
+      "source_id": "route_quarantine",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "退货检验区",
+        "destination": "隔离区",
+        "distance_m": 16,
+        "speed_mps": 2,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-029",
+      "source_id": "trip_return_load",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "return_load",
+        "route": "returns",
+        "carrier": "T",
+        "origin": "客户退货台",
+        "destination": "退货检验区",
+        "depart_s": 5,
+        "arrive_s": 13,
+        "cargo": {
+          "返仓电源1": 1,
+          "返仓电源2": 1
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-030",
+      "source_id": "trip_put_back",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "put_back",
+        "route": "restock",
+        "carrier": "F",
+        "origin": "退货检验区",
+        "destination": "可售库",
+        "depart_s": 18,
+        "arrive_s": 24,
+        "cargo": {
+          "返仓电源1": 1
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-031",
+      "source_id": "trip_fork_return",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "fork_return",
+        "route": "restock",
+        "carrier": "F",
+        "origin": "可售库",
+        "destination": "退货检验区",
+        "depart_s": 24,
+        "arrive_s": 30,
+        "cargo": {}
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-032",
+      "source_id": "trip_quarantine_load",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "quarantine_load",
+        "route": "quarantine",
+        "carrier": "F",
+        "origin": "退货检验区",
+        "destination": "隔离区",
+        "depart_s": 30,
+        "arrive_s": 38,
+        "cargo": {
+          "返仓电源2": 1
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW06_C-CHECK-033",
+      "source_id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "subject": null,
+      "expected": [
+        {
+          "time_s": 5,
+          "location": "客户退货台",
+          "sku": "返仓电源1",
+          "change": -1,
+          "cause": "return_load"
+        },
+        {
+          "time_s": 5,
+          "location": "客户退货台",
+          "sku": "返仓电源2",
+          "change": -1,
+          "cause": "return_load"
+        },
+        {
+          "time_s": 13,
+          "location": "退货检验区",
+          "sku": "返仓电源1",
+          "change": 1,
+          "cause": "return_load"
+        },
+        {
+          "time_s": 13,
+          "location": "退货检验区",
+          "sku": "返仓电源2",
+          "change": 1,
+          "cause": "return_load"
+        },
+        {
+          "time_s": 18,
+          "location": "退货检验区",
+          "sku": "返仓电源1",
+          "change": -1,
+          "cause": "put_back"
+        },
+        {
+          "time_s": 24,
+          "location": "可售库",
+          "sku": "返仓电源1",
+          "change": 1,
+          "cause": "put_back"
+        },
+        {
+          "time_s": 30,
+          "location": "退货检验区",
+          "sku": "返仓电源2",
+          "change": -1,
+          "cause": "quarantine_load"
+        },
+        {
+          "time_s": 38,
+          "location": "隔离区",
+          "sku": "返仓电源2",
+          "change": 1,
+          "cause": "quarantine_load"
+        }
+      ],
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "path": "stop_time_s",
+      "expected": 38,
+      "mandatory": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "path": "orders",
+      "expected": {
+        "R1": "restocked",
+        "R2": "quarantined",
+        "R3": "authorization_refused"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "path": "ending_inventory",
+      "expected": {
+        "客户退货台": {
+          "返仓电源1": 0,
+          "返仓电源2": 0,
+          "返仓电源3": 1
+        },
+        "可售库": {
+          "返仓电源1": 1
+        },
+        "隔离区": {
+          "返仓电源2": 1
+        },
+        "退货检验区": {
+          "返仓电源1": 0,
+          "返仓电源2": 0
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "path": "loaded_trips",
+      "expected": 3,
+      "mandatory": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "path": "empty_trips",
+      "expected": 1,
+      "mandatory": true
+    },
+    {
+      "id": "fact_restocked",
+      "kind": "fact",
+      "path": "restocked",
+      "expected": [
+        "返仓电源1"
+      ],
+      "mandatory": true
+    },
+    {
+      "id": "fact_quarantined",
+      "kind": "fact",
+      "path": "quarantined",
+      "expected": [
+        "返仓电源2"
+      ],
+      "mandatory": true
+    },
+    {
+      "id": "fact_unauthorized",
+      "kind": "fact",
+      "path": "unauthorized",
+      "expected": [
+        "返仓电源3"
+      ],
+      "mandatory": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 5,
+        "event": "return_authorized",
+        "entity": "返仓电源1"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 5,
+        "event": "return_authorized",
+        "entity": "返仓电源2"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 5,
+        "event": "return_authorization_refused",
+        "entity": "返仓电源3"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 5,
+        "event": "departed",
+        "entity": "return_load",
+        "carrier": "T",
+        "location": "客户退货台",
+        "cargo": {
+          "返仓电源1": 1,
+          "返仓电源2": 1
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 13,
+        "event": "arrived",
+        "entity": "return_load",
+        "carrier": "T",
+        "location": "退货检验区",
+        "cargo": {
+          "返仓电源1": 1,
+          "返仓电源2": 1
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 13,
+        "event": "inspection_started",
+        "entity": "返仓电源1"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_07",
+      "kind": "event",
+      "expected": {
+        "time_s": 18,
+        "event": "inspection_passed",
+        "entity": "返仓电源1"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_08",
+      "kind": "event",
+      "expected": {
+        "time_s": 18,
+        "event": "inspection_started",
+        "entity": "返仓电源2"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_09",
+      "kind": "event",
+      "expected": {
+        "time_s": 18,
+        "event": "departed",
+        "entity": "put_back",
+        "carrier": "F",
+        "location": "退货检验区",
+        "cargo": {
+          "返仓电源1": 1
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_10",
+      "kind": "event",
+      "expected": {
+        "time_s": 23,
+        "event": "inspection_failed",
+        "entity": "返仓电源2"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_11",
+      "kind": "event",
+      "expected": {
+        "time_s": 24,
+        "event": "arrived",
+        "entity": "put_back",
+        "carrier": "F",
+        "location": "可售库",
+        "cargo": {
+          "返仓电源1": 1
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_12",
+      "kind": "event",
+      "expected": {
+        "time_s": 24,
+        "event": "inventory_available",
+        "entity": "返仓电源1"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_13",
+      "kind": "event",
+      "expected": {
+        "time_s": 24,
+        "event": "departed",
+        "entity": "fork_return",
+        "carrier": "F",
+        "location": "可售库",
+        "cargo": {}
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_14",
+      "kind": "event",
+      "expected": {
+        "time_s": 30,
+        "event": "arrived",
+        "entity": "fork_return",
+        "carrier": "F",
+        "location": "退货检验区",
+        "cargo": {}
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_15",
+      "kind": "event",
+      "expected": {
+        "time_s": 30,
+        "event": "departed",
+        "entity": "quarantine_load",
+        "carrier": "F",
+        "location": "退货检验区",
+        "cargo": {
+          "返仓电源2": 1
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_16",
+      "kind": "event",
+      "expected": {
+        "time_s": 38,
+        "event": "arrived",
+        "entity": "quarantine_load",
+        "carrier": "F",
+        "location": "隔离区",
+        "cargo": {
+          "返仓电源2": 1
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_17",
+      "kind": "event",
+      "expected": {
+        "time_s": 38,
+        "event": "quarantine_recorded",
+        "entity": "返仓电源2"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_returns",
+      "kind": "route",
+      "path": "returns",
+      "expected": {
+        "origin": "客户退货台",
+        "destination": "退货检验区",
+        "distance_m": 48,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_restock",
+      "kind": "route",
+      "path": "restock",
+      "expected": {
+        "origin": "退货检验区",
+        "destination": "可售库",
+        "distance_m": 12,
+        "speed_mps": 2,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_quarantine",
+      "kind": "route",
+      "path": "quarantine",
+      "expected": {
+        "origin": "退货检验区",
+        "destination": "隔离区",
+        "distance_m": 16,
+        "speed_mps": 2,
+        "geometry": "straight",
+        "duration_s": 8
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_return_load",
+      "kind": "trip",
+      "expected": {
+        "id": "return_load",
+        "route": "returns",
+        "carrier": "T",
+        "origin": "客户退货台",
+        "destination": "退货检验区",
+        "depart_s": 5,
+        "arrive_s": 13,
+        "cargo": {
+          "返仓电源1": 1,
+          "返仓电源2": 1
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_put_back",
+      "kind": "trip",
+      "expected": {
+        "id": "put_back",
+        "route": "restock",
+        "carrier": "F",
+        "origin": "退货检验区",
+        "destination": "可售库",
+        "depart_s": 18,
+        "arrive_s": 24,
+        "cargo": {
+          "返仓电源1": 1
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_fork_return",
+      "kind": "trip",
+      "expected": {
+        "id": "fork_return",
+        "route": "restock",
+        "carrier": "F",
+        "origin": "可售库",
+        "destination": "退货检验区",
+        "depart_s": 24,
+        "arrive_s": 30,
+        "cargo": {}
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_quarantine_load",
+      "kind": "trip",
+      "expected": {
+        "id": "quarantine_load",
+        "route": "quarantine",
+        "carrier": "F",
+        "origin": "退货检验区",
+        "destination": "隔离区",
+        "depart_s": 30,
+        "arrive_s": 38,
+        "cargo": {
+          "返仓电源2": 1
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 5,
+          "location": "客户退货台",
+          "sku": "返仓电源1",
+          "change": -1,
+          "cause": "return_load"
+        },
+        {
+          "time_s": 5,
+          "location": "客户退货台",
+          "sku": "返仓电源2",
+          "change": -1,
+          "cause": "return_load"
+        },
+        {
+          "time_s": 13,
+          "location": "退货检验区",
+          "sku": "返仓电源1",
+          "change": 1,
+          "cause": "return_load"
+        },
+        {
+          "time_s": 13,
+          "location": "退货检验区",
+          "sku": "返仓电源2",
+          "change": 1,
+          "cause": "return_load"
+        },
+        {
+          "time_s": 18,
+          "location": "退货检验区",
+          "sku": "返仓电源1",
+          "change": -1,
+          "cause": "put_back"
+        },
+        {
+          "time_s": 24,
+          "location": "可售库",
+          "sku": "返仓电源1",
+          "change": 1,
+          "cause": "put_back"
+        },
+        {
+          "time_s": 30,
+          "location": "退货检验区",
+          "sku": "返仓电源2",
+          "change": -1,
+          "cause": "quarantine_load"
+        },
+        {
+          "time_s": 38,
+          "location": "隔离区",
+          "sku": "返仓电源2",
+          "change": 1,
+          "cause": "quarantine_load"
+        }
+      ],
+      "mandatory": true
+    }
+  ]
+}

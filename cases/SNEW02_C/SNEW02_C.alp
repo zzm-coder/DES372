@@ -1,0 +1,2243 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- universal_shell: 可打开空壳；Main+Transporter模板；流程图由 mid-JSON 注入 -->
+<AnyLogicWorkspace WorkspaceVersion="1.9" AnyLogicVersion="8.9.2.202410172123" AlpVersion="8.9.2">
+  <Model>
+    <Id>9822144605000</Id>
+    <Name>SNEW02_C</Name>
+    <EngineVersion>6</EngineVersion>
+    <JavaPackageName>snew02_c</JavaPackageName>
+    <ModelTimeUnit>Second</ModelTimeUnit>
+    <Folders>
+		
+	</Folders>
+    <ActiveObjectClasses>
+      <ActiveObjectClass>
+        <Id>9822144605001</Id>
+        <Name>Main</Name>
+        <Generic>false</Generic>
+        <GenericParameter>
+          <Id>9822144605002</Id>
+          <Name>9822144605002</Name>
+          <GenericParameterValue Class="CodeValue">
+            <Code>T extends Agent</Code>
+          </GenericParameterValue>
+          <GenericParameterLabel>泛型参数：</GenericParameterLabel>
+        </GenericParameter>
+        <FlowChartsUsage>ENTITY</FlowChartsUsage>
+        <SamplesToKeep>100</SamplesToKeep>
+        <LimitNumberOfArrayElements>false</LimitNumberOfArrayElements>
+        <ElementsLimitValue>100</ElementsLimitValue>
+        <MakeDefaultViewArea>true</MakeDefaultViewArea>
+        <SceneGridColor/>
+        <SceneBackgroundColor/>
+        <SceneSkybox>null</SceneSkybox>
+        <AgentProperties>
+          <EnvironmentDefinesInitialLocation>true</EnvironmentDefinesInitialLocation>
+          <RotateAnimationTowardsMovement>true</RotateAnimationTowardsMovement>
+          <RotateAnimationVertically>false</RotateAnimationVertically>
+          <VelocityCode Class="CodeUnitValue">
+            <Code>10</Code>
+            <Unit Class="SpeedUnits">MPS</Unit>
+          </VelocityCode>
+          <PhysicalLength Class="CodeUnitValue">
+            <Code>1</Code>
+            <Unit Class="LengthUnits">METER</Unit>
+          </PhysicalLength>
+          <PhysicalWidth Class="CodeUnitValue">
+            <Code>1</Code>
+            <Unit Class="LengthUnits">METER</Unit>
+          </PhysicalWidth>
+          <PhysicalHeight Class="CodeUnitValue">
+            <Code>1</Code>
+            <Unit Class="LengthUnits">METER</Unit>
+          </PhysicalHeight>
+        </AgentProperties>
+        <EnvironmentProperties>
+          <EnableSteps>false</EnableSteps>
+          <StepDurationCode Class="CodeUnitValue">
+            <Code>1.0</Code>
+            <Unit Class="TimeUnits">SECOND</Unit>
+          </StepDurationCode>
+          <SpaceType>CONTINUOUS</SpaceType>
+          <WidthCode>500</WidthCode>
+          <HeightCode>500</HeightCode>
+          <ZHeightCode>0</ZHeightCode>
+          <ColumnsCountCode>100</ColumnsCountCode>
+          <RowsCountCode>100</RowsCountCode>
+          <NeigborhoodType>MOORE</NeigborhoodType>
+          <LayoutType>USER_DEF</LayoutType>
+          <NetworkType>USER_DEF</NetworkType>
+          <ConnectionsPerAgentCode>2</ConnectionsPerAgentCode>
+          <ConnectionsRangeCode>50</ConnectionsRangeCode>
+          <NeighborLinkFractionCode>0.95</NeighborLinkFractionCode>
+          <MCode>10</MCode>
+        </EnvironmentProperties>
+        <DatasetsCreationProperties>
+          <AutoCreate>true</AutoCreate>
+          <OccurrenceAtTime>true</OccurrenceAtTime>
+          <OccurrenceDate>1785484800000</OccurrenceDate>
+          <OccurrenceTime Class="CodeUnitValue">
+            <Code>0</Code>
+            <Unit Class="TimeUnits">SECOND</Unit>
+          </OccurrenceTime>
+          <RecurrenceCode Class="CodeUnitValue">
+            <Code>1</Code>
+            <Unit Class="TimeUnits">SECOND</Unit>
+          </RecurrenceCode>
+        </DatasetsCreationProperties>
+        <ScaleRuler>
+          <Id>9822144605003</Id>
+          <Name>scale</Name>
+          <X>0</X>
+          <Y>-150</Y>
+          <PublicFlag>false</PublicFlag>
+          <PresentationFlag>false</PresentationFlag>
+          <ShowLabel>false</ShowLabel>
+          <DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+          <Length>100</Length>
+          <Rotation>0</Rotation>
+          <ScaleType>BASED_ON_LENGTH</ScaleType>
+          <ModelLength>10</ModelLength>
+          <LengthUnits>METER</LengthUnits>
+          <Scale>10</Scale>
+          <InheritedFromParentAgentType>true</InheritedFromParentAgentType>
+        </ScaleRuler>
+        <CurrentLevel>9822144605005</CurrentLevel>
+        <ConnectionsId>9822144605004</ConnectionsId>
+        <Connectors>
+				</Connectors>
+        <AgentLinks>
+          <AgentLink>
+            <Id>9822144605004</Id>
+            <Name>connections</Name>
+            <X>50</X>
+            <Y>-50</Y>
+            <Label>
+              <X>15</X>
+              <Y>0</Y>
+            </Label>
+            <PublicFlag>false</PublicFlag>
+            <PresentationFlag>true</PresentationFlag>
+            <ShowLabel>true</ShowLabel>
+            <HandleReceiveInConnections>false</HandleReceiveInConnections>
+            <AgentLinkType>COLLECTION_OF_LINKS</AgentLinkType>
+            <AgentLinkBidirectional>true</AgentLinkBidirectional>
+            <MessageType>Object</MessageType>
+            <LineStyle>SOLID</LineStyle>
+            <LineWidth>1</LineWidth>
+            <LineColor>-16777216</LineColor>
+            <LineZOrder>UNDER_AGENTS</LineZOrder>
+            <LineArrow>NONE</LineArrow>
+            <LineArrowPosition>END</LineArrowPosition>
+          </AgentLink>
+        </AgentLinks>
+        <EmbeddedObjects>
+				</EmbeddedObjects>
+        <Presentation>
+          <Level>
+            <Id>9822144605005</Id>
+            <Name>level</Name>
+            <X>0</X>
+            <Y>0</Y>
+            <Label>
+              <X>10</X>
+              <Y>0</Y>
+            </Label>
+            <PublicFlag>true</PublicFlag>
+            <PresentationFlag>true</PresentationFlag>
+            <ShowLabel>false</ShowLabel>
+            <DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+            <Z>0</Z>
+            <LevelVisibility>DIM_NON_CURRENT</LevelVisibility>
+            <Presentation><Rectangle>
+					<Id>9822144605006</Id>
+					<Name>workcellFloor</Name>
+					<X>1265</X><Y>125</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>-0.9</Z>
+					<ZHeight>0.7</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor/>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>285.5620793</Width>
+					<Height>645.9401664</Height>
+					<Rotation>0</Rotation>
+					<FillColor>-1182990</FillColor>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
+				<Rectangle>
+					<Id>9822144605007</Id>
+					<Name>path_0_0</Name>
+					<X>1309.332336</X><Y>156.4072987</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<ZHeight>0.25</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor/>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>600</Width>
+					<Height>20</Height>
+					<Rotation>68.94462089</Rotation>
+					<FillColor>-4471349</FillColor>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
+				<Rectangle>
+					<Id>9822144605008</Id>
+					<Name>path_0_0_mark_0</Name>
+					<X>1302.818192</X><Y>166.4158725</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0.26</Z>
+					<ZHeight>0.1</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor/>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>10</Width>
+					<Height>0.65</Height>
+					<Rotation>68.94462089</Rotation>
+					<FillColor>-1</FillColor>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
+				<Rectangle>
+					<Id>9822144605009</Id>
+					<Name>path_0_0_mark_1</Name>
+					<X>1313.596296</X><Y>194.4128808</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0.26</Z>
+					<ZHeight>0.1</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor/>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>10</Width>
+					<Height>0.65</Height>
+					<Rotation>68.94462089</Rotation>
+					<FillColor>-1</FillColor>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
+				<Rectangle>
+					<Id>9822144605010</Id>
+					<Name>path_0_0_mark_2</Name>
+					<X>1324.3744</X><Y>222.4098891</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0.26</Z>
+					<ZHeight>0.1</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor/>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>10</Width>
+					<Height>0.65</Height>
+					<Rotation>68.94462089</Rotation>
+					<FillColor>-1</FillColor>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
+				<Rectangle>
+					<Id>9822144605011</Id>
+					<Name>path_0_0_mark_3</Name>
+					<X>1335.152504</X><Y>250.4068974</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0.26</Z>
+					<ZHeight>0.1</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor/>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>10</Width>
+					<Height>0.65</Height>
+					<Rotation>68.94462089</Rotation>
+					<FillColor>-1</FillColor>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
+				<Rectangle>
+					<Id>9822144605012</Id>
+					<Name>path_0_0_mark_4</Name>
+					<X>1345.930608</X><Y>278.4039058</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0.26</Z>
+					<ZHeight>0.1</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor/>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>10</Width>
+					<Height>0.65</Height>
+					<Rotation>68.94462089</Rotation>
+					<FillColor>-1</FillColor>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
+				<Rectangle>
+					<Id>9822144605013</Id>
+					<Name>path_0_0_mark_5</Name>
+					<X>1356.708712</X><Y>306.4009141</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0.26</Z>
+					<ZHeight>0.1</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor/>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>10</Width>
+					<Height>0.65</Height>
+					<Rotation>68.94462089</Rotation>
+					<FillColor>-1</FillColor>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
+				<Rectangle>
+					<Id>9822144605014</Id>
+					<Name>path_0_0_mark_6</Name>
+					<X>1367.486816</X><Y>334.3979224</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0.26</Z>
+					<ZHeight>0.1</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor/>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>10</Width>
+					<Height>0.65</Height>
+					<Rotation>68.94462089</Rotation>
+					<FillColor>-1</FillColor>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
+				<Rectangle>
+					<Id>9822144605015</Id>
+					<Name>path_0_0_mark_7</Name>
+					<X>1378.26492</X><Y>362.3949307</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0.26</Z>
+					<ZHeight>0.1</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor/>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>10</Width>
+					<Height>0.65</Height>
+					<Rotation>68.94462089</Rotation>
+					<FillColor>-1</FillColor>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
+				<Rectangle>
+					<Id>9822144605016</Id>
+					<Name>path_0_0_mark_8</Name>
+					<X>1389.043024</X><Y>390.3919391</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0.26</Z>
+					<ZHeight>0.1</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor/>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>10</Width>
+					<Height>0.65</Height>
+					<Rotation>68.94462089</Rotation>
+					<FillColor>-1</FillColor>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
+				<Rectangle>
+					<Id>9822144605017</Id>
+					<Name>path_0_0_mark_9</Name>
+					<X>1399.821128</X><Y>418.3889474</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0.26</Z>
+					<ZHeight>0.1</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor/>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>10</Width>
+					<Height>0.65</Height>
+					<Rotation>68.94462089</Rotation>
+					<FillColor>-1</FillColor>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
+				<Rectangle>
+					<Id>9822144605018</Id>
+					<Name>path_0_0_mark_10</Name>
+					<X>1410.599231</X><Y>446.3859557</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0.26</Z>
+					<ZHeight>0.1</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor/>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>10</Width>
+					<Height>0.65</Height>
+					<Rotation>68.94462089</Rotation>
+					<FillColor>-1</FillColor>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
+				<Rectangle>
+					<Id>9822144605019</Id>
+					<Name>path_0_0_mark_11</Name>
+					<X>1421.377335</X><Y>474.382964</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0.26</Z>
+					<ZHeight>0.1</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor/>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>10</Width>
+					<Height>0.65</Height>
+					<Rotation>68.94462089</Rotation>
+					<FillColor>-1</FillColor>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
+				<Rectangle>
+					<Id>9822144605020</Id>
+					<Name>path_0_0_mark_12</Name>
+					<X>1432.155439</X><Y>502.3799723</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0.26</Z>
+					<ZHeight>0.1</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor/>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>10</Width>
+					<Height>0.65</Height>
+					<Rotation>68.94462089</Rotation>
+					<FillColor>-1</FillColor>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
+				<Rectangle>
+					<Id>9822144605021</Id>
+					<Name>path_0_0_mark_13</Name>
+					<X>1442.933543</X><Y>530.3769807</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0.26</Z>
+					<ZHeight>0.1</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor/>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>10</Width>
+					<Height>0.65</Height>
+					<Rotation>68.94462089</Rotation>
+					<FillColor>-1</FillColor>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
+				<Rectangle>
+					<Id>9822144605022</Id>
+					<Name>path_0_0_mark_14</Name>
+					<X>1453.711647</X><Y>558.373989</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0.26</Z>
+					<ZHeight>0.1</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor/>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>10</Width>
+					<Height>0.65</Height>
+					<Rotation>68.94462089</Rotation>
+					<FillColor>-1</FillColor>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
+				<Rectangle>
+					<Id>9822144605023</Id>
+					<Name>path_0_0_mark_15</Name>
+					<X>1464.489751</X><Y>586.3709973</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0.26</Z>
+					<ZHeight>0.1</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor/>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>10</Width>
+					<Height>0.65</Height>
+					<Rotation>68.94462089</Rotation>
+					<FillColor>-1</FillColor>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
+				<Rectangle>
+					<Id>9822144605024</Id>
+					<Name>path_0_0_mark_16</Name>
+					<X>1475.267855</X><Y>614.3680056</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0.26</Z>
+					<ZHeight>0.1</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor/>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>10</Width>
+					<Height>0.65</Height>
+					<Rotation>68.94462089</Rotation>
+					<FillColor>-1</FillColor>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
+				<Rectangle>
+					<Id>9822144605025</Id>
+					<Name>path_0_0_mark_17</Name>
+					<X>1486.045959</X><Y>642.3650139</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0.26</Z>
+					<ZHeight>0.1</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor/>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>10</Width>
+					<Height>0.65</Height>
+					<Rotation>68.94462089</Rotation>
+					<FillColor>-1</FillColor>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
+				<Rectangle>
+					<Id>9822144605026</Id>
+					<Name>path_0_0_mark_18</Name>
+					<X>1496.824063</X><Y>670.3620223</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0.26</Z>
+					<ZHeight>0.1</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor/>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>10</Width>
+					<Height>0.65</Height>
+					<Rotation>68.94462089</Rotation>
+					<FillColor>-1</FillColor>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
+				<Figure3D>
+					<Id>9822144605027</Id>
+					<Name>equipment_0</Name>
+					<X>1515.562079</X><Y>735.9401664</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<ResourceReference>
+						<PackageName>snew02_c</PackageName>
+						<ClassName>3d/table.dae</ClassName>
+					</ResourceReference>
+					<AutoScale>true</AutoScale>
+					<Scale>1</Scale>
+					<Rotation>0</Rotation>
+					<AxisOrder>YZX_AXIS_ORDER</AxisOrder>
+					<ApplyShading>true</ApplyShading>
+					<InternalLighting>OFF</InternalLighting>
+					<IgnoreSceneLights>false</IgnoreSceneLights>
+					</Figure3D>
+				<Figure3D>
+					<Id>9822144605028</Id>
+					<Name>equipment_1</Name>
+					<X>1300</X><Y>176</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<ResourceReference>
+						<PackageName>snew02_c</PackageName>
+						<ClassName>3d/warehouse.dae</ClassName>
+					</ResourceReference>
+					<AutoScale>true</AutoScale>
+					<Scale>1</Scale>
+					<Rotation>0</Rotation>
+					<AxisOrder>YZX_AXIS_ORDER</AxisOrder>
+					<ApplyShading>true</ApplyShading>
+					<InternalLighting>OFF</InternalLighting>
+					<IgnoreSceneLights>false</IgnoreSceneLights>
+					</Figure3D>
+				<Figure3D>
+					<Id>9822144605029</Id>
+					<Name>unitItem_1</Name>
+					<X>1300</X><Y>160</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<ResourceReference>
+						<PackageName>snew02_c</PackageName>
+						<ClassName>3d/truck.dae</ClassName>
+					</ResourceReference>
+					<AutoScale>true</AutoScale>
+					<Scale>1</Scale>
+					<Rotation>0</Rotation>
+					<AxisOrder>YZX_AXIS_ORDER</AxisOrder>
+					<ApplyShading>true</ApplyShading>
+					<InternalLighting>OFF</InternalLighting>
+					<IgnoreSceneLights>false</IgnoreSceneLights>
+					<RotationCode><![CDATA[unitHeading(1)]]></RotationCode><VisibleCode><![CDATA[unitVisible(1)]]></VisibleCode><XCode><![CDATA[1300 + 10 * unitCoordinate(1, 1)]]></XCode><YCode><![CDATA[160 + 10 * unitCoordinate(1, 2)]]></YCode><ZCode><![CDATA[0 + 10 * unitCoordinate(1, 3)]]></ZCode></Figure3D>
+				<Figure3D>
+					<Id>9822144605030</Id>
+					<Name>unitItem_2</Name>
+					<X>1300</X><Y>160</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<ResourceReference>
+						<PackageName>snew02_c</PackageName>
+						<ClassName>3d/box_1_closed.dae</ClassName>
+					</ResourceReference>
+					<AutoScale>true</AutoScale>
+					<Scale>1</Scale>
+					<Rotation>0</Rotation>
+					<AxisOrder>XYZ_AXIS_ORDER</AxisOrder>
+					<ApplyShading>true</ApplyShading>
+					<InternalLighting>OFF</InternalLighting>
+					<IgnoreSceneLights>false</IgnoreSceneLights>
+					<VisibleCode><![CDATA[unitVisible(2)]]></VisibleCode><XCode><![CDATA[1300 + 10 * unitCoordinate(2, 1)]]></XCode><YCode><![CDATA[160 + 10 * unitCoordinate(2, 2)]]></YCode><ZCode><![CDATA[0 + 10 * unitCoordinate(2, 3)]]></ZCode></Figure3D>
+				<Figure3D>
+					<Id>9822144605031</Id>
+					<Name>unitItem_3</Name>
+					<X>1300</X><Y>160</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<ResourceReference>
+						<PackageName>snew02_c</PackageName>
+						<ClassName>3d/box_1_closed.dae</ClassName>
+					</ResourceReference>
+					<AutoScale>true</AutoScale>
+					<Scale>1</Scale>
+					<Rotation>0</Rotation>
+					<AxisOrder>XYZ_AXIS_ORDER</AxisOrder>
+					<ApplyShading>true</ApplyShading>
+					<InternalLighting>OFF</InternalLighting>
+					<IgnoreSceneLights>false</IgnoreSceneLights>
+					<VisibleCode><![CDATA[unitVisible(3)]]></VisibleCode><XCode><![CDATA[1300 + 10 * unitCoordinate(3, 1)]]></XCode><YCode><![CDATA[160 + 10 * unitCoordinate(3, 2)]]></YCode><ZCode><![CDATA[0 + 10 * unitCoordinate(3, 3)]]></ZCode></Figure3D>
+				<Figure3D>
+					<Id>9822144605032</Id>
+					<Name>unitItem_4</Name>
+					<X>1300</X><Y>160</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<ResourceReference>
+						<PackageName>snew02_c</PackageName>
+						<ClassName>3d/box_1_closed.dae</ClassName>
+					</ResourceReference>
+					<AutoScale>true</AutoScale>
+					<Scale>1</Scale>
+					<Rotation>0</Rotation>
+					<AxisOrder>XYZ_AXIS_ORDER</AxisOrder>
+					<ApplyShading>true</ApplyShading>
+					<InternalLighting>OFF</InternalLighting>
+					<IgnoreSceneLights>false</IgnoreSceneLights>
+					<VisibleCode><![CDATA[unitVisible(4)]]></VisibleCode><XCode><![CDATA[1300 + 10 * unitCoordinate(4, 1)]]></XCode><YCode><![CDATA[160 + 10 * unitCoordinate(4, 2)]]></YCode><ZCode><![CDATA[0 + 10 * unitCoordinate(4, 3)]]></ZCode></Figure3D>
+				<Figure3D>
+					<Id>9822144605033</Id>
+					<Name>unitItem_5</Name>
+					<X>1300</X><Y>160</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<ResourceReference>
+						<PackageName>snew02_c</PackageName>
+						<ClassName>3d/box_1_closed.dae</ClassName>
+					</ResourceReference>
+					<AutoScale>true</AutoScale>
+					<Scale>1</Scale>
+					<Rotation>0</Rotation>
+					<AxisOrder>XYZ_AXIS_ORDER</AxisOrder>
+					<ApplyShading>true</ApplyShading>
+					<InternalLighting>OFF</InternalLighting>
+					<IgnoreSceneLights>false</IgnoreSceneLights>
+					<VisibleCode><![CDATA[unitVisible(5)]]></VisibleCode><XCode><![CDATA[1300 + 10 * unitCoordinate(5, 1)]]></XCode><YCode><![CDATA[160 + 10 * unitCoordinate(5, 2)]]></YCode><ZCode><![CDATA[0 + 10 * unitCoordinate(5, 3)]]></ZCode></Figure3D>
+				<Figure3D>
+					<Id>9822144605034</Id>
+					<Name>unitItem_6</Name>
+					<X>1300</X><Y>160</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<ResourceReference>
+						<PackageName>snew02_c</PackageName>
+						<ClassName>3d/box_1_closed.dae</ClassName>
+					</ResourceReference>
+					<AutoScale>true</AutoScale>
+					<Scale>1</Scale>
+					<Rotation>0</Rotation>
+					<AxisOrder>XYZ_AXIS_ORDER</AxisOrder>
+					<ApplyShading>true</ApplyShading>
+					<InternalLighting>OFF</InternalLighting>
+					<IgnoreSceneLights>false</IgnoreSceneLights>
+					<VisibleCode><![CDATA[unitVisible(6)]]></VisibleCode><XCode><![CDATA[1300 + 10 * unitCoordinate(6, 1)]]></XCode><YCode><![CDATA[160 + 10 * unitCoordinate(6, 2)]]></YCode><ZCode><![CDATA[0 + 10 * unitCoordinate(6, 3)]]></ZCode></Figure3D>
+				<Figure3D>
+					<Id>9822144605035</Id>
+					<Name>unitItem_7</Name>
+					<X>1300</X><Y>160</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<ResourceReference>
+						<PackageName>snew02_c</PackageName>
+						<ClassName>3d/box_1_closed.dae</ClassName>
+					</ResourceReference>
+					<AutoScale>true</AutoScale>
+					<Scale>1</Scale>
+					<Rotation>0</Rotation>
+					<AxisOrder>XYZ_AXIS_ORDER</AxisOrder>
+					<ApplyShading>true</ApplyShading>
+					<InternalLighting>OFF</InternalLighting>
+					<IgnoreSceneLights>false</IgnoreSceneLights>
+					<VisibleCode><![CDATA[unitVisible(7)]]></VisibleCode><XCode><![CDATA[1300 + 10 * unitCoordinate(7, 1)]]></XCode><YCode><![CDATA[160 + 10 * unitCoordinate(7, 2)]]></YCode><ZCode><![CDATA[0 + 10 * unitCoordinate(7, 3)]]></ZCode></Figure3D>
+				<Figure3D>
+					<Id>9822144605036</Id>
+					<Name>unitItem_8</Name>
+					<X>1300</X><Y>160</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<ResourceReference>
+						<PackageName>snew02_c</PackageName>
+						<ClassName>3d/box_1_closed.dae</ClassName>
+					</ResourceReference>
+					<AutoScale>true</AutoScale>
+					<Scale>1</Scale>
+					<Rotation>0</Rotation>
+					<AxisOrder>XYZ_AXIS_ORDER</AxisOrder>
+					<ApplyShading>true</ApplyShading>
+					<InternalLighting>OFF</InternalLighting>
+					<IgnoreSceneLights>false</IgnoreSceneLights>
+					<VisibleCode><![CDATA[unitVisible(8)]]></VisibleCode><XCode><![CDATA[1300 + 10 * unitCoordinate(8, 1)]]></XCode><YCode><![CDATA[160 + 10 * unitCoordinate(8, 2)]]></YCode><ZCode><![CDATA[0 + 10 * unitCoordinate(8, 3)]]></ZCode></Figure3D>
+				<Figure3D>
+					<Id>9822144605037</Id>
+					<Name>unitItem_9</Name>
+					<X>1300</X><Y>160</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<ResourceReference>
+						<PackageName>snew02_c</PackageName>
+						<ClassName>3d/box_1_closed.dae</ClassName>
+					</ResourceReference>
+					<AutoScale>true</AutoScale>
+					<Scale>1</Scale>
+					<Rotation>0</Rotation>
+					<AxisOrder>XYZ_AXIS_ORDER</AxisOrder>
+					<ApplyShading>true</ApplyShading>
+					<InternalLighting>OFF</InternalLighting>
+					<IgnoreSceneLights>false</IgnoreSceneLights>
+					<VisibleCode><![CDATA[unitVisible(9)]]></VisibleCode><XCode><![CDATA[1300 + 10 * unitCoordinate(9, 1)]]></XCode><YCode><![CDATA[160 + 10 * unitCoordinate(9, 2)]]></YCode><ZCode><![CDATA[0 + 10 * unitCoordinate(9, 3)]]></ZCode></Figure3D>
+				<Figure3D>
+					<Id>9822144605038</Id>
+					<Name>unitItem_10</Name>
+					<X>1300</X><Y>160</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<ResourceReference>
+						<PackageName>snew02_c</PackageName>
+						<ClassName>3d/box_1_closed.dae</ClassName>
+					</ResourceReference>
+					<AutoScale>true</AutoScale>
+					<Scale>1</Scale>
+					<Rotation>0</Rotation>
+					<AxisOrder>XYZ_AXIS_ORDER</AxisOrder>
+					<ApplyShading>true</ApplyShading>
+					<InternalLighting>OFF</InternalLighting>
+					<IgnoreSceneLights>false</IgnoreSceneLights>
+					<VisibleCode><![CDATA[unitVisible(10)]]></VisibleCode><XCode><![CDATA[1300 + 10 * unitCoordinate(10, 1)]]></XCode><YCode><![CDATA[160 + 10 * unitCoordinate(10, 2)]]></YCode><ZCode><![CDATA[0 + 10 * unitCoordinate(10, 3)]]></ZCode></Figure3D>
+				<Figure3D>
+					<Id>9822144605039</Id>
+					<Name>unitItem_11</Name>
+					<X>1300</X><Y>160</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<ResourceReference>
+						<PackageName>snew02_c</PackageName>
+						<ClassName>3d/box_1_closed.dae</ClassName>
+					</ResourceReference>
+					<AutoScale>true</AutoScale>
+					<Scale>1</Scale>
+					<Rotation>0</Rotation>
+					<AxisOrder>XYZ_AXIS_ORDER</AxisOrder>
+					<ApplyShading>true</ApplyShading>
+					<InternalLighting>OFF</InternalLighting>
+					<IgnoreSceneLights>false</IgnoreSceneLights>
+					<VisibleCode><![CDATA[unitVisible(11)]]></VisibleCode><XCode><![CDATA[1300 + 10 * unitCoordinate(11, 1)]]></XCode><YCode><![CDATA[160 + 10 * unitCoordinate(11, 2)]]></YCode><ZCode><![CDATA[0 + 10 * unitCoordinate(11, 3)]]></ZCode></Figure3D>
+				<Figure3D>
+					<Id>9822144605040</Id>
+					<Name>unitItem_12</Name>
+					<X>1300</X><Y>160</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<ResourceReference>
+						<PackageName>snew02_c</PackageName>
+						<ClassName>3d/box_1_closed.dae</ClassName>
+					</ResourceReference>
+					<AutoScale>true</AutoScale>
+					<Scale>1</Scale>
+					<Rotation>0</Rotation>
+					<AxisOrder>XYZ_AXIS_ORDER</AxisOrder>
+					<ApplyShading>true</ApplyShading>
+					<InternalLighting>OFF</InternalLighting>
+					<IgnoreSceneLights>false</IgnoreSceneLights>
+					<VisibleCode><![CDATA[unitVisible(12)]]></VisibleCode><XCode><![CDATA[1300 + 10 * unitCoordinate(12, 1)]]></XCode><YCode><![CDATA[160 + 10 * unitCoordinate(12, 2)]]></YCode><ZCode><![CDATA[0 + 10 * unitCoordinate(12, 3)]]></ZCode></Figure3D>
+				<Figure3D>
+					<Id>9822144605041</Id>
+					<Name>unitItem_13</Name>
+					<X>1300</X><Y>160</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<ResourceReference>
+						<PackageName>snew02_c</PackageName>
+						<ClassName>3d/box_1_closed.dae</ClassName>
+					</ResourceReference>
+					<AutoScale>true</AutoScale>
+					<Scale>1</Scale>
+					<Rotation>0</Rotation>
+					<AxisOrder>XYZ_AXIS_ORDER</AxisOrder>
+					<ApplyShading>true</ApplyShading>
+					<InternalLighting>OFF</InternalLighting>
+					<IgnoreSceneLights>false</IgnoreSceneLights>
+					<VisibleCode><![CDATA[unitVisible(13)]]></VisibleCode><XCode><![CDATA[1300 + 10 * unitCoordinate(13, 1)]]></XCode><YCode><![CDATA[160 + 10 * unitCoordinate(13, 2)]]></YCode><ZCode><![CDATA[0 + 10 * unitCoordinate(13, 3)]]></ZCode></Figure3D>
+				<Camera3D>
+					<Id>9822144605042</Id>
+					<Name>camera</Name>
+					<X>1726.35873</X><Y>1102.824224</Y><Z>681.4022816</Z>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<ShowLabel>false</ShowLabel>
+					<RotationX>43.09716259</RotationX>
+					<RotationZ>-115.9422955</RotationZ>
+					</Camera3D>
+				<Control Type="Window3D">
+					<Id>9822144605043</Id>
+					<Name>scene3d</Name>
+					<X>15</X><Y>76</Y>
+					<Width>970</Width>
+					<Height>505</Height>
+					<MakeDefaultViewArea>false</MakeDefaultViewArea>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<ShowLabel>false</ShowLabel>
+					<FollowCamera>false</FollowCamera>
+					<NavigationType>limitedToZAboveZero</NavigationType>
+					<FarClippingDistance>10000</FarClippingDistance>
+					<Camera>camera</Camera>
+				</Control>
+				<Text>
+					<Id>9822144605044</Id>
+					<Name>caseTitle</Name>
+					<X>18</X><Y>13</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-14338743</Color>
+					<Text>SNEW02_C   多品项整单允诺</Text>
+					<Font>
+						<Name>SansSerif</Name>
+						<Size>21</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>LEFT</Alignment>
+				</Text>
+			<Text>
+					<Id>9822144605045</Id>
+					<Name>caseClock</Name>
+					<X>18</X><Y>44</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-14338743</Color>
+					<Text>t = 0 s</Text>
+					<Font>
+						<Name>SansSerif</Name>
+						<Size>15</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>LEFT</Alignment>
+				<TextCode><![CDATA[unitDisplayStatus()]]></TextCode></Text>
+			</Presentation>
+          </Level>
+        </Presentation>
+        <StartupCode><![CDATA[unitStart();]]></StartupCode>
+        <AdditionalClassCode><![CDATA[/** Deterministic event model shared by the CLI and AnyLogic Main. */
+static class UnitDes {
+    final String caseId;
+    double time;
+    long nextSequence;
+    final java.util.PriorityQueue<Task> pending = new java.util.PriorityQueue<>(
+            java.util.Comparator.comparingDouble((Task t) -> t.at).thenComparingLong(t -> t.sequence));
+    final java.util.Map<String, Item> items = new java.util.LinkedHashMap<>();
+    final java.util.Map<String, java.util.List<Item>> groups = new java.util.LinkedHashMap<>();
+    final java.util.List<java.util.Map<String, Object>> trace = new java.util.ArrayList<>();
+    final java.util.Map<String, java.util.function.Supplier<?>> metrics = new java.util.LinkedHashMap<>();
+
+    UnitDes(String caseId) { this.caseId = caseId; }
+
+    static class Task {
+        final double at;
+        final long sequence;
+        final Runnable action;
+        Task(double at, long sequence, Runnable action) {
+            this.at = at;
+            this.sequence = sequence;
+            this.action = action;
+        }
+    }
+
+    static class Item {
+        final String id;
+        final int number;
+        double[] location;
+        Motion motion;
+        boolean visible = true;
+        Item(String id, int number, double[] location) {
+            this.id = id;
+            this.number = number;
+            this.location = location;
+        }
+    }
+
+    static class Motion {
+        final double[][] route;
+        final double started;
+        final double speed;
+        final double distance;
+        Motion(double[][] route, double started, double speed) {
+            this.route = route;
+            this.started = started;
+            this.speed = speed;
+            double length = 0;
+            for (int i = 1; i < route.length; i++) length += distance(route[i-1], route[i]);
+            this.distance = length;
+        }
+        double arrival() { return started + distance / speed; }
+        double[] position(double at) {
+            double remaining = Math.max(0, (at - started) * speed);
+            for (int i = 1; i < route.length; i++) {
+                double[] a = route[i-1], b = route[i];
+                double length = distance(a, b);
+                if (length > 0 && remaining < length) {
+                    double f = remaining / length;
+                    return point(a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1]));
+                }
+                remaining -= length;
+            }
+            return route[route.length-1];
+        }
+    }
+
+    static double[] point(double x, double y) { return new double[] {x, y}; }
+    @SafeVarargs
+    static <T> java.util.List<T> list(T... values) { return java.util.List.of(values); }
+    static double distance(double[] a, double[] b) { return Math.hypot(a[0]-b[0], a[1]-b[1]); }
+
+    void check(boolean condition, String message) {
+        if (!condition) throw new IllegalStateException(caseId + " at " + time + ": " + message);
+    }
+    void at(double at, Runnable action) {
+        check(Double.isFinite(at) && at >= time, "invalid event time " + at);
+        pending.add(new Task(at, nextSequence++, action));
+    }
+    void after(double delay, Runnable action) { at(time + delay, action); }
+    double nextTime() { return pending.isEmpty() ? Double.POSITIVE_INFINITY : pending.peek().at; }
+    boolean finished() { return pending.isEmpty(); }
+    void step() {
+        Task task = pending.remove();
+        time = task.at;
+        task.action.run();
+    }
+    void metric(String name, java.util.function.Supplier<?> value) {
+        check(metrics.putIfAbsent(name, value) == null, "duplicate metric " + name);
+    }
+
+    static java.util.Map<String, Object> fields(Object... pairs) {
+        java.util.Map<String, Object> out = new java.util.LinkedHashMap<>();
+        for (int i = 0; i < pairs.length; i += 2) out.put((String) pairs[i], pairs[i+1]);
+        return out;
+    }
+    void record(String event, String item, Object... details) {
+        java.util.Map<String, Object> row = fields("time_s", time, "event", event, "item", item);
+        row.putAll(fields(details));
+        trace.add(row);
+    }
+    java.util.List<String> subjects(String event) { return subjects(event, null); }
+    java.util.List<String> subjects(String event, String stage) {
+        java.util.List<String> names = new java.util.ArrayList<>();
+        for (java.util.Map<String, Object> row : trace) {
+            if (event.equals(row.get("event")) && (stage == null || stage.equals(row.get("stage"))))
+                names.add((String) row.get("item"));
+        }
+        return names;
+    }
+    java.util.Map<String,Object> bySubject(String event,String field) {
+        java.util.Map<String,Object> out=new java.util.LinkedHashMap<>();
+        for(java.util.Map<String,Object> row:trace)
+            if(event.equals(row.get("event"))) out.put((String)row.get("item"),row.get(field));
+        return out;
+    }
+    java.util.Map<String,Integer> inspectionCounts() {
+        java.util.Map<String,Integer> out=new java.util.LinkedHashMap<>();
+        for(java.util.Map<String,Object> row:trace)
+            if(row.get("event").equals("inspection_pass") || row.get("event").equals("inspection_fail"))
+                out.merge((String)row.get("item"),1,Integer::sum);
+        return out;
+    }
+    Item spawn(String id, int number, double[] where) {
+        check(!items.containsKey(id) && items.values().stream().noneMatch(x -> x.number == number),
+              "duplicate identity " + id);
+        Item item = new Item(id, number, where);
+        items.put(id, item);
+        record("created", id, "location_m", where);
+        return item;
+    }
+
+    void group(String id, int displayId, java.util.List<Item> members) {
+        check(!members.isEmpty() && !groups.containsKey(id), "duplicate or empty batch");
+        double[] location=members.get(0).location;
+        for(Item item:members) {
+            check(item.visible && item.motion==null && distance(location,item.location)<1e-8,"bad group member");
+            item.visible=false;
+        }
+        groups.put(id,members);
+        spawn(id,displayId,location);
+        record("grouped",id,"members",itemIds(members));
+    }
+    void ungroup(String id) {
+        java.util.List<Item> members=groups.remove(id);
+        check(members!=null,"unknown group " + id);
+        Item batch=items.get(id);
+        for(Item item:members) {
+            item.visible=true;
+            item.location=batch.location;
+        }
+        batch.visible=false;
+        record("ungrouped",id,"members",itemIds(members));
+        for(Item item:members) record("batch_member_released",item.id,"group",id);
+    }
+    static java.util.List<String> itemIds(java.util.List<Item> members) {
+        java.util.List<String> ids=new java.util.ArrayList<>();
+        for(Item item:members) ids.add(item.id);
+        return ids;
+    }
+
+    double[][] itemPositions(double now) {
+        java.util.List<double[]> positions = new java.util.ArrayList<>();
+        for (Item item : items.values()) {
+            if (!item.visible) continue;
+            double[] loc = item.motion == null ? item.location : item.motion.position(now);
+            positions.add(new double[] {item.number, loc[0], loc[1], 0});
+        }
+        return positions.toArray(new double[0][]);
+    }
+    void move(java.util.List<Item> load, double[][] path, double speed, Runnable arrive) {
+        moveToTime(load, path, speed, Double.NaN, arrive);
+    }
+    void moveToTime(java.util.List<Item> load, double[][] path, double speed, double inputEta, Runnable arrive) {
+        check(!load.isEmpty() && speed > 0 && path.length > 1, "invalid movement");
+        Motion motion = new Motion(path, time, speed);
+        for (Item item : load) {
+            check(item.motion == null && distance(item.location,path[0]) < 1e-8, "discontinuous transfer " + item.id);
+            item.motion = motion;
+        }
+        record("motion_depart", load.get(0).id, "ids", itemIds(load),
+               "route_m", path, "distance_m", motion.distance, "speed_mps", motion.speed);
+        double offset = 0;
+        for (int i = 1; i < path.length - 1; i++) {
+            offset += distance(path[i-1], path[i]);
+            double[] waypoint = path[i];
+            after(offset / speed, () -> {
+                for (Item item : load) record("waypoint", item.id, "location_m",waypoint);
+            });
+        }
+        double eta = motion.arrival();
+        if (Double.isFinite(inputEta)) {
+            check(Math.abs(eta-inputEta)<1e-6, "route ETA inconsistent with modeled speed");
+            eta = inputEta;
+        }
+        at(eta, () -> {
+            for (Item item : load) {
+                item.location = path[path.length-1];
+                item.motion = null;
+            }
+            record("motion_arrive", load.get(0).id, "ids", itemIds(load), "route_m", path,
+                   "distance_m", motion.distance, "speed_mps", motion.speed);
+            arrive.run();
+        });
+    }
+    void convey(Item item, String belt, double[][] path, double speed, Runnable done) {
+        record("conveyor_enter",item.id,"belt",belt);
+        move(java.util.List.of(item), path, speed, () -> {
+            record("conveyor_exit",item.id,"belt",belt);
+            done.run();
+        });
+    }
+
+    class Belt {
+        final String id;
+        final double[][] path;
+        final double speed;
+        final int capacity;
+        final java.util.ArrayDeque<Runnable> waiting=new java.util.ArrayDeque<>();
+        int onBelt;
+        Belt(String id,double[][] path,double speed,int capacity) {
+            check(capacity>0,"belt capacity");
+            this.id=id; this.path=path; this.speed=speed; this.capacity=capacity;
+        }
+        void submit(Item item,Runnable done) {
+            waiting.addLast(() -> {
+                onBelt++;
+                convey(item,id,path,speed,() -> {
+                    onBelt--;
+                    done.run();
+                    dispatch();
+                });
+            });
+            dispatch();
+        }
+        void dispatch() {
+            while(onBelt<capacity && !waiting.isEmpty()) waiting.removeFirst().run();
+        }
+    }
+
+    class Carrier {
+        final String id;
+        final Item actor;
+        final int capacity;
+        final double speed, loadSeconds, unloadSeconds;
+        final java.util.ArrayDeque<Trip> queue = new java.util.ArrayDeque<>();
+        boolean active;
+        int loadedTrips, emptyTrips;
+        double loadedDistance;
+        Carrier(String id, int number, double[] origin, int capacity, double speed,
+                double loadSeconds, double unloadSeconds) {
+            this.id = id;
+            this.actor = spawn(id,number,origin);
+            this.capacity = capacity;
+            this.speed = speed;
+            this.loadSeconds = loadSeconds;
+            this.unloadSeconds = unloadSeconds;
+        }
+        class Trip {
+            final java.util.List<Item> cargo;
+            final double[][] route, emptyRoute;
+            final Runnable start, done;
+            Trip(java.util.List<Item> cargo,double[][] route,double[][] emptyRoute,Runnable start,Runnable done) {
+                this.cargo=cargo;
+                this.route=route;
+                this.emptyRoute=emptyRoute;
+                this.start=start;
+                this.done=done;
+            }
+        }
+        void submit(java.util.List<Item> cargo,double[][] route,double[][] emptyRoute,Runnable done) {
+            submit(cargo,route,emptyRoute,() -> {},done);
+        }
+        void submit(java.util.List<Item> cargo,double[][] route,double[][] emptyRoute,Runnable start,Runnable done) {
+            check(cargo.size() > 0 && cargo.size() <= capacity, "carrier capacity " + id);
+            queue.addLast(new Trip(cargo,route,emptyRoute,start,done));
+            dispatch();
+        }
+        void dispatch() {
+            if (active || queue.isEmpty()) return;
+            active=true;
+            Trip trip=queue.removeFirst();
+            if (distance(actor.location,trip.route[0]) < 1e-8) {
+                load(trip);
+                return;
+            }
+            check(trip.emptyRoute != null &&
+                  distance(trip.emptyRoute[trip.emptyRoute.length-1],trip.route[0]) < 1e-8,
+                  "empty route must be explicitly supplied for " + id);
+            emptyTrips++;
+            record("empty_start",id);
+            move(java.util.List.of(actor),trip.emptyRoute,speed,() -> {
+                record("empty_end",id);
+                record("vehicle_returned",id);
+                load(trip);
+            });
+        }
+        void load(Trip trip) {
+            for (Item item : trip.cargo) {
+                check(distance(item.location, actor.location) < 1e-8, "pickup location " + item.id);
+                record("transport_loading",item.id,"carrier",id);
+            }
+            after(loadSeconds,() -> {
+                loadedTrips++;
+                for(int i=1;i<trip.route.length;i++) loadedDistance+=distance(trip.route[i-1],trip.route[i]);
+                trip.start.run();
+                java.util.List<Item> movers=new java.util.ArrayList<>(trip.cargo);
+                movers.add(actor);
+                for (Item item:trip.cargo) record("transport_loaded",item.id,"carrier",id);
+                move(movers,trip.route,speed,() -> after(unloadSeconds, () -> {
+                    for (Item item:trip.cargo)
+                        record("transport_unloaded",item.id,"carrier",id,"location_m",item.location);
+                    active=false;
+                    trip.done.run();
+                    dispatch();
+                }));
+            });
+        }
+    }
+
+    class Station {
+        final String id;
+        final int waitingCapacity;
+        final java.util.PriorityQueue<Job> queue = new java.util.PriorityQueue<>(
+                java.util.Comparator.comparingInt((Job j) -> j.priority).thenComparingLong(j -> j.sequence));
+        final java.util.ArrayDeque<Job> blocked = new java.util.ArrayDeque<>();
+        Job active;
+        boolean available=true;
+        long generation;
+        long jobSequence;
+        double started;
+        double productiveSeconds, downtimeSeconds;
+        int peakWaiting;
+        Station(String id) { this(id,Integer.MAX_VALUE); }
+        Station(String id,int waitingCapacity) {
+            check(waitingCapacity>=1,"positive buffer capacity");
+            this.id=id;
+            this.waitingCapacity=waitingCapacity;
+        }
+        class Job {
+            final Item item;
+            final String stage;
+            final int priority;
+            final long sequence;
+            final Runnable done;
+            double remaining;
+            Job(Item item,double duration,int priority,String stage,Runnable done) {
+                this.item=item; this.stage=stage; this.priority=priority;
+                this.sequence=jobSequence++; this.done=done; this.remaining=duration;
+            }
+        }
+        void submit(Item item,double duration,int priority,String stage,Runnable done) {
+            check(duration >= 0, "negative service time");
+            Job job = new Job(item,duration,priority,stage,done);
+            if(queue.size()>=waitingCapacity) {
+                blocked.addLast(job);
+                record("buffer_blocked",item.id,"resource",id);
+                return;
+            }
+            enterWaiting(job);
+            after(0,this::dispatch);
+        }
+        void enterWaiting(Job job) {
+            queue.add(job);
+            peakWaiting=Math.max(peakWaiting,queue.size());
+            record("queued",job.item.id,"resource",id,"stage",job.stage,"priority",job.priority);
+        }
+        void dispatch() {
+            if (!available || active != null || queue.isEmpty()) return;
+            active=queue.remove();
+            record("queue_dispatch",active.item.id,"resource",id,"stage",active.stage);
+            record("service_start",active.item.id,"resource",id,"stage",active.stage);
+            if(!blocked.isEmpty()) {
+                Job job=blocked.removeFirst();
+                record("buffer_unblocked",job.item.id,"resource",id);
+                enterWaiting(job);
+            }
+            resume();
+        }
+        void resume() {
+            long booking=++generation;
+            started=time;
+            after(active.remaining,() -> {
+                if (booking != generation) return;
+                Job job=active;
+                productiveSeconds+=time-started;
+                active=null;
+                record("service_end",job.item.id,"resource",id,"stage",job.stage);
+                job.done.run();
+                after(0,this::dispatch);
+            });
+        }
+        void downtime(double duration) {
+            check(available && duration > 0, "invalid downtime");
+            available=false;
+            record("down",id);
+            if (active != null) {
+                active.remaining=Math.max(0,active.remaining-(time-started));
+                productiveSeconds+=time-started;
+                generation++;
+                record("service_paused",active.item.id,"resource",id,"remaining_s",active.remaining);
+            }
+            after(duration,() -> {
+                available=true;
+                downtimeSeconds+=duration;
+                record("up",id);
+                if (active != null) {
+                    record("service_resumed",active.item.id,"resource",id,"remaining_s",active.remaining);
+                    resume();
+                } else dispatch();
+            });
+        }
+    }
+
+    class Warehouse {
+        final String id;
+        final int capacity;
+        final double[] place;
+        final java.util.Map<String,Item> stock=new java.util.LinkedHashMap<>();
+        final java.util.Map<String,String> reserved=new java.util.LinkedHashMap<>();
+        Warehouse(String id,int capacity,double[] place) {
+            this.id=id; this.capacity=capacity; this.place=place;
+        }
+        void initial(Item item) {
+            check(stock.size()<capacity && stock.putIfAbsent(item.id,item)==null,"initial inventory");
+            check(distance(place,item.location)<1e-8,"initial stock location");
+        }
+        void putaway(Item item,double duration) {
+            check(distance(place,item.location)<1e-8,"putaway location");
+            after(duration,() -> {
+                initial(item);
+                record("putaway_end",item.id,"rack",id,"stock",stock.size());
+            });
+        }
+        boolean reserve(String order, java.util.List<String> requested) {
+            boolean feasible=new java.util.HashSet<>(requested).size()==requested.size()
+                && requested.stream().allMatch(x -> stock.containsKey(x) && !reserved.containsKey(x));
+            if (feasible) for (String i:requested) reserved.put(i,order);
+            record(feasible?"reserved":"reservation_refused",order,"items",requested,"rack",id);
+            return feasible;
+        }
+        boolean reserveQuantity(String order,int quantity) {
+            check(quantity>0,"positive demand");
+            java.util.List<String> available=availableItems();
+            if (available.size()<quantity) {
+                record("reservation_refused",order,"quantity",quantity,"rack",id);
+                return false;
+            }
+            return reserve(order,new java.util.ArrayList<>(available.subList(0,quantity)));
+        }
+        void release(String order) {
+            java.util.List<String> released=reservedItems(order);
+            reserved.keySet().removeAll(released);
+            record("reservation_released",order,"items",released,"rack",id);
+        }
+        void pick(String item,String order,double duration,java.util.function.Consumer<Item> done) {
+            check(stock.containsKey(item) && java.util.Objects.equals(reserved.get(item),order),"incorrect pick " + item);
+            record("pick_start",item,"order",order,"rack",id);
+            after(duration,() -> {
+                check(java.util.Objects.equals(reserved.get(item),order),"reservation changed during pick");
+                Item removed=stock.remove(item);
+                check(removed!=null,"duplicate pick " + item);
+                reserved.remove(item);
+                record("pick_end",item,"order",order,"rack",id,"stock",stock.size());
+                if(order!=null) record("reservation_consumed",order,"stock_item",item);
+                done.accept(removed);
+            });
+        }
+        java.util.List<String> stockIds() { return new java.util.ArrayList<>(stock.keySet()); }
+        java.util.List<String> availableItems() {
+            java.util.List<String> out=stockIds();
+            out.removeAll(reserved.keySet());
+            return out;
+        }
+        java.util.List<String> reservedItems(String order) {
+            java.util.List<String> out=stockIds();
+            out.removeIf(x -> !order.equals(reserved.get(x)));
+            return out;
+        }
+        void fulfillReservation(String order) {
+            java.util.List<String> selected=reservedItems(order);
+            check(!selected.isEmpty(),"order without allocated stock " + order);
+            reserved.keySet().removeAll(selected);
+            for(String id:selected) stock.get(id).visible=false;
+            stock.keySet().removeAll(selected);
+            record("stock_issued",order,"items",selected,"stock",stock.size());
+        }
+    }
+
+    class Order {
+        final String id;
+        final int quantity;
+        String status="registered";
+        int delivered;
+        Order(String id, int quantity) {
+            this.id=id; this.quantity=quantity;
+            record("order_registered",id,"quantity",quantity);
+        }
+        void accept() {
+            check(status.equals("registered"),"order cannot be accepted " + id);
+            status="accepted";
+            record("order_accepted",id);
+        }
+        void deliver(int count) {
+            check(status.equals("accepted") && count>0 && count+delivered<=quantity,"invalid delivery " + id);
+            delivered+=count;
+            record("order_handover",id,"quantity",count);
+        }
+        void close() {
+            check(status.equals("accepted") && delivered==quantity,"incomplete order " + id);
+            status="closed";
+            record("order_closed",id,"quantity",delivered);
+        }
+    }
+
+    void inspect(Station station,Item item,double seconds,double measurement,double limit,
+                 Runnable pass,Runnable fail) {
+        station.submit(item,seconds,0,"inspection",() -> {
+            boolean ok=measurement<=limit;
+            record(ok?"inspection_pass":"inspection_fail",item.id,"value",measurement,"limit",limit);
+            (ok?pass:fail).run();
+        });
+    }
+    void inspectWithRework(Station qc,Station work,Item item,double inspectionSeconds,double threshold,
+                           double reworkSeconds,int maxReworks,double[] measures,int attempt,Runnable passed) {
+        check(attempt<measures.length,"missing inspection measurement");
+        inspect(qc,item,inspectionSeconds,measures[attempt],threshold,passed,() -> {
+            if(attempt==maxReworks) {
+                record("quarantined",item.id);
+                return;
+            }
+            work.submit(item,reworkSeconds,0,"rework",() -> {
+                record("rework_end",item.id,"resource",work.id);
+                inspectWithRework(qc,work,item,inspectionSeconds,threshold,reworkSeconds,maxReworks,
+                                  measures,attempt+1,passed);
+            });
+        });
+    }
+    Item assemble(String id,int number,java.util.List<Item> parts) {
+        check(parts.size()>=2 && new java.util.HashSet<>(parts).size()==parts.size(),"invalid BOM");
+        double[] location=parts.get(0).location;
+        java.util.List<String> parents=new java.util.ArrayList<>();
+        for (Item part:parts) {
+            check(part.visible && part.motion==null && distance(location,part.location)<1e-8,"parts not colocated");
+            parents.add(part.id);
+            part.visible=false;
+            record("component_consumed",part.id,"product",id);
+        }
+        Item product=spawn(id,number,location);
+        record("assembled",id,"parents",parents);
+        return product;
+    }
+
+    String resultJson() {
+        java.util.Map<String,Object> facts=new java.util.LinkedHashMap<>();
+        for (java.util.Map.Entry<String,java.util.function.Supplier<?>> entry:metrics.entrySet())
+            facts.put(entry.getKey(),entry.getValue().get());
+        return json(fields("case_id",caseId,"status",finished()?"completed":"in_progress",
+                     "simulation_time",time,"facts",facts,"event_count",trace.size()));
+    }
+    String traceJsonl() {
+        StringBuilder out=new StringBuilder();
+        for (java.util.Map<String,Object> row:trace) out.append(json(row)).append('\n');
+        return out.toString();
+    }
+    static String json(Object value) {
+        if(value==null) return "null";
+        if(value instanceof Number || value instanceof Boolean) return value.toString();
+        if(value instanceof java.util.Map) {
+            java.util.StringJoiner out=new java.util.StringJoiner(",","{","}");
+            for(java.util.Map.Entry<?,?> e:((java.util.Map<?,?>)value).entrySet())
+                out.add(json(e.getKey())+":"+json(e.getValue()));
+            return out.toString();
+        }
+        if(value instanceof Iterable) {
+            java.util.StringJoiner out=new java.util.StringJoiner(",","[","]");
+            for(Object e:(Iterable<?>)value) out.add(json(e));
+            return out.toString();
+        }
+        if(value.getClass().isArray()) {
+            java.util.StringJoiner out=new java.util.StringJoiner(",","[","]");
+            for(int i=0;i<java.lang.reflect.Array.getLength(value);i++) out.add(json(java.lang.reflect.Array.get(value,i)));
+            return out.toString();
+        }
+        StringBuilder text=new StringBuilder("\"");
+        for(char c:value.toString().toCharArray()) {
+            if(c=='"' || c=='\\') text.append('\\').append(c);
+            else if(c<32) text.append(String.format(java.util.Locale.ROOT,"\\u%04x",(int)c));
+            else text.append(c);
+        }
+        return text.append('"').toString();
+    }
+}
+
+
+UnitDes buildUnitModel() {
+UnitDes m = new UnitDes("SNEW02_C");
+m.record("route_config", "main", "origin", "\u914d\u8d27\u4ed3", "destination", "\u5ba2\u6237\u4ea4\u4ed8\u53f0", "geometry", "straight", "distance_m", UnitDes.distance(UnitDes.point(0.0, 0.0), UnitDes.point(21.55620792910617, 55.994016642057865)), "speed_mps", 6.0, "duration_s", UnitDes.distance(UnitDes.point(0.0, 0.0), UnitDes.point(21.55620792910617, 55.994016642057865))/6.0);
+UnitDes.Item p1 = m.spawn("T", 1, UnitDes.point(0.0, 0.0));
+UnitDes.Item p2 = m.spawn("\u7269\u6599001:\u6cd5\u5170", 2, UnitDes.point(0.0, 0.0));
+UnitDes.Item p3 = m.spawn("\u7269\u6599002:\u6cd5\u5170", 3, UnitDes.point(0.0, 0.0));
+UnitDes.Item p4 = m.spawn("\u7269\u6599003:\u6cd5\u5170", 4, UnitDes.point(0.0, 0.0));
+UnitDes.Item p5 = m.spawn("\u7269\u6599004:\u6cd5\u5170", 5, UnitDes.point(0.0, 0.0));
+UnitDes.Item p6 = m.spawn("\u7269\u6599005:\u6cd5\u5170", 6, UnitDes.point(0.0, 0.0));
+UnitDes.Item p7 = m.spawn("\u7269\u6599006:\u6cd5\u5170", 7, UnitDes.point(0.0, 0.0));
+UnitDes.Item p8 = m.spawn("\u7269\u6599007:\u6cd5\u5170", 8, UnitDes.point(0.0, 0.0));
+UnitDes.Item p9 = m.spawn("\u7269\u6599008:\u9500\u8f74", 9, UnitDes.point(0.0, 0.0));
+UnitDes.Item p10 = m.spawn("\u7269\u6599009:\u9500\u8f74", 10, UnitDes.point(0.0, 0.0));
+UnitDes.Item p11 = m.spawn("\u7269\u6599010:\u9500\u8f74", 11, UnitDes.point(0.0, 0.0));
+UnitDes.Item p12 = m.spawn("\u7269\u6599011:\u9500\u8f74", 12, UnitDes.point(0.0, 0.0));
+UnitDes.Item p13 = m.spawn("\u7269\u6599012:\u9500\u8f74", 13, UnitDes.point(0.0, 0.0));
+m.at(18.0, () -> m.at(18.0, () -> { m.record("trip_start", "T", "origin", "\u914d\u8d27\u4ed3", "destination", "\u5ba2\u6237\u4ea4\u4ed8\u53f0", "distance_m", 60, "speed_mps", 6, "cargo", UnitDes.fields("\u6cd5\u5170", 3, "\u9500\u8f74", 4), "cargo_ids", UnitDes.list("\u7269\u6599001:\u6cd5\u5170", "\u7269\u6599002:\u6cd5\u5170", "\u7269\u6599003:\u6cd5\u5170", "\u7269\u6599008:\u9500\u8f74", "\u7269\u6599009:\u9500\u8f74", "\u7269\u6599010:\u9500\u8f74", "\u7269\u6599011:\u9500\u8f74"), "id", "dispatch", "route", "main", "carrier", "T", "depart_s", 18, "arrive_s", 28); m.moveToTime(UnitDes.list(p1, p2, p3, p4, p9, p10, p11, p12), new double[][]{UnitDes.point(0.0, 0.0), UnitDes.point(21.55620792910617, 55.994016642057865)}, 6.0, 28.0, () -> m.record("trip_end", "T", "origin", "\u914d\u8d27\u4ed3", "destination", "\u5ba2\u6237\u4ea4\u4ed8\u53f0", "distance_m", 60, "speed_mps", 6, "cargo", UnitDes.fields("\u6cd5\u5170", 3, "\u9500\u8f74", 4), "cargo_ids", UnitDes.list("\u7269\u6599001:\u6cd5\u5170", "\u7269\u6599002:\u6cd5\u5170", "\u7269\u6599003:\u6cd5\u5170", "\u7269\u6599008:\u9500\u8f74", "\u7269\u6599009:\u9500\u8f74", "\u7269\u6599010:\u9500\u8f74", "\u7269\u6599011:\u9500\u8f74"), "id", "dispatch", "route", "main", "carrier", "T", "depart_s", 18, "arrive_s", 28)); }));
+m.at(3.0, () -> m.record("all_lines_confirmed", "O1", "entity", "O1", "quantity", UnitDes.fields("\u6cd5\u5170", 3, "\u9500\u8f74", 4)));
+m.at(7.0, () -> m.record("order_rejected", "O2", "entity", "O2", "insufficient_sku", "\u9500\u8f74"));
+m.at(18.0, () -> m.record("departed", "dispatch", "entity", "dispatch", "carrier", "T", "location", "\u914d\u8d27\u4ed3", "cargo", UnitDes.fields("\u6cd5\u5170", 3, "\u9500\u8f74", 4)));
+m.at(28.0, () -> m.record("arrived", "dispatch", "entity", "dispatch", "carrier", "T", "location", "\u5ba2\u6237\u4ea4\u4ed8\u53f0", "cargo", UnitDes.fields("\u6cd5\u5170", 3, "\u9500\u8f74", 4)));
+m.at(28.0, () -> m.record("order_delivered", "O1", "entity", "O1", "quantity", UnitDes.fields("\u6cd5\u5170", 3, "\u9500\u8f74", 4)));
+m.at(18.0, () -> m.record("inventory_transition", "ledger", "location", "\u914d\u8d27\u4ed3", "sku", "\u6cd5\u5170", "change", -3, "cause", "dispatch"));
+m.at(18.0, () -> m.record("inventory_transition", "ledger", "location", "\u914d\u8d27\u4ed3", "sku", "\u9500\u8f74", "change", -4, "cause", "dispatch"));
+
+final class SupplyTraceAudit {
+    final java.util.Map<String,Object> initial = UnitDes.fields("配货仓", UnitDes.fields("法兰", 7, "销轴", 5));
+    final java.util.Map<String,Object> vehicleCapacity = UnitDes.fields("T", 7);
+    final java.util.Map<String,Object> itemMass = UnitDes.fields();
+    final java.util.Map<String,Object> parameters = UnitDes.fields("order_arrivals_s", UnitDes.fields("O1", 3, "O2", 7), "order_quantities", UnitDes.fields("O1", UnitDes.fields("法兰", 3, "销轴", 4), "O2", UnitDes.fields("法兰", 2, "销轴", 2)), "dispatch_s", 18);
+    final java.util.Map<String,Object> laneDuration = UnitDes.fields("main", 10);
+    final String parent = "SNEW02";
+    final int payloadLimit = 0;
+    final int bufferCapacity = 0;
+    final java.util.Map<String,java.util.Map<String,Integer>> inventory = new java.util.LinkedHashMap<>();
+    final java.util.Map<String,java.util.Map<String,Object>> starts = new java.util.LinkedHashMap<>();
+    final java.util.Map<String,java.util.Map<String,Object>> ends = new java.util.LinkedHashMap<>();
+    boolean ready = false;
+
+    double num(java.util.Map<?,?> row, String key) { return ((Number)row.get(key)).doubleValue(); }
+    int units(java.util.Map<?,?> row, String key) { return ((Number)row.get(key)).intValue(); }
+    String text(java.util.Map<?,?> row, String key) { return (String)row.get(key); }
+    boolean equalTime(double a, double b) { return Math.abs(a-b) < 1e-6; }
+    boolean beforeOrAt(double event, double boundary) { return event <= boundary + 1e-6; }
+    java.util.List<java.util.Map<String,Object>> records(String event) {
+        java.util.List<java.util.Map<String,Object>> found = new java.util.ArrayList<>();
+        for (java.util.Map<String,Object> row : m.trace) if (event.equals(row.get("event"))) found.add(row);
+        return found;
+    }
+    java.util.Map<String,Object> last(String event) {
+        java.util.List<java.util.Map<String,Object>> found = records(event);
+        m.check(!found.isEmpty(), "missing " + event);
+        return found.get(found.size()-1);
+    }
+    java.util.Map<String,Object> motion(String event, String actor, double time, java.util.List<?> ids) {
+        for (java.util.Map<String,Object> row : records(event)) {
+            if (!actor.equals(row.get("item")) || !equalTime(num(row,"time_s"),time)) continue;
+            if (ids.equals(row.get("ids"))) return row;
+        }
+        throw new IllegalStateException("missing native " + event + " for " + actor + " at " + time);
+    }
+    java.util.Map<?,?> cargo(java.util.Map<?,?> row) {
+        return (java.util.Map<?,?>)row.get("cargo");
+    }
+    void collect(String event, java.util.Map<String,java.util.Map<String,Object>> destination) {
+        for (java.util.Map<String,Object> row : records(event)) {
+            String id = text(row,"id");
+            m.check(id!=null && !destination.containsKey(id),"duplicate or missing trip identity " + id);
+            destination.put(id,row);
+        }
+    }
+    void matchInventory(java.util.Map<String,Object> delta, java.util.Map<String,java.util.Map<String,Object>> moves,
+                        java.util.Map<String,Integer> used, int n, boolean receipt, boolean openedTruck) {
+        String site=text(delta,"location"), sku=text(delta,"sku");
+        double time=num(delta,"time_s");
+        for (java.util.Map.Entry<String,java.util.Map<String,Object>> e: moves.entrySet()) {
+            java.util.Map<String,Object> move=e.getValue();
+            if (!site.equals(move.get(receipt?"destination":"origin"))) continue;
+            double movementTime=num(move,"time_s");
+            boolean onTime=receipt ? beforeOrAt(movementTime,time)
+                  : openedTruck ? beforeOrAt(time,movementTime) : equalTime(time,movementTime);
+            if (!onTime || !cargo(move).containsKey(sku)) continue;
+            String key=e.getKey()+"\t"+sku;
+            int free=units(cargo(move),sku)-used.getOrDefault(key,0);
+            int take=Math.min(free,n);
+            used.merge(key,take,Integer::sum);
+            n-=take;
+            if (n==0) return;
+        }
+        m.check(false,"inventory "+(receipt?"receipt":"issue")+" lacks native physical transfer at "+site
+                +" / "+sku+" at "+time+" for "+n+" units");
+    }
+    void audit() {
+        if (ready) return;
+        collect("trip_start",starts);
+        collect("trip_end",ends);
+        m.check(starts.keySet().equals(ends.keySet()),"unmatched physical trip");
+        m.check(records("motion_depart").size()==starts.size() && records("motion_arrive").size()==ends.size(),
+                "native movements do not match business trips");
+        for (String trip : starts.keySet()) {
+            java.util.Map<String,Object> start=starts.get(trip), end=ends.get(trip);
+            String actor=text(start,"item");
+            java.util.List<?> loaded=(java.util.List<?>)start.get("cargo_ids");
+            m.check(loaded.equals(end.get("cargo_ids")) && cargo(start).equals(cargo(end)) && actor.equals(end.get("item")),
+                    "cargo or actor changed in transit on "+trip);
+            int count=0;
+            java.util.Map<String,Integer> bySku=new java.util.HashMap<>();
+            for (Object id:loaded) {
+                String name=(String)id;
+                int sep=name.indexOf(':');
+                m.check(sep>=0 && m.items.containsKey(name),"undeclared cargo "+name);
+                bySku.merge(name.substring(sep+1),1,Integer::sum);
+                count++;
+            }
+            m.check(new java.util.HashSet<>(loaded).size()==loaded.size() && bySku.equals(cargo(start)),
+                    "quantities/identities differ on "+trip);
+            m.check(count<=units(vehicleCapacity,actor),"vehicle capacity exceeded on "+trip);
+            if (payloadLimit>0) {
+                int mass=0;
+                for (java.util.Map.Entry<String,Integer> item:bySku.entrySet())
+                    mass+=item.getValue()*units(itemMass,item.getKey());
+                m.check(mass<=payloadLimit,"vehicle payload exceeded on "+trip);
+            }
+            java.util.List<Object> actualIds=new java.util.ArrayList<>();
+            actualIds.add(actor); actualIds.addAll(loaded);
+            double depart=num(start,"time_s"), arrive=num(end,"time_s");
+            java.util.Map<String,Object> actualDeparture=motion("motion_depart",actor,depart,actualIds);
+            java.util.Map<String,Object> actualArrival=motion("motion_arrive",actor,arrive,actualIds);
+            m.check(equalTime(num(actualDeparture,"distance_m"),num(start,"distance_m"))
+                    && equalTime(num(actualArrival,"distance_m"),num(end,"distance_m"))
+                    && equalTime(num(actualDeparture,"speed_mps"),num(start,"speed_mps"))
+                    && equalTime(num(actualArrival,"speed_mps"),num(end,"speed_mps"))
+                    && equalTime(arrive-depart,num(actualDeparture,"distance_m")/num(actualDeparture,"speed_mps")),
+                    "travel length/speed/timing disagree with native motion on "+trip);
+        }
+        if (parent.equals("SADD03")) {
+            java.util.List<?> first=(java.util.List<?>)ends.get("first_attempt").get("cargo_ids");
+            m.check(first.equals(ends.get("return_with_original_cargo").get("cargo_ids"))
+                    && first.equals(ends.get("second_attempt").get("cargo_ids")),"retry exchanged the physical cargo");
+        }
+        for (java.util.Map.Entry<String,Object> site : initial.entrySet()) {
+            java.util.Map<String,Integer> available=new java.util.LinkedHashMap<>();
+            java.util.Map<?,?> counts=(java.util.Map<?,?>)site.getValue();
+            for (Object sku:counts.keySet()) available.put((String)sku,units(counts,(String)sku));
+            inventory.put(site.getKey(),available);
+        }
+        java.util.Map<String,Integer> issued=new java.util.HashMap<>(), received=new java.util.HashMap<>();
+        for (java.util.Map<String,Object> row:records("inventory_transition")) {
+            String site=text(row,"location"), sku=text(row,"sku");
+            int change=units(row,"change");
+            boolean staged="load_onto_T".equals(row.get("cause"));
+            matchInventory(row,change<0?starts:ends,change<0?issued:received,Math.abs(change),change>=0,staged);
+            java.util.Map<String,Integer> stock=inventory.computeIfAbsent(site,k->new java.util.LinkedHashMap<>());
+            m.check(stock.merge(sku,change,Integer::sum)>=0,"negative inventory at "+site+" for "+sku);
+        }
+        if (parent.equals("SNEW01")) {
+            double cutoff=num(parameters,"cutoff_s");
+            int onBoard=0;
+            for (java.util.Map<String,Object> row:records("accepted_for_dispatch")) {
+                m.check(beforeOrAt(num(row,"time_s"),cutoff),"late order admitted to scheduled dispatch");
+                onBoard+=units(row,"quantity");
+            }
+            for (java.util.Map<String,Object> row:records("deferred_to_next_dispatch"))
+                m.check(!beforeOrAt(num(row,"time_s"),cutoff),"on-time order incorrectly deferred");
+            m.check(onBoard==countCargo(starts.get("dispatch")),"cutoff decisions disagree with physical cargo");
+        }
+        if (parent.equals("SNEW03") && starts.containsKey("balance")) {
+            double readyAt=0;
+            if (ends.containsKey("replenishment")) readyAt=Math.max(readyAt,num(ends.get("replenishment"),"time_s"));
+            if (ends.containsKey("return")) readyAt=Math.max(readyAt,num(ends.get("return"),"time_s"));
+            m.check(equalTime(num(starts.get("balance"),"time_s"),readyAt),
+                    "backorder left before stock and vehicle readiness");
+        }
+        if (parent.equals("SNEW05")) {
+            int donorStart=0, westStart=0;
+            for (Object qty:((java.util.Map<?,?>)initial.get("东仓")).values()) donorStart+=((Number)qty).intValue();
+            for (Object qty:((java.util.Map<?,?>)initial.get("西仓")).values()) westStart+=((Number)qty).intValue();
+            int authorized=Math.min(Math.max(0,donorStart-units(parameters,"donor_floor")),
+                    Math.max(0,units(parameters,"requested_qty")-westStart));
+            m.check(authorized==countCargo(ends.get("lateral")) && authorized==units(last("transfer_authorized"),"quantity"),
+                    "lateral transfer quantity violates donor protection or request");
+        }
+        if (parent.equals("SNEW08")) {
+            double putaway=num(ends.get("stow"),"time_s");
+            m.check(beforeOrAt(num(last("batch_quality_released"),"time_s"),num(starts.get("stow"),"time_s"))
+                    && beforeOrAt(putaway,num(last("order_allocated"),"time_s")),
+                    "stock was released before quality inspection or physical putaway");
+        }
+        ready=true;
+    }
+    int countCargo(java.util.Map<String,Object> row) {
+        if (row==null) return 0;
+        int total=0;
+        for (Object qty:cargo(row).values()) total+=((Number)qty).intValue();
+        return total;
+    }
+    int tripQuantity(String trip) { audit(); return countCargo(ends.get(trip)); }
+    String actualSupplier() {
+        audit();
+        java.util.Map<?,?> earliest=(java.util.Map<?,?>)parameters.get("earliest_dispatch_s");
+        double deadline=num(parameters,"delivery_deadline_s");
+        boolean regular=beforeOrAt(num(earliest,"T1")+num(laneDuration,"main"),deadline);
+        boolean backup=beforeOrAt(num(earliest,"T2")+num(laneDuration,"backup"),deadline);
+        java.util.Map<String,Object> depart=starts.get("selected_dispatch");
+        m.check(depart!=null && (regular || backup),"no feasible promised supplier");
+        String supplier=text(depart,"origin");
+        m.check((regular?"T1":"T2").equals(depart.get("carrier"))
+                && supplier.equals(last("supplier_selected").get("supplier")),
+                "executed supplier violates deadline or priority");
+        return supplier;
+    }
+    boolean onTime() {
+        actualSupplier();
+        return beforeOrAt(num(ends.get("selected_dispatch"),"time_s"),num(parameters,"delivery_deadline_s"));
+    }
+    java.util.Map<String,java.util.Map<String,Integer>> ending() { audit(); return inventory; }
+    int tripCount(boolean loaded) {
+        audit();
+        int result=0;
+        for (java.util.Map<String,Object> row:ends.values()) if ((!cargo(row).isEmpty())==loaded) result++;
+        return result;
+    }
+    int totalInventory() {
+        audit();
+        int total=0;
+        for (java.util.Map<String,Integer> row:inventory.values()) for (int qty:row.values()) total+=qty;
+        return total;
+    }
+    int received(String site) {
+        audit();
+        int total=0;
+        for (java.util.Map<String,Object> row:records("inventory_transition"))
+            if (site.equals(row.get("location"))) total+=Math.max(0,units(row,"change"));
+        return total;
+    }
+    int loadedMass() {
+        audit();
+        int total=0, authorized=0;
+        for (java.util.Map<String,Object> trip:ends.values())
+            for (Object k:cargo(trip).keySet()) total+=units(cargo(trip),(String)k)*units(itemMass,(String)k);
+        for (java.util.Map<String,Object> row:records("whole_order_loaded")) authorized+=units(row,"mass_kg");
+        m.check(authorized==total,"load decisions deviate from truck payload");
+        return total;
+    }
+    int dockCapacity() {
+        int running=0, peak=0;
+        for (java.util.Map<String,Object> row:m.trace) {
+            if ("dock_service_started".equals(row.get("event"))) peak=Math.max(peak,++running);
+            if ("dock_service_finished".equals(row.get("event"))) running--;
+            m.check(running>=0 && running<=1,"invalid occupancy at the single dock");
+        }
+        m.check(running==0,"dock reserved after completion");
+        return peak;
+    }
+    int bufferPeak() {
+        audit();
+        int onHand=0, reserved=0;
+        for (Object n:((java.util.Map<?,?>)initial.get("区域缓冲仓")).values()) onHand+=((Number)n).intValue();
+        int peak=onHand;
+        // Order issues at the same model time free capacity for that instant's reservation.
+        java.util.Map<Double,int[]> buckets=new java.util.TreeMap<>();
+        for (java.util.Map<String,Object> row:m.trace) {
+            if ("upstream_release_authorized".equals(row.get("event"))) {
+                buckets.computeIfAbsent(num(row,"time_s"),k->new int[3])[1]+=units(row,"reserved_slots");
+            }
+            if ("inventory_transition".equals(row.get("event")) && "区域缓冲仓".equals(row.get("location"))) {
+                int d=units(row,"change");
+                buckets.computeIfAbsent(num(row,"time_s"),k->new int[3])[d<0?0:2]+=d;
+            }
+        }
+        for (int[] update:buckets.values()) {
+            onHand+=update[0]+update[2]; reserved+=update[1]-update[2];
+            m.check(onHand>=0 && reserved>=0 && onHand+reserved<=bufferCapacity,"invalid buffer reservation");
+            peak=Math.max(peak,onHand+reserved);
+        }
+        m.check(reserved==0,"unaccounted inbound reservations at termination");
+        return peak;
+    }
+    java.util.Map<String,Object> deliveredQty() {
+        java.util.Map<String,Object> result=m.bySubject("order_delivered","quantity");
+        for (String oid:m.subjects("order_cancelled")) result.put(oid,0);
+        return result;
+    }
+    void status(java.util.Map<String,Object> out, String event, String state) {
+        for (String id:m.subjects(event)) out.put(id,state);
+    }
+    java.util.Map<String,Object> orderStates() {
+        audit();
+        java.util.Map<String,Object> out=new java.util.LinkedHashMap<>();
+        status(out,"order_delivered","delivered");
+        status(out,"order_closed","fulfilled");
+        status(out,"deferred_to_next_dispatch","deferred");
+        status(out,"order_rejected","rejected");
+        status(out,"order_cancelled","cancelled");
+        status(out,"fit_test_rejected_for_current_vehicle","deferred");
+        status(out,"dock_service_finished","received");
+        status(out,"delivery_accepted","delivered");
+        status(out,"store_delivery_completed","delivered");
+        status(out,"replenishment_stocked","stocked");
+        status(out,"replacement_accepted","reconciled");
+        status(out,"full_containers_accepted","delivered");
+        status(out,"empty_pool_credit_posted","return_credited");
+        for (java.util.Map<String,Object> row:records("delivery_and_shortfall_recorded"))
+            out.put(text(row,"item"),units(row,"unfilled")==0?"delivered":"partially_fulfilled");
+        if (parent.equals("SNEW04") && inventory.get("越库月台").entrySet().stream()
+            .anyMatch(e->e.getKey().contains("西区") && e.getValue()>0)) out.put("W","awaiting_dispatch");
+        if (parent.equals("SNEW06")) {
+            if (!records("inventory_available").isEmpty()) out.put("R1","restocked");
+            if (!records("quarantine_recorded").isEmpty()) out.put("R2","quarantined");
+            if (!records("return_authorization_refused").isEmpty()) out.put("R3","authorization_refused");
+        }
+        return out;
+    }
+}
+final SupplyTraceAudit supplyAudit = new SupplyTraceAudit();
+
+m.metric("stop_time_s", () -> m.time);
+m.metric("ending_inventory", () -> supplyAudit.ending());
+m.metric("loaded_trips", () -> supplyAudit.tripCount(true));
+m.metric("empty_trips", () -> supplyAudit.tripCount(false));
+m.metric("orders", () -> supplyAudit.orderStates());
+m.at(28.0, () -> m.record("end_of_orders", "system"));
+return m;
+}
+int unitCarrierType(int id) { if (id == 1) return 2; return 0; }
+
+UnitDes unitModel;
+java.util.Map<Integer,double[]> unitFrame = new java.util.HashMap<>();
+java.util.Map<Integer,Double> unitHeadings = new java.util.HashMap<>();
+double unitCachedTime = Double.NaN;
+boolean unitWritten;
+boolean unitBatch = "1".equals(System.getenv("UNIT_DES_BATCH"));
+
+// Display loaded items on the forks, truck bed or at a worker's hand. The trace keeps site coordinates.
+void unitLayoutItems(double now) {
+  java.util.IdentityHashMap<UnitDes.Motion,UnitDes.Item> riding = new java.util.IdentityHashMap<>();
+  java.util.Map<String,java.util.List<double[]>> atSite = new java.util.LinkedHashMap<>();
+  java.util.Set<String> parkedVehicles = new java.util.HashSet<>();
+  for (UnitDes.Item it : unitModel.items.values()) {
+    if (!it.visible || unitCarrierType(it.number)==0) continue;
+    if (it.motion != null) {
+      UnitDes.Item driver = riding.get(it.motion);
+      if (driver == null || unitCarrierType(it.number) == 5)
+        riding.put(it.motion,it);
+      double[] prev=it.motion.position(Math.max(it.motion.started,now-1e-3));
+      double[] next=it.motion.position(Math.min(it.motion.arrival(),now+1e-3));
+      if (Math.hypot(next[0]-prev[0],next[1]-prev[1])>1e-9)
+        unitHeadings.put(it.number, Math.atan2(next[1]-prev[1],next[0]-prev[0]));
+    }
+    else parkedVehicles.add(it.location[0]+"/"+it.location[1]);
+  }
+  for (UnitDes.Item it : unitModel.items.values()) {
+    UnitDes.Item lead = it.motion == null ? null : riding.get(it.motion);
+    if (lead != null && unitCarrierType(lead.number)==5 && unitCarrierType(it.number)==3) {
+      double[] row = unitFrame.get(it.number);
+      double heading = unitHeadings.getOrDefault(lead.number, 0.0);
+      if (row != null) { row[1] -= .75*Math.cos(heading); row[2] -= .75*Math.sin(heading); }
+    }
+  }
+  java.util.Map<Integer,Integer> layers = new java.util.HashMap<>();
+  for (UnitDes.Item it : unitModel.items.values()) {
+    double[] row = unitFrame.get(it.number);
+    if (row==null || unitCarrierType(it.number)!=0) continue;
+    if (it.motion == null) {
+      String key=it.location[0]+"/"+it.location[1];
+      atSite.computeIfAbsent(key,k -> new java.util.ArrayList<>()).add(row);
+    } else {
+      UnitDes.Item actor = riding.get(it.motion);
+      if (actor==null) { row[3] += .36; continue; }
+      int kind=unitCarrierType(actor.number);
+      int layer=layers.getOrDefault(actor.number,0);
+      layers.put(actor.number,layer+1);
+      double[] a=it.motion.position(now), b=it.motion.position(Math.min(it.motion.arrival(),now+1e-3));
+      double dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);
+      if (d<1e-9) { dx=1; dy=0; d=1; }
+      double forward=kind==1?1.12:kind==2?-.80:.40;
+      row[1]+=forward*dx/d; row[2]+=forward*dy/d;
+      row[3]+=(kind==1?.55:kind==2?1.45:kind==3?1.05:.40)+layer*.47;
+    }
+  }
+  for (java.util.Map.Entry<String,java.util.List<double[]>> e:atSite.entrySet()) {
+    int n=e.getValue().size();
+    for (int i=0;i<n;i++) {
+      double[] row=e.getValue().get(i);
+      row[1]+=(i%3-(Math.min(3,n)-1)/2.0)*.59;
+      row[2]+=(i/3)*.59+(parkedVehicles.contains(e.getKey())?1.05:0);
+    }
+  }
+}
+void unitRefresh() {
+  double t = time();
+  if (unitModel == null || Double.compare(unitCachedTime, t) == 0) return;
+  unitFrame.clear();
+  for (double[] row : unitModel.itemPositions(t)) unitFrame.put((int)row[0], row);
+  unitLayoutItems(t);
+  unitCachedTime = t;
+}
+double unitHeading(int id) { unitRefresh(); return unitHeadings.getOrDefault(id,0.0); }
+boolean unitVisible(int id) {
+  unitRefresh();
+  return unitFrame.containsKey(id);
+}
+double unitCoordinate(int id, int axis) {
+  unitRefresh();
+  double[] row = unitFrame.get(id);
+  return row == null ? 0 : row[axis];
+}
+String unitDisplayStatus() {
+  if (unitModel == null) return "Initializing";
+  int n = unitModel.trace.size();
+  String latest = n==0 ? "" : String.valueOf(unitModel.trace.get(n-1).get("event"));
+  return String.format(java.util.Locale.ROOT, "t = %.2f s      Events: %d      %s",
+           unitWritten ? unitModel.time : time(), n, latest);
+}
+void unitStart() {
+  unitModel = buildUnitModel();
+  if (unitBatch) getEngine().setRealTimeMode(false);
+  unitAdvance();
+}
+void unitAdvance() {
+  int guard = 0;
+  while (!unitModel.finished() && unitModel.nextTime() <= time() + 1e-9) {
+    if (++guard > 100000) throw new IllegalStateException("Non-advancing event queue");
+    unitModel.step();
+  }
+  unitCachedTime = Double.NaN;
+  if (unitModel.finished()) {
+    unitWriteEvidence();
+    return;
+  }
+  double delay = unitModel.nextTime() - time();
+  if (!(delay > 0.0) || !Double.isFinite(delay)) throw new IllegalStateException("Invalid next DES time: "+delay);
+  unitTick.restart(delay);
+}
+void unitWriteEvidence(){
+  if (unitWritten) return;
+  try {
+    String dest = System.getenv("UNIT_DES_RESULT_DIR");
+    java.nio.file.Path dir = dest != null && !dest.isBlank() ? java.nio.file.Paths.get(dest) :
+      java.nio.file.Paths.get(System.getProperty("user.dir"), "unit-results", unitModel.caseId + "-" + java.util.UUID.randomUUID());
+    java.nio.file.Files.createDirectories(dir);
+    java.nio.file.Files.writeString(dir.resolve("trace.jsonl"), unitModel.traceJsonl(), java.nio.charset.StandardCharsets.UTF_8,
+                                   java.nio.file.StandardOpenOption.CREATE_NEW);
+    java.nio.file.Files.writeString(dir.resolve("result.tmp"), unitModel.resultJson(), java.nio.charset.StandardCharsets.UTF_8,
+                                   java.nio.file.StandardOpenOption.CREATE_NEW);
+    java.nio.file.Files.move(dir.resolve("result.tmp"), dir.resolve("result.json"));
+    unitWritten = true;
+    System.out.println("UNIT_DES_RESULT: " + dir.toAbsolutePath());
+    System.out.flush();
+  } catch (java.io.IOException exc) { throw new RuntimeException("Writing unit DES evidence failed", exc); }
+  if (unitBatch) System.exit(0);
+}
+]]></AdditionalClassCode>
+        <Events><Event>
+					<Id>9822144605046</Id>
+					<Name>unitTick</Name>
+					<X>-230</X><Y>55</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>false</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Properties TriggerType="timeout" Mode="userControls">
+						<Timeout Class="CodeUnitValue">
+							<Code>1</Code>
+							<Unit Class="TimeUnits">MINUTE</Unit>
+						</Timeout>
+						<Rate Class="CodeUnitValue">
+							<Code>1</Code>
+							<Unit Class="RateUnits">PER_SECOND</Unit>
+						</Rate>
+						<OccurrenceAtTime>true</OccurrenceAtTime>
+						<OccurrenceDate>1554192000000</OccurrenceDate>
+						<OccurrenceTime Class="CodeUnitValue">
+							<Code>1</Code>
+							<Unit Class="TimeUnits">MINUTE</Unit>
+						</OccurrenceTime>
+						<RecurrenceCode Class="CodeUnitValue">
+							<Code>1</Code>
+							<Unit Class="TimeUnits">SECOND</Unit>
+						</RecurrenceCode>
+						<Condition>false</Condition>
+					</Properties>
+					<Action><![CDATA[unitAdvance();]]></Action>
+				</Event>
+			</Events>
+      </ActiveObjectClass>
+    </ActiveObjectClasses>
+    <DifferentialEquationsMethod>EULER</DifferentialEquationsMethod>
+    <MixedEquationsMethod>RK45_NEWTON</MixedEquationsMethod>
+    <AlgebraicEquationsMethod>MODIFIED_NEWTON</AlgebraicEquationsMethod>
+    <AbsoluteAccuracy>1.0E-5</AbsoluteAccuracy>
+    <FixedTimeStep>0.001</FixedTimeStep>
+    <RelativeAccuracy>1.0E-5</RelativeAccuracy>
+    <TimeAccuracy>1.0E-5</TimeAccuracy>
+    <Frame>
+      <Width>1000</Width>
+      <Height>600</Height>
+    </Frame>
+    <Database>
+      <Logging>false</Logging>
+      <AutoExport>false</AutoExport>
+      <ShutdownCompact>false</ShutdownCompact>
+      <ImportSettings>
+		</ImportSettings>
+      <ExportSettings>
+		</ExportSettings>
+    </Database>
+    <RunConfiguration ActiveObjectClassId="9822144605001">
+      <Id>9822144605047</Id>
+      <Name>RunConfiguration</Name>
+      <MaximumMemory>512</MaximumMemory>
+      <ModelTimeProperties>
+        <StopOption>Never</StopOption>
+        <InitialDate>1785456000000</InitialDate>
+        <InitialTime>0.0</InitialTime>
+        <FinalDate>1788134400000</FinalDate>
+        <FinalTime>100.0</FinalTime>
+      </ModelTimeProperties>
+      <AnimationProperties>
+        <StopNever>true</StopNever>
+        <ExecutionMode>realTimeScaled</ExecutionMode>
+        <RealTimeScale>1.0</RealTimeScale>
+        <EnableZoomAndPanning>true</EnableZoomAndPanning>
+        <EnableDeveloperPanel>false</EnableDeveloperPanel>
+        <ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>
+      </AnimationProperties>
+      <Inputs>		
+		</Inputs>
+      <Outputs>
+		</Outputs>
+    </RunConfiguration>
+    <Experiments>
+      <!--   =========   Simulation Experiment   ========  -->
+      <SimulationExperiment ActiveObjectClassId="9822144605001">
+        <Id>9822144605048</Id>
+        <Name>Simulation</Name>
+        <CommandLineArguments/>
+        <MaximumMemory>512</MaximumMemory>
+        <RandomNumberGenerationType>fixedSeed</RandomNumberGenerationType>
+        <CustomGeneratorCode>new Random()</CustomGeneratorCode>
+        <SeedValue>1</SeedValue>
+        <SelectionModeForSimultaneousEvents>LIFO</SelectionModeForSimultaneousEvents>
+        <VmArgs/>
+        <LoadRootFromSnapshot>false</LoadRootFromSnapshot>
+        <Presentation>
+          <Text>
+            <Id>9822144605049</Id>
+            <Name>text</Name>
+            <X>50</X>
+            <Y>30</Y>
+            <Label>
+              <X>10</X>
+              <Y>0</Y>
+            </Label>
+            <PublicFlag>true</PublicFlag>
+            <PresentationFlag>true</PresentationFlag>
+            <ShowLabel>false</ShowLabel>
+            <DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+            <EmbeddedIcon>false</EmbeddedIcon>
+            <Z>0</Z>
+            <Rotation>0.0</Rotation>
+            <Color>-12490271</Color>
+            <Text>SNEW02_C</Text>
+            <Font>
+              <Name>SansSerif</Name>
+              <Size>24</Size>
+              <Style>0</Style>
+            </Font>
+            <Alignment>LEFT</Alignment>
+          </Text>
+        </Presentation>
+        <Parameters>			
+			</Parameters>
+        <PresentationProperties>
+          <EnableZoomAndPanning>true</EnableZoomAndPanning>
+          <ExecutionMode>realTimeScaled</ExecutionMode>
+          <Title>SNEW02_C | 多品项整单允诺</Title>
+          <EnableDeveloperPanel>true</EnableDeveloperPanel>
+          <ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>
+          <RealTimeScale>1.0</RealTimeScale>
+        </PresentationProperties>
+        <ModelTimeProperties>
+          <StopOption>Never</StopOption>
+          <InitialDate>1785456000000</InitialDate>
+          <InitialTime>0.0</InitialTime>
+          <FinalDate>1788134400000</FinalDate>
+          <FinalTime>100.0</FinalTime>
+        </ModelTimeProperties>
+        <BypassInitialScreen>true</BypassInitialScreen>
+      </SimulationExperiment>
+    </Experiments>
+    <ModelResources>
+      <Resource>
+        <Path>3d/box_1_closed.dae</Path>
+        <ReferencedFromUserCode>false</ReferencedFromUserCode>
+        <Location>FILE_SYSTEM</Location>
+      </Resource>
+      <Resource>
+        <Path>3d/table.dae</Path>
+        <ReferencedFromUserCode>false</ReferencedFromUserCode>
+        <Location>FILE_SYSTEM</Location>
+      </Resource>
+      <Resource>
+        <Path>3d/truck.dae</Path>
+        <ReferencedFromUserCode>false</ReferencedFromUserCode>
+        <Location>FILE_SYSTEM</Location>
+      </Resource>
+      <Resource>
+        <Path>3d/warehouse.dae</Path>
+        <ReferencedFromUserCode>false</ReferencedFromUserCode>
+        <Location>FILE_SYSTEM</Location>
+      </Resource>
+    </ModelResources>
+  </Model>
+</AnyLogicWorkspace>

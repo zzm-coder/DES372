@@ -1,0 +1,72 @@
+{
+  "id": "U02_B",
+  "gold": {
+    "events": [
+      {
+        "time_s": 3,
+        "event": "assembled",
+        "item": "AB"
+      }
+    ],
+    "facts": {
+      "parents": {
+        "AB": [
+          "A",
+          "B"
+        ]
+      },
+      "consumed": [
+        "A",
+        "B"
+      ],
+      "products": [
+        "AB"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "U02_B-CHECK-001",
+      "kind": "final_fact",
+      "subject": "parents",
+      "expected": {
+        "AB": [
+          "A",
+          "B"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "U02_B-CHECK-002",
+      "kind": "final_fact",
+      "subject": "consumed",
+      "expected": [
+        "A",
+        "B"
+      ],
+      "required": true
+    },
+    {
+      "id": "U02_B-CHECK-003",
+      "kind": "final_fact",
+      "subject": "products",
+      "expected": [
+        "AB"
+      ],
+      "required": true
+    },
+    {
+      "id": "U02_B-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "AB",
+      "expected": {
+        "time_s": 3,
+        "event": "assembled",
+        "item": "AB"
+      },
+      "required": true
+    }
+  ],
+  "assertions": null
+}

@@ -1,0 +1,39 @@
+{
+  "id": "SADD08_C",
+  "project": "SADD08_C/SADD08_C.alp",
+  "mesh_count": 5,
+  "moving_shapes": 9,
+  "window_count": 1,
+  "case_sha256": "2c97e565b4c32d418196e7ea1b9176a094f09369cd55817b2be1df4faf430140",
+  "mode": "固定规格的输入派生参考，AnyLogic执行实体运动与事件队列",
+  "paths": [
+    {
+      "kind": "road",
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          39.94653529455101,
+          26.61342364231879
+        ]
+      ]
+    },
+    {
+      "kind": "road",
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          9.87760036968086,
+          6.814177201623362
+        ]
+      ]
+    }
+  ],
+  "level": "composed",
+  "primary_domain": "S"
+}

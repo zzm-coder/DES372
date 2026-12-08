@@ -1,0 +1,39 @@
+{
+  "id": "SEX03_B",
+  "project": "SEX03_B/SEX03_B.alp",
+  "mesh_count": 4,
+  "moving_shapes": 6,
+  "window_count": 1,
+  "case_sha256": "2417fa7b96f112d4db472f56093e97c565b7b93bb21f793017e17a92823eb77d",
+  "mode": "AnyLogic 事件中执行业务规则",
+  "paths": [
+    {
+      "kind": "road",
+      "points": [
+        [
+          -15,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "kind": "road",
+      "points": [
+        [
+          0,
+          -8
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "level": "integrated",
+  "primary_domain": "S"
+}

@@ -1,0 +1,1 @@
+{"case_id":"SNEW05_C","status":"completed","simulation_time":23.0,"facts":{"stop_time_s":23.0,"ending_inventory":{"东仓":{"仪表箱":5},"西仓":{"仪表箱":0}},"loaded_trips":2,"empty_trips":0,"orders":{"O":"delivered"},"transfer_qty":10,"fulfilled_qty":13,"shortfall_qty":0},"event_count":40}

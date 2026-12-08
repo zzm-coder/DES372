@@ -1,0 +1,16 @@
+{
+  "case": "C02S4_C",
+  "source_alp_sha256": "103fb6f56c83f3e99b6019e209eb69b1420f236844dcdf42a7411c58fa2ac301",
+  "expected_items": 6,
+  "sources": [
+    "op_source_0"
+  ],
+  "sinks": [
+    "op_sink_0"
+  ],
+  "time_limit": 5000,
+  "time_unit": "Second",
+  "original_untouched": true,
+  "native_run": "pending",
+  "completion_scope": "count conservation only; business route checks separate"
+}

@@ -1,0 +1,1 @@
+{"case_id":"SADD08_A","status":"completed","simulation_time":16.0,"facts":{"stop_time_s":16.0,"ending_inventory":{"发车月台":{"泵体箱（O1）":0,"泵体箱（O2）":0},"发货仓货架":{"泵体箱（O2）":2}},"loaded_trips":2,"empty_trips":0,"orders":{"O1":"delivered","O2":"cancelled"},"delivered_qty":{"O1":3,"O2":0},"restored_sellable_qty":2,"stock_restored_at_s":8.0},"event_count":31}

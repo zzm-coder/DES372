@@ -1,0 +1,1 @@
+{"case_id":"WNEW04_C","status":"completed","simulation_time":76.0,"facts":{"deliveries":{"A1":"D1","A2":"D2"},"A2_staging_interval_s":[35.0,60.0],"empty_return_count":1,"finish_s":76.0},"event_count":28}

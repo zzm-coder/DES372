@@ -1,0 +1,595 @@
+{
+  "id": "WNEW05_A",
+  "parent_id": "WNEW05",
+  "variant_id": "A",
+  "title": "分区拣选合流复核与整箱出库",
+  "level": "integrated",
+  "primary_domain": "W",
+  "domains": [
+    "W",
+    "H"
+  ],
+  "workflow": "分区拣选与生产供料",
+  "mechanisms": [
+    "双区逐件合流齐套",
+    "单资源复核排队",
+    "箱级完整性移运"
+  ],
+  "prompt": "库内A区货架RA有A1、A2，B区货架RB有B1、B2。两区库工分别从各自货架开始，各从0 s开始拣选，每次就地拣一件需2 s，以1 m/s徒手沿各自双向巷道送到合流台C，RA到C长5 m，RB到C长7 m。每名库工先送编号1，沿原巷空手返回后再送编号2。台上的复核员只有一人，A1与B1放入周转箱T1，A2与B2放入T2。每个箱等两件齐全后复核封箱4 s，一次只复核一个，待处理时T1优先。叉车初始在C，完成复核的周转箱每次运输一个，经8 m双向直巷以2 m/s送至发货暂存位D，装车、卸车各用2 s。送完T1后叉车原路空车回C再送T2。两箱送达后结束，记录每箱成员、复核完成和送达时刻。",
+  "inputs": {
+    "initial_by_rack": {
+      "RA": [
+        "A1",
+        "A2"
+      ],
+      "RB": [
+        "B1",
+        "B2"
+      ]
+    },
+    "zone_worker_by_rack": {
+      "RA": "WA",
+      "RB": "WB"
+    },
+    "target_bundles": {
+      "T1": [
+        "A1",
+        "B1"
+      ],
+      "T2": [
+        "A2",
+        "B2"
+      ]
+    },
+    "pick_duration_s": 2,
+    "verify_duration_s": 4,
+    "handling_duration_s": 2,
+    "forklift_capacity_bundles": 1,
+    "forklift_start": "C",
+    "verifier": "WC",
+    "verifier_capacity": 1,
+    "routes": [
+      {
+        "origin": "RA",
+        "destination": "C",
+        "distance_m": 5,
+        "actor_type": "worker",
+        "speed_m_s": 1,
+        "bidirectional": true
+      },
+      {
+        "origin": "RB",
+        "destination": "C",
+        "distance_m": 7,
+        "actor_type": "worker",
+        "speed_m_s": 1,
+        "bidirectional": true
+      },
+      {
+        "origin": "C",
+        "destination": "D",
+        "distance_m": 8,
+        "actor_type": "forklift",
+        "speed_m_s": 2,
+        "bidirectional": true
+      }
+    ]
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 7.0,
+        "event": "sort_arrival",
+        "subject": "A1",
+        "actor": "WA",
+        "at": "C"
+      },
+      {
+        "time_s": 9.0,
+        "event": "sort_arrival",
+        "subject": "B1",
+        "actor": "WB",
+        "at": "C"
+      },
+      {
+        "time_s": 9.0,
+        "event": "bundle_ready",
+        "subject": "T1",
+        "members": [
+          "A1",
+          "B1"
+        ],
+        "at": "C"
+      },
+      {
+        "time_s": 12.0,
+        "event": "empty_return_end",
+        "subject": "WA",
+        "at": "RA"
+      },
+      {
+        "time_s": 13.0,
+        "event": "verification_end",
+        "subject": "T1",
+        "actor": "WC",
+        "at": "C"
+      },
+      {
+        "time_s": 13.0,
+        "event": "load_start",
+        "subject": "T1",
+        "actor": "FL1",
+        "at": "C"
+      },
+      {
+        "time_s": 16.0,
+        "event": "empty_return_end",
+        "subject": "WB",
+        "at": "RB"
+      },
+      {
+        "time_s": 19.0,
+        "event": "sort_arrival",
+        "subject": "A2",
+        "actor": "WA",
+        "at": "C"
+      },
+      {
+        "time_s": 21.0,
+        "event": "dispatch_delivered",
+        "subject": "T1",
+        "actor": "FL1",
+        "at": "D"
+      },
+      {
+        "time_s": 25.0,
+        "event": "sort_arrival",
+        "subject": "B2",
+        "actor": "WB",
+        "at": "C"
+      },
+      {
+        "time_s": 25.0,
+        "event": "bundle_ready",
+        "subject": "T2",
+        "members": [
+          "A2",
+          "B2"
+        ],
+        "at": "C"
+      },
+      {
+        "time_s": 25.0,
+        "event": "empty_return_end",
+        "subject": "FL1",
+        "at": "C"
+      },
+      {
+        "time_s": 29.0,
+        "event": "verification_end",
+        "subject": "T2",
+        "actor": "WC",
+        "at": "C"
+      },
+      {
+        "time_s": 29.0,
+        "event": "load_start",
+        "subject": "T2",
+        "actor": "FL1",
+        "at": "C"
+      },
+      {
+        "time_s": 37.0,
+        "event": "dispatch_delivered",
+        "subject": "T2",
+        "actor": "FL1",
+        "at": "D"
+      }
+    ],
+    "facts": {
+      "item_arrival_at_sort_s": {
+        "A1": 7.0,
+        "A2": 19.0,
+        "B1": 9.0,
+        "B2": 25.0
+      },
+      "bundle_members": {
+        "T1": [
+          "A1",
+          "B1"
+        ],
+        "T2": [
+          "A2",
+          "B2"
+        ]
+      },
+      "verification_complete_s": {
+        "T1": 13.0,
+        "T2": 29.0
+      },
+      "dispatch_delivered_s": {
+        "T1": 21.0,
+        "T2": 37.0
+      },
+      "finish_s": 37.0
+    },
+    "assertions": [
+      {
+        "id": "WNEW05_A-G01",
+        "kind": "bundle_members",
+        "subject": "all_bundles",
+        "expected": {
+          "T1": [
+            "A1",
+            "B1"
+          ],
+          "T2": [
+            "A2",
+            "B2"
+          ]
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW05_A-G02",
+        "kind": "item_to_zone_source",
+        "subject": "all_items",
+        "expected": {
+          "A1": "RA",
+          "A2": "RA",
+          "B1": "RB",
+          "B2": "RB"
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW05_A-G03",
+        "kind": "event_times_s",
+        "subject": "C:bundle_ready",
+        "expected": {
+          "T1": 9.0,
+          "T2": 25.0
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW05_A-G04",
+        "kind": "event_times_s",
+        "subject": "C:verification_end",
+        "expected": {
+          "T1": 13.0,
+          "T2": 29.0
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW05_A-G05",
+        "kind": "gate_order",
+        "subject": "both_bundles",
+        "expected": [
+          [
+            "bundle_ready",
+            "verification_end"
+          ],
+          [
+            "verification_end",
+            "load_start"
+          ],
+          [
+            "load_start",
+            "dispatch_delivered"
+          ]
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW05_A-G06",
+        "kind": "loaded_route",
+        "subject": "all_bundles",
+        "expected": {
+          "origin": "C",
+          "destination": "D",
+          "distance_m": 8,
+          "actor_type": "forklift",
+          "speed_m_s": 2
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW05_A-G07",
+        "kind": "event_times_s",
+        "subject": "D:dispatch_delivered",
+        "expected": {
+          "T1": 21.0,
+          "T2": 37.0
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW05_A-G08",
+        "kind": "event_count",
+        "subject": "FL1:empty_return_end",
+        "expected": 1,
+        "required": true
+      }
+    ]
+  },
+  "assets": [
+    {
+      "role": "worker",
+      "model": "worker.dae"
+    },
+    {
+      "role": "forklift",
+      "model": "forklift.dae"
+    },
+    {
+      "role": "rack",
+      "model": "rack",
+      "visualization": "procedural_shelf",
+      "implementation": "out/des_unit_benchmark_20261126/build_alp.py:Scene.shelf"
+    },
+    {
+      "role": "material",
+      "model": "box_1_closed.dae"
+    },
+    {
+      "role": "inspection_station",
+      "model": "table.dae"
+    }
+  ],
+  "native_verified": true,
+  "variant_relation": "parametric_same_mechanism",
+  "level_reason": "归集成员与 T1/T2 逐一绑定，按复核和装车依赖运到发货暂存位，金标独立核验组合成员、交接顺序和目的地到达。 断言 WNEW05_A-G01, WNEW05_A-G02, WNEW05_A-G03, WNEW05_A-G04, WNEW05_A-G05, WNEW05_A-G06, WNEW05_A-G07。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG109",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "W6",
+  "source_workflow": "分区拣选与出库协同",
+  "primary_mechanism": "双区逐件合流齐套",
+  "primary_mechanism_id": "WNEW05",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "bundle_members",
+      "event_count",
+      "event_times_s",
+      "gate_order",
+      "item_to_zone_source",
+      "loaded_route"
+    ],
+    "assertion_count": 8
+  },
+  "domain_reason": "题目主要验收目标属于仓库作业。",
+  "assertions": [
+    {
+      "id": "WNEW05_A-G01",
+      "kind": "bundle_members",
+      "subject": "all_bundles",
+      "expected": {
+        "T1": [
+          "A1",
+          "B1"
+        ],
+        "T2": [
+          "A2",
+          "B2"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW05_A-G02",
+      "kind": "item_to_zone_source",
+      "subject": "all_items",
+      "expected": {
+        "A1": "RA",
+        "A2": "RA",
+        "B1": "RB",
+        "B2": "RB"
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW05_A-G03",
+      "kind": "event_times_s",
+      "subject": "C:bundle_ready",
+      "expected": {
+        "T1": 9.0,
+        "T2": 25.0
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW05_A-G04",
+      "kind": "event_times_s",
+      "subject": "C:verification_end",
+      "expected": {
+        "T1": 13.0,
+        "T2": 29.0
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW05_A-G05",
+      "kind": "gate_order",
+      "subject": "both_bundles",
+      "expected": [
+        [
+          "bundle_ready",
+          "verification_end"
+        ],
+        [
+          "verification_end",
+          "load_start"
+        ],
+        [
+          "load_start",
+          "dispatch_delivered"
+        ]
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW05_A-G06",
+      "kind": "loaded_route",
+      "subject": "all_bundles",
+      "expected": {
+        "origin": "C",
+        "destination": "D",
+        "distance_m": 8,
+        "actor_type": "forklift",
+        "speed_m_s": 2
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW05_A-G07",
+      "kind": "event_times_s",
+      "subject": "D:dispatch_delivered",
+      "expected": {
+        "T1": 21.0,
+        "T2": 37.0
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW05_A-G08",
+      "kind": "event_count",
+      "subject": "FL1:empty_return_end",
+      "expected": 1,
+      "required": true
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "WNEW05_A",
+    "reference_case_id": "WNEW05_A",
+    "demo_alp": "cases/WNEW05_A/WNEW05_A.alp",
+    "demo_sha256": "fb9e85fb21b39fa8480f5436bfb50acc8fe99f2bd86cc9b88d556ea7c18f057c",
+    "windows_tested_sha256": "fb9e85fb21b39fa8480f5436bfb50acc8fe99f2bd86cc9b88d556ea7c18f057c",
+    "windows_run_id": "unit-43d13b0abafd4dbba6232c923b47335f",
+    "mandatory_assertions": 8,
+    "passed_assertions": 8,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "WNEW05_A-CHECK-001",
+      "source_id": "WNEW05_A-G01",
+      "kind": "bundle_members",
+      "subject": "all_bundles",
+      "expected": {
+        "T1": [
+          "A1",
+          "B1"
+        ],
+        "T2": [
+          "A2",
+          "B2"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW05_A-CHECK-002",
+      "source_id": "WNEW05_A-G02",
+      "kind": "item_to_zone_source",
+      "subject": "all_items",
+      "expected": {
+        "A1": "RA",
+        "A2": "RA",
+        "B1": "RB",
+        "B2": "RB"
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW05_A-CHECK-003",
+      "source_id": "WNEW05_A-G03",
+      "kind": "event_times_s",
+      "subject": "C:bundle_ready",
+      "expected": {
+        "T1": 9.0,
+        "T2": 25.0
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW05_A-CHECK-004",
+      "source_id": "WNEW05_A-G04",
+      "kind": "event_times_s",
+      "subject": "C:verification_end",
+      "expected": {
+        "T1": 13.0,
+        "T2": 29.0
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW05_A-CHECK-005",
+      "source_id": "WNEW05_A-G05",
+      "kind": "gate_order",
+      "subject": "both_bundles",
+      "expected": [
+        [
+          "bundle_ready",
+          "verification_end"
+        ],
+        [
+          "verification_end",
+          "load_start"
+        ],
+        [
+          "load_start",
+          "dispatch_delivered"
+        ]
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW05_A-CHECK-006",
+      "source_id": "WNEW05_A-G06",
+      "kind": "loaded_route",
+      "subject": "all_bundles",
+      "expected": {
+        "origin": "C",
+        "destination": "D",
+        "distance_m": 8,
+        "actor_type": "forklift",
+        "speed_m_s": 2
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW05_A-CHECK-007",
+      "source_id": "WNEW05_A-G07",
+      "kind": "event_times_s",
+      "subject": "D:dispatch_delivered",
+      "expected": {
+        "T1": 21.0,
+        "T2": 37.0
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW05_A-CHECK-008",
+      "source_id": "WNEW05_A-G08",
+      "kind": "event_count",
+      "subject": "FL1:empty_return_end",
+      "expected": 1,
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "WNEW05_A",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/WNEW05_A/WNEW05_A.alp",
+    "reference_demo_sha256": "fb9e85fb21b39fa8480f5436bfb50acc8fe99f2bd86cc9b88d556ea7c18f057c",
+    "reference_windows_run_id": "unit-43d13b0abafd4dbba6232c923b47335f",
+    "status": "strict_pass"
+  },
+  "composition_basis": "ordered_workflow"
+}

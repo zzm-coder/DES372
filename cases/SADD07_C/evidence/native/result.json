@@ -1,0 +1,1 @@
+{"case_id":"SADD07_C","status":"completed","simulation_time":20.0,"facts":{"stop_time_s":20.0,"ending_inventory":{"重货发运点":{"传动件托盘（订单1）":0,"传动件托盘（订单2）":1,"传动件托盘（订单3）":0}},"loaded_trips":1,"empty_trips":0,"orders":{"O1":"delivered","O3":"delivered","O2":"deferred"},"payload_kg":320,"remaining_payload_kg":20},"event_count":22}

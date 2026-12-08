@@ -1,0 +1,191 @@
+{
+  "id": "WEX03_A",
+  "gold": {
+    "assertions": [
+      {
+        "id": "WEX03_A-A01",
+        "kind": "arrival_s",
+        "expected": {
+          "F": 6,
+          "B": 4
+        }
+      },
+      {
+        "id": "WEX03_A-A02",
+        "kind": "stacks_bottom_to_top",
+        "expected": {
+          "F": [
+            [
+              "f1",
+              "f2",
+              "f3"
+            ],
+            [
+              "f4",
+              "f5"
+            ]
+          ],
+          "B": [
+            [
+              "b1",
+              "b2"
+            ],
+            [
+              "b3"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "WEX03_A-A03",
+        "kind": "stack_count",
+        "expected": {
+          "F": 2,
+          "B": 2
+        }
+      },
+      {
+        "id": "WEX03_A-A04",
+        "kind": "unused_layers_in_open_stacks",
+        "expected": {
+          "F": 1,
+          "B": 1
+        }
+      },
+      {
+        "id": "WEX03_A-A05",
+        "kind": "final_total",
+        "expected": 8
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "WEX03_A-CHECK-001",
+      "source_id": "WEX03_A-A01",
+      "kind": "arrival_s",
+      "subject": null,
+      "expected": {
+        "F": 6,
+        "B": 4
+      },
+      "required": true
+    },
+    {
+      "id": "WEX03_A-CHECK-002",
+      "source_id": "WEX03_A-A02",
+      "kind": "stacks_bottom_to_top",
+      "subject": null,
+      "expected": {
+        "F": [
+          [
+            "f1",
+            "f2",
+            "f3"
+          ],
+          [
+            "f4",
+            "f5"
+          ]
+        ],
+        "B": [
+          [
+            "b1",
+            "b2"
+          ],
+          [
+            "b3"
+          ]
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WEX03_A-CHECK-003",
+      "source_id": "WEX03_A-A03",
+      "kind": "stack_count",
+      "subject": null,
+      "expected": {
+        "F": 2,
+        "B": 2
+      },
+      "required": true
+    },
+    {
+      "id": "WEX03_A-CHECK-004",
+      "source_id": "WEX03_A-A04",
+      "kind": "unused_layers_in_open_stacks",
+      "subject": null,
+      "expected": {
+        "F": 1,
+        "B": 1
+      },
+      "required": true
+    },
+    {
+      "id": "WEX03_A-CHECK-005",
+      "source_id": "WEX03_A-A05",
+      "kind": "final_total",
+      "subject": null,
+      "expected": 8,
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "WEX03_A-A01",
+      "kind": "arrival_s",
+      "expected": {
+        "F": 6,
+        "B": 4
+      }
+    },
+    {
+      "id": "WEX03_A-A02",
+      "kind": "stacks_bottom_to_top",
+      "expected": {
+        "F": [
+          [
+            "f1",
+            "f2",
+            "f3"
+          ],
+          [
+            "f4",
+            "f5"
+          ]
+        ],
+        "B": [
+          [
+            "b1",
+            "b2"
+          ],
+          [
+            "b3"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "WEX03_A-A03",
+      "kind": "stack_count",
+      "expected": {
+        "F": 2,
+        "B": 2
+      }
+    },
+    {
+      "id": "WEX03_A-A04",
+      "kind": "unused_layers_in_open_stacks",
+      "expected": {
+        "F": 1,
+        "B": 1
+      }
+    },
+    {
+      "id": "WEX03_A-A05",
+      "kind": "final_total",
+      "expected": 8
+    }
+  ]
+}

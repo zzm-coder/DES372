@@ -1,0 +1,15 @@
+{"time_s":0.0,"event":"created","item":"X1","location_m":[18.0,30.0]}
+{"time_s":0.0,"event":"created","item":"FL1","location_m":[18.0,30.0]}
+{"time_s":0.0,"event":"storage_zone_allocated","item":"X1","zone":"L","zone_temperature_c":6}
+{"time_s":0.0,"event":"loaded_departure","item":"X1","at":"P"}
+{"time_s":0.0,"event":"route_started","item":"FL1","cargo":["X1"],"points":["P","G"],"speed_m_s":2,"actor":"FL1","actor_type":"forklift","origin":"P","destination":"G","distance_m":8.0}
+{"time_s":0.0,"event":"motion_depart","item":"X1","ids":["X1","FL1"],"route_m":[[18.0,30.0],[26.0,30.0]],"distance_m":8.0,"speed_mps":2.0}
+{"time_s":4.0,"event":"motion_arrive","item":"X1","ids":["X1","FL1"],"route_m":[[18.0,30.0],[26.0,30.0]],"distance_m":8.0,"speed_mps":2.0}
+{"time_s":4.0,"event":"route_finished","item":"FL1","cargo":["X1"],"points":["P","G"],"speed_m_s":2,"actor":"FL1","actor_type":"forklift","origin":"P","destination":"G","distance_m":8.0}
+{"time_s":4.0,"event":"checkpoint_passed","item":"X1","at":"G"}
+{"time_s":4.0,"event":"route_started","item":"FL1","cargo":["X1"],"points":["G","L"],"speed_m_s":2,"actor":"FL1","actor_type":"forklift","origin":"G","destination":"L","distance_m":10.0}
+{"time_s":4.0,"event":"motion_depart","item":"X1","ids":["X1","FL1"],"route_m":[[26.0,30.0],[26.0,40.0]],"distance_m":10.0,"speed_mps":2.0}
+{"time_s":9.0,"event":"motion_arrive","item":"X1","ids":["X1","FL1"],"route_m":[[26.0,30.0],[26.0,40.0]],"distance_m":10.0,"speed_mps":2.0}
+{"time_s":9.0,"event":"route_finished","item":"FL1","cargo":["X1"],"points":["G","L"],"speed_m_s":2,"actor":"FL1","actor_type":"forklift","origin":"G","destination":"L","distance_m":10.0}
+{"time_s":9.0,"event":"loaded_arrival","item":"X1","at":"L"}
+{"time_s":12.0,"event":"putaway_end","item":"X1","at":"L"}

@@ -1,0 +1,31 @@
+{"time_s":0.0,"event":"route_config","item":"loop","origin":"周转包装站","destination":"装配用户点","geometry":"straight","distance_m":34.999999999970406,"speed_mps":5.0,"duration_s":6.999999999994081}
+{"time_s":0.0,"event":"created","item":"T","location_m":[12.574454599439886,32.663176384493795]}
+{"time_s":0.0,"event":"created","item":"物料001:装有密封件的网格料筐","location_m":[12.574454599439886,32.663176384493795]}
+{"time_s":0.0,"event":"created","item":"物料002:装有密封件的网格料筐","location_m":[12.574454599439886,32.663176384493795]}
+{"time_s":0.0,"event":"created","item":"物料003:装有密封件的网格料筐","location_m":[12.574454599439886,32.663176384493795]}
+{"time_s":0.0,"event":"created","item":"物料004:装有密封件的网格料筐","location_m":[12.574454599439886,32.663176384493795]}
+{"time_s":0.0,"event":"created","item":"物料005:装有密封件的网格料筐","location_m":[12.574454599439886,32.663176384493795]}
+{"time_s":0.0,"event":"created","item":"物料006:空网格料筐","location_m":[12.574454599439886,32.663176384493795]}
+{"time_s":0.0,"event":"created","item":"物料007:空网格料筐","location_m":[12.574454599439886,32.663176384493795]}
+{"time_s":0.0,"event":"created","item":"物料008:空网格料筐","location_m":[12.574454599439886,32.663176384493795]}
+{"time_s":0.0,"event":"created","item":"物料009:空网格料筐","location_m":[0.0,0.0]}
+{"time_s":0.0,"event":"created","item":"物料010:空网格料筐","location_m":[0.0,0.0]}
+{"time_s":3.0,"event":"departed","item":"outbound_full","entity":"outbound_full","carrier":"T","location":"周转包装站","cargo":{"装有密封件的网格料筐":5}}
+{"time_s":3.0,"event":"inventory_transition","item":"ledger","location":"周转包装站","sku":"装有密封件的网格料筐","change":-5,"cause":"outbound"}
+{"time_s":3.0,"event":"trip_start","item":"T","origin":"周转包装站","destination":"装配用户点","distance_m":35,"speed_mps":5,"cargo":{"装有密封件的网格料筐":5},"cargo_ids":["物料001:装有密封件的网格料筐","物料002:装有密封件的网格料筐","物料003:装有密封件的网格料筐","物料004:装有密封件的网格料筐","物料005:装有密封件的网格料筐"],"id":"outbound_full","route":"loop","carrier":"T","depart_s":3,"arrive_s":10}
+{"time_s":3.0,"event":"motion_depart","item":"T","ids":["T","物料001:装有密封件的网格料筐","物料002:装有密封件的网格料筐","物料003:装有密封件的网格料筐","物料004:装有密封件的网格料筐","物料005:装有密封件的网格料筐"],"route_m":[[12.574454599439886,32.663176384493795],[0.0,0.0]],"distance_m":34.999999999970406,"speed_mps":5.0}
+{"time_s":10.0,"event":"arrived","item":"outbound_full","entity":"outbound_full","carrier":"T","location":"装配用户点","cargo":{"装有密封件的网格料筐":5}}
+{"time_s":10.0,"event":"motion_arrive","item":"T","ids":["T","物料001:装有密封件的网格料筐","物料002:装有密封件的网格料筐","物料003:装有密封件的网格料筐","物料004:装有密封件的网格料筐","物料005:装有密封件的网格料筐"],"route_m":[[12.574454599439886,32.663176384493795],[0.0,0.0]],"distance_m":34.999999999970406,"speed_mps":5.0}
+{"time_s":10.0,"event":"trip_end","item":"T","origin":"周转包装站","destination":"装配用户点","distance_m":35,"speed_mps":5,"cargo":{"装有密封件的网格料筐":5},"cargo_ids":["物料001:装有密封件的网格料筐","物料002:装有密封件的网格料筐","物料003:装有密封件的网格料筐","物料004:装有密封件的网格料筐","物料005:装有密封件的网格料筐"],"id":"outbound_full","route":"loop","carrier":"T","depart_s":3,"arrive_s":10}
+{"time_s":15.0,"event":"full_containers_accepted","item":"D","entity":"D","quantity":5}
+{"time_s":15.0,"event":"departed","item":"return_empties","entity":"return_empties","carrier":"T","location":"装配用户点","cargo":{"空网格料筐":2}}
+{"time_s":15.0,"event":"inventory_transition","item":"ledger","location":"装配用户点","sku":"装有密封件的网格料筐","change":5,"cause":"deliver_full"}
+{"time_s":15.0,"event":"inventory_transition","item":"ledger","location":"装配用户点","sku":"空网格料筐","change":-2,"cause":"take empties"}
+{"time_s":15.0,"event":"trip_start","item":"T","origin":"装配用户点","destination":"周转包装站","distance_m":35,"speed_mps":5,"cargo":{"空网格料筐":2},"cargo_ids":["物料009:空网格料筐","物料010:空网格料筐"],"id":"return_empties","route":"loop","carrier":"T","depart_s":15,"arrive_s":22}
+{"time_s":15.0,"event":"motion_depart","item":"T","ids":["T","物料009:空网格料筐","物料010:空网格料筐"],"route_m":[[0.0,0.0],[12.574454599439886,32.663176384493795]],"distance_m":34.999999999970406,"speed_mps":5.0}
+{"time_s":22.0,"event":"arrived","item":"return_empties","entity":"return_empties","carrier":"T","location":"周转包装站","cargo":{"空网格料筐":2}}
+{"time_s":22.0,"event":"empty_pool_credit_posted","item":"C","entity":"C","quantity":2}
+{"time_s":22.0,"event":"inventory_transition","item":"ledger","location":"周转包装站","sku":"空网格料筐","change":2,"cause":"empty packaging return"}
+{"time_s":22.0,"event":"end_of_orders","item":"system"}
+{"time_s":22.0,"event":"motion_arrive","item":"T","ids":["T","物料009:空网格料筐","物料010:空网格料筐"],"route_m":[[0.0,0.0],[12.574454599439886,32.663176384493795]],"distance_m":34.999999999970406,"speed_mps":5.0}
+{"time_s":22.0,"event":"trip_end","item":"T","origin":"装配用户点","destination":"周转包装站","distance_m":35,"speed_mps":5,"cargo":{"空网格料筐":2},"cargo_ids":["物料009:空网格料筐","物料010:空网格料筐"],"id":"return_empties","route":"loop","carrier":"T","depart_s":15,"arrive_s":22}

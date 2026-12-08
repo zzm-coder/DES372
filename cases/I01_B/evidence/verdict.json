@@ -1,0 +1,34 @@
+{
+  "case_id": "I01_B",
+  "prompt_sha256": "4060ddf7a5ffb8ecde787b916afc8eb2e4ddeeaaed478fe087c87f8271a82931",
+  "project_sha256": "b5fc5c30742be3c4396d35921c7d418c916900ef82d4563451e46ce0e44935d2",
+  "tested_project_sha256": "b5fc5c30742be3c4396d35921c7d418c916900ef82d4563451e46ce0e44935d2",
+  "run_id": "unit-ecb44bd881c343b5985e30269f78e2d4",
+  "receipt": "unit-ecb44bd881c343b5985e30269f78e2d4.zip",
+  "receipt_sha256": "bb315450bebcb1c6010691f454130bc5f37f50211463de0f9c94cbb141c0b3cd",
+  "task_id": "456d3cff845505b124ee",
+  "finished_utc": "2026-11-27T15:35:25.825668+00:00",
+  "checked": 12,
+  "passed": 12,
+  "status": "passed",
+  "proof_binding": "same_hash_alp",
+  "evidence_sha256": {
+    "native_manifest.json": "e711087dffd9015c25b100688e9ebedc898c7b88f36179bc4d57f547ebdd4e45",
+    "result.json": "92f74302ab63a9b899e930ae10150c9fc694e3d253bd01429e1d9d3f9cbac805",
+    "trace.jsonl": "2f19ae12825127a7b247bcd2e826003838c222da870afb5b4fe17ac68328cd8d",
+    "runtime.log": "cfb91eb54cd8ed5ef2058f9b2f9d3463a72c43100f94177f825d4562797d739c",
+    "export.log": "712acb6b1903a4b524849c3a3ff270d65faa3aa4bd9ae4154d80566566b005dc"
+  },
+  "gold_verdict": {
+    "id": "I01_B",
+    "level": "integrated",
+    "title": "热压垫片有限返修后下线",
+    "status": "pass",
+    "facts_passed": 4,
+    "facts_expected": 4,
+    "events_passed": 8,
+    "events_expected": 8,
+    "simulation_time_s": 16.0,
+    "issues": []
+  }
+}

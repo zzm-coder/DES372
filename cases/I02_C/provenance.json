@@ -1,0 +1,19 @@
+{
+  "case_id": "I02_C",
+  "project": "I02_C/I02_C.alp",
+  "project_sha256": "6a07fa4510547180d5c4c577d398ebf8ec60273107c491cad607d880f07a8482",
+  "model_name": "I02_C",
+  "prompt_sha256": "c32a62c3395016a2cb301c59e3315b01c56732c6b1f4dfbd615b5631c74c8603",
+  "source_case_id": "I02",
+  "source_project_sha256": "82b5fc84610466b1614b0306aec96cda6a91d4f89640308490e1650d2f43eda8",
+  "source_windows_tested_project_sha256": "82b5fc84610466b1614b0306aec96cda6a91d4f89640308490e1650d2f43eda8",
+  "source_archive": "累计验证工程_03_综合_85题.zip",
+  "modification": "case_and_presentation_identity",
+  "native_status": "awaiting_case_specific_windows_evidence",
+  "assets": {
+    "3d/box_1_closed.dae": "e2481c113b536c54fbdb1f94817a302b2b1cab50cc2622a63ae05a6278ecd0b6",
+    "3d/truck.dae": "85dba11dbb1a335c83515f113849c5d76e1e029cfde78316b946e7cc07309d40",
+    "3d/warehouse.dae": "d007e4585d66cdaa6b59303865671e78cdd63568c169058cc7809cf49e0ed06a",
+    "3d/worker.dae": "0c3812f2b5e8087f3615d336af48264b738dc535e2dedf5542f8d16b2ed965b5"
+  }
+}

@@ -1,0 +1,1822 @@
+{
+  "id": "SNEW08_C",
+  "parent_id": "SNEW08",
+  "variant_id": "C",
+  "variant_relation": "numerical_parameters_and_operational_context",
+  "title": "补货质量放行与两级履约",
+  "level": "integrated",
+  "primary_domain": "S",
+  "domains": [
+    "M",
+    "H",
+    "W",
+    "S"
+  ],
+  "workflow": "跨节点补给与协同",
+  "mechanisms": [
+    "等待质检放行的两级配送",
+    "批次质检门控",
+    "合格品上架",
+    "待货订单配发",
+    "干线到末端配送"
+  ],
+  "prompt": "模拟中心仓向区域仓补货，再由区域仓发给一家终端客户。开场客户订单O要4箱减压阀箱，区域仓无可售库存。中心仓只有已排入本班次的6箱，第8秒释放补货，停在中心仓的IN车一次带完，中心仓至区域仓待验区为54米直线通道，行驶速度6米/秒。补货送到区域仓待验区后，整批由检验工检4秒，设本批合格。待验期间不能给订单分货。待验区叉车F容量6箱，将整批上架后才分配订单。拣货用时2秒，此后F将订单数量搬至发货口。区域仓待验区至区域仓合格货架为12米直线通道，行驶速度2米/秒，区域仓合格货架至区域仓发货口为12米直线通道，行驶速度2米/秒，后两段由叉车执行。发货口停有容量4箱的OUT车，接到订单批后立即出发，区域仓发货口至终端客户为42米直线通道，行驶速度6米/秒。各次装卸都不耗时，以客户足量签收且剩余补货留在合格货架为结束条件。",
+  "inputs": {
+    "parameters": {
+      "order_qty": 4,
+      "replenishment_qty": 6,
+      "replenishment_release_s": 8,
+      "batch_inspection_s": 4,
+      "picking_duration_s": 2
+    },
+    "paths": {
+      "inbound": {
+        "origin": "中心仓",
+        "destination": "区域仓待验区",
+        "distance_m": 54,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 9
+      },
+      "stow": {
+        "origin": "区域仓待验区",
+        "destination": "区域仓合格货架",
+        "distance_m": 12,
+        "speed_mps": 2,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "pick": {
+        "origin": "区域仓合格货架",
+        "destination": "区域仓发货口",
+        "distance_m": 12,
+        "speed_mps": 2,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "delivery": {
+        "origin": "区域仓发货口",
+        "destination": "终端客户",
+        "distance_m": 42,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 7
+      }
+    },
+    "carriers": {
+      "IN": {
+        "start": "中心仓",
+        "capacity": 6,
+        "asset": "truck.dae"
+      },
+      "F": {
+        "start": "区域仓待验区",
+        "capacity": 6,
+        "asset": "forklift.dae"
+      },
+      "OUT": {
+        "start": "区域仓发货口",
+        "capacity": 4,
+        "asset": "truck.dae"
+      }
+    },
+    "initial_inventory": {
+      "中心仓": {
+        "减压阀箱": 6
+      },
+      "区域仓合格货架": {
+        "减压阀箱": 0
+      },
+      "区域仓待验区": {
+        "减压阀箱": 0
+      },
+      "区域仓发货口": {
+        "减压阀箱": 0
+      }
+    }
+  },
+  "gold": {
+    "assertions": [
+      {
+        "id": "fact_stop_time_s",
+        "kind": "fact",
+        "path": "stop_time_s",
+        "expected": 42,
+        "mandatory": true
+      },
+      {
+        "id": "fact_orders",
+        "kind": "fact",
+        "path": "orders",
+        "expected": {
+          "O": "delivered"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_ending_inventory",
+        "kind": "fact",
+        "path": "ending_inventory",
+        "expected": {
+          "中心仓": {
+            "减压阀箱": 0
+          },
+          "区域仓合格货架": {
+            "减压阀箱": 2
+          },
+          "区域仓待验区": {
+            "减压阀箱": 0
+          },
+          "区域仓发货口": {
+            "减压阀箱": 0
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_loaded_trips",
+        "kind": "fact",
+        "path": "loaded_trips",
+        "expected": 4,
+        "mandatory": true
+      },
+      {
+        "id": "fact_empty_trips",
+        "kind": "fact",
+        "path": "empty_trips",
+        "expected": 0,
+        "mandatory": true
+      },
+      {
+        "id": "fact_quality_released_qty",
+        "kind": "fact",
+        "path": "quality_released_qty",
+        "expected": 6,
+        "mandatory": true
+      },
+      {
+        "id": "fact_customer_delivery_qty",
+        "kind": "fact",
+        "path": "customer_delivery_qty",
+        "expected": 4,
+        "mandatory": true
+      },
+      {
+        "id": "event_01",
+        "kind": "event",
+        "expected": {
+          "time_s": 0,
+          "event": "order_waiting_for_available_stock",
+          "entity": "O",
+          "quantity": 4
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_02",
+        "kind": "event",
+        "expected": {
+          "time_s": 8,
+          "event": "distribution_replenishment_released",
+          "entity": "X",
+          "quantity": 6
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_03",
+        "kind": "event",
+        "expected": {
+          "time_s": 8,
+          "event": "departed",
+          "entity": "inbound",
+          "carrier": "IN",
+          "location": "中心仓",
+          "cargo": {
+            "减压阀箱": 6
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_04",
+        "kind": "event",
+        "expected": {
+          "time_s": 17,
+          "event": "arrived",
+          "entity": "inbound",
+          "carrier": "IN",
+          "location": "区域仓待验区",
+          "cargo": {
+            "减压阀箱": 6
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_05",
+        "kind": "event",
+        "expected": {
+          "time_s": 17,
+          "event": "batch_quality_hold_started",
+          "entity": "X",
+          "quantity": 6
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_06",
+        "kind": "event",
+        "expected": {
+          "time_s": 21,
+          "event": "batch_quality_released",
+          "entity": "X",
+          "quantity": 6
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_07",
+        "kind": "event",
+        "expected": {
+          "time_s": 21,
+          "event": "departed",
+          "entity": "stow",
+          "carrier": "F",
+          "location": "区域仓待验区",
+          "cargo": {
+            "减压阀箱": 6
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_08",
+        "kind": "event",
+        "expected": {
+          "time_s": 27,
+          "event": "arrived",
+          "entity": "stow",
+          "carrier": "F",
+          "location": "区域仓合格货架",
+          "cargo": {
+            "减压阀箱": 6
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_09",
+        "kind": "event",
+        "expected": {
+          "time_s": 27,
+          "event": "inventory_available",
+          "entity": "X",
+          "quantity": 6
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_10",
+        "kind": "event",
+        "expected": {
+          "time_s": 27,
+          "event": "order_allocated",
+          "entity": "O",
+          "quantity": 4
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_11",
+        "kind": "event",
+        "expected": {
+          "time_s": 29,
+          "event": "pick_completed",
+          "entity": "O",
+          "quantity": 4
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_12",
+        "kind": "event",
+        "expected": {
+          "time_s": 29,
+          "event": "departed",
+          "entity": "pick",
+          "carrier": "F",
+          "location": "区域仓合格货架",
+          "cargo": {
+            "减压阀箱": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_13",
+        "kind": "event",
+        "expected": {
+          "time_s": 35,
+          "event": "arrived",
+          "entity": "pick",
+          "carrier": "F",
+          "location": "区域仓发货口",
+          "cargo": {
+            "减压阀箱": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_14",
+        "kind": "event",
+        "expected": {
+          "time_s": 35,
+          "event": "departed",
+          "entity": "delivery",
+          "carrier": "OUT",
+          "location": "区域仓发货口",
+          "cargo": {
+            "减压阀箱": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_15",
+        "kind": "event",
+        "expected": {
+          "time_s": 42,
+          "event": "arrived",
+          "entity": "delivery",
+          "carrier": "OUT",
+          "location": "终端客户",
+          "cargo": {
+            "减压阀箱": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_16",
+        "kind": "event",
+        "expected": {
+          "time_s": 42,
+          "event": "order_delivered",
+          "entity": "O",
+          "quantity": 4
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_inbound",
+        "kind": "route",
+        "path": "inbound",
+        "expected": {
+          "origin": "中心仓",
+          "destination": "区域仓待验区",
+          "distance_m": 54,
+          "speed_mps": 6,
+          "geometry": "straight",
+          "duration_s": 9
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_stow",
+        "kind": "route",
+        "path": "stow",
+        "expected": {
+          "origin": "区域仓待验区",
+          "destination": "区域仓合格货架",
+          "distance_m": 12,
+          "speed_mps": 2,
+          "geometry": "straight",
+          "duration_s": 6
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_pick",
+        "kind": "route",
+        "path": "pick",
+        "expected": {
+          "origin": "区域仓合格货架",
+          "destination": "区域仓发货口",
+          "distance_m": 12,
+          "speed_mps": 2,
+          "geometry": "straight",
+          "duration_s": 6
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_delivery",
+        "kind": "route",
+        "path": "delivery",
+        "expected": {
+          "origin": "区域仓发货口",
+          "destination": "终端客户",
+          "distance_m": 42,
+          "speed_mps": 6,
+          "geometry": "straight",
+          "duration_s": 7
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_inbound",
+        "kind": "trip",
+        "expected": {
+          "id": "inbound",
+          "route": "inbound",
+          "carrier": "IN",
+          "origin": "中心仓",
+          "destination": "区域仓待验区",
+          "depart_s": 8,
+          "arrive_s": 17,
+          "cargo": {
+            "减压阀箱": 6
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_stow",
+        "kind": "trip",
+        "expected": {
+          "id": "stow",
+          "route": "stow",
+          "carrier": "F",
+          "origin": "区域仓待验区",
+          "destination": "区域仓合格货架",
+          "depart_s": 21,
+          "arrive_s": 27,
+          "cargo": {
+            "减压阀箱": 6
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_pick",
+        "kind": "trip",
+        "expected": {
+          "id": "pick",
+          "route": "pick",
+          "carrier": "F",
+          "origin": "区域仓合格货架",
+          "destination": "区域仓发货口",
+          "depart_s": 29,
+          "arrive_s": 35,
+          "cargo": {
+            "减压阀箱": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_delivery",
+        "kind": "trip",
+        "expected": {
+          "id": "delivery",
+          "route": "delivery",
+          "carrier": "OUT",
+          "origin": "区域仓发货口",
+          "destination": "终端客户",
+          "depart_s": 35,
+          "arrive_s": 42,
+          "cargo": {
+            "减压阀箱": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "stock_transactions",
+        "kind": "ordered_inventory_ledger",
+        "expected": [
+          {
+            "time_s": 8,
+            "location": "中心仓",
+            "sku": "减压阀箱",
+            "change": -6,
+            "cause": "inbound"
+          },
+          {
+            "time_s": 17,
+            "location": "区域仓待验区",
+            "sku": "减压阀箱",
+            "change": 6,
+            "cause": "inbound"
+          },
+          {
+            "time_s": 21,
+            "location": "区域仓待验区",
+            "sku": "减压阀箱",
+            "change": -6,
+            "cause": "stow"
+          },
+          {
+            "time_s": 27,
+            "location": "区域仓合格货架",
+            "sku": "减压阀箱",
+            "change": 6,
+            "cause": "stow"
+          },
+          {
+            "time_s": 29,
+            "location": "区域仓合格货架",
+            "sku": "减压阀箱",
+            "change": -4,
+            "cause": "pick"
+          },
+          {
+            "time_s": 35,
+            "location": "区域仓发货口",
+            "sku": "减压阀箱",
+            "change": 4,
+            "cause": "pick"
+          },
+          {
+            "time_s": 35,
+            "location": "区域仓发货口",
+            "sku": "减压阀箱",
+            "change": -4,
+            "cause": "delivery"
+          }
+        ],
+        "mandatory": true
+      }
+    ],
+    "facts": {
+      "stop_time_s": 42,
+      "orders": {
+        "O": "delivered"
+      },
+      "ending_inventory": {
+        "中心仓": {
+          "减压阀箱": 0
+        },
+        "区域仓合格货架": {
+          "减压阀箱": 2
+        },
+        "区域仓待验区": {
+          "减压阀箱": 0
+        },
+        "区域仓发货口": {
+          "减压阀箱": 0
+        }
+      },
+      "loaded_trips": 4,
+      "empty_trips": 0,
+      "quality_released_qty": 6,
+      "customer_delivery_qty": 4
+    },
+    "events": [
+      {
+        "time_s": 0,
+        "event": "order_waiting_for_available_stock",
+        "entity": "O",
+        "quantity": 4
+      },
+      {
+        "time_s": 8,
+        "event": "distribution_replenishment_released",
+        "entity": "X",
+        "quantity": 6
+      },
+      {
+        "time_s": 8,
+        "event": "departed",
+        "entity": "inbound",
+        "carrier": "IN",
+        "location": "中心仓",
+        "cargo": {
+          "减压阀箱": 6
+        }
+      },
+      {
+        "time_s": 17,
+        "event": "arrived",
+        "entity": "inbound",
+        "carrier": "IN",
+        "location": "区域仓待验区",
+        "cargo": {
+          "减压阀箱": 6
+        }
+      },
+      {
+        "time_s": 17,
+        "event": "batch_quality_hold_started",
+        "entity": "X",
+        "quantity": 6
+      },
+      {
+        "time_s": 21,
+        "event": "batch_quality_released",
+        "entity": "X",
+        "quantity": 6
+      },
+      {
+        "time_s": 21,
+        "event": "departed",
+        "entity": "stow",
+        "carrier": "F",
+        "location": "区域仓待验区",
+        "cargo": {
+          "减压阀箱": 6
+        }
+      },
+      {
+        "time_s": 27,
+        "event": "arrived",
+        "entity": "stow",
+        "carrier": "F",
+        "location": "区域仓合格货架",
+        "cargo": {
+          "减压阀箱": 6
+        }
+      },
+      {
+        "time_s": 27,
+        "event": "inventory_available",
+        "entity": "X",
+        "quantity": 6
+      },
+      {
+        "time_s": 27,
+        "event": "order_allocated",
+        "entity": "O",
+        "quantity": 4
+      },
+      {
+        "time_s": 29,
+        "event": "pick_completed",
+        "entity": "O",
+        "quantity": 4
+      },
+      {
+        "time_s": 29,
+        "event": "departed",
+        "entity": "pick",
+        "carrier": "F",
+        "location": "区域仓合格货架",
+        "cargo": {
+          "减压阀箱": 4
+        }
+      },
+      {
+        "time_s": 35,
+        "event": "arrived",
+        "entity": "pick",
+        "carrier": "F",
+        "location": "区域仓发货口",
+        "cargo": {
+          "减压阀箱": 4
+        }
+      },
+      {
+        "time_s": 35,
+        "event": "departed",
+        "entity": "delivery",
+        "carrier": "OUT",
+        "location": "区域仓发货口",
+        "cargo": {
+          "减压阀箱": 4
+        }
+      },
+      {
+        "time_s": 42,
+        "event": "arrived",
+        "entity": "delivery",
+        "carrier": "OUT",
+        "location": "终端客户",
+        "cargo": {
+          "减压阀箱": 4
+        }
+      },
+      {
+        "time_s": 42,
+        "event": "order_delivered",
+        "entity": "O",
+        "quantity": 4
+      }
+    ],
+    "trips": [
+      {
+        "id": "inbound",
+        "route": "inbound",
+        "carrier": "IN",
+        "origin": "中心仓",
+        "destination": "区域仓待验区",
+        "depart_s": 8,
+        "arrive_s": 17,
+        "cargo": {
+          "减压阀箱": 6
+        }
+      },
+      {
+        "id": "stow",
+        "route": "stow",
+        "carrier": "F",
+        "origin": "区域仓待验区",
+        "destination": "区域仓合格货架",
+        "depart_s": 21,
+        "arrive_s": 27,
+        "cargo": {
+          "减压阀箱": 6
+        }
+      },
+      {
+        "id": "pick",
+        "route": "pick",
+        "carrier": "F",
+        "origin": "区域仓合格货架",
+        "destination": "区域仓发货口",
+        "depart_s": 29,
+        "arrive_s": 35,
+        "cargo": {
+          "减压阀箱": 4
+        }
+      },
+      {
+        "id": "delivery",
+        "route": "delivery",
+        "carrier": "OUT",
+        "origin": "区域仓发货口",
+        "destination": "终端客户",
+        "depart_s": 35,
+        "arrive_s": 42,
+        "cargo": {
+          "减压阀箱": 4
+        }
+      }
+    ],
+    "inventory_ledger": [
+      {
+        "time_s": 8,
+        "location": "中心仓",
+        "sku": "减压阀箱",
+        "change": -6,
+        "cause": "inbound"
+      },
+      {
+        "time_s": 17,
+        "location": "区域仓待验区",
+        "sku": "减压阀箱",
+        "change": 6,
+        "cause": "inbound"
+      },
+      {
+        "time_s": 21,
+        "location": "区域仓待验区",
+        "sku": "减压阀箱",
+        "change": -6,
+        "cause": "stow"
+      },
+      {
+        "time_s": 27,
+        "location": "区域仓合格货架",
+        "sku": "减压阀箱",
+        "change": 6,
+        "cause": "stow"
+      },
+      {
+        "time_s": 29,
+        "location": "区域仓合格货架",
+        "sku": "减压阀箱",
+        "change": -4,
+        "cause": "pick"
+      },
+      {
+        "time_s": 35,
+        "location": "区域仓发货口",
+        "sku": "减压阀箱",
+        "change": 4,
+        "cause": "pick"
+      },
+      {
+        "time_s": 35,
+        "location": "区域仓发货口",
+        "sku": "减压阀箱",
+        "change": -4,
+        "cause": "delivery"
+      }
+    ]
+  },
+  "assets": [
+    "box_1_closed.dae",
+    "forklift.dae",
+    "truck.dae",
+    "warehouse.dae",
+    "worker.dae"
+  ],
+  "asset_library": "out/des_unit_benchmark_20261126/assets/3d",
+  "native_status": "executed",
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "SNEW08_C",
+    "reference_case_id": "SNEW08_C",
+    "demo_alp": "cases/SNEW08_C/SNEW08_C.alp",
+    "demo_sha256": "d764c9317bd60c7482d68de522ee48190a3b6a08f2fcdf61c25d2997605c85a9",
+    "windows_tested_sha256": "d764c9317bd60c7482d68de522ee48190a3b6a08f2fcdf61c25d2997605c85a9",
+    "windows_run_id": "unit-5c7eadbc06334b31a3e49f387dc34add",
+    "mandatory_assertions": 32,
+    "passed_assertions": 32,
+    "proof_binding": "same_hash_alp"
+  },
+  "level_reason": "补货、检验、在架物流到客户签收构成同一订单链，合格留存与交付数量各验证。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG089",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "S3",
+  "source_workflow": "补货与网络调拨",
+  "primary_mechanism": "等待质检放行的两级配送",
+  "primary_mechanism_id": "SNEW08",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "event",
+      "fact",
+      "ordered_inventory_ledger",
+      "route",
+      "trip"
+    ],
+    "assertion_count": 32
+  },
+  "domain_reason": "题目主要验收目标属于供应链与履约。",
+  "assertions": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "path": "stop_time_s",
+      "expected": 42,
+      "mandatory": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "path": "orders",
+      "expected": {
+        "O": "delivered"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "path": "ending_inventory",
+      "expected": {
+        "中心仓": {
+          "减压阀箱": 0
+        },
+        "区域仓合格货架": {
+          "减压阀箱": 2
+        },
+        "区域仓待验区": {
+          "减压阀箱": 0
+        },
+        "区域仓发货口": {
+          "减压阀箱": 0
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "path": "loaded_trips",
+      "expected": 4,
+      "mandatory": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "path": "empty_trips",
+      "expected": 0,
+      "mandatory": true
+    },
+    {
+      "id": "fact_quality_released_qty",
+      "kind": "fact",
+      "path": "quality_released_qty",
+      "expected": 6,
+      "mandatory": true
+    },
+    {
+      "id": "fact_customer_delivery_qty",
+      "kind": "fact",
+      "path": "customer_delivery_qty",
+      "expected": 4,
+      "mandatory": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 0,
+        "event": "order_waiting_for_available_stock",
+        "entity": "O",
+        "quantity": 4
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 8,
+        "event": "distribution_replenishment_released",
+        "entity": "X",
+        "quantity": 6
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 8,
+        "event": "departed",
+        "entity": "inbound",
+        "carrier": "IN",
+        "location": "中心仓",
+        "cargo": {
+          "减压阀箱": 6
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 17,
+        "event": "arrived",
+        "entity": "inbound",
+        "carrier": "IN",
+        "location": "区域仓待验区",
+        "cargo": {
+          "减压阀箱": 6
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 17,
+        "event": "batch_quality_hold_started",
+        "entity": "X",
+        "quantity": 6
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_06",
+      "kind": "event",
+      "expected": {
+        "time_s": 21,
+        "event": "batch_quality_released",
+        "entity": "X",
+        "quantity": 6
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_07",
+      "kind": "event",
+      "expected": {
+        "time_s": 21,
+        "event": "departed",
+        "entity": "stow",
+        "carrier": "F",
+        "location": "区域仓待验区",
+        "cargo": {
+          "减压阀箱": 6
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_08",
+      "kind": "event",
+      "expected": {
+        "time_s": 27,
+        "event": "arrived",
+        "entity": "stow",
+        "carrier": "F",
+        "location": "区域仓合格货架",
+        "cargo": {
+          "减压阀箱": 6
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_09",
+      "kind": "event",
+      "expected": {
+        "time_s": 27,
+        "event": "inventory_available",
+        "entity": "X",
+        "quantity": 6
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_10",
+      "kind": "event",
+      "expected": {
+        "time_s": 27,
+        "event": "order_allocated",
+        "entity": "O",
+        "quantity": 4
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_11",
+      "kind": "event",
+      "expected": {
+        "time_s": 29,
+        "event": "pick_completed",
+        "entity": "O",
+        "quantity": 4
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_12",
+      "kind": "event",
+      "expected": {
+        "time_s": 29,
+        "event": "departed",
+        "entity": "pick",
+        "carrier": "F",
+        "location": "区域仓合格货架",
+        "cargo": {
+          "减压阀箱": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_13",
+      "kind": "event",
+      "expected": {
+        "time_s": 35,
+        "event": "arrived",
+        "entity": "pick",
+        "carrier": "F",
+        "location": "区域仓发货口",
+        "cargo": {
+          "减压阀箱": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_14",
+      "kind": "event",
+      "expected": {
+        "time_s": 35,
+        "event": "departed",
+        "entity": "delivery",
+        "carrier": "OUT",
+        "location": "区域仓发货口",
+        "cargo": {
+          "减压阀箱": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_15",
+      "kind": "event",
+      "expected": {
+        "time_s": 42,
+        "event": "arrived",
+        "entity": "delivery",
+        "carrier": "OUT",
+        "location": "终端客户",
+        "cargo": {
+          "减压阀箱": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_16",
+      "kind": "event",
+      "expected": {
+        "time_s": 42,
+        "event": "order_delivered",
+        "entity": "O",
+        "quantity": 4
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_inbound",
+      "kind": "route",
+      "path": "inbound",
+      "expected": {
+        "origin": "中心仓",
+        "destination": "区域仓待验区",
+        "distance_m": 54,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 9
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_stow",
+      "kind": "route",
+      "path": "stow",
+      "expected": {
+        "origin": "区域仓待验区",
+        "destination": "区域仓合格货架",
+        "distance_m": 12,
+        "speed_mps": 2,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_pick",
+      "kind": "route",
+      "path": "pick",
+      "expected": {
+        "origin": "区域仓合格货架",
+        "destination": "区域仓发货口",
+        "distance_m": 12,
+        "speed_mps": 2,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_delivery",
+      "kind": "route",
+      "path": "delivery",
+      "expected": {
+        "origin": "区域仓发货口",
+        "destination": "终端客户",
+        "distance_m": 42,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 7
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_inbound",
+      "kind": "trip",
+      "expected": {
+        "id": "inbound",
+        "route": "inbound",
+        "carrier": "IN",
+        "origin": "中心仓",
+        "destination": "区域仓待验区",
+        "depart_s": 8,
+        "arrive_s": 17,
+        "cargo": {
+          "减压阀箱": 6
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_stow",
+      "kind": "trip",
+      "expected": {
+        "id": "stow",
+        "route": "stow",
+        "carrier": "F",
+        "origin": "区域仓待验区",
+        "destination": "区域仓合格货架",
+        "depart_s": 21,
+        "arrive_s": 27,
+        "cargo": {
+          "减压阀箱": 6
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_pick",
+      "kind": "trip",
+      "expected": {
+        "id": "pick",
+        "route": "pick",
+        "carrier": "F",
+        "origin": "区域仓合格货架",
+        "destination": "区域仓发货口",
+        "depart_s": 29,
+        "arrive_s": 35,
+        "cargo": {
+          "减压阀箱": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_delivery",
+      "kind": "trip",
+      "expected": {
+        "id": "delivery",
+        "route": "delivery",
+        "carrier": "OUT",
+        "origin": "区域仓发货口",
+        "destination": "终端客户",
+        "depart_s": 35,
+        "arrive_s": 42,
+        "cargo": {
+          "减压阀箱": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 8,
+          "location": "中心仓",
+          "sku": "减压阀箱",
+          "change": -6,
+          "cause": "inbound"
+        },
+        {
+          "time_s": 17,
+          "location": "区域仓待验区",
+          "sku": "减压阀箱",
+          "change": 6,
+          "cause": "inbound"
+        },
+        {
+          "time_s": 21,
+          "location": "区域仓待验区",
+          "sku": "减压阀箱",
+          "change": -6,
+          "cause": "stow"
+        },
+        {
+          "time_s": 27,
+          "location": "区域仓合格货架",
+          "sku": "减压阀箱",
+          "change": 6,
+          "cause": "stow"
+        },
+        {
+          "time_s": 29,
+          "location": "区域仓合格货架",
+          "sku": "减压阀箱",
+          "change": -4,
+          "cause": "pick"
+        },
+        {
+          "time_s": 35,
+          "location": "区域仓发货口",
+          "sku": "减压阀箱",
+          "change": 4,
+          "cause": "pick"
+        },
+        {
+          "time_s": 35,
+          "location": "区域仓发货口",
+          "sku": "减压阀箱",
+          "change": -4,
+          "cause": "delivery"
+        }
+      ],
+      "mandatory": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "SNEW08_C-CHECK-001",
+      "source_id": "fact_stop_time_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 42,
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-002",
+      "source_id": "fact_orders",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "O": "delivered"
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-003",
+      "source_id": "fact_ending_inventory",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "中心仓": {
+          "减压阀箱": 0
+        },
+        "区域仓合格货架": {
+          "减压阀箱": 2
+        },
+        "区域仓待验区": {
+          "减压阀箱": 0
+        },
+        "区域仓发货口": {
+          "减压阀箱": 0
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-004",
+      "source_id": "fact_loaded_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 4,
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-005",
+      "source_id": "fact_empty_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-006",
+      "source_id": "fact_quality_released_qty",
+      "kind": "fact",
+      "subject": null,
+      "expected": 6,
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-007",
+      "source_id": "fact_customer_delivery_qty",
+      "kind": "fact",
+      "subject": null,
+      "expected": 4,
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-008",
+      "source_id": "event_01",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 0,
+        "event": "order_waiting_for_available_stock",
+        "entity": "O",
+        "quantity": 4
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-009",
+      "source_id": "event_02",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 8,
+        "event": "distribution_replenishment_released",
+        "entity": "X",
+        "quantity": 6
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-010",
+      "source_id": "event_03",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 8,
+        "event": "departed",
+        "entity": "inbound",
+        "carrier": "IN",
+        "location": "中心仓",
+        "cargo": {
+          "减压阀箱": 6
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-011",
+      "source_id": "event_04",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 17,
+        "event": "arrived",
+        "entity": "inbound",
+        "carrier": "IN",
+        "location": "区域仓待验区",
+        "cargo": {
+          "减压阀箱": 6
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-012",
+      "source_id": "event_05",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 17,
+        "event": "batch_quality_hold_started",
+        "entity": "X",
+        "quantity": 6
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-013",
+      "source_id": "event_06",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 21,
+        "event": "batch_quality_released",
+        "entity": "X",
+        "quantity": 6
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-014",
+      "source_id": "event_07",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 21,
+        "event": "departed",
+        "entity": "stow",
+        "carrier": "F",
+        "location": "区域仓待验区",
+        "cargo": {
+          "减压阀箱": 6
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-015",
+      "source_id": "event_08",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 27,
+        "event": "arrived",
+        "entity": "stow",
+        "carrier": "F",
+        "location": "区域仓合格货架",
+        "cargo": {
+          "减压阀箱": 6
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-016",
+      "source_id": "event_09",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 27,
+        "event": "inventory_available",
+        "entity": "X",
+        "quantity": 6
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-017",
+      "source_id": "event_10",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 27,
+        "event": "order_allocated",
+        "entity": "O",
+        "quantity": 4
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-018",
+      "source_id": "event_11",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 29,
+        "event": "pick_completed",
+        "entity": "O",
+        "quantity": 4
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-019",
+      "source_id": "event_12",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 29,
+        "event": "departed",
+        "entity": "pick",
+        "carrier": "F",
+        "location": "区域仓合格货架",
+        "cargo": {
+          "减压阀箱": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-020",
+      "source_id": "event_13",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 35,
+        "event": "arrived",
+        "entity": "pick",
+        "carrier": "F",
+        "location": "区域仓发货口",
+        "cargo": {
+          "减压阀箱": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-021",
+      "source_id": "event_14",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 35,
+        "event": "departed",
+        "entity": "delivery",
+        "carrier": "OUT",
+        "location": "区域仓发货口",
+        "cargo": {
+          "减压阀箱": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-022",
+      "source_id": "event_15",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 42,
+        "event": "arrived",
+        "entity": "delivery",
+        "carrier": "OUT",
+        "location": "终端客户",
+        "cargo": {
+          "减压阀箱": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-023",
+      "source_id": "event_16",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 42,
+        "event": "order_delivered",
+        "entity": "O",
+        "quantity": 4
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-024",
+      "source_id": "route_inbound",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "中心仓",
+        "destination": "区域仓待验区",
+        "distance_m": 54,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 9
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-025",
+      "source_id": "route_stow",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "区域仓待验区",
+        "destination": "区域仓合格货架",
+        "distance_m": 12,
+        "speed_mps": 2,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-026",
+      "source_id": "route_pick",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "区域仓合格货架",
+        "destination": "区域仓发货口",
+        "distance_m": 12,
+        "speed_mps": 2,
+        "geometry": "straight",
+        "duration_s": 6
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-027",
+      "source_id": "route_delivery",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "区域仓发货口",
+        "destination": "终端客户",
+        "distance_m": 42,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 7
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-028",
+      "source_id": "trip_inbound",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "inbound",
+        "route": "inbound",
+        "carrier": "IN",
+        "origin": "中心仓",
+        "destination": "区域仓待验区",
+        "depart_s": 8,
+        "arrive_s": 17,
+        "cargo": {
+          "减压阀箱": 6
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-029",
+      "source_id": "trip_stow",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "stow",
+        "route": "stow",
+        "carrier": "F",
+        "origin": "区域仓待验区",
+        "destination": "区域仓合格货架",
+        "depart_s": 21,
+        "arrive_s": 27,
+        "cargo": {
+          "减压阀箱": 6
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-030",
+      "source_id": "trip_pick",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "pick",
+        "route": "pick",
+        "carrier": "F",
+        "origin": "区域仓合格货架",
+        "destination": "区域仓发货口",
+        "depart_s": 29,
+        "arrive_s": 35,
+        "cargo": {
+          "减压阀箱": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-031",
+      "source_id": "trip_delivery",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "delivery",
+        "route": "delivery",
+        "carrier": "OUT",
+        "origin": "区域仓发货口",
+        "destination": "终端客户",
+        "depart_s": 35,
+        "arrive_s": 42,
+        "cargo": {
+          "减压阀箱": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW08_C-CHECK-032",
+      "source_id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "subject": null,
+      "expected": [
+        {
+          "time_s": 8,
+          "location": "中心仓",
+          "sku": "减压阀箱",
+          "change": -6,
+          "cause": "inbound"
+        },
+        {
+          "time_s": 17,
+          "location": "区域仓待验区",
+          "sku": "减压阀箱",
+          "change": 6,
+          "cause": "inbound"
+        },
+        {
+          "time_s": 21,
+          "location": "区域仓待验区",
+          "sku": "减压阀箱",
+          "change": -6,
+          "cause": "stow"
+        },
+        {
+          "time_s": 27,
+          "location": "区域仓合格货架",
+          "sku": "减压阀箱",
+          "change": 6,
+          "cause": "stow"
+        },
+        {
+          "time_s": 29,
+          "location": "区域仓合格货架",
+          "sku": "减压阀箱",
+          "change": -4,
+          "cause": "pick"
+        },
+        {
+          "time_s": 35,
+          "location": "区域仓发货口",
+          "sku": "减压阀箱",
+          "change": 4,
+          "cause": "pick"
+        },
+        {
+          "time_s": 35,
+          "location": "区域仓发货口",
+          "sku": "减压阀箱",
+          "change": -4,
+          "cause": "delivery"
+        }
+      ],
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "SNEW08_C",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/SNEW08_C/SNEW08_C.alp",
+    "reference_demo_sha256": "d764c9317bd60c7482d68de522ee48190a3b6a08f2fcdf61c25d2997605c85a9",
+    "reference_windows_run_id": "unit-5c7eadbc06334b31a3e49f387dc34add",
+    "status": "strict_pass"
+  },
+  "composition_basis": "business_state"
+}

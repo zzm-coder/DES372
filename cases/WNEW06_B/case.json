@@ -1,0 +1,512 @@
+{
+  "id": "WNEW06_B",
+  "parent_id": "WNEW06",
+  "variant_id": "B",
+  "title": "破损品隔离与替代件补拣",
+  "level": "integrated",
+  "primary_domain": "W",
+  "domains": [
+    "W",
+    "H"
+  ],
+  "workflow": "库存完整性与异常处理",
+  "mechanisms": [
+    "库存质量修正与异常隔离",
+    "同货号替代出库",
+    "工人到叉车交接"
+  ],
+  "prompt": "库存核对台C有一件上次拣出的包装P1，备用货架R有同货号可用包装P2，账上P1起初记为可发。一号库工起初在C，先就地复核P1包装5 s，实物P1有破损，复核结束立刻把P1改记为不可发。库工以1.5 m/s徒手沿C到隔离货位Q的9 m双向巷道将P1送至Q，原路空手回C。接着沿C到R的12 m双向巷道去取替代件P2，耗时3 s从R拣出P2并沿原巷携回C。在C等候的叉车才可装运P2，从C沿15 m直巷以1.5 m/s送至发货位D，装、卸车均各用3 s。请在P2交付时结束，报告异常品与替代件的编号、账实状态变化及各自的路径。",
+  "inputs": {
+    "initial": {
+      "C": [
+        "P1"
+      ],
+      "R": [
+        "P2"
+      ],
+      "Q": []
+    },
+    "initial_ledger": {
+      "P1": "saleable",
+      "P2": "saleable"
+    },
+    "physical_condition": {
+      "P1": "damaged",
+      "P2": "undamaged"
+    },
+    "quality_check_s": 5,
+    "handling_duration_s": 3,
+    "worker_id": "W1",
+    "worker_start": "C",
+    "forklift_start": "C",
+    "forklift_id": "FL1",
+    "routes": [
+      {
+        "origin": "C",
+        "destination": "Q",
+        "distance_m": 9,
+        "actor_type": "worker",
+        "speed_m_s": 1.5,
+        "bidirectional": true
+      },
+      {
+        "origin": "C",
+        "destination": "R",
+        "distance_m": 12,
+        "actor_type": "worker",
+        "speed_m_s": 1.5,
+        "bidirectional": true
+      },
+      {
+        "origin": "C",
+        "destination": "D",
+        "distance_m": 15,
+        "actor_type": "forklift",
+        "speed_m_s": 1.5
+      }
+    ]
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 5,
+        "event": "inspection_failed",
+        "subject": "P1",
+        "at": "C"
+      },
+      {
+        "time_s": 5,
+        "event": "stock_state_changed",
+        "subject": "P1",
+        "from_state": "saleable",
+        "to_state": "unsaleable"
+      },
+      {
+        "time_s": 11.0,
+        "event": "quarantined",
+        "subject": "P1",
+        "at": "Q"
+      },
+      {
+        "time_s": 17.0,
+        "event": "empty_return_end",
+        "subject": "W1",
+        "at": "C"
+      },
+      {
+        "time_s": 28.0,
+        "event": "pick_end",
+        "subject": "P2",
+        "at": "R",
+        "actor": "W1"
+      },
+      {
+        "time_s": 36.0,
+        "event": "handoff",
+        "subject": "P2",
+        "at": "C",
+        "actor": "W1"
+      },
+      {
+        "time_s": 36.0,
+        "event": "load_start",
+        "subject": "P2",
+        "at": "C",
+        "actor": "FL1"
+      },
+      {
+        "time_s": 52.0,
+        "event": "dispatch_delivered",
+        "subject": "P2",
+        "at": "D",
+        "actor": "FL1"
+      }
+    ],
+    "facts": {
+      "final_locations": {
+        "P1": "Q",
+        "P2": "D"
+      },
+      "final_usable_inventory": [],
+      "delivered_items": [
+        "P2"
+      ],
+      "final_stock": {
+        "C": [],
+        "R": [],
+        "Q": [
+          "P1"
+        ]
+      },
+      "finish_s": 52.0
+    },
+    "assertions": [
+      {
+        "id": "WNEW06_B-G01",
+        "kind": "state_transition",
+        "subject": "P1",
+        "expected": {
+          "from": "saleable",
+          "to": "unsaleable",
+          "time_s": 5
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW06_B-G02",
+        "kind": "loaded_route",
+        "subject": "P1",
+        "expected": {
+          "origin": "C",
+          "destination": "Q",
+          "distance_m": 9,
+          "actor_type": "worker",
+          "speed_m_s": 1.5
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW06_B-G03",
+        "kind": "loaded_route_sequence",
+        "subject": "P2",
+        "expected": [
+          {
+            "origin": "R",
+            "destination": "C",
+            "distance_m": 12,
+            "actor_type": "worker",
+            "speed_m_s": 1.5
+          },
+          {
+            "origin": "C",
+            "destination": "D",
+            "distance_m": 15,
+            "actor_type": "forklift",
+            "speed_m_s": 1.5
+          }
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW06_B-G04",
+        "kind": "event_sequence",
+        "subject": "P2",
+        "expected": [
+          "pick_end",
+          "handoff",
+          "load_start",
+          "dispatch_delivered"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW06_B-G05",
+        "kind": "final_stock",
+        "subject": "locations",
+        "expected": {
+          "C": [],
+          "R": [],
+          "Q": [
+            "P1"
+          ]
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW06_B-G06",
+        "kind": "delivered_items",
+        "subject": "D",
+        "expected": [
+          "P2"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW06_B-G07",
+        "kind": "event_time_s",
+        "subject": "P1:quarantined",
+        "expected": 11.0,
+        "required": true
+      },
+      {
+        "id": "WNEW06_B-G08",
+        "kind": "finish_time_s",
+        "subject": "case",
+        "expected": 52.0,
+        "required": true
+      }
+    ]
+  },
+  "assets": [
+    {
+      "role": "worker",
+      "model": "worker.dae"
+    },
+    {
+      "role": "forklift",
+      "model": "forklift.dae"
+    },
+    {
+      "role": "rack",
+      "model": "rack",
+      "visualization": "procedural_shelf",
+      "implementation": "out/des_unit_benchmark_20261126/build_alp.py:Scene.shelf"
+    },
+    {
+      "role": "material",
+      "model": "box_1_closed.dae"
+    },
+    {
+      "role": "inspection_station",
+      "model": "table.dae"
+    }
+  ],
+  "native_verified": true,
+  "variant_relation": "parametric_same_mechanism",
+  "level_reason": "异常核对到销账隔离各有明示证据，替代件按同货号交接，完成有限仓内纠错目标。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG110",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "W5",
+  "source_workflow": "库存异常处置与出库",
+  "primary_mechanism": "库存质量修正与异常隔离",
+  "primary_mechanism_id": "WNEW06",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "delivered_items",
+      "event_sequence",
+      "event_time_s",
+      "final_stock",
+      "finish_time_s",
+      "loaded_route",
+      "loaded_route_sequence",
+      "state_transition"
+    ],
+    "assertion_count": 8
+  },
+  "domain_reason": "题目主要验收目标属于仓库作业。",
+  "assertions": [
+    {
+      "id": "WNEW06_B-G01",
+      "kind": "state_transition",
+      "subject": "P1",
+      "expected": {
+        "from": "saleable",
+        "to": "unsaleable",
+        "time_s": 5
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW06_B-G02",
+      "kind": "loaded_route",
+      "subject": "P1",
+      "expected": {
+        "origin": "C",
+        "destination": "Q",
+        "distance_m": 9,
+        "actor_type": "worker",
+        "speed_m_s": 1.5
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW06_B-G03",
+      "kind": "loaded_route_sequence",
+      "subject": "P2",
+      "expected": [
+        {
+          "origin": "R",
+          "destination": "C",
+          "distance_m": 12,
+          "actor_type": "worker",
+          "speed_m_s": 1.5
+        },
+        {
+          "origin": "C",
+          "destination": "D",
+          "distance_m": 15,
+          "actor_type": "forklift",
+          "speed_m_s": 1.5
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW06_B-G04",
+      "kind": "event_sequence",
+      "subject": "P2",
+      "expected": [
+        "pick_end",
+        "handoff",
+        "load_start",
+        "dispatch_delivered"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW06_B-G05",
+      "kind": "final_stock",
+      "subject": "locations",
+      "expected": {
+        "C": [],
+        "R": [],
+        "Q": [
+          "P1"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW06_B-G06",
+      "kind": "delivered_items",
+      "subject": "D",
+      "expected": [
+        "P2"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW06_B-G07",
+      "kind": "event_time_s",
+      "subject": "P1:quarantined",
+      "expected": 11.0,
+      "required": true
+    },
+    {
+      "id": "WNEW06_B-G08",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 52.0,
+      "required": true
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "WNEW06_B",
+    "reference_case_id": "WNEW06_B",
+    "demo_alp": "cases/WNEW06_B/WNEW06_B.alp",
+    "demo_sha256": "2ea91ddbb0a6aed40e7ab4d7e90cf07fc10260f8f74b0b83411a6e0a4c73840d",
+    "windows_tested_sha256": "2ea91ddbb0a6aed40e7ab4d7e90cf07fc10260f8f74b0b83411a6e0a4c73840d",
+    "windows_run_id": "unit-0fd7fbb57e69483585dc852c5ae19804",
+    "mandatory_assertions": 8,
+    "passed_assertions": 8,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "WNEW06_B-CHECK-001",
+      "source_id": "WNEW06_B-G01",
+      "kind": "state_transition",
+      "subject": "P1",
+      "expected": {
+        "from": "saleable",
+        "to": "unsaleable",
+        "time_s": 5
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW06_B-CHECK-002",
+      "source_id": "WNEW06_B-G02",
+      "kind": "loaded_route",
+      "subject": "P1",
+      "expected": {
+        "origin": "C",
+        "destination": "Q",
+        "distance_m": 9,
+        "actor_type": "worker",
+        "speed_m_s": 1.5
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW06_B-CHECK-003",
+      "source_id": "WNEW06_B-G03",
+      "kind": "loaded_route_sequence",
+      "subject": "P2",
+      "expected": [
+        {
+          "origin": "R",
+          "destination": "C",
+          "distance_m": 12,
+          "actor_type": "worker",
+          "speed_m_s": 1.5
+        },
+        {
+          "origin": "C",
+          "destination": "D",
+          "distance_m": 15,
+          "actor_type": "forklift",
+          "speed_m_s": 1.5
+        }
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW06_B-CHECK-004",
+      "source_id": "WNEW06_B-G04",
+      "kind": "event_sequence",
+      "subject": "P2",
+      "expected": [
+        "pick_end",
+        "handoff",
+        "load_start",
+        "dispatch_delivered"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW06_B-CHECK-005",
+      "source_id": "WNEW06_B-G05",
+      "kind": "final_stock",
+      "subject": "locations",
+      "expected": {
+        "C": [],
+        "R": [],
+        "Q": [
+          "P1"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW06_B-CHECK-006",
+      "source_id": "WNEW06_B-G06",
+      "kind": "delivered_items",
+      "subject": "D",
+      "expected": [
+        "P2"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW06_B-CHECK-007",
+      "source_id": "WNEW06_B-G07",
+      "kind": "event_time_s",
+      "subject": "P1:quarantined",
+      "expected": 11.0,
+      "required": true
+    },
+    {
+      "id": "WNEW06_B-CHECK-008",
+      "source_id": "WNEW06_B-G08",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 52.0,
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "WNEW06_B",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/WNEW06_B/WNEW06_B.alp",
+    "reference_demo_sha256": "2ea91ddbb0a6aed40e7ab4d7e90cf07fc10260f8f74b0b83411a6e0a4c73840d",
+    "reference_windows_run_id": "unit-0fd7fbb57e69483585dc852c5ae19804",
+    "status": "strict_pass"
+  },
+  "composition_basis": "business_state"
+}

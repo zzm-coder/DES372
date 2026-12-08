@@ -1,0 +1,34 @@
+{
+  "case_id": "U10_B",
+  "prompt_sha256": "7b585fad4cf7d339581c11dd92915b1ef1f3c130a15d7fa96629749eeda7df5c",
+  "project_sha256": "d19825763ac5c25617e3bbbaaa03ac62ec6e4376b5227fe90f1e3c2092e2de75",
+  "tested_project_sha256": "d19825763ac5c25617e3bbbaaa03ac62ec6e4376b5227fe90f1e3c2092e2de75",
+  "run_id": "unit-a2ac6dcee60944eb87dfb031ca3e2918",
+  "receipt": "unit-a2ac6dcee60944eb87dfb031ca3e2918.zip",
+  "receipt_sha256": "21c09d08e63bce30308d07b5830f422f096532439223f09e992bc34964978b76",
+  "task_id": "d8551f2029f9fe4c4e5a",
+  "finished_utc": "2026-11-27T15:41:44.391891+00:00",
+  "checked": 4,
+  "passed": 4,
+  "status": "passed",
+  "proof_binding": "same_hash_alp",
+  "evidence_sha256": {
+    "native_manifest.json": "81620f836d0ab8cdc534bfe7136153346ac1bb2413474c3700ad0b254c5d988a",
+    "result.json": "e80dc216505f20a1a0de9d7d4687a3004d0ed764695c6bae9c78d84c6bda7dbe",
+    "trace.jsonl": "cf4ba189a880389951d135895e839325a574aa31068601086a0ca17a3bb2400a",
+    "runtime.log": "4690fc3b3f48ecf882448dee54fe26a5cdd3597dd5f212e62601a978dce984f7",
+    "export.log": "f24849e20526c317edf4b28b23a53adff0f010f4d902384b3879a83f3395b67a"
+  },
+  "gold_verdict": {
+    "id": "U10_B",
+    "level": "basic",
+    "title": "定时闸门放行",
+    "status": "pass",
+    "facts_passed": 2,
+    "facts_expected": 2,
+    "events_passed": 2,
+    "events_expected": 2,
+    "simulation_time_s": 5.0,
+    "issues": []
+  }
+}

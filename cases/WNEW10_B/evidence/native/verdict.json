@@ -1,0 +1,181 @@
+{
+  "case_id": "WNEW10_B",
+  "receipt": "unit-6ae8ff7494d7400ba2907919201a6e45.zip",
+  "task_id": "5a872f98a1961caf3ace",
+  "finished_utc": "2026-11-27T04:41:46.682167+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 9,
+  "assertions_total": 9,
+  "motions": 6,
+  "simulation_time": 69.0,
+  "checks": [
+    {
+      "id": "WNEW10_B-G01",
+      "kind": "loaded_route_sequence",
+      "expected": [
+        {
+          "origin": "旧货架L",
+          "destination": "联络点C",
+          "distance_m": 9,
+          "actor_type": "forklift",
+          "speed_m_s": 1.5
+        },
+        {
+          "origin": "联络点C",
+          "destination": "新货架R",
+          "distance_m": 12,
+          "actor_type": "forklift",
+          "speed_m_s": 1.5
+        }
+      ],
+      "observed": [
+        {
+          "origin": "旧货架L",
+          "destination": "联络点C",
+          "distance_m": 9.0,
+          "actor_type": "forklift",
+          "speed_m_s": 1.5
+        },
+        {
+          "origin": "联络点C",
+          "destination": "新货架R",
+          "distance_m": 12.0,
+          "actor_type": "forklift",
+          "speed_m_s": 1.5
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "WNEW10_B-G02",
+      "kind": "slot_snapshot",
+      "expected": {
+        "旧货架L": {},
+        "新货架R": {
+          "1": "K1",
+          "2": "K2"
+        }
+      },
+      "observed": {
+        "旧货架L": {},
+        "新货架R": {
+          "1": "K1",
+          "2": "K2"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "WNEW10_B-G03",
+      "kind": "event_sequence",
+      "expected": [
+        "stock_frozen",
+        "checkpoint_passed",
+        "reassignment_end",
+        "stock_unfrozen",
+        "pick_start",
+        "pick_end",
+        "handoff"
+      ],
+      "observed": [
+        "stock_frozen",
+        "checkpoint_passed",
+        "reassignment_end",
+        "stock_unfrozen",
+        "pick_start",
+        "pick_end",
+        "handoff"
+      ],
+      "passed": true
+    },
+    {
+      "id": "WNEW10_B-G04",
+      "kind": "event_time_s",
+      "expected": 58.0,
+      "observed": 58.0,
+      "passed": true
+    },
+    {
+      "id": "WNEW10_B-G05",
+      "kind": "final_slots",
+      "expected": {
+        "旧货架L": {},
+        "新货架R": {
+          "1": "K1"
+        }
+      },
+      "observed": {
+        "旧货架L": {},
+        "新货架R": {
+          "1": "K1"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "WNEW10_B-G06",
+      "kind": "loaded_route",
+      "expected": {
+        "origin": "新货架R",
+        "destination": "D",
+        "distance_m": 12,
+        "actor_type": "worker",
+        "speed_m_s": 1.5
+      },
+      "observed": {
+        "origin": "新货架R",
+        "destination": "D",
+        "distance_m": 12.0,
+        "actor_type": "worker",
+        "speed_m_s": 1.5
+      },
+      "passed": true
+    },
+    {
+      "id": "WNEW10_B-G07",
+      "kind": "delivered_items",
+      "expected": [
+        "K2"
+      ],
+      "observed": [
+        "K2"
+      ],
+      "passed": true
+    },
+    {
+      "id": "WNEW10_B-G08",
+      "kind": "event_count",
+      "expected": 1,
+      "observed": 1,
+      "passed": true
+    },
+    {
+      "id": "WNEW10_B-G09",
+      "kind": "finish_time_s",
+      "expected": 69.0,
+      "observed": 69.0,
+      "passed": true
+    }
+  ],
+  "level": "integrated",
+  "domain": "W",
+  "attempts": [
+    {
+      "case_id": "WNEW10_B",
+      "receipt": "unit-6ae8ff7494d7400ba2907919201a6e45.zip",
+      "task_id": "5a872f98a1961caf3ace",
+      "finished_utc": "2026-11-27T04:41:46.682167+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 9,
+      "assertions_total": 9,
+      "motions": 6,
+      "simulation_time": 69.0
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "id": "X08",
+  "title": "人工载货必经点绕行",
+  "parent_id": "X08",
+  "variant_id": "A",
+  "variant_type": "原题",
+  "source_suite": "unit24",
+  "original_level": "combination",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG122",
+  "level": "basic",
+  "level_reason": "必经点和路程只限定一次搬运，装配台是卸货地点，题目未安排装配作业。",
+  "primary_domain": "H",
+  "domains": [
+    "H"
+  ],
+  "domain_reason": "该题给一个主要业务域，见题面及逐项金标。",
+  "workflow_id": "H1",
+  "workflow": "定路线运输",
+  "source_workflow": null,
+  "journey_or_checkpoints": "4s P/waypoint → 14s P/waypoint → 18s P/transport_unloaded",
+  "primary_mechanism_id": "X08",
+  "primary_mechanism": "人工载货必经点绕行",
+  "mechanisms": [
+    "人工载货必经点绕行",
+    "移动载运",
+    "有单独事件核验的载货必经点"
+  ],
+  "unit_ids": [
+    "U05"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 1,
+    "constraints": [
+      "有单独事件核验的载货必经点"
+    ],
+    "required_event_types": [
+      "transport_unloaded",
+      "waypoint"
+    ],
+    "fact_keys": [
+      "delivery_order",
+      "loaded_distance_m",
+      "loaded_trips"
+    ],
+    "required_event_count": 3,
+    "required_fact_count": 3
+  },
+  "prompt": "工人W1在取料点A出发，将一箱物料P搬到装配台B。A到B的直通道被占用。可通行路线为A→K1向下3米，K1→K2向右10米，K2→B向上3米。工人载货速度1米/秒，取件和放件各用1秒。0秒开始取件，放件后结束。记录载货必经点的顺序、载货路程和卸货完成时间。",
+  "inputs": {
+    "resource": "W1",
+    "item": "P",
+    "home": "A",
+    "origin": "A",
+    "destination": "B",
+    "via": [
+      "K1",
+      "K2"
+    ],
+    "locations": {
+      "A": [
+        8,
+        15
+      ],
+      "K1": [
+        8,
+        18
+      ],
+      "K2": [
+        18,
+        18
+      ],
+      "B": [
+        18,
+        15
+      ]
+    },
+    "speed_mps": 1,
+    "load_s": 1,
+    "unload_s": 1,
+    "start_s": 0
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 4,
+        "event": "waypoint",
+        "item": "P",
+        "location_m": [
+          8,
+          18
+        ]
+      },
+      {
+        "time_s": 14,
+        "event": "waypoint",
+        "item": "P",
+        "location_m": [
+          18,
+          18
+        ]
+      },
+      {
+        "time_s": 18,
+        "event": "transport_unloaded",
+        "item": "P",
+        "carrier": "W1",
+        "location_m": [
+          18,
+          15
+        ]
+      }
+    ],
+    "facts": {
+      "delivery_order": [
+        "P"
+      ],
+      "loaded_distance_m": 16,
+      "loaded_trips": 1
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "X08",
+    "reference_case_id": "X08",
+    "demo_alp": "cases/X08/X08.alp",
+    "demo_sha256": "317f3a3194e82c201581579cc3806b073bc8fccecb294a815b273a301ec2bc9c",
+    "windows_tested_sha256": "317f3a3194e82c201581579cc3806b073bc8fccecb294a815b273a301ec2bc9c",
+    "windows_run_id": "unit-cf64d81642e642568f97c62ea5fe2b8b",
+    "mandatory_assertions": 6,
+    "passed_assertions": 6,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "X08-CHECK-001",
+      "kind": "final_fact",
+      "subject": "delivery_order",
+      "expected": [
+        "P"
+      ],
+      "required": true
+    },
+    {
+      "id": "X08-CHECK-002",
+      "kind": "final_fact",
+      "subject": "loaded_distance_m",
+      "expected": 16,
+      "required": true
+    },
+    {
+      "id": "X08-CHECK-003",
+      "kind": "final_fact",
+      "subject": "loaded_trips",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "X08-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "P",
+      "expected": {
+        "time_s": 4,
+        "event": "waypoint",
+        "item": "P",
+        "location_m": [
+          8,
+          18
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "X08-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "P",
+      "expected": {
+        "time_s": 14,
+        "event": "waypoint",
+        "item": "P",
+        "location_m": [
+          18,
+          18
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "X08-CHECK-006",
+      "kind": "event_checkpoint",
+      "subject": "P",
+      "expected": {
+        "time_s": 18,
+        "event": "transport_unloaded",
+        "item": "P",
+        "carrier": "W1",
+        "location_m": [
+          18,
+          15
+        ]
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "inherited_native_24",
+    "reference_case_id": "X08",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/X08/X08.alp",
+    "reference_demo_sha256": "317f3a3194e82c201581579cc3806b073bc8fccecb294a815b273a301ec2bc9c",
+    "reference_windows_run_id": "unit-cf64d81642e642568f97c62ea5fe2b8b",
+    "status": "strict_pass"
+  },
+  "composition_basis": "single_unit"
+}

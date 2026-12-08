@@ -1,0 +1,102 @@
+{
+  "case_id": "SEX03_A",
+  "receipt": "unit-ea32df3269dd4871ab7eefc5a49b64cf.zip",
+  "task_id": "299eec08ef0f7389bf0b",
+  "finished_utc": "2026-11-27T04:18:27.565245+00:00",
+  "hash_match": true,
+  "status": "executed",
+  "error": null,
+  "business_pass": true,
+  "assertions_passed": 8,
+  "assertions_total": 8,
+  "motions": 2,
+  "simulation_time": 10.0,
+  "checks": [
+    {
+      "id": "SEX03_A-A01",
+      "kind": "signed_s",
+      "expected": {
+        "S1": 6,
+        "S2": 9
+      },
+      "observed": {
+        "S1": 6.0,
+        "S2": 9.0
+      },
+      "passed": true
+    },
+    {
+      "id": "SEX03_A-A02",
+      "kind": "proof_recorded_s",
+      "expected": {
+        "S1": 8,
+        "S2": 10
+      },
+      "observed": {
+        "S1": 8.0,
+        "S2": 10.0
+      },
+      "passed": true
+    },
+    {
+      "id": "SEX03_A-A03",
+      "kind": "first_proof",
+      "expected": "S1",
+      "observed": "S1",
+      "passed": true
+    },
+    {
+      "id": "SEX03_A-A04",
+      "kind": "state_after_first_proof",
+      "expected": "partial_proofs",
+      "observed": "partial_proofs",
+      "passed": true
+    },
+    {
+      "id": "SEX03_A-A05",
+      "kind": "credited_qty_after_first",
+      "expected": 2,
+      "observed": 2,
+      "passed": true
+    },
+    {
+      "id": "SEX03_A-A06",
+      "kind": "total_signed_qty",
+      "expected": 5,
+      "observed": 5,
+      "passed": true
+    },
+    {
+      "id": "SEX03_A-A07",
+      "kind": "closed_s",
+      "expected": 10,
+      "observed": 10.0,
+      "passed": true
+    },
+    {
+      "id": "SEX03_A-A08",
+      "kind": "close_count",
+      "expected": 1,
+      "observed": 1,
+      "passed": true
+    }
+  ],
+  "level": "integrated",
+  "domain": "S",
+  "attempts": [
+    {
+      "case_id": "SEX03_A",
+      "receipt": "unit-ea32df3269dd4871ab7eefc5a49b64cf.zip",
+      "task_id": "299eec08ef0f7389bf0b",
+      "finished_utc": "2026-11-27T04:18:27.565245+00:00",
+      "hash_match": true,
+      "status": "executed",
+      "error": null,
+      "business_pass": true,
+      "assertions_passed": 8,
+      "assertions_total": 8,
+      "motions": 2,
+      "simulation_time": 10.0
+    }
+  ]
+}

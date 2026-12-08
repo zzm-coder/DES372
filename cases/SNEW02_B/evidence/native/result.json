@@ -1,0 +1,1 @@
+{"case_id":"SNEW02_B","status":"completed","simulation_time":24.0,"facts":{"stop_time_s":24.0,"ending_inventory":{"配货仓":{"密封垫":5,"螺母":1}},"loaded_trips":1,"empty_trips":0,"orders":{"O1":"delivered","O2":"rejected"}},"event_count":26}

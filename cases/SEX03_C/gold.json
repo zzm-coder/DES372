@@ -1,0 +1,173 @@
+{
+  "id": "SEX03_C",
+  "gold": {
+    "assertions": [
+      {
+        "id": "SEX03_C-A01",
+        "kind": "signed_s",
+        "expected": {
+          "S1": 4,
+          "S2": 10
+        }
+      },
+      {
+        "id": "SEX03_C-A02",
+        "kind": "proof_recorded_s",
+        "expected": {
+          "S1": 10,
+          "S2": 13
+        }
+      },
+      {
+        "id": "SEX03_C-A03",
+        "kind": "first_proof",
+        "expected": "S1"
+      },
+      {
+        "id": "SEX03_C-A04",
+        "kind": "state_after_first_proof",
+        "expected": "partial_proofs"
+      },
+      {
+        "id": "SEX03_C-A05",
+        "kind": "credited_qty_after_first",
+        "expected": 4
+      },
+      {
+        "id": "SEX03_C-A06",
+        "kind": "total_signed_qty",
+        "expected": 6
+      },
+      {
+        "id": "SEX03_C-A07",
+        "kind": "closed_s",
+        "expected": 13
+      },
+      {
+        "id": "SEX03_C-A08",
+        "kind": "close_count",
+        "expected": 1
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "SEX03_C-CHECK-001",
+      "source_id": "SEX03_C-A01",
+      "kind": "signed_s",
+      "subject": null,
+      "expected": {
+        "S1": 4,
+        "S2": 10
+      },
+      "required": true
+    },
+    {
+      "id": "SEX03_C-CHECK-002",
+      "source_id": "SEX03_C-A02",
+      "kind": "proof_recorded_s",
+      "subject": null,
+      "expected": {
+        "S1": 10,
+        "S2": 13
+      },
+      "required": true
+    },
+    {
+      "id": "SEX03_C-CHECK-003",
+      "source_id": "SEX03_C-A03",
+      "kind": "first_proof",
+      "subject": null,
+      "expected": "S1",
+      "required": true
+    },
+    {
+      "id": "SEX03_C-CHECK-004",
+      "source_id": "SEX03_C-A04",
+      "kind": "state_after_first_proof",
+      "subject": null,
+      "expected": "partial_proofs",
+      "required": true
+    },
+    {
+      "id": "SEX03_C-CHECK-005",
+      "source_id": "SEX03_C-A05",
+      "kind": "credited_qty_after_first",
+      "subject": null,
+      "expected": 4,
+      "required": true
+    },
+    {
+      "id": "SEX03_C-CHECK-006",
+      "source_id": "SEX03_C-A06",
+      "kind": "total_signed_qty",
+      "subject": null,
+      "expected": 6,
+      "required": true
+    },
+    {
+      "id": "SEX03_C-CHECK-007",
+      "source_id": "SEX03_C-A07",
+      "kind": "closed_s",
+      "subject": null,
+      "expected": 13,
+      "required": true
+    },
+    {
+      "id": "SEX03_C-CHECK-008",
+      "source_id": "SEX03_C-A08",
+      "kind": "close_count",
+      "subject": null,
+      "expected": 1,
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "SEX03_C-A01",
+      "kind": "signed_s",
+      "expected": {
+        "S1": 4,
+        "S2": 10
+      }
+    },
+    {
+      "id": "SEX03_C-A02",
+      "kind": "proof_recorded_s",
+      "expected": {
+        "S1": 10,
+        "S2": 13
+      }
+    },
+    {
+      "id": "SEX03_C-A03",
+      "kind": "first_proof",
+      "expected": "S1"
+    },
+    {
+      "id": "SEX03_C-A04",
+      "kind": "state_after_first_proof",
+      "expected": "partial_proofs"
+    },
+    {
+      "id": "SEX03_C-A05",
+      "kind": "credited_qty_after_first",
+      "expected": 4
+    },
+    {
+      "id": "SEX03_C-A06",
+      "kind": "total_signed_qty",
+      "expected": 6
+    },
+    {
+      "id": "SEX03_C-A07",
+      "kind": "closed_s",
+      "expected": 13
+    },
+    {
+      "id": "SEX03_C-A08",
+      "kind": "close_count",
+      "expected": 1
+    }
+  ]
+}

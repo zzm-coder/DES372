@@ -1,0 +1,13 @@
+{"time_s":0.0,"event":"created","item":"Truck1","location_m":[0.0,0.0]}
+{"time_s":0.0,"event":"created","item":"O8-Box1","location_m":[0.0,0.0]}
+{"time_s":0.0,"event":"created","item":"O8-Box2","location_m":[0.0,0.0]}
+{"time_s":2.0,"event":"destination_change_accepted","item":"M1","destination":"N"}
+{"time_s":4.0,"event":"box_loaded","item":"O8-Box1","order":"O8","carrier":"Truck1"}
+{"time_s":6.0,"event":"destination_change_accepted","item":"M2","destination":"W"}
+{"time_s":7.0,"event":"box_loaded","item":"O8-Box2","order":"O8","carrier":"Truck1"}
+{"time_s":7.0,"event":"shipment_sealed","item":"O8","destination":"W","quantity":2}
+{"time_s":7.0,"event":"trip_start","item":"Truck1","origin":"D","destination":"W","distance_m":14.0,"speed_mps":2.0,"cargo":["O8-Box1","O8-Box2"]}
+{"time_s":7.0,"event":"motion_depart","item":"Truck1","ids":["Truck1","O8-Box1","O8-Box2"],"route_m":[[0.0,0.0],[-6.9999999999999964,12.124355652982143]],"distance_m":14.0,"speed_mps":2.0}
+{"time_s":14.0,"event":"motion_arrive","item":"Truck1","ids":["Truck1","O8-Box1","O8-Box2"],"route_m":[[0.0,0.0],[-6.9999999999999964,12.124355652982143]],"distance_m":14.0,"speed_mps":2.0}
+{"time_s":14.0,"event":"trip_end","item":"Truck1","origin":"D","destination":"W","distance_m":14.0,"speed_mps":2.0,"cargo":["O8-Box1","O8-Box2"]}
+{"time_s":14.0,"event":"delivery_signed","item":"O8","location":"W","quantity":2}

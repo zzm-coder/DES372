@@ -1,0 +1,1 @@
+{"case_id":"SADD04_B","status":"completed","simulation_time":17.0,"facts":{"stop_time_s":17.0,"ending_inventory":{"配送中心":{"定位套（A票）":0,"定位套（B票）":0}},"loaded_trips":2,"empty_trips":0,"orders":{"B":"delivered","A":"delivered"},"visit_order":["B","A"],"distinct_vehicles_used":1,"delivered_qty":{"B":2,"A":4}},"event_count":26}

@@ -1,0 +1,13 @@
+{"time_s":0.0,"event":"created","item":"S1","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"created","item":"S2","location_m":[8.0,15.0]}
+{"time_s":0.0,"event":"queued","item":"S1","resource":"QC","stage":"inspection","priority":0}
+{"time_s":0.0,"event":"queued","item":"S2","resource":"QC","stage":"inspection","priority":0}
+{"time_s":0.0,"event":"queue_dispatch","item":"S1","resource":"QC","stage":"inspection"}
+{"time_s":0.0,"event":"service_start","item":"S1","resource":"QC","stage":"inspection"}
+{"time_s":2.0,"event":"service_end","item":"S1","resource":"QC","stage":"inspection"}
+{"time_s":2.0,"event":"inspection_pass","item":"S1","value":9.0,"limit":10.0}
+{"time_s":2.0,"event":"queue_dispatch","item":"S2","resource":"QC","stage":"inspection"}
+{"time_s":2.0,"event":"service_start","item":"S2","resource":"QC","stage":"inspection"}
+{"time_s":4.0,"event":"service_end","item":"S2","resource":"QC","stage":"inspection"}
+{"time_s":4.0,"event":"inspection_fail","item":"S2","value":11.0,"limit":10.0}
+{"time_s":4.0,"event":"quarantined","item":"S2"}

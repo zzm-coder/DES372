@@ -1,0 +1,96 @@
+{
+  "id": "U12",
+  "gold": {
+    "events": [
+      {
+        "time_s": 0,
+        "event": "order_registered",
+        "item": "O"
+      },
+      {
+        "time_s": 2,
+        "event": "order_accepted",
+        "item": "O"
+      },
+      {
+        "time_s": 5,
+        "event": "order_handover",
+        "item": "O"
+      },
+      {
+        "time_s": 7,
+        "event": "order_closed",
+        "item": "O"
+      }
+    ],
+    "facts": {
+      "closed_orders": [
+        "O"
+      ],
+      "delivered_qty": 3
+    }
+  },
+  "checks": [
+    {
+      "id": "U12-CHECK-001",
+      "kind": "final_fact",
+      "subject": "closed_orders",
+      "expected": [
+        "O"
+      ],
+      "required": true
+    },
+    {
+      "id": "U12-CHECK-002",
+      "kind": "final_fact",
+      "subject": "delivered_qty",
+      "expected": 3,
+      "required": true
+    },
+    {
+      "id": "U12-CHECK-003",
+      "kind": "event_checkpoint",
+      "subject": "O",
+      "expected": {
+        "time_s": 0,
+        "event": "order_registered",
+        "item": "O"
+      },
+      "required": true
+    },
+    {
+      "id": "U12-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "O",
+      "expected": {
+        "time_s": 2,
+        "event": "order_accepted",
+        "item": "O"
+      },
+      "required": true
+    },
+    {
+      "id": "U12-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "O",
+      "expected": {
+        "time_s": 5,
+        "event": "order_handover",
+        "item": "O"
+      },
+      "required": true
+    },
+    {
+      "id": "U12-CHECK-006",
+      "kind": "event_checkpoint",
+      "subject": "O",
+      "expected": {
+        "time_s": 7,
+        "event": "order_closed",
+        "item": "O"
+      },
+      "required": true
+    }
+  ],
+  "assertions": null
+}

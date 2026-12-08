@@ -1,0 +1,626 @@
+{
+  "id": "SNEW02_C",
+  "gold": {
+    "assertions": [
+      {
+        "id": "fact_stop_time_s",
+        "kind": "fact",
+        "path": "stop_time_s",
+        "expected": 28,
+        "mandatory": true
+      },
+      {
+        "id": "fact_orders",
+        "kind": "fact",
+        "path": "orders",
+        "expected": {
+          "O1": "delivered",
+          "O2": "rejected"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_ending_inventory",
+        "kind": "fact",
+        "path": "ending_inventory",
+        "expected": {
+          "配货仓": {
+            "法兰": 4,
+            "销轴": 1
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "fact_loaded_trips",
+        "kind": "fact",
+        "path": "loaded_trips",
+        "expected": 1,
+        "mandatory": true
+      },
+      {
+        "id": "fact_empty_trips",
+        "kind": "fact",
+        "path": "empty_trips",
+        "expected": 0,
+        "mandatory": true
+      },
+      {
+        "id": "event_01",
+        "kind": "event",
+        "expected": {
+          "time_s": 3,
+          "event": "all_lines_confirmed",
+          "entity": "O1",
+          "quantity": {
+            "法兰": 3,
+            "销轴": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_02",
+        "kind": "event",
+        "expected": {
+          "time_s": 7,
+          "event": "order_rejected",
+          "entity": "O2",
+          "insufficient_sku": "销轴"
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_03",
+        "kind": "event",
+        "expected": {
+          "time_s": 18,
+          "event": "departed",
+          "entity": "dispatch",
+          "carrier": "T",
+          "location": "配货仓",
+          "cargo": {
+            "法兰": 3,
+            "销轴": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_04",
+        "kind": "event",
+        "expected": {
+          "time_s": 28,
+          "event": "arrived",
+          "entity": "dispatch",
+          "carrier": "T",
+          "location": "客户交付台",
+          "cargo": {
+            "法兰": 3,
+            "销轴": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "event_05",
+        "kind": "event",
+        "expected": {
+          "time_s": 28,
+          "event": "order_delivered",
+          "entity": "O1",
+          "quantity": {
+            "法兰": 3,
+            "销轴": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "route_main",
+        "kind": "route",
+        "path": "main",
+        "expected": {
+          "origin": "配货仓",
+          "destination": "客户交付台",
+          "distance_m": 60,
+          "speed_mps": 6,
+          "geometry": "straight",
+          "duration_s": 10
+        },
+        "mandatory": true
+      },
+      {
+        "id": "trip_dispatch",
+        "kind": "trip",
+        "expected": {
+          "id": "dispatch",
+          "route": "main",
+          "carrier": "T",
+          "origin": "配货仓",
+          "destination": "客户交付台",
+          "depart_s": 18,
+          "arrive_s": 28,
+          "cargo": {
+            "法兰": 3,
+            "销轴": 4
+          }
+        },
+        "mandatory": true
+      },
+      {
+        "id": "stock_transactions",
+        "kind": "ordered_inventory_ledger",
+        "expected": [
+          {
+            "time_s": 18,
+            "location": "配货仓",
+            "sku": "法兰",
+            "change": -3,
+            "cause": "dispatch"
+          },
+          {
+            "time_s": 18,
+            "location": "配货仓",
+            "sku": "销轴",
+            "change": -4,
+            "cause": "dispatch"
+          }
+        ],
+        "mandatory": true
+      }
+    ],
+    "facts": {
+      "stop_time_s": 28,
+      "orders": {
+        "O1": "delivered",
+        "O2": "rejected"
+      },
+      "ending_inventory": {
+        "配货仓": {
+          "法兰": 4,
+          "销轴": 1
+        }
+      },
+      "loaded_trips": 1,
+      "empty_trips": 0
+    },
+    "events": [
+      {
+        "time_s": 3,
+        "event": "all_lines_confirmed",
+        "entity": "O1",
+        "quantity": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      {
+        "time_s": 7,
+        "event": "order_rejected",
+        "entity": "O2",
+        "insufficient_sku": "销轴"
+      },
+      {
+        "time_s": 18,
+        "event": "departed",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "配货仓",
+        "cargo": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      {
+        "time_s": 28,
+        "event": "arrived",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "客户交付台",
+        "cargo": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      {
+        "time_s": 28,
+        "event": "order_delivered",
+        "entity": "O1",
+        "quantity": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      }
+    ],
+    "trips": [
+      {
+        "id": "dispatch",
+        "route": "main",
+        "carrier": "T",
+        "origin": "配货仓",
+        "destination": "客户交付台",
+        "depart_s": 18,
+        "arrive_s": 28,
+        "cargo": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      }
+    ],
+    "inventory_ledger": [
+      {
+        "time_s": 18,
+        "location": "配货仓",
+        "sku": "法兰",
+        "change": -3,
+        "cause": "dispatch"
+      },
+      {
+        "time_s": 18,
+        "location": "配货仓",
+        "sku": "销轴",
+        "change": -4,
+        "cause": "dispatch"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "SNEW02_C-CHECK-001",
+      "source_id": "fact_stop_time_s",
+      "kind": "fact",
+      "subject": null,
+      "expected": 28,
+      "required": true
+    },
+    {
+      "id": "SNEW02_C-CHECK-002",
+      "source_id": "fact_orders",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "O1": "delivered",
+        "O2": "rejected"
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_C-CHECK-003",
+      "source_id": "fact_ending_inventory",
+      "kind": "fact",
+      "subject": null,
+      "expected": {
+        "配货仓": {
+          "法兰": 4,
+          "销轴": 1
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_C-CHECK-004",
+      "source_id": "fact_loaded_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "SNEW02_C-CHECK-005",
+      "source_id": "fact_empty_trips",
+      "kind": "fact",
+      "subject": null,
+      "expected": 0,
+      "required": true
+    },
+    {
+      "id": "SNEW02_C-CHECK-006",
+      "source_id": "event_01",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 3,
+        "event": "all_lines_confirmed",
+        "entity": "O1",
+        "quantity": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_C-CHECK-007",
+      "source_id": "event_02",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 7,
+        "event": "order_rejected",
+        "entity": "O2",
+        "insufficient_sku": "销轴"
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_C-CHECK-008",
+      "source_id": "event_03",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 18,
+        "event": "departed",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "配货仓",
+        "cargo": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_C-CHECK-009",
+      "source_id": "event_04",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 28,
+        "event": "arrived",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "客户交付台",
+        "cargo": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_C-CHECK-010",
+      "source_id": "event_05",
+      "kind": "event",
+      "subject": null,
+      "expected": {
+        "time_s": 28,
+        "event": "order_delivered",
+        "entity": "O1",
+        "quantity": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_C-CHECK-011",
+      "source_id": "route_main",
+      "kind": "route",
+      "subject": null,
+      "expected": {
+        "origin": "配货仓",
+        "destination": "客户交付台",
+        "distance_m": 60,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 10
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_C-CHECK-012",
+      "source_id": "trip_dispatch",
+      "kind": "trip",
+      "subject": null,
+      "expected": {
+        "id": "dispatch",
+        "route": "main",
+        "carrier": "T",
+        "origin": "配货仓",
+        "destination": "客户交付台",
+        "depart_s": 18,
+        "arrive_s": 28,
+        "cargo": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      "required": true
+    },
+    {
+      "id": "SNEW02_C-CHECK-013",
+      "source_id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "subject": null,
+      "expected": [
+        {
+          "time_s": 18,
+          "location": "配货仓",
+          "sku": "法兰",
+          "change": -3,
+          "cause": "dispatch"
+        },
+        {
+          "time_s": 18,
+          "location": "配货仓",
+          "sku": "销轴",
+          "change": -4,
+          "cause": "dispatch"
+        }
+      ],
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "fact_stop_time_s",
+      "kind": "fact",
+      "path": "stop_time_s",
+      "expected": 28,
+      "mandatory": true
+    },
+    {
+      "id": "fact_orders",
+      "kind": "fact",
+      "path": "orders",
+      "expected": {
+        "O1": "delivered",
+        "O2": "rejected"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_ending_inventory",
+      "kind": "fact",
+      "path": "ending_inventory",
+      "expected": {
+        "配货仓": {
+          "法兰": 4,
+          "销轴": 1
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "fact_loaded_trips",
+      "kind": "fact",
+      "path": "loaded_trips",
+      "expected": 1,
+      "mandatory": true
+    },
+    {
+      "id": "fact_empty_trips",
+      "kind": "fact",
+      "path": "empty_trips",
+      "expected": 0,
+      "mandatory": true
+    },
+    {
+      "id": "event_01",
+      "kind": "event",
+      "expected": {
+        "time_s": 3,
+        "event": "all_lines_confirmed",
+        "entity": "O1",
+        "quantity": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_02",
+      "kind": "event",
+      "expected": {
+        "time_s": 7,
+        "event": "order_rejected",
+        "entity": "O2",
+        "insufficient_sku": "销轴"
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_03",
+      "kind": "event",
+      "expected": {
+        "time_s": 18,
+        "event": "departed",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "配货仓",
+        "cargo": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_04",
+      "kind": "event",
+      "expected": {
+        "time_s": 28,
+        "event": "arrived",
+        "entity": "dispatch",
+        "carrier": "T",
+        "location": "客户交付台",
+        "cargo": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "event_05",
+      "kind": "event",
+      "expected": {
+        "time_s": 28,
+        "event": "order_delivered",
+        "entity": "O1",
+        "quantity": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "route_main",
+      "kind": "route",
+      "path": "main",
+      "expected": {
+        "origin": "配货仓",
+        "destination": "客户交付台",
+        "distance_m": 60,
+        "speed_mps": 6,
+        "geometry": "straight",
+        "duration_s": 10
+      },
+      "mandatory": true
+    },
+    {
+      "id": "trip_dispatch",
+      "kind": "trip",
+      "expected": {
+        "id": "dispatch",
+        "route": "main",
+        "carrier": "T",
+        "origin": "配货仓",
+        "destination": "客户交付台",
+        "depart_s": 18,
+        "arrive_s": 28,
+        "cargo": {
+          "法兰": 3,
+          "销轴": 4
+        }
+      },
+      "mandatory": true
+    },
+    {
+      "id": "stock_transactions",
+      "kind": "ordered_inventory_ledger",
+      "expected": [
+        {
+          "time_s": 18,
+          "location": "配货仓",
+          "sku": "法兰",
+          "change": -3,
+          "cause": "dispatch"
+        },
+        {
+          "time_s": 18,
+          "location": "配货仓",
+          "sku": "销轴",
+          "change": -4,
+          "cause": "dispatch"
+        }
+      ],
+      "mandatory": true
+    }
+  ]
+}

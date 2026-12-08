@@ -1,0 +1,412 @@
+{
+  "id": "WNEW03_C",
+  "parent_id": "WNEW03",
+  "variant_id": "C",
+  "title": "前置拣选位库存阈值补货",
+  "level": "integrated",
+  "primary_domain": "W",
+  "domains": [
+    "W",
+    "H"
+  ],
+  "workflow": "补货与移库",
+  "mechanisms": [
+    "前置位阈值补货",
+    "后备到前置货位移库"
+  ],
+  "prompt": "小件拣选库的前置货位F开始有4箱（按F1至F4编号），后备货位B有5箱（按B1至B5编号）。拣选员0 s从F取F1，用5 s将其放至同一拣选位的待出库托盘。这次拣选使F现货降至3箱，当即发起一次补货，任务指定后备中的B1。叉车起初在B，取B1装车用4 s，然后沿B到F的20 m直巷以2 m/s单箱运输，到达即卸车，就地用2 s完成上架并记入F。拣选员待B1上架才将B1拣到同一待出库托盘，仍用5 s，完成即结束。本班只有这两件拣选需求。",
+  "inputs": {
+    "initial_stock": {
+      "F": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "B": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5"
+      ]
+    },
+    "replenishment_threshold_items": 3,
+    "replenishment_policy": "single_trigger_after_F1_pick",
+    "requested_items": [
+      "F1",
+      "B1"
+    ],
+    "pick_time_s": 5,
+    "load_time_s": 4,
+    "putaway_time_s": 2,
+    "forklift_start": "B",
+    "routes": [
+      {
+        "origin": "B",
+        "destination": "F",
+        "distance_m": 20,
+        "actor_type": "forklift",
+        "speed_m_s": 2
+      }
+    ],
+    "forward_rack_capacity": 4
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 5,
+        "event": "pick_end",
+        "subject": "F1",
+        "rack": "F"
+      },
+      {
+        "time_s": 5,
+        "event": "replenishment_requested",
+        "subject": "B1",
+        "at": "F"
+      },
+      {
+        "time_s": 5,
+        "event": "reserve_withdrawal_start",
+        "subject": "B1",
+        "rack": "B"
+      },
+      {
+        "time_s": 9,
+        "event": "forklift_loaded",
+        "subject": "B1",
+        "actor": "FL1",
+        "at": "B"
+      },
+      {
+        "time_s": 19.0,
+        "event": "unload_end",
+        "subject": "B1",
+        "actor": "FL1",
+        "at": "F"
+      },
+      {
+        "time_s": 21.0,
+        "event": "putaway_end",
+        "subject": "B1",
+        "rack": "F"
+      },
+      {
+        "time_s": 21.0,
+        "event": "pick_start",
+        "subject": "B1",
+        "rack": "F"
+      },
+      {
+        "time_s": 26.0,
+        "event": "pick_end",
+        "subject": "B1",
+        "rack": "F"
+      }
+    ],
+    "facts": {
+      "stock_after_first_pick": 3,
+      "picked": [
+        "F1",
+        "B1"
+      ],
+      "remaining_stock": {
+        "F": [
+          "F2",
+          "F3",
+          "F4"
+        ],
+        "B": [
+          "B2",
+          "B3",
+          "B4",
+          "B5"
+        ]
+      },
+      "finish_s": 26.0
+    },
+    "assertions": [
+      {
+        "id": "WNEW03_C-G01",
+        "kind": "stock_count",
+        "subject": "F:at_trigger",
+        "expected": 3,
+        "required": true
+      },
+      {
+        "id": "WNEW03_C-G02",
+        "kind": "event_count",
+        "subject": "F:replenishment_requested",
+        "expected": 1,
+        "required": true
+      },
+      {
+        "id": "WNEW03_C-G03",
+        "kind": "event_sequence",
+        "subject": "B1",
+        "expected": [
+          "replenishment_requested",
+          "reserve_withdrawal_start",
+          "forklift_loaded",
+          "unload_end",
+          "putaway_end",
+          "pick_start",
+          "pick_end"
+        ],
+        "required": true
+      },
+      {
+        "id": "WNEW03_C-G04",
+        "kind": "loaded_route",
+        "subject": "B1",
+        "expected": {
+          "origin": "B",
+          "destination": "F",
+          "distance_m": 20,
+          "actor_type": "forklift",
+          "speed_m_s": 2
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW03_C-G05",
+        "kind": "final_stock",
+        "subject": "racks",
+        "expected": {
+          "F": [
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "B": [
+            "B2",
+            "B3",
+            "B4",
+            "B5"
+          ]
+        },
+        "required": true
+      },
+      {
+        "id": "WNEW03_C-G06",
+        "kind": "finish_time_s",
+        "subject": "case",
+        "expected": 26.0,
+        "required": true
+      }
+    ]
+  },
+  "assets": [
+    {
+      "role": "worker",
+      "model": "worker.dae"
+    },
+    {
+      "role": "forklift",
+      "model": "forklift.dae"
+    },
+    {
+      "role": "rack",
+      "model": "rack",
+      "visualization": "procedural_shelf",
+      "implementation": "out/des_unit_benchmark_20261126/build_alp.py:Scene.shelf"
+    },
+    {
+      "role": "material",
+      "model": "box_1_closed.dae"
+    }
+  ],
+  "native_verified": true,
+  "variant_relation": "parametric_same_mechanism",
+  "level_reason": "B1 补货放行、装运、上架后才可拣出，金标按 B1 核验作业顺序、实际路线与位点库存。 断言 WNEW03_C-G03, WNEW03_C-G04, WNEW03_C-G05。",
+  "source_suite": "balanced_extension",
+  "split_group": "SG107",
+  "variant_type": "参数及题面变体",
+  "workflow_id": "W3",
+  "source_workflow": "库内补货与交接",
+  "primary_mechanism": "前置位阈值补货",
+  "primary_mechanism_id": "WNEW03",
+  "classification_evidence": {
+    "assertion_kinds": [
+      "event_count",
+      "event_sequence",
+      "final_stock",
+      "finish_time_s",
+      "loaded_route",
+      "stock_count"
+    ],
+    "assertion_count": 6
+  },
+  "domain_reason": "题目主要验收目标属于仓库作业。",
+  "assertions": [
+    {
+      "id": "WNEW03_C-G01",
+      "kind": "stock_count",
+      "subject": "F:at_trigger",
+      "expected": 3,
+      "required": true
+    },
+    {
+      "id": "WNEW03_C-G02",
+      "kind": "event_count",
+      "subject": "F:replenishment_requested",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "WNEW03_C-G03",
+      "kind": "event_sequence",
+      "subject": "B1",
+      "expected": [
+        "replenishment_requested",
+        "reserve_withdrawal_start",
+        "forklift_loaded",
+        "unload_end",
+        "putaway_end",
+        "pick_start",
+        "pick_end"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW03_C-G04",
+      "kind": "loaded_route",
+      "subject": "B1",
+      "expected": {
+        "origin": "B",
+        "destination": "F",
+        "distance_m": 20,
+        "actor_type": "forklift",
+        "speed_m_s": 2
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW03_C-G05",
+      "kind": "final_stock",
+      "subject": "racks",
+      "expected": {
+        "F": [
+          "F2",
+          "F3",
+          "F4"
+        ],
+        "B": [
+          "B2",
+          "B3",
+          "B4",
+          "B5"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW03_C-G06",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 26.0,
+      "required": true
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "WNEW03_C",
+    "reference_case_id": "WNEW03_C",
+    "demo_alp": "cases/WNEW03_C/WNEW03_C.alp",
+    "demo_sha256": "4fe68820b88dec891f31d2480ab64afdb3e953bb4e7c8e5fd570069898dbfd47",
+    "windows_tested_sha256": "4fe68820b88dec891f31d2480ab64afdb3e953bb4e7c8e5fd570069898dbfd47",
+    "windows_run_id": "unit-7a96f4502bb54d248c84c741f22fc280",
+    "mandatory_assertions": 6,
+    "passed_assertions": 6,
+    "proof_binding": "same_hash_alp"
+  },
+  "checks": [
+    {
+      "id": "WNEW03_C-CHECK-001",
+      "source_id": "WNEW03_C-G01",
+      "kind": "stock_count",
+      "subject": "F:at_trigger",
+      "expected": 3,
+      "required": true
+    },
+    {
+      "id": "WNEW03_C-CHECK-002",
+      "source_id": "WNEW03_C-G02",
+      "kind": "event_count",
+      "subject": "F:replenishment_requested",
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "WNEW03_C-CHECK-003",
+      "source_id": "WNEW03_C-G03",
+      "kind": "event_sequence",
+      "subject": "B1",
+      "expected": [
+        "replenishment_requested",
+        "reserve_withdrawal_start",
+        "forklift_loaded",
+        "unload_end",
+        "putaway_end",
+        "pick_start",
+        "pick_end"
+      ],
+      "required": true
+    },
+    {
+      "id": "WNEW03_C-CHECK-004",
+      "source_id": "WNEW03_C-G04",
+      "kind": "loaded_route",
+      "subject": "B1",
+      "expected": {
+        "origin": "B",
+        "destination": "F",
+        "distance_m": 20,
+        "actor_type": "forklift",
+        "speed_m_s": 2
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW03_C-CHECK-005",
+      "source_id": "WNEW03_C-G05",
+      "kind": "final_stock",
+      "subject": "racks",
+      "expected": {
+        "F": [
+          "F2",
+          "F3",
+          "F4"
+        ],
+        "B": [
+          "B2",
+          "B3",
+          "B4",
+          "B5"
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "WNEW03_C-CHECK-006",
+      "source_id": "WNEW03_C-G06",
+      "kind": "finish_time_s",
+      "subject": "case",
+      "expected": 26.0,
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "current_native_96",
+    "reference_case_id": "WNEW03_C",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/WNEW03_C/WNEW03_C.alp",
+    "reference_demo_sha256": "4fe68820b88dec891f31d2480ab64afdb3e953bb4e7c8e5fd570069898dbfd47",
+    "reference_windows_run_id": "unit-7a96f4502bb54d248c84c741f22fc280",
+    "status": "strict_pass"
+  },
+  "composition_basis": "ordered_workflow"
+}

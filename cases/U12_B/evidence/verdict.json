@@ -1,0 +1,34 @@
+{
+  "case_id": "U12_B",
+  "prompt_sha256": "3507187d233bd9d3d1a4140b8a8bbe3341192b2345c20a515da421ed9e4ff898",
+  "project_sha256": "48e980aa6cd9b6c3d4b77a53782b0a7d0cc856b2c8a2b81873114e5c0ba5a3f2",
+  "tested_project_sha256": "48e980aa6cd9b6c3d4b77a53782b0a7d0cc856b2c8a2b81873114e5c0ba5a3f2",
+  "run_id": "unit-a2ac6dcee60944eb87dfb031ca3e2918",
+  "receipt": "unit-a2ac6dcee60944eb87dfb031ca3e2918.zip",
+  "receipt_sha256": "21c09d08e63bce30308d07b5830f422f096532439223f09e992bc34964978b76",
+  "task_id": "d8551f2029f9fe4c4e5a",
+  "finished_utc": "2026-11-27T15:42:39.312951+00:00",
+  "checked": 6,
+  "passed": 6,
+  "status": "passed",
+  "proof_binding": "same_hash_alp",
+  "evidence_sha256": {
+    "native_manifest.json": "ab39fa3480674a708a28b44a05eb2a3edbf0918428acc6d8a92b4891f0612177",
+    "result.json": "7ab8846cc32b47e3025022c7f97379e396cb004383932a359c73f8436be1d287",
+    "trace.jsonl": "0f984a3ef9931ef77af657e1cb4e35f2b08802d030e80e4efdc7adb30c3d625b",
+    "runtime.log": "74a3df791a9ced45d5a0c29c7fefa4455685bdfc584fe0ad8c25e202a585ff1a",
+    "export.log": "f24849e20526c317edf4b28b23a53adff0f010f4d902384b3879a83f3395b67a"
+  },
+  "gold_verdict": {
+    "id": "U12_B",
+    "level": "basic",
+    "title": "柜台订单履约",
+    "status": "pass",
+    "facts_passed": 2,
+    "facts_expected": 2,
+    "events_passed": 4,
+    "events_expected": 4,
+    "simulation_time_s": 7.0,
+    "issues": []
+  }
+}

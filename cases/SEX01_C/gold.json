@@ -1,0 +1,119 @@
+{
+  "id": "SEX01_C",
+  "gold": {
+    "assertions": [
+      {
+        "id": "SEX01_C-A01",
+        "kind": "approved_in_order",
+        "expected": [
+          "D2",
+          "D4"
+        ]
+      },
+      {
+        "id": "SEX01_C-A02",
+        "kind": "rejected_in_order",
+        "expected": [
+          "D3",
+          "D1"
+        ]
+      },
+      {
+        "id": "SEX01_C-A03",
+        "kind": "credit_yuan",
+        "expected": 26
+      },
+      {
+        "id": "SEX01_C-A04",
+        "kind": "credit_note_count",
+        "expected": 1
+      },
+      {
+        "id": "SEX01_C-A05",
+        "kind": "posted_s",
+        "expected": 4
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "SEX01_C-CHECK-001",
+      "source_id": "SEX01_C-A01",
+      "kind": "approved_in_order",
+      "subject": null,
+      "expected": [
+        "D2",
+        "D4"
+      ],
+      "required": true
+    },
+    {
+      "id": "SEX01_C-CHECK-002",
+      "source_id": "SEX01_C-A02",
+      "kind": "rejected_in_order",
+      "subject": null,
+      "expected": [
+        "D3",
+        "D1"
+      ],
+      "required": true
+    },
+    {
+      "id": "SEX01_C-CHECK-003",
+      "source_id": "SEX01_C-A03",
+      "kind": "credit_yuan",
+      "subject": null,
+      "expected": 26,
+      "required": true
+    },
+    {
+      "id": "SEX01_C-CHECK-004",
+      "source_id": "SEX01_C-A04",
+      "kind": "credit_note_count",
+      "subject": null,
+      "expected": 1,
+      "required": true
+    },
+    {
+      "id": "SEX01_C-CHECK-005",
+      "source_id": "SEX01_C-A05",
+      "kind": "posted_s",
+      "subject": null,
+      "expected": 4,
+      "required": true
+    }
+  ],
+  "assertions": [
+    {
+      "id": "SEX01_C-A01",
+      "kind": "approved_in_order",
+      "expected": [
+        "D2",
+        "D4"
+      ]
+    },
+    {
+      "id": "SEX01_C-A02",
+      "kind": "rejected_in_order",
+      "expected": [
+        "D3",
+        "D1"
+      ]
+    },
+    {
+      "id": "SEX01_C-A03",
+      "kind": "credit_yuan",
+      "expected": 26
+    },
+    {
+      "id": "SEX01_C-A04",
+      "kind": "credit_note_count",
+      "expected": 1
+    },
+    {
+      "id": "SEX01_C-A05",
+      "kind": "posted_s",
+      "expected": 4
+    }
+  ]
+}

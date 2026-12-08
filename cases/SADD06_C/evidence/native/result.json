@@ -1,0 +1,1 @@
+{"case_id":"SADD06_C","status":"completed","simulation_time":22.0,"facts":{"stop_time_s":22.0,"ending_inventory":{"周转包装站":{"装有密封件的网格料筐":0,"空网格料筐":5},"装配用户点":{"空网格料筐":0,"装有密封件的网格料筐":5}},"loaded_trips":2,"empty_trips":0,"orders":{"D":"delivered","C":"return_credited"},"total_packaging_units":10,"return_packaging_qty":2,"product_units_delivered":5},"event_count":31}

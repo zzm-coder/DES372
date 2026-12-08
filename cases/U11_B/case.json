@@ -1,0 +1,158 @@
+{
+  "id": "U11_B",
+  "title": "故障停机后续作",
+  "parent_id": "U11",
+  "variant_id": "B",
+  "variant_type": "自然语言改写",
+  "source_suite": "unit24",
+  "original_level": "unit",
+  "original_difficulty": null,
+  "original_split": null,
+  "prior_exposure": null,
+  "historical_or_related_exposure": null,
+  "source_lineage": null,
+  "split_group": "SG099",
+  "level": "basic",
+  "level_reason": "停复机检查同一道加工的中断与恢复，没有独立派工或维修作业单元。",
+  "primary_domain": "M",
+  "domains": [
+    "M"
+  ],
+  "domain_reason": "该题给一个主要业务域，见题面及逐项金标。",
+  "workflow_id": "M5",
+  "workflow": "资源派工与停复机",
+  "source_workflow": null,
+  "journey_or_checkpoints": "3s M1/down → 8s M1/up → 15s J/service_end",
+  "primary_mechanism_id": "U11",
+  "primary_mechanism": "故障停机后续作",
+  "mechanisms": [
+    "故障停机后续作",
+    "停机与恢复"
+  ],
+  "unit_ids": [
+    "U11"
+  ],
+  "classification_evidence": {
+    "max_chain_units": 1,
+    "constraints": [],
+    "required_event_types": [
+      "down",
+      "service_end",
+      "up"
+    ],
+    "fact_keys": [
+      "downtime_s",
+      "productive_s"
+    ],
+    "required_event_count": 3,
+    "required_fact_count": 2
+  },
+  "prompt": "记录机床M1此次停机、恢复和最终完工的时刻。工件J从0秒开始切削，累计实际加工达到10秒才能完成。第3秒机床故障，修理5秒，原件保留已加工进度，复机后继续切削剩余部分。",
+  "inputs": {
+    "resource": "M1",
+    "item": "J",
+    "start_s": 0,
+    "service_s": 10,
+    "down_at_s": 3,
+    "repair_s": 5,
+    "resume_policy": "resume_remaining"
+  },
+  "gold": {
+    "events": [
+      {
+        "time_s": 3,
+        "event": "down",
+        "item": "M1"
+      },
+      {
+        "time_s": 8,
+        "event": "up",
+        "item": "M1"
+      },
+      {
+        "time_s": 15,
+        "event": "service_end",
+        "item": "J"
+      }
+    ],
+    "facts": {
+      "productive_s": 10,
+      "downtime_s": 5
+    }
+  },
+  "assertions": null,
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "U11_B",
+    "reference_case_id": "U11_B",
+    "demo_alp": "cases/U11_B/U11_B.alp",
+    "demo_sha256": "ae0aee8ce29e00af0f304e5834f5a932f2b89b161b3b9a83a885131d0799bc51",
+    "windows_tested_sha256": "ae0aee8ce29e00af0f304e5834f5a932f2b89b161b3b9a83a885131d0799bc51",
+    "windows_run_id": "unit-a2ac6dcee60944eb87dfb031ca3e2918",
+    "mandatory_assertions": 5,
+    "passed_assertions": 5,
+    "proof_binding": "same_hash_alp"
+  },
+  "variant_of": "U11",
+  "checks": [
+    {
+      "id": "U11_B-CHECK-001",
+      "kind": "final_fact",
+      "subject": "productive_s",
+      "expected": 10,
+      "required": true
+    },
+    {
+      "id": "U11_B-CHECK-002",
+      "kind": "final_fact",
+      "subject": "downtime_s",
+      "expected": 5,
+      "required": true
+    },
+    {
+      "id": "U11_B-CHECK-003",
+      "kind": "event_checkpoint",
+      "subject": "M1",
+      "expected": {
+        "time_s": 3,
+        "event": "down",
+        "item": "M1"
+      },
+      "required": true
+    },
+    {
+      "id": "U11_B-CHECK-004",
+      "kind": "event_checkpoint",
+      "subject": "M1",
+      "expected": {
+        "time_s": 8,
+        "event": "up",
+        "item": "M1"
+      },
+      "required": true
+    },
+    {
+      "id": "U11_B-CHECK-005",
+      "kind": "event_checkpoint",
+      "subject": "J",
+      "expected": {
+        "time_s": 15,
+        "event": "service_end",
+        "item": "J"
+      },
+      "required": true
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_hash_alp",
+    "evidence_generation": "per_case_372",
+    "reference_case_id": "U11_B",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/U11_B/U11_B.alp",
+    "reference_demo_sha256": "ae0aee8ce29e00af0f304e5834f5a932f2b89b161b3b9a83a885131d0799bc51",
+    "reference_windows_run_id": "unit-a2ac6dcee60944eb87dfb031ca3e2918",
+    "status": "strict_pass"
+  },
+  "composition_basis": "single_unit"
+}
