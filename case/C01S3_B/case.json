@@ -1,0 +1,493 @@
+{
+  "id": "C01S3_B",
+  "title": "两类包装箱共用一条带",
+  "parent_id": "C01S3",
+  "variant_id": "B",
+  "variant_type": "原参数变体",
+  "source_suite": "legacy200",
+  "original_level": "组合",
+  "original_difficulty": "中等",
+  "original_split": "author_review_pending_not_frozen",
+  "prior_exposure": true,
+  "historical_or_related_exposure": true,
+  "source_lineage": {
+    "source_id": "DV272",
+    "source_family": "C01",
+    "source_group": "latest30_exposed",
+    "historically_exposed": true,
+    "physical_rewrite": true,
+    "score_based_filtering": false
+  },
+  "split_group": "SG003",
+  "level": "basic",
+  "level_reason": "两类包装都在同一入口、用同一条带、到同一交货口，物料类别与件数仅区分同一输送行为的重复实例。",
+  "primary_domain": "H",
+  "domains": [
+    "H"
+  ],
+  "domain_reason": "主家族“单条传送带”以物料流动或交接为焦点，金标含实际移运。",
+  "workflow_id": "H2",
+  "workflow": "带式输送和带路复用",
+  "source_workflow": "串行加工与输送",
+  "journey_or_checkpoints": "加工机外壳托盘 · 带运(交付带) / 散热片料箱 · 带运(交付带)",
+  "primary_mechanism_id": "C01",
+  "primary_mechanism": "单条传送带输送",
+  "mechanisms": [
+    "单条传送带输送",
+    "单条传送带",
+    "带式输送",
+    "2个已标注的物料旅程组"
+  ],
+  "unit_ids": [
+    "U06"
+  ],
+  "classification_evidence": {
+    "raw_action_chains": [
+      [
+        "convey"
+      ],
+      [
+        "convey"
+      ]
+    ],
+    "unit_chains": [
+      [
+        "U06"
+      ],
+      [
+        "U06"
+      ]
+    ],
+    "max_chain_units": 1,
+    "max_chain_steps": 1,
+    "journey_groups": 2,
+    "constraints": [
+      "2个已标注的物料旅程组"
+    ],
+    "mandatory_assertions": 8,
+    "predicates": [
+      "completion_once",
+      "functional_inventory",
+      "initial_inventory",
+      "material_transfer_continuity",
+      "ordered_business_journey",
+      "physical_belt_identity_geometry_speed",
+      "resource_occupancy_and_release"
+    ]
+  },
+  "prompt": "我们需要一个两类包装箱共用一条带的离散事件仿真模型。\n\n先说明现场情况是：交付带从入带口通到交货口，向左运行，长17.5米，速度0.84米/秒。\n\n开班时，入带口已有5个加工机外壳托盘，入带口已有4个散热片料箱。\n\n加工机外壳托盘共5件依次沿交付带输送，在交货口送达后完成该件任务。\n散热片料箱共4件依次沿交付带输送，在交货口送达后完成该件任务。\n\n等待区允许排队。全部物料各完成一次交付后结束。",
+  "inputs": null,
+  "gold": {
+    "ordered_journeys": [
+      {
+        "material": "加工机外壳托盘",
+        "count": 5,
+        "source": "入带口",
+        "sink": "交货口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "交付带"
+          }
+        ]
+      },
+      {
+        "material": "散热片料箱",
+        "count": 4,
+        "source": "入带口",
+        "sink": "交货口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "交付带"
+          }
+        ]
+      }
+    ],
+    "physical": {
+      "roads_undirected": [],
+      "exclusive_road_list": false,
+      "conveyors": [
+        {
+          "id": "交付带",
+          "from": "入带口",
+          "to": "交货口",
+          "length_m": 17.5,
+          "speed_mps": 0.84,
+          "direction": "向左"
+        }
+      ],
+      "relative_constraints": [],
+      "one_valid_layout_m": {
+        "入带口": [
+          17.5,
+          0.0
+        ],
+        "交货口": [
+          0.0,
+          0.0
+        ]
+      },
+      "layout_policy": "坐标仅为可行性见证，允许整体平移；保留原文明示方向、距离和连接，不强制坐标原点或画布像素。相对位置不自动生成道路。"
+    },
+    "resources": {},
+    "racks": [],
+    "completion": {
+      "created": 9,
+      "completed": 9,
+      "each_item_completed_once": true,
+      "stop_when": "all_requested_items_delivered"
+    },
+    "initial_batches_at_zero": {
+      "加工机外壳托盘": 5,
+      "散热片料箱": 4
+    },
+    "full_spatial_gold_required": true,
+    "public_conventions": {
+      "home_capacity": "enough_for_all_declared_vehicles",
+      "rack_pick_additional_time_s": 0,
+      "no_required_final_empty_return": true,
+      "stationary_services_release_immediately": true
+    }
+  },
+  "assertions": [
+    {
+      "id": "C01S3_B-A001",
+      "category": "物料",
+      "predicate": "initial_inventory",
+      "target": "system",
+      "expected": {
+        "加工机外壳托盘": 5,
+        "散热片料箱": 4
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C01S3_B-A002",
+      "category": "物料",
+      "predicate": "completion_once",
+      "target": "system",
+      "expected": {
+        "created": 9,
+        "completed": 9,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_delivery_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C01S3_B-A003",
+      "category": "流程",
+      "predicate": "functional_inventory",
+      "target": "system",
+      "expected": {
+        "resources": [],
+        "belts": [
+          "交付带"
+        ],
+        "racks": []
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_business_component_inventory"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C01S3_B-A004",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "加工机外壳托盘",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "加工机外壳托盘",
+        "count": 5,
+        "source": "入带口",
+        "sink": "交货口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "交付带"
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C01S3_B-A005",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "散热片料箱",
+        "item_ids": null,
+        "journey_index": 1
+      },
+      "expected": {
+        "material": "散热片料箱",
+        "count": 4,
+        "source": "入带口",
+        "sink": "交货口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "交付带"
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C01S3_B-A006",
+      "category": "物理路径",
+      "predicate": "physical_belt_identity_geometry_speed",
+      "target": "交付带",
+      "expected": {
+        "id": "交付带",
+        "from": "入带口",
+        "to": "交货口",
+        "length_m": 17.5,
+        "speed_mps": 0.84,
+        "direction": "向左"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C01S3_B-A007",
+      "category": "资源",
+      "predicate": "resource_occupancy_and_release",
+      "target": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C01S3_B-A008",
+      "category": "物理路径",
+      "predicate": "material_transfer_continuity",
+      "target": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "movement_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    }
+  ],
+  "validation": {
+    "status": "Windows逐题验收通过",
+    "native_verified_case_id": "C01S3_B",
+    "reference_case_id": "C01S3_B",
+    "demo_alp": "cases/C01S3_B/des_9_2a71f6.alp",
+    "demo_sha256": "618c5243bd4632ccba0e8ba7af965a351323ef3f3ee4849b102897bc528d7051",
+    "windows_tested_sha256": "baa77fbc4a8e8eb8c4204c6d82f86fae22bca8587ba6238c108ca98550177c3b",
+    "windows_run_id": "run-1795237698178-4b26bab8-191e-41c6-95c6-c3cb894b328d",
+    "mandatory_assertions": 8,
+    "passed_assertions": 8,
+    "proof_binding": "same_lineage_instrumented_alp"
+  },
+  "checks": [
+    {
+      "id": "C01S3_B-CHECK-001",
+      "source_id": "C01S3_B-A001",
+      "kind": "initial_inventory",
+      "subject": "system",
+      "expected": {
+        "加工机外壳托盘": 5,
+        "散热片料箱": 4
+      },
+      "required": true,
+      "evidence": [
+        "initial_state"
+      ]
+    },
+    {
+      "id": "C01S3_B-CHECK-002",
+      "source_id": "C01S3_B-A002",
+      "kind": "completion_once",
+      "subject": "system",
+      "expected": {
+        "created": 9,
+        "completed": 9,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "required": true,
+      "evidence": [
+        "per_item_delivery_trace"
+      ]
+    },
+    {
+      "id": "C01S3_B-CHECK-003",
+      "source_id": "C01S3_B-A003",
+      "kind": "functional_inventory",
+      "subject": "system",
+      "expected": {
+        "resources": [],
+        "belts": [
+          "交付带"
+        ],
+        "racks": []
+      },
+      "required": true,
+      "evidence": [
+        "native_business_component_inventory"
+      ]
+    },
+    {
+      "id": "C01S3_B-CHECK-004",
+      "source_id": "C01S3_B-A004",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "加工机外壳托盘",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "加工机外壳托盘",
+        "count": 5,
+        "source": "入带口",
+        "sink": "交货口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "交付带"
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C01S3_B-CHECK-005",
+      "source_id": "C01S3_B-A005",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "散热片料箱",
+        "item_ids": null,
+        "journey_index": 1
+      },
+      "expected": {
+        "material": "散热片料箱",
+        "count": 4,
+        "source": "入带口",
+        "sink": "交货口",
+        "steps": [
+          {
+            "kind": "convey",
+            "conveyor": "交付带"
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C01S3_B-CHECK-006",
+      "source_id": "C01S3_B-A006",
+      "kind": "physical_belt_identity_geometry_speed",
+      "subject": "交付带",
+      "expected": {
+        "id": "交付带",
+        "from": "入带口",
+        "to": "交货口",
+        "length_m": 17.5,
+        "speed_mps": 0.84,
+        "direction": "向左"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ]
+    },
+    {
+      "id": "C01S3_B-CHECK-007",
+      "source_id": "C01S3_B-A007",
+      "kind": "resource_occupancy_and_release",
+      "subject": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "required": true,
+      "evidence": [
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C01S3_B-CHECK-008",
+      "source_id": "C01S3_B-A008",
+      "kind": "material_transfer_continuity",
+      "subject": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "required": true,
+      "evidence": [
+        "movement_trace"
+      ]
+    }
+  ],
+  "release_validation": {
+    "independent_native": true,
+    "mode": "same_lineage_instrumented_alp",
+    "evidence_generation": "inherited_native_200",
+    "reference_case_id": "C01S3_B",
+    "project_archive": "DES372-v1.0.0.zip",
+    "project_member": "cases/C01S3_B/des_9_2a71f6.alp",
+    "reference_demo_sha256": "618c5243bd4632ccba0e8ba7af965a351323ef3f3ee4849b102897bc528d7051",
+    "reference_windows_run_id": "run-1795237698178-4b26bab8-191e-41c6-95c6-c3cb894b328d",
+    "status": "strict_pass"
+  },
+  "composition_basis": "single_unit"
+}

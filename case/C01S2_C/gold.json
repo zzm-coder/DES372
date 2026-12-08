@@ -1,0 +1,455 @@
+{
+  "id": "C01S2_C",
+  "gold": {
+    "ordered_journeys": [
+      {
+        "material": "叉车零配件箱",
+        "count": 7,
+        "source": "入料端",
+        "sink": "收货端",
+        "steps": [
+          {
+            "kind": "load",
+            "resource": "驻点整备员",
+            "duration_s": 5,
+            "location": "入料端"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "主输送带"
+          }
+        ]
+      }
+    ],
+    "physical": {
+      "roads_undirected": [],
+      "exclusive_road_list": false,
+      "conveyors": [
+        {
+          "id": "主输送带",
+          "from": "入料端",
+          "to": "收货端",
+          "length_m": 13.5,
+          "speed_mps": 0.4,
+          "direction": "向右"
+        }
+      ],
+      "relative_constraints": [],
+      "one_valid_layout_m": {
+        "入料端": [
+          0.0,
+          0.0
+        ],
+        "收货端": [
+          13.5,
+          0.0
+        ]
+      },
+      "layout_policy": "参考布局只证明连接/度量可满足；不强制坐标原点、平移或画布像素；不得通过旋转改变题面明确的上下左右。"
+    },
+    "resources": {
+      "驻点整备员": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "入料端"
+      }
+    },
+    "racks": [],
+    "completion": {
+      "created": 7,
+      "completed": 7,
+      "each_item_completed_once": true,
+      "stop_when": "all_requested_items_delivered"
+    },
+    "initial_batches_at_zero": {
+      "叉车零配件箱": 7
+    },
+    "full_spatial_gold_required": true,
+    "public_conventions": {
+      "home_capacity": "enough_for_all_declared_vehicles",
+      "rack_pick_additional_time_s": 0,
+      "no_required_final_empty_return": true,
+      "stationary_services_release_immediately": true
+    }
+  },
+  "checks": [
+    {
+      "id": "C01S2_C-CHECK-001",
+      "source_id": "C01S2_C-A001",
+      "kind": "initial_inventory",
+      "subject": "system",
+      "expected": {
+        "叉车零配件箱": 7
+      },
+      "required": true,
+      "evidence": [
+        "initial_state"
+      ]
+    },
+    {
+      "id": "C01S2_C-CHECK-002",
+      "source_id": "C01S2_C-A002",
+      "kind": "completion_once",
+      "subject": "system",
+      "expected": {
+        "created": 7,
+        "completed": 7,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "required": true,
+      "evidence": [
+        "per_item_delivery_trace"
+      ]
+    },
+    {
+      "id": "C01S2_C-CHECK-003",
+      "source_id": "C01S2_C-A003",
+      "kind": "functional_inventory",
+      "subject": "system",
+      "expected": {
+        "resources": [
+          "驻点整备员"
+        ],
+        "belts": [
+          "主输送带"
+        ],
+        "racks": []
+      },
+      "required": true,
+      "evidence": [
+        "native_business_component_inventory"
+      ]
+    },
+    {
+      "id": "C01S2_C-CHECK-004",
+      "source_id": "C01S2_C-A004",
+      "kind": "resource_identity_capacity_and_site",
+      "subject": "驻点整备员",
+      "expected": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "入料端"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C01S2_C-CHECK-005",
+      "source_id": "C01S2_C-A005",
+      "kind": "resource_numeric_parameters",
+      "subject": "驻点整备员",
+      "expected": {
+        "capacity": 1
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters"
+      ]
+    },
+    {
+      "id": "C01S2_C-CHECK-006",
+      "source_id": "C01S2_C-A006",
+      "kind": "ordered_business_journey",
+      "subject": {
+        "material": "叉车零配件箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "叉车零配件箱",
+        "count": 7,
+        "source": "入料端",
+        "sink": "收货端",
+        "steps": [
+          {
+            "kind": "load",
+            "resource": "驻点整备员",
+            "duration_s": 5,
+            "location": "入料端"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "主输送带"
+          }
+        ]
+      },
+      "required": true,
+      "evidence": [
+        "per_item_business_trace"
+      ]
+    },
+    {
+      "id": "C01S2_C-CHECK-007",
+      "source_id": "C01S2_C-A007",
+      "kind": "journey_timing_and_transport_distance",
+      "subject": {
+        "material": "叉车零配件箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "duration_s": 5
+        }
+      ],
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "phase_timing_trace"
+      ]
+    },
+    {
+      "id": "C01S2_C-CHECK-008",
+      "source_id": "C01S2_C-A008",
+      "kind": "physical_belt_identity_geometry_speed",
+      "subject": "主输送带",
+      "expected": {
+        "id": "主输送带",
+        "from": "入料端",
+        "to": "收货端",
+        "length_m": 13.5,
+        "speed_mps": 0.4,
+        "direction": "向右"
+      },
+      "required": true,
+      "evidence": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ]
+    },
+    {
+      "id": "C01S2_C-CHECK-009",
+      "source_id": "C01S2_C-A009",
+      "kind": "resource_occupancy_and_release",
+      "subject": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "required": true,
+      "evidence": [
+        "resource_trace"
+      ]
+    },
+    {
+      "id": "C01S2_C-CHECK-010",
+      "source_id": "C01S2_C-A010",
+      "kind": "material_transfer_continuity",
+      "subject": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "required": true,
+      "evidence": [
+        "movement_trace"
+      ]
+    }
+  ],
+  "assertions": [
+    {
+      "id": "C01S2_C-A001",
+      "category": "物料",
+      "predicate": "initial_inventory",
+      "target": "system",
+      "expected": {
+        "叉车零配件箱": 7
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "initial_state"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C01S2_C-A002",
+      "category": "物料",
+      "predicate": "completion_once",
+      "target": "system",
+      "expected": {
+        "created": 7,
+        "completed": 7,
+        "each_item_completed_once": true,
+        "stop_when": "all_requested_items_delivered"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_delivery_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C01S2_C-A003",
+      "category": "流程",
+      "predicate": "functional_inventory",
+      "target": "system",
+      "expected": {
+        "resources": [
+          "驻点整备员"
+        ],
+        "belts": [
+          "主输送带"
+        ],
+        "racks": []
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_business_component_inventory"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C01S2_C-A004",
+      "category": "资源",
+      "predicate": "resource_identity_capacity_and_site",
+      "target": "驻点整备员",
+      "expected": {
+        "kind": "worker",
+        "capacity": 1,
+        "location": "入料端"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C01S2_C-A005",
+      "category": "参数",
+      "predicate": "resource_numeric_parameters",
+      "target": "驻点整备员",
+      "expected": {
+        "capacity": 1
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C01S2_C-A006",
+      "category": "流程",
+      "predicate": "ordered_business_journey",
+      "target": {
+        "material": "叉车零配件箱",
+        "item_ids": null,
+        "journey_index": 0
+      },
+      "expected": {
+        "material": "叉车零配件箱",
+        "count": 7,
+        "source": "入料端",
+        "sink": "收货端",
+        "steps": [
+          {
+            "kind": "load",
+            "resource": "驻点整备员",
+            "duration_s": 5,
+            "location": "入料端"
+          },
+          {
+            "kind": "convey",
+            "conveyor": "主输送带"
+          }
+        ]
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "per_item_business_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C01S2_C-A007",
+      "category": "参数",
+      "predicate": "journey_timing_and_transport_distance",
+      "target": {
+        "material": "叉车零配件箱",
+        "journey_index": 0
+      },
+      "expected": [
+        {
+          "step_index": 0,
+          "duration_s": 5
+        }
+      ],
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "phase_timing_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C01S2_C-A008",
+      "category": "物理路径",
+      "predicate": "physical_belt_identity_geometry_speed",
+      "target": "主输送带",
+      "expected": {
+        "id": "主输送带",
+        "from": "入料端",
+        "to": "收货端",
+        "length_m": 13.5,
+        "speed_mps": 0.4,
+        "direction": "向右"
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "native_parameters",
+        "native_geometry",
+        "conveyor_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C01S2_C-A009",
+      "category": "资源",
+      "predicate": "resource_occupancy_and_release",
+      "target": "system",
+      "expected": {
+        "capacity_never_exceeded": true,
+        "release_after_each_service_or_unload": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "resource_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    },
+    {
+      "id": "C01S2_C-A010",
+      "category": "物理路径",
+      "predicate": "material_transfer_continuity",
+      "target": "system",
+      "expected": {
+        "only_declared_carrier_or_belt_for_cross_site_transfer": true,
+        "via_points_traversed": true,
+        "carrier_and_cargo_co_move": true
+      },
+      "mandatory": true,
+      "evidence_required": [
+        "movement_trace"
+      ],
+      "semantic_entity_mapping_required": true,
+      "provenance": "author_gold_constraint_not_inferred_model_output"
+    }
+  ]
+}
